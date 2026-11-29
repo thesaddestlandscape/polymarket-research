@@ -1,6 +1,6 @@
 {
  "cutoff_utc": "2026-09-29T09:29:27+00:00",
- "generado_utc": "2026-11-28T08:50:20+00:00",
+ "generado_utc": "2026-11-29T08:50:21+00:00",
  "items": [
   {
    "tupla": "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min#BUY_NO",
@@ -10,8 +10,8 @@
    "fill_libro_real": 0.42,
    "n_fwd": 39,
    "dias_fwd": 19,
-   "ev_fwd": 0.2024,
-   "ic_lo_fwd": -0.0961,
+   "ev_fwd": 0.1154,
+   "ic_lo_fwd": -0.2265,
    "veredicto": "sin_concluir"
   },
   {
@@ -20,10 +20,10 @@
    "n_hist": 45,
    "ev_hist": 0.4318,
    "fill_libro_real": 0.35,
-   "n_fwd": 42,
-   "dias_fwd": 15,
-   "ev_fwd": 0.2234,
-   "ic_lo_fwd": 0.0359,
+   "n_fwd": 37,
+   "dias_fwd": 14,
+   "ev_fwd": 0.2659,
+   "ic_lo_fwd": 0.0683,
    "veredicto": "confirmado_forward"
   },
   {
@@ -34,8 +34,8 @@
    "fill_libro_real": null,
    "n_fwd": 103,
    "dias_fwd": 20,
-   "ev_fwd": -0.055,
-   "ic_lo_fwd": -0.236,
+   "ev_fwd": -0.0525,
+   "ic_lo_fwd": -0.2305,
    "veredicto": "refutado_forward"
   },
   {
@@ -47,7 +47,7 @@
    "n_fwd": 33,
    "dias_fwd": 17,
    "ev_fwd": -0.2704,
-   "ic_lo_fwd": -0.5093,
+   "ic_lo_fwd": -0.5292,
    "veredicto": "refutado_forward"
   },
   {
@@ -56,11 +56,11 @@
    "n_hist": 58,
    "ev_hist": 0.2717,
    "fill_libro_real": 0.218,
-   "n_fwd": 65,
-   "dias_fwd": 21,
-   "ev_fwd": 0.0192,
-   "ic_lo_fwd": -0.1317,
-   "veredicto": "sin_concluir"
+   "n_fwd": 63,
+   "dias_fwd": 20,
+   "ev_fwd": -0.0138,
+   "ic_lo_fwd": -0.1816,
+   "veredicto": "refutado_forward"
   },
   {
    "tupla": "BALLENAS_CONFIRMADAS_15M#ETH#15min#BUY_YES",
@@ -68,10 +68,10 @@
    "n_hist": 82,
    "ev_hist": 0.2616,
    "fill_libro_real": 0.606,
-   "n_fwd": 75,
-   "dias_fwd": 14,
-   "ev_fwd": 0.0303,
-   "ic_lo_fwd": -0.2119,
+   "n_fwd": 72,
+   "dias_fwd": 13,
+   "ev_fwd": 0.0518,
+   "ic_lo_fwd": -0.2,
    "veredicto": "sin_concluir"
   },
   {
@@ -80,10 +80,10 @@
    "n_hist": 114,
    "ev_hist": 0.2597,
    "fill_libro_real": 0.338,
-   "n_fwd": 108,
-   "dias_fwd": 16,
-   "ev_fwd": -0.1095,
-   "ic_lo_fwd": -0.3112,
+   "n_fwd": 100,
+   "dias_fwd": 15,
+   "ev_fwd": -0.0622,
+   "ic_lo_fwd": -0.2705,
    "veredicto": "refutado_forward"
   },
   {
@@ -92,10 +92,10 @@
    "n_hist": 121,
    "ev_hist": 0.2135,
    "fill_libro_real": 0.413,
-   "n_fwd": 82,
-   "dias_fwd": 16,
-   "ev_fwd": 0.197,
-   "ic_lo_fwd": -0.0577,
+   "n_fwd": 78,
+   "dias_fwd": 15,
+   "ev_fwd": 0.2332,
+   "ic_lo_fwd": -0.0258,
    "veredicto": "sin_concluir"
   },
   {
@@ -104,10 +104,10 @@
    "n_hist": 76,
    "ev_hist": 0.2029,
    "fill_libro_real": 0.274,
-   "n_fwd": 82,
-   "dias_fwd": 21,
-   "ev_fwd": 0.1027,
-   "ic_lo_fwd": -0.0581,
+   "n_fwd": 80,
+   "dias_fwd": 20,
+   "ev_fwd": 0.0789,
+   "ic_lo_fwd": -0.0917,
    "veredicto": "sin_concluir"
   },
   {
@@ -116,10 +116,10 @@
    "n_hist": 62,
    "ev_hist": 0.1559,
    "fill_libro_real": 0.107,
-   "n_fwd": 33,
+   "n_fwd": 31,
    "dias_fwd": 16,
-   "ev_fwd": -0.0361,
-   "ic_lo_fwd": -0.1767,
+   "ev_fwd": -0.0494,
+   "ic_lo_fwd": -0.1936,
    "veredicto": "refutado_forward"
   },
   {
@@ -128,10 +128,10 @@
    "n_hist": 89,
    "ev_hist": 0.1531,
    "fill_libro_real": 0.175,
-   "n_fwd": 0,
-   "dias_fwd": 0,
-   "ev_fwd": null,
-   "ic_lo_fwd": null,
+   "n_fwd": 4,
+   "dias_fwd": 2,
+   "ev_fwd": 0.1138,
+   "ic_lo_fwd": -0.3007,
    "veredicto": "sin_concluir"
   },
   {
@@ -140,11 +140,11 @@
    "n_hist": 94,
    "ev_hist": 0.1357,
    "fill_libro_real": null,
-   "n_fwd": 113,
+   "n_fwd": 112,
    "dias_fwd": 21,
-   "ev_fwd": 0.0372,
-   "ic_lo_fwd": -0.0522,
-   "veredicto": "sin_concluir"
+   "ev_fwd": -0.0009,
+   "ic_lo_fwd": -0.0914,
+   "veredicto": "refutado_forward"
   },
   {
    "tupla": "FAVORITO_CONFIRMADO#ETH#60min#BUY_NO",
@@ -153,9 +153,9 @@
    "ev_hist": 0.1217,
    "fill_libro_real": 0.607,
    "n_fwd": 155,
-   "dias_fwd": 20,
-   "ev_fwd": 0.0361,
-   "ic_lo_fwd": -0.0517,
+   "dias_fwd": 21,
+   "ev_fwd": 0.0322,
+   "ic_lo_fwd": -0.0568,
    "veredicto": "sin_concluir"
   },
   {
@@ -164,10 +164,10 @@
    "n_hist": 115,
    "ev_hist": 0.1131,
    "fill_libro_real": 0.186,
-   "n_fwd": 209,
+   "n_fwd": 207,
    "dias_fwd": 20,
-   "ev_fwd": 0.0488,
-   "ic_lo_fwd": -0.0267,
+   "ev_fwd": 0.0422,
+   "ic_lo_fwd": -0.0354,
    "veredicto": "sin_concluir"
   },
   {
@@ -176,10 +176,10 @@
    "n_hist": 116,
    "ev_hist": 0.1042,
    "fill_libro_real": 0.628,
-   "n_fwd": 153,
+   "n_fwd": 159,
    "dias_fwd": 21,
-   "ev_fwd": 0.0546,
-   "ic_lo_fwd": -0.052,
+   "ev_fwd": 0.0618,
+   "ic_lo_fwd": -0.0376,
    "veredicto": "sin_concluir"
   }
  ]
