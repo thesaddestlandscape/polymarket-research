@@ -1,50 +1,50 @@
 {
 "/root/polymarket-research/data/shadow/favorito_ultimosegundo.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917905.0871375,
+"ultimo_mtime": 1795921505.0652742,
 "gap_max_h": 2.0,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/photo_finish.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917905.2811365,
+"ultimo_mtime": 1795921505.2582734,
 "gap_max_h": 2.0,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/resolution_sniper_obs.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918019.3096032,
+"ultimo_mtime": 1795921618.3026998,
 "gap_max_h": 2.05,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/arb_scan.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917309.725092,
+"ultimo_mtime": 1795921206.6337883,
 "gap_max_h": 1.51,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/combi_arb.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917310.4211695,
+"ultimo_mtime": 1795921208.0261393,
 "gap_max_h": 1.5,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/punto_confirmacion.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918020.186599,
+"ultimo_mtime": 1795921620.24069,
 "gap_max_h": 2.07,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/weeklyprice_fade_depth_fase0.csv": {
@@ -57,71 +57,71 @@
 },
 "/root/polymarket-research/data/shadow/polymarket_perps_wallet_fills.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795915183.5067692,
+"ultimo_mtime": 1795918781.6089869,
 "gap_max_h": 2.01,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/binance_perp_cvd_oi.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917416.1465597,
+"ultimo_mtime": 1795921405.6137788,
 "gap_max_h": 1.72,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/favorito_confirmado_senal_contraria_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918010.0216467,
+"ultimo_mtime": 1795921635.7696111,
 "gap_max_h": 1.66,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/predictions.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918009.3566496,
+"ultimo_mtime": 1795921616.108711,
 "gap_max_h": 1.66,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/polymarket_perps_leaderboard.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917603.3026233,
+"ultimo_mtime": 1795921202.7228081,
 "gap_max_h": 1.75,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/momentum_ibs_reactivo_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917909.0541189,
+"ultimo_mtime": 1795921533.3841307,
 "gap_max_h": 2.21,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/polymarket_perps_market.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917602.4596276,
+"ultimo_mtime": 1795921202.1828108,
 "gap_max_h": 1.75,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/liquidaciones_bybit_eventos.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917980.4487848,
+"ultimo_mtime": 1795921376.4479268,
 "gap_max_h": 3.46,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/xrp15min_contrario_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918039.546017,
+"ultimo_mtime": 1795921643.843566,
 "gap_max_h": 0.0,
 "avisado": false,
 "ts_olvido": 1795399659.4116106,
@@ -129,10 +129,10 @@
 },
 "/root/polymarket-research/data/shadow/huecos_extremos_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917995.4487147,
+"ultimo_mtime": 1795920987.9878974,
 "gap_max_h": 3.02,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/perps_wallets_consistencia_historico.csv": {
@@ -145,10 +145,10 @@
 },
 "/root/polymarket-research/data/shadow/order_flow_5m_reactivo_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917393.7876716,
+"ultimo_mtime": 1795921634.994615,
 "gap_max_h": 4.46,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ya_decidido_ws_fase0.csv": {
@@ -161,18 +161,18 @@
 },
 "/root/polymarket-research/data/shadow/favorito_confirmado_depth_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917906.435131,
+"ultimo_mtime": 1795921563.5699775,
 "gap_max_h": 2.24,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/dryrun_mejora_contraria.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795913118.9452398,
-"gap_max_h": 5.92,
+"ultimo_mtime": 1795921315.309237,
+"gap_max_h": 5.91,
 "avisado": false,
-"ts_olvido": 1795914445.9329853,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/sol5min_contrario_fase0.csv": {
@@ -201,10 +201,10 @@
 },
 "/root/polymarket-research/data/shadow/ya_decidido_universal_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917722.2520285,
+"ultimo_mtime": 1795921343.2200954,
 "gap_max_h": 1.71,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/favorito_confirmado_60_240min_depth_fase0.csv": {
@@ -217,58 +217,58 @@
 },
 "/root/polymarket-research/data/shadow/robustez_diaria_historico.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795832199.1407356,
+"ultimo_mtime": 1795918595.990906,
 "gap_max_h": 24.0,
 "avisado": false,
-"ts_olvido": 1795835251.6940851,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/resolution_sniper_precierre_executor_v2.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917900.1021636,
+"ultimo_mtime": 1795921500.087124,
 "gap_max_h": 1.68,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/strategy_accuracy.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918027.264522,
+"ultimo_mtime": 1795921620.5454159,
 "gap_max_h": 1.69,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/gbm_late_imbalance_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918011.8296382,
+"ultimo_mtime": 1795921614.927717,
 "gap_max_h": 4.34,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/negrisk_arb_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917879.6592565,
+"ultimo_mtime": 1795921485.410374,
 "gap_max_h": 2.99,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/wallet_contraparte_shadow.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917680.0662394,
+"ultimo_mtime": 1795921281.2684097,
 "gap_max_h": 5.91,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/sniper_listados_fase0_eventos.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795914680.7192988,
-"gap_max_h": 12.11,
+"ultimo_mtime": 1795918223.1503541,
+"gap_max_h": 12.1,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/resolution_sniper_naive_depth_fase0.csv": {
@@ -289,10 +289,10 @@
 },
 "/root/polymarket-research/data/shadow/fade_depth_universal_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918005.885666,
+"ultimo_mtime": 1795921606.5157597,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/bot_wallets_gate_bucket_historico.csv": {
@@ -305,58 +305,58 @@
 },
 "/root/polymarket-research/data/shadow/sniper_listados_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795914616.9076233,
-"gap_max_h": 12.12,
+"ultimo_mtime": 1795918223.1048791,
+"gap_max_h": 12.11,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/favorito5min_bajalatencia_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917320.10804,
+"ultimo_mtime": 1795921563.6279771,
 "gap_max_h": 2.19,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/stink_bids_fase0_seguimiento.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917959.0828848,
-"gap_max_h": 6.59,
+"ultimo_mtime": 1795921616.30371,
+"gap_max_h": 6.58,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/liquidaciones_depth_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795916284.793232,
+"ultimo_mtime": 1795920390.933902,
 "gap_max_h": 3.73,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/maker_sim.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918025.5155742,
+"ultimo_mtime": 1795921618.891697,
 "gap_max_h": 3.03,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/performance.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917635.8044608,
+"ultimo_mtime": 1795921469.4098125,
 "gap_max_h": 1.56,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/mean_reversion_reactivo_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917903.3421457,
+"ultimo_mtime": 1795921623.0716755,
 "gap_max_h": 2.01,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/supervivencia_breakers_historico.csv": {
@@ -377,50 +377,50 @@
 },
 "/root/polymarket-research/data/shadow/favorito60min_bajalatencia_profundidad_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917967.4988456,
+"ultimo_mtime": 1795920896.6403599,
 "gap_max_h": 4.26,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/libro_multinivel_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918026.7845683,
+"ultimo_mtime": 1795921503.164284,
 "gap_max_h": 2.02,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/cluster_wallets_fillability_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917977.660798,
+"ultimo_mtime": 1795921508.853255,
 "gap_max_h": 2.25,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ballenas_5min_dry_run.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918013.7976289,
+"ultimo_mtime": 1795921561.4959881,
 "gap_max_h": 3.19,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/degradacion_live.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917916.9010823,
+"ultimo_mtime": 1795921518.2722073,
 "gap_max_h": 2.0,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/wallets_nuevas_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795915231.9435258,
+"ultimo_mtime": 1795921466.6484692,
 "gap_max_h": 3.42,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ask_real_por_senal.csv": {
@@ -433,34 +433,34 @@
 },
 "/root/polymarket-research/data/shadow/resolution_sniper_precierre_depth_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917599.1136444,
+"ultimo_mtime": 1795921199.1368263,
 "gap_max_h": 2.17,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/wallet_first_buy_longshot_executor_dryrun.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917971.6248262,
+"ultimo_mtime": 1795921562.1249847,
 "gap_max_h": 4.91,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/bot_wallets_gate_bucket_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918017.5196116,
+"ultimo_mtime": 1795921617.126706,
 "gap_max_h": 1.93,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ballenas_15min_dry_run.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917742.3509278,
+"ultimo_mtime": 1795921579.5228965,
 "gap_max_h": 2.91,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/candidata9_10_gate_bucket_historico.csv": {
@@ -481,34 +481,34 @@
 },
 "/root/polymarket-research/data/shadow/penny_clipper_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917981.49878,
+"ultimo_mtime": 1795921621.432684,
 "gap_max_h": 1.7,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/gbm_late_reactivo_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917909.049119,
+"ultimo_mtime": 1795921330.5231597,
 "gap_max_h": 2.46,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/momentum_ibs_ballena_reactivo_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917908.1011233,
+"ultimo_mtime": 1795921505.3892727,
 "gap_max_h": 2.25,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ballenas_btc15m_adelantado_dry.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795908841.797878,
-"gap_max_h": 47.77,
+"ultimo_mtime": 1795919641.8906665,
+"gap_max_h": 47.65,
 "avisado": false,
-"ts_olvido": 1795910845.0944405,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/candidata2_weekly_temprano_espejo_fase0.csv": {
@@ -521,34 +521,34 @@
 },
 "/root/polymarket-research/data/shadow/desfase_twap_apertura_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917902.6511488,
+"ultimo_mtime": 1795921504.0762794,
 "gap_max_h": 1.66,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/saltos_chainlink_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918039.3335094,
+"ultimo_mtime": 1795921627.356654,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/p33_maker_fillability_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917758.9378448,
+"ultimo_mtime": 1795921405.176781,
 "gap_max_h": 1.6,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/bot_consenso_amplio_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917642.2504284,
+"ultimo_mtime": 1795921299.119319,
 "gap_max_h": 1.93,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/momentum_ibs_ballena_botconsenso_dryrun_fase0.csv": {
@@ -561,90 +561,90 @@
 },
 "/root/polymarket-research/data/shadow/ballenas_veto_bypass.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917421.2115343,
+"ultimo_mtime": 1795921410.8207524,
 "gap_max_h": 1.72,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ballenas_timing_history.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795914526.2390842,
+"ultimo_mtime": 1795918124.8951094,
 "gap_max_h": 2.05,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/results.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918027.251566,
+"ultimo_mtime": 1795921620.5346885,
 "gap_max_h": 3.0,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/wallets_nuevas_fase0_seguimiento.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795915532.7210133,
+"ultimo_mtime": 1795921526.810164,
 "gap_max_h": 3.43,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/dispersed_bot_executor_dryrun.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918039.0684018,
+"ultimo_mtime": 1795921641.2614193,
 "gap_max_h": 2.19,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/candidata9_bot_consenso_executor.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917979.816788,
+"ultimo_mtime": 1795921478.0154116,
 "gap_max_h": 2.2,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ev_kelly_historico.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917635.8184607,
+"ultimo_mtime": 1795921469.425455,
 "gap_max_h": 1.73,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/sniper_listados_fase0_seguimiento.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795914917.1861084,
-"gap_max_h": 11.21,
+"ultimo_mtime": 1795919123.472703,
+"gap_max_h": 11.2,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/degradacion_candidatas.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917917.9750772,
+"ultimo_mtime": 1795921519.4622014,
 "gap_max_h": 2.0,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/gbm_late_confirmado_fillability_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917947.2369404,
+"ultimo_mtime": 1795921453.6145353,
 "gap_max_h": 2.49,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/candidata9_bot_consenso_reactivo_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917978.0617962,
+"ultimo_mtime": 1795921477.0654163,
 "gap_max_h": 2.2,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/wallet_mirror_sniper_dry_run.csv": {
@@ -657,39 +657,39 @@
 },
 "/root/polymarket-research/data/shadow/candidata10_confirmacion_cruzada_reactivo_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918021.0385952,
+"ultimo_mtime": 1795921542.619084,
 "gap_max_h": 2.22,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/candidatas_sin_fillability_depth_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918013.5466301,
-"gap_max_h": 16.35,
+"ultimo_mtime": 1795921620.9626863,
+"gap_max_h": 16.34,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/stink_bids_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795916158.7628655,
-"gap_max_h": 6.73,
+"ultimo_mtime": 1795921586.2448626,
+"gap_max_h": 6.72,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/escaleras_cierre_ws_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917700.4731374,
-"gap_max_h": 15.0,
+"ultimo_mtime": 1795921300.1024175,
+"gap_max_h": 14.99,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/sports/smart_exit_prices.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918039.546017,
+"ultimo_mtime": 1795921643.843566,
 "gap_max_h": 0.0,
 "avisado": false,
 "escrituras": true,
@@ -697,7 +697,7 @@
 },
 "/root/polymarket-research/data/live/smart_exit_prices.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918039.546017,
+"ultimo_mtime": 1795921643.843566,
 "gap_max_h": 0.0,
 "avisado": false,
 "ts_olvido": 1792710314.084242,
@@ -713,18 +713,18 @@
 },
 "/root/polymarket-research/data/live/balance_history.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917903.80436,
+"ultimo_mtime": 1795921505.0652726,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/live/libro_snapshots.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918014.734077,
+"ultimo_mtime": 1795921622.419679,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/live/trades.csv": {
@@ -737,90 +737,90 @@
 },
 "/root/polymarket-research-datalogs/libro_ambos_lados.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918022.0125906,
+"ultimo_mtime": 1795921623.4996734,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/polymarket_activity.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918038.824512,
+"ultimo_mtime": 1795921643.8125703,
 "gap_max_h": 1.66,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/libro_book_ws.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918021.7375917,
+"ultimo_mtime": 1795921629.6536422,
 "gap_max_h": 1.66,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/binance_bookticker.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918038.0445156,
+"ultimo_mtime": 1795921634.8886156,
 "gap_max_h": 1.66,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/wallet_first_buy_follow_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918016.789615,
+"ultimo_mtime": 1795921564.081975,
 "gap_max_h": 2.2,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/precierre_multioffset_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917890.2702067,
+"ultimo_mtime": 1795921490.366349,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/binance_jump_leadlag_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918038.3285143,
+"ultimo_mtime": 1795921409.880757,
 "gap_max_h": 3.2,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/perps_tickers.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917901.550154,
+"ultimo_mtime": 1795921502.936285,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/tomadores_persistentes_fase0.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795918036.3035238,
+"ultimo_mtime": 1795921633.2846239,
 "gap_max_h": 1.66,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/colas_escaleras_ws.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917670.5522869,
-"gap_max_h": 15.0,
+"ultimo_mtime": 1795921270.375465,
+"gap_max_h": 14.99,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/precierre_libro_ms.csv": {
 "primera_vez": 1790770965.8752604,
-"ultimo_mtime": 1795917910.8191106,
+"ultimo_mtime": 1795921510.448247,
 "gap_max_h": 2.17,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/updown_diario_fase0.csv": {
@@ -833,26 +833,26 @@
 },
 "/root/polymarket-research-datalogs/valor_relativo_anidado_v2.csv": {
 "primera_vez": 1790777188.6734436,
-"ultimo_mtime": 1795917586.1967938,
+"ultimo_mtime": 1795921186.7148192,
 "gap_max_h": 3.0,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/binance_jump_cruzado.csv": {
 "primera_vez": 1790798744.1664782,
-"ultimo_mtime": 1795918024.499579,
+"ultimo_mtime": 1795921409.8397574,
 "gap_max_h": 1.89,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/penny_clipper_ws.csv": {
 "primera_vez": 1790798744.1664782,
-"ultimo_mtime": 1795917954.9209044,
+"ultimo_mtime": 1795921601.322786,
 "gap_max_h": 2.2,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/ballenas_confirmadas_15m_buyno_depth_fase0.csv": {
@@ -865,10 +865,10 @@
 },
 "/root/polymarket-research-datalogs/binance_movimiento_ask.csv": {
 "primera_vez": 1790950137.1983075,
-"ultimo_mtime": 1795918038.4875135,
+"ultimo_mtime": 1795921637.018605,
 "gap_max_h": 2.21,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/arbitraje_anidado_dryrun.csv": {
@@ -881,43 +881,43 @@
 },
 "/root/polymarket-research-datalogs/hl_ctx.csv": {
 "primera_vez": 1791220283.6214712,
-"ultimo_mtime": 1795917903.7481437,
+"ultimo_mtime": 1795921504.2112787,
 "gap_max_h": 1.67,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/hl_posiciones.csv": {
 "primera_vez": 1791220283.6214712,
-"ultimo_mtime": 1795915311.0931277,
+"ultimo_mtime": 1795918910.6423385,
 "gap_max_h": 2.02,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/onchain_fills.csv": {
 "primera_vez": 1791220283.6214712,
-"ultimo_mtime": 1795917904.4711404,
-"gap_max_h": 29.66,
+"ultimo_mtime": 1795921505.1772738,
+"gap_max_h": 29.64,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research-datalogs/maker_ms.csv": {
 "primera_vez": 1791216399.6784987,
-"ultimo_mtime": 1795918036.435523,
+"ultimo_mtime": 1795921643.6175714,
 "gap_max_h": 5.8,
 "avisado": false,
-"ts_olvido": 1795918039.546017,
+"ts_olvido": 1795921643.843566,
 "escrituras": true
 },
 "/root/polymarket-research/data/shadow/postmortem.csv": {
 "primera_vez": 1791569242.7945614,
-"ultimo_mtime": 1795917575.572762,
+"ultimo_mtime": 1795921413.4437392,
 "gap_max_h": 2.6,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/root/polymarket-research/data/shadow/perps_consenso_dryrun.csv": {
 "primera_vez": 1791619969.9523392,
@@ -929,67 +929,67 @@
 },
 "/mnt/HC_Volume_106538179/libro5_ms/libro5_ms.csv": {
 "primera_vez": 1792235819.607974,
-"ultimo_mtime": 1795918036.050525,
+"ultimo_mtime": 1795921643.511572,
 "gap_max_h": 1.03,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/mnt/HC_Volume_106538179/multivenue_ms/multivenue_ms_bitstamp.csv": {
 "primera_vez": 1792239407.0363374,
-"ultimo_mtime": 1795918037.48269,
-"gap_max_h": 20.69,
+"ultimo_mtime": 1795921639.8825903,
+"gap_max_h": 20.67,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/mnt/HC_Volume_106538179/multivenue_ms/multivenue_ms_binance_spot.csv": {
 "primera_vez": 1792239407.0363374,
-"ultimo_mtime": 1795918034.8935304,
-"gap_max_h": 20.69,
+"ultimo_mtime": 1795921643.0955741,
+"gap_max_h": 20.67,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/mnt/HC_Volume_106538179/multivenue_ms/multivenue_ms_bybit.csv": {
 "primera_vez": 1792239407.0363374,
-"ultimo_mtime": 1795918034.6555314,
-"gap_max_h": 20.69,
+"ultimo_mtime": 1795921642.099579,
+"gap_max_h": 20.67,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/mnt/HC_Volume_106538179/multivenue_ms/multivenue_ms_binance_perp.csv": {
 "primera_vez": 1792239407.0363374,
-"ultimo_mtime": 1795918035.821526,
-"gap_max_h": 20.69,
+"ultimo_mtime": 1795921643.2335734,
+"gap_max_h": 20.67,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/mnt/HC_Volume_106538179/multivenue_ms/multivenue_ms_binance_perp_t.csv": {
 "primera_vez": 1792239407.0363374,
-"ultimo_mtime": 1795918035.6495268,
-"gap_max_h": 20.69,
+"ultimo_mtime": 1795921639.92159,
+"gap_max_h": 20.67,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/mnt/HC_Volume_106538179/multivenue_ms/multivenue_ms_coinbase.csv": {
 "primera_vez": 1792239407.0363374,
-"ultimo_mtime": 1795918037.8345165,
-"gap_max_h": 20.69,
+"ultimo_mtime": 1795921639.7185912,
+"gap_max_h": 20.67,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/mnt/HC_Volume_106538179/multivenue_ms/multivenue_ms_kraken.csv": {
 "primera_vez": 1792239407.0363374,
-"ultimo_mtime": 1795918035.8685257,
-"gap_max_h": 20.69,
+"ultimo_mtime": 1795921641.0115845,
+"gap_max_h": 20.67,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/root/polymarket-research/data/shadow/escaleras_arbitraje_ms_fase0.csv": {
 "primera_vez": 1793106359.050302,
@@ -1001,19 +1001,19 @@
 },
 "/root/polymarket-research-datalogs/anticipo_perp_1s.csv": {
 "primera_vez": 1793880357.3610444,
-"ultimo_mtime": 1795918030.028553,
+"ultimo_mtime": 1795921640.1155891,
 "gap_max_h": 1.07,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/root/polymarket-research-datalogs/anticipo_liq.csv": {
 "primera_vez": 1793880357.3610444,
-"ultimo_mtime": 1795918020.229599,
+"ultimo_mtime": 1795921500.4962974,
 "gap_max_h": 1.71,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/root/polymarket-research-datalogs/binance_huecos.csv": {
 "primera_vez": 1794258397.615478,
@@ -1025,11 +1025,11 @@
 },
 "/root/polymarket-research-datalogs/binance_integridad.csv": {
 "primera_vez": 1794262023.7204018,
-"ultimo_mtime": 1795918019.9996,
+"ultimo_mtime": 1795921620.0746908,
 "gap_max_h": 1.07,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 },
 "/root/polymarket-research-datalogs/sondeo_hueco_1550.csv": {
 "primera_vez": 1794585997.58678,
@@ -1097,10 +1097,10 @@
 },
 "/root/polymarket-research-datalogs/onchain_fills_v3.csv": {
 "primera_vez": 1795799277.694266,
-"ultimo_mtime": 1795917903.3731453,
+"ultimo_mtime": 1795921503.90528,
 "gap_max_h": 1.08,
 "avisado": false,
 "escrituras": true,
-"ts_olvido": 1795918039.546017
+"ts_olvido": 1795921643.843566
 }
 }
