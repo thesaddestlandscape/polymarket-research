@@ -53,10 +53,10 @@
    "ultimo_aviso": 1795832584.3360825
   },
   "latest": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1795872183.1527328,
-   "ultimo_aviso": 1795872183.1527328
+   "ok": false,
+   "detalle": "LimiteTemporal: HTTP 429",
+   "desde": 1795976587.2017422,
+   "ultimo_aviso": 1795976587.2017422
   }
  },
  "https://gateway.tenderly.co/public/polygon": {
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-11-29T17:23:05+00:00"
+ "_actualizado_utc": "2026-11-29T18:23:07+00:00"
 }
