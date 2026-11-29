@@ -1,5 +1,5 @@
 {
-  "generado_utc": "2026-11-28T07:00:49.006476+00:00",
+  "generado_utc": "2026-11-29T07:00:49.547456+00:00",
   "step": 0.1,
   "n_min": 15,
   "p_max": 0.05,
@@ -21,8 +21,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            3.1504,
-            1.9363
+            3.1515,
+            1.9374
           ],
           "veredicto": "confirmado"
         },
@@ -40,8 +40,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            2.4998,
-            1.9729
+            2.5009,
+            1.974
           ],
           "veredicto": "confirmado"
         },
@@ -57,10 +57,10 @@
             0.208,
             0.578
           ],
-          "shuffle_p": 0.002,
+          "shuffle_p": 0.001,
           "split_half_diff": [
-            0.4872,
-            1.4086
+            0.4883,
+            1.4097
           ],
           "veredicto": "confirmado"
         },
@@ -78,8 +78,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.552,
-            1.2864
+            1.5531,
+            1.2875
           ],
           "veredicto": "confirmado"
         },
@@ -97,8 +97,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6521,
-            1.6238
+            1.6525,
+            1.6243
           ],
           "veredicto": "confirmado"
         },
@@ -114,10 +114,10 @@
             0.665,
             0.907
           ],
-          "shuffle_p": 0.0,
+          "shuffle_p": 0.001,
           "split_half_diff": [
-            1.0797,
-            0.8362
+            1.0808,
+            0.8373
           ],
           "veredicto": "confirmado"
         },
@@ -133,10 +133,10 @@
             0.725,
             0.949
           ],
-          "shuffle_p": 0.0,
+          "shuffle_p": 0.002,
           "split_half_diff": [
-            1.0536,
-            0.7418
+            1.0547,
+            0.7429
           ],
           "veredicto": "confirmado"
         }
@@ -154,10 +154,10 @@
             0.393,
             0.759
           ],
-          "shuffle_p": 0.013,
+          "shuffle_p": 0.008,
           "split_half_diff": [
-            1.9171,
-            0.8699
+            1.9197,
+            0.8725
           ],
           "veredicto": "confirmado"
         },
@@ -173,10 +173,10 @@
             0.88,
             0.918
           ],
-          "shuffle_p": 0.005,
+          "shuffle_p": 0.004,
           "split_half_diff": [
-            1.5302,
-            1.4538
+            1.5322,
+            1.4559
           ],
           "veredicto": "confirmado"
         },
@@ -192,10 +192,10 @@
             0.576,
             0.794
           ],
-          "shuffle_p": 0.014,
+          "shuffle_p": 0.013,
           "split_half_diff": [
-            1.0421,
-            0.5496
+            1.0447,
+            0.5522
           ],
           "veredicto": "confirmado"
         }
@@ -213,10 +213,10 @@
             0.444,
             0.786
           ],
-          "shuffle_p": 0.015,
+          "shuffle_p": 0.007,
           "split_half_diff": [
-            1.1455,
-            1.9267
+            1.1472,
+            1.9284
           ],
           "veredicto": "confirmado"
         },
@@ -232,10 +232,10 @@
             0.466,
             0.798
           ],
-          "shuffle_p": 0.016,
+          "shuffle_p": 0.015,
           "split_half_diff": [
-            1.291,
-            1.132
+            1.2928,
+            1.1337
           ],
           "veredicto": "confirmado"
         },
@@ -253,8 +253,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.621,
-            1.5918
+            1.6219,
+            1.5927
           ],
           "veredicto": "confirmado"
         }
@@ -272,10 +272,10 @@
             0.192,
             0.513
           ],
-          "shuffle_p": 0.005,
+          "shuffle_p": 0.006,
           "split_half_diff": [
-            0.5939,
-            1.8826
+            0.5952,
+            1.8839
           ],
           "veredicto": "confirmado"
         },
@@ -291,10 +291,10 @@
             0.436,
             0.733
           ],
-          "shuffle_p": 0.01,
+          "shuffle_p": 0.013,
           "split_half_diff": [
-            1.3838,
-            0.8837
+            1.385,
+            0.8849
           ],
           "veredicto": "confirmado"
         },
@@ -312,8 +312,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6784,
-            1.6703
+            1.6788,
+            1.6707
           ],
           "veredicto": "confirmado"
         },
@@ -329,10 +329,10 @@
             0.725,
             0.949
           ],
-          "shuffle_p": 0.008,
+          "shuffle_p": 0.01,
           "split_half_diff": [
-            1.2306,
-            1.0733
+            1.2318,
+            1.0745
           ],
           "veredicto": "confirmado"
         },
@@ -348,10 +348,10 @@
             0.854,
             0.975
           ],
-          "shuffle_p": 0.01,
+          "shuffle_p": 0.014,
           "split_half_diff": [
-            0.9291,
-            0.8988
+            0.9304,
+            0.9001
           ],
           "veredicto": "confirmado"
         }
@@ -369,10 +369,10 @@
             0.29,
             0.66
           ],
-          "shuffle_p": 0.002,
+          "shuffle_p": 0.001,
           "split_half_diff": [
-            5.8321,
-            1.9599
+            5.833,
+            1.9608
           ],
           "veredicto": "confirmado"
         },
@@ -388,10 +388,10 @@
             0.272,
             0.631
           ],
-          "shuffle_p": 0.002,
+          "shuffle_p": 0.0,
           "split_half_diff": [
-            2.3524,
-            1.308
+            2.3532,
+            1.3088
           ],
           "veredicto": "confirmado"
         },
@@ -409,8 +409,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6509,
-            1.644
+            1.6513,
+            1.6444
           ],
           "veredicto": "confirmado"
         },
@@ -428,8 +428,8 @@
           ],
           "shuffle_p": 0.002,
           "split_half_diff": [
-            1.1791,
-            0.7636
+            1.18,
+            0.7645
           ],
           "veredicto": "confirmado"
         }
@@ -449,27 +449,27 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.3148,
-            1.1952
+            1.3159,
+            1.1964
           ],
           "veredicto": "confirmado"
         },
         "0.40": {
-          "n": 16,
-          "hit": 0.8125,
-          "pi_medio": 0.4738,
-          "pnl_medio": 0.6192,
-          "f_actual": 0.13889,
-          "f_exacto": 0.32185,
-          "ratio_correccion": 2.317,
+          "n": 17,
+          "hit": 0.7647,
+          "pi_medio": 0.4694,
+          "pnl_medio": 0.5239,
+          "f_actual": 0.11842,
+          "f_exacto": 0.27827,
+          "ratio_correccion": 2.35,
           "wilson90": [
-            0.612,
-            0.922
+            0.567,
+            0.89
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.8882,
-            1.1098
+            1.8894,
+            0.9743
           ],
           "veredicto": "confirmado"
         },
@@ -487,8 +487,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6295,
-            1.5963
+            1.63,
+            1.5968
           ],
           "veredicto": "confirmado"
         },
@@ -506,8 +506,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.298,
-            1.342
+            1.2992,
+            1.3431
           ],
           "veredicto": "confirmado"
         }
@@ -525,11 +525,11 @@
           "hi": 0.51,
           "n": 227,
           "pnl_medio": 0.7538,
-          "diff_vs_resto": 1.6519,
+          "diff_vs_resto": 1.6528,
           "p_valor": 0.0,
           "split_half_diff": [
-            1.5563,
-            1.7467
+            1.5572,
+            1.7476
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7615,
@@ -554,11 +554,11 @@
           "hi": 0.53,
           "n": 667,
           "pnl_medio": 0.728,
-          "diff_vs_resto": 1.6246,
-          "p_valor": 0.0405,
+          "diff_vs_resto": 1.6256,
+          "p_valor": 0.042,
           "split_half_diff": [
-            1.6165,
-            1.6327
+            1.6175,
+            1.6337
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7306,
@@ -583,11 +583,11 @@
           "hi": 0.53,
           "n": 918,
           "pnl_medio": 0.7471,
-          "diff_vs_resto": 1.6886,
-          "p_valor": 0.0095,
+          "diff_vs_resto": 1.6891,
+          "p_valor": 0.008,
           "split_half_diff": [
-            1.6955,
-            1.6818
+            1.6959,
+            1.6822
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.749,
@@ -612,11 +612,11 @@
           "hi": 0.55,
           "n": 649,
           "pnl_medio": 0.7046,
-          "diff_vs_resto": 1.6525,
-          "p_valor": 0.007,
+          "diff_vs_resto": 1.6529,
+          "p_valor": 0.009,
           "split_half_diff": [
-            1.6496,
-            1.6554
+            1.65,
+            1.6558
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7073,
@@ -641,11 +641,11 @@
           "hi": 0.53,
           "n": 615,
           "pnl_medio": 0.6875,
-          "diff_vs_resto": 1.6355,
+          "diff_vs_resto": 1.6361,
           "p_valor": 0.0,
           "split_half_diff": [
-            1.6324,
-            1.6387
+            1.6329,
+            1.6392
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.6903,
