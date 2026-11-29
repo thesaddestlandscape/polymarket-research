@@ -1,227 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-09-05T07:08:01+00:00",
-    "pipeline": {
-      "n_ciclos_resolve_postmortem": 371,
-      "resolve_postmortem_p50_s": 196.0,
-      "resolve_postmortem_p95_s": 431.0,
-      "resolve_postmortem_max_s": 914.0,
-      "n_ciclos_live_trade": 3926,
-      "hueco_live_trade_max_s": 85.0
-    },
-    "procesos_colgados": [],
-    "deploy": {
-      "n_screens": 13,
-      "stale": []
-    },
-    "disco": {
-      "pct_usado": 93.0,
-      "gb_libres": 5.72,
-      "git_gb": 0.0,
-      "data_gb": 34.41,
-      "datalogs_gb": 9.04
-    },
-    "ram": {
-      "ram_total_gb": 7.56,
-      "ram_disponible_gb": 1.51,
-      "ram_pct_libre": 19.9
-    },
-    "integridad_datos": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 535,
-      "n_results_total": 400315
-    },
-    "integridad_datos_sports": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 5
-    },
-    "carga_sistema": {
-      "load1": 6.89,
-      "load5": 10.44,
-      "load15": 10.79,
-      "nproc": 4,
-      "ratio5": 2.61,
-      "n_procesos_total": 222
-    },
-    "oom_kills": {
-      "n_oom_kills_24h": 27,
-      "eventos": [
-        {
-          "ts": "Sep 04 16:23:25",
-          "pid": "2754774",
-          "nombre": "python",
-          "rss_mb": 3049.7
-        },
-        {
-          "ts": "Sep 04 17:26:01",
-          "pid": "2854082",
-          "nombre": "python",
-          "rss_mb": 2530.1
-        },
-        {
-          "ts": "Sep 04 18:30:28",
-          "pid": "2863822",
-          "nombre": "python",
-          "rss_mb": 2777.8
-        },
-        {
-          "ts": "Sep 04 18:33:57",
-          "pid": "2877115",
-          "nombre": "python",
-          "rss_mb": 3193.5
-        },
-        {
-          "ts": "Sep 04 18:35:33",
-          "pid": "2877569",
-          "nombre": "python",
-          "rss_mb": 3180.0
-        },
-        {
-          "ts": "Sep 04 18:37:15",
-          "pid": "2873949",
-          "nombre": "python",
-          "rss_mb": 759.3
-        },
-        {
-          "ts": "Sep 04 20:12:28",
-          "pid": "2878006",
-          "nombre": "python",
-          "rss_mb": 3059.1
-        },
-        {
-          "ts": "Sep 04 20:15:05",
-          "pid": "2896003",
-          "nombre": "python",
-          "rss_mb": 4040.7
-        },
-        {
-          "ts": "Sep 04 20:18:37",
-          "pid": "2896797",
-          "nombre": "python",
-          "rss_mb": 3312.8
-        },
-        {
-          "ts": "Sep 04 20:48:27",
-          "pid": "2897141",
-          "nombre": "python",
-          "rss_mb": 3125.8
-        },
-        {
-          "ts": "Sep 04 21:08:44",
-          "pid": "2905885",
-          "nombre": "python",
-          "rss_mb": 2596.3
-        },
-        {
-          "ts": "Sep 04 21:53:35",
-          "pid": "2902894",
-          "nombre": "python",
-          "rss_mb": 2662.8
-        },
-        {
-          "ts": "Sep 04 23:00:05",
-          "pid": "2915642",
-          "nombre": "python",
-          "rss_mb": 2828.9
-        },
-        {
-          "ts": "Sep 05 00:34:48",
-          "pid": "2942091",
-          "nombre": "python",
-          "rss_mb": 75.5
-        },
-        {
-          "ts": "Sep 05 01:53:11",
-          "pid": "2929227",
-          "nombre": "python",
-          "rss_mb": 3131.6
-        },
-        {
-          "ts": "Sep 05 01:54:41",
-          "pid": "2963203",
-          "nombre": "python",
-          "rss_mb": 2900.0
-        },
-        {
-          "ts": "Sep 05 03:10:32",
-          "pid": "2963691",
-          "nombre": "python",
-          "rss_mb": 2759.3
-        },
-        {
-          "ts": "Sep 05 05:15:08",
-          "pid": "2984231",
-          "nombre": "python",
-          "rss_mb": 3034.8
-        },
-        {
-          "ts": "Sep 05 06:08:19",
-          "pid": "3011278",
-          "nombre": "python",
-          "rss_mb": 3738.4
-        },
-        {
-          "ts": "Sep 05 06:10:03",
-          "pid": "3020876",
-          "nombre": "python",
-          "rss_mb": 2249.2
-        },
-        {
-          "ts": "Sep 05 06:31:39",
-          "pid": "3022174",
-          "nombre": "python",
-          "rss_mb": 3020.3
-        },
-        {
-          "ts": "Sep 05 06:34:33",
-          "pid": "3026507",
-          "nombre": "python",
-          "rss_mb": 3491.9
-        },
-        {
-          "ts": "Sep 05 06:36:34",
-          "pid": "3026984",
-          "nombre": "python",
-          "rss_mb": 2847.1
-        },
-        {
-          "ts": "Sep 05 06:38:39",
-          "pid": "3027555",
-          "nombre": "python",
-          "rss_mb": 2863.5
-        },
-        {
-          "ts": "Sep 05 06:39:47",
-          "pid": "3027494",
-          "nombre": "python",
-          "rss_mb": 2829.8
-        },
-        {
-          "ts": "Sep 05 06:40:43",
-          "pid": "3023601",
-          "nombre": "python",
-          "rss_mb": 426.1
-        },
-        {
-          "ts": "Sep 05 07:02:18",
-          "pid": "3030893",
-          "nombre": "python",
-          "rss_mb": 1302.8
-        }
-      ]
-    },
-    "git_push": {
-      "commits_sin_pushear": 0
-    },
-    "anomalias": [
-      "⏱️ ciclo resolve+postmortem tardó 914s (umbral 120s)",
-      "📈 ciclo resolve+postmortem p50 subió de 56.0s a 196.0s (>3x) -- posible regresión de rendimiento",
-      "💾 disco al 93% (5.72GB libres)",
-      "💀 27 OOM-kill(s) del kernel en 24h: python(pid 2754774, 3049.7MB), python(pid 2854082, 2530.1MB), python(pid 2863822, 2777.8MB), python(pid 2877115, 3193.5MB), python(pid 2877569, 3180.0MB), python(pid 2873949, 759.3MB), python(pid 2878006, 3059.1MB), python(pid 2896003, 4040.7MB), python(pid 2896797, 3312.8MB), python(pid 2897141, 3125.8MB), python(pid 2905885, 2596.3MB), python(pid 2902894, 2662.8MB), python(pid 2915642, 2828.9MB), python(pid 2942091, 75.5MB), python(pid 2929227, 3131.6MB), python(pid 2963203, 2900.0MB), python(pid 2963691, 2759.3MB), python(pid 2984231, 3034.8MB), python(pid 3011278, 3738.4MB), python(pid 3020876, 2249.2MB), python(pid 3022174, 3020.3MB), python(pid 3026507, 3491.9MB), python(pid 3026984, 2847.1MB), python(pid 3027555, 2863.5MB), python(pid 3027494, 2829.8MB), python(pid 3023601, 426.1MB), python(pid 3030893, 1302.8MB)"
-    ],
-    "estado": "ANOMALIA"
-  },
-  {
     "timestamp_utc": "2026-09-06T07:08:01+00:00",
     "pipeline": {
       "n_ciclos_resolve_postmortem": 423,
@@ -19066,6 +18844,228 @@
       "💀 9 OOM-kill(s) del kernel en 24h: python(pid 3817684, 1539.0MB), python3(pid 3823486, 5148.3MB), python(pid 3824409, 1431.3MB), python3(pid 3824112, 5410.0MB), python(pid 3833620, 1176.5MB), python3(pid 3858305, 2271.7MB), python3(pid 3871843, 1494.2MB), python(pid 3874984, 9065.9MB), python(pid 3876961, 7762.7MB)",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 257.5h (máx 2.25h)",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 257.3h (máx 2.25h)"
+    ],
+    "estado": "ANOMALIA"
+  },
+  {
+    "timestamp_utc": "2026-11-29T07:57:01+00:00",
+    "pipeline": {
+      "n_ciclos_resolve_postmortem": 136,
+      "resolve_postmortem_p50_s": 132.5,
+      "resolve_postmortem_p95_s": 697.8,
+      "resolve_postmortem_max_s": 882.6,
+      "resolve_postmortem_duraciones_s": [
+        192.8,
+        137.3,
+        170.7,
+        130.5,
+        134.6,
+        138.1,
+        157.3,
+        331.4,
+        266.2,
+        116.0,
+        135.4,
+        167.5,
+        174.4,
+        123.2,
+        697.8,
+        120.1,
+        123.9,
+        111.0,
+        113.4,
+        130.6,
+        171.0,
+        780.5,
+        241.4,
+        115.1,
+        108.4,
+        119.5,
+        116.5,
+        200.4,
+        172.0,
+        126.5,
+        105.8,
+        104.7,
+        118.6,
+        115.5,
+        748.3,
+        154.4,
+        119.0,
+        117.4,
+        121.0,
+        111.2,
+        220.3,
+        168.7,
+        195.8,
+        117.7,
+        134.6,
+        194.9,
+        252.2,
+        180.2,
+        130.3,
+        115.9,
+        112.5,
+        118.7,
+        125.2,
+        732.7,
+        86.5,
+        116.9,
+        112.0,
+        123.1,
+        112.7,
+        272.5,
+        175.9,
+        138.6,
+        127.2,
+        119.0,
+        120.0,
+        132.3,
+        807.5,
+        232.0,
+        146.1,
+        111.5,
+        127.7,
+        120.6,
+        253.5,
+        170.9,
+        126.2,
+        122.3,
+        149.5,
+        119.6,
+        115.7,
+        882.6,
+        119.3,
+        164.9,
+        159.5,
+        122.8,
+        137.4,
+        279.0,
+        177.0,
+        132.5,
+        123.5,
+        229.6,
+        116.6,
+        300.8,
+        194.9,
+        107.7,
+        132.8,
+        112.1,
+        153.5,
+        120.5,
+        699.3,
+        106.8,
+        107.9,
+        110.2,
+        107.4,
+        107.8,
+        217.4,
+        179.5,
+        134.0,
+        108.7,
+        121.1,
+        126.8,
+        115.1,
+        181.0,
+        272.2,
+        140.2,
+        103.5,
+        109.7,
+        140.5,
+        299.0,
+        186.2,
+        125.6,
+        151.1,
+        138.4,
+        114.6,
+        111.1,
+        237.3,
+        250.8,
+        119.4,
+        124.7,
+        138.4,
+        122.0,
+        209.9,
+        128.5,
+        152.1,
+        209.0,
+        225.6,
+        204.3
+      ],
+      "n_ciclos_live_trade": 4287,
+      "hueco_live_trade_max_s": 68.0
+    },
+    "procesos_colgados": [],
+    "deploy": {
+      "n_screens": 25,
+      "stale": [
+        "ejeclive",
+        "walletmirror",
+        "curvacierre",
+        "sportsfase0",
+        "freezeestado"
+      ]
+    },
+    "disco": {
+      "pct_usado": 89.0,
+      "gb_libres": 8.09,
+      "git_gb": 0.0,
+      "data_gb": 14.31,
+      "datalogs_gb": 8.35
+    },
+    "ram": {
+      "ram_total_gb": 15.24,
+      "ram_disponible_gb": 8.39,
+      "ram_pct_libre": 55.1
+    },
+    "integridad_datos": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 792,
+      "n_results_total": 1645281
+    },
+    "integridad_datos_sports": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 56
+    },
+    "carga_sistema": {
+      "load1": 5.62,
+      "load5": 5.78,
+      "load15": 5.87,
+      "nproc": 8,
+      "ratio5": 0.72,
+      "n_procesos_total": 295
+    },
+    "oom_kills": {
+      "n_oom_kills_24h": 0,
+      "eventos": []
+    },
+    "git_push": {
+      "commits_sin_pushear": 0
+    },
+    "vigias_rotos": {
+      "n_vigias_rotos": 0,
+      "vigias": []
+    },
+    "gates_obsoletos": {
+      "n_gates_obsoletos": 2,
+      "gates": [
+        {
+          "gate": "wallet_mirror_gate_bucket.json",
+          "antiguedad_h": 281.5,
+          "maximo_h": 2.25
+        },
+        {
+          "gate": "wallet_mirror_gate_bucket_fino.json",
+          "antiguedad_h": 281.3,
+          "maximo_h": 2.25
+        }
+      ]
+    },
+    "anomalias": [
+      "⏱️ ciclo resolve+postmortem tardó 883s (umbral 400s)",
+      "⚠️ screens STALE (código en disco != código cargado): ejeclive, walletmirror, curvacierre, sportsfase0, freezeestado",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 281.5h (máx 2.25h)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 281.3h (máx 2.25h)"
     ],
     "estado": "ANOMALIA"
   }
