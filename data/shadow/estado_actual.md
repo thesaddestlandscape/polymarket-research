@@ -1,4 +1,4 @@
-# Estado del bot — 2026-11-29 00:10 UTC
+# Estado del bot — 2026-11-29 00:16 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -17,7 +17,7 @@
 | P&L sim compuesto | 🟢 +229783.59 $ (ficción Kelly: +903237% s/ operativo) |
 | P&L sim hoy (2026-11-29) | 🟢 +45.29 $ |
 | Operaciones resueltas | 1642055 (940291 WIN / 701764 LOSS) — 57.3% |
-| Señales abiertas | 137143 |
+| Señales abiertas | 137900 |
 
 ## Estrategias (visión global)
 
@@ -64,7 +64,7 @@
 | PRICE_TARGET_GBM_FADE | 1801 | 31.4% | -0.186 | 📈 madura (+0.04) (últ. 1000) | -37.88$ | 0.50$ | ⚠️ IC negativo |
 | ORDER_FLOW_5M_REACTIVO | 2663 | 47.8% | -0.022 | ➡️ estable (últ. 1000) | -53.01$ | 0.50$ | ⚠️ IC negativo |
 | FAVORITO_CONFIRMADO_15MIN_EXTREMO | 1463 | 92.5% | +0.424 | ➡️ estable (últ. 1000) | -57.49$ | 2.00$ | ✅ activa |
-| FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0 | 2091 | 56.3% | +0.063 | ➡️ estable (últ. 1000) | -109.55$ | 0.64$ | ✅ activa |
+| FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0 | 2091 | 56.3% | +0.063 | ➡️ estable (últ. 1000) | -109.55$ | 0.63$ | ✅ activa |
 | FAVORITO_CONFIRMADO_SOL_ALTACONVICCION | 1552 | 71.8% | +0.218 | 📉 agota (-0.15) (últ. 1000) | -110.04$ | 1.65$ | ✅ activa |
 | MOMENTUM_IBS_15M_FADE | 7663 | 44.7% | -0.053 | 📈 madura (+0.07) (últ. 1000) | -114.45$ | 0.50$ | ⚠️ IC negativo |
 | STREAK_FADE_5M | 4146 | 48.0% | -0.020 | ➡️ estable (últ. 1000) | -152.39$ | 0.50$ | ⚠️ IC negativo |
@@ -91,22 +91,22 @@
 
 ## Calidad de datos
 
-✅ **OK** — última verificación 2026-11-29T00:10 UTC
+✅ **OK** — última verificación 2026-11-29T00:15 UTC
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
-| ✅ BTC | $59,285.71 | 0.1min |  |
-| ✅ ETH | $1,645.22 | 0.1min |  |
-| ✅ SOL | $70.42 | 0.1min |  |
+| ✅ BTC | $59,261.19 | 0.1min |  |
+| ✅ ETH | $1,644.23 | 0.1min |  |
+| ✅ SOL | $70.37 | 0.1min |  |
 | ✅ XRP | $0.94 | 0.1min |  |
 
-**Cross-source** (coinbase, kraken):
+**Cross-source** (binance, coinbase, kraken):
 
 | Asset | Consenso | Fuente | Estado |
 |---|---|---|---|
-| BTC | $59,286.80 | consenso |  |
-| ETH | $1,645.21 | consenso |  |
-| SOL | $70.37 | consenso |  |
+| BTC | $59,261.19 | consenso |  |
+| ETH | $1,644.23 | consenso |  |
+| SOL | $70.31 | consenso |  |
 | XRP | $0.94 | consenso |  |
 
 ---
