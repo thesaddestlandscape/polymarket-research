@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-29T14:50:19+00:00",
+ "generado_utc": "2026-11-29T14:56:10+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -41,16 +41,16 @@
    "imbalance": null
   },
   "15min": {
-   "usd_long": 130595.94,
+   "usd_long": 107660.97,
    "usd_short": 0.0,
-   "n": 44,
+   "n": 39,
    "imbalance": -1.0
   },
   "60min": {
-   "usd_long": 409525.86,
+   "usd_long": 403247.11,
    "usd_short": 1902.96,
-   "n": 80,
-   "imbalance": -0.9907
+   "n": 77,
+   "imbalance": -0.9906
   }
  },
  "DOGE": {
@@ -73,9 +73,9 @@
    "imbalance": -1.0
   },
   "60min": {
-   "usd_long": 16198.91,
+   "usd_long": 8941.39,
    "usd_short": 0.0,
-   "n": 8,
+   "n": 7,
    "imbalance": -1.0
   }
  },
@@ -99,9 +99,9 @@
    "imbalance": -1.0
   },
   "60min": {
-   "usd_long": 216493.05,
+   "usd_long": 214734.37,
    "usd_short": 0.0,
-   "n": 27,
+   "n": 25,
    "imbalance": -1.0
   }
  },
