@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-11-29T12:34:23+00:00",
-  "bankroll_sim": 230858.39,
-  "pnl_total": 230838.39,
-  "n_ops": 1647440,
-  "win_rate": 0.5727,
+  "timestamp_utc": "2026-11-29T12:43:34+00:00",
+  "bankroll_sim": 230864.28,
+  "pnl_total": 230844.28,
+  "n_ops": 1647517,
+  "win_rate": 0.5728,
   "estrategias_activas": 638,
   "desactivadas": [
     "SMART_FLOW_1H",
@@ -56,8 +56,8 @@
       "alerta_proxima": "n=608/400, CLV=-0.030/−0.030"
     },
     "of_decay": {
-      "clv_historico": 0.0782,
-      "clv_ult30": 0.0688,
+      "clv_historico": 0.078,
+      "clv_ult30": 0.0685,
       "decay_ratio": 0.88
     },
     "alertas": []
