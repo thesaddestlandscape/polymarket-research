@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-29T21:09:56+00:00",
+ "generado_utc": "2026-11-29T21:14:57+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -48,9 +48,9 @@
   },
   "60min": {
    "usd_long": 32082.69,
-   "usd_short": 530486.48,
-   "n": 95,
-   "imbalance": 0.8859
+   "usd_short": 529945.57,
+   "n": 93,
+   "imbalance": 0.8858
   }
  },
  "DOGE": {
@@ -100,9 +100,9 @@
   },
   "60min": {
    "usd_long": 14771.57,
-   "usd_short": 149419.72,
-   "n": 41,
-   "imbalance": 0.8201
+   "usd_short": 147611.07,
+   "n": 40,
+   "imbalance": 0.8181
   }
  },
  "SOL": {
