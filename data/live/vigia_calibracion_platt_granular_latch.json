@@ -1702,5 +1702,13 @@
   "MOMENTUM_IBS_5M#BTC#5min": {
     "n": 200,
     "confirmado": false
+  },
+  "LIQUIDACIONES_15M#DOGE": {
+    "n": 211,
+    "confirmado": true
+  },
+  "LIQUIDACIONES_15M#DOGE#15min": {
+    "n": 211,
+    "confirmado": true
   }
 }
