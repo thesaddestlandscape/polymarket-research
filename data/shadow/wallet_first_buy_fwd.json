@@ -1,198 +1,198 @@
 {
- "actualizado_utc": "2026-11-28T07:52:31+00:00",
+ "actualizado_utc": "2026-11-29T07:52:27+00:00",
  "ultimo_dia": {
-  "dia": "2026-11-27",
+  "dia": "2026-11-28",
   "train_dias": [
+   "2026-11-27",
    "2026-11-26",
-   "2026-11-25",
-   "2026-11-24"
+   "2026-11-25"
   ],
-  "wallets_train_n>=15": 5245,
-  "seleccionadas": 89,
-  "eventos_dia_total": 305217,
+  "wallets_train_n>=15": 5313,
+  "seleccionadas": 77,
+  "eventos_dia_total": 248812,
   "test": {
    "0.3": {
-    "n": 1448,
-    "ev": 0.0173,
-    "t_iid": 0.66,
-    "n_mercados": 341,
-    "t_cluster_mercado": 0.39,
-    "wallets": 83,
-    "top5_share": 1.68,
-    "ev_sin_top5": -0.0145,
-    "t_cluster_sin_top5": 0.36
+    "n": 2156,
+    "ev": -0.0017,
+    "t_iid": -0.05,
+    "n_mercados": 349,
+    "t_cluster_mercado": -0.98,
+    "wallets": 64,
+    "top5_share": null,
+    "ev_sin_top5": -0.0538,
+    "t_cluster_sin_top5": -1.6
    },
    "1.0": {
-    "n": 1409,
-    "ev": 0.0183,
-    "t_iid": 0.64,
-    "n_mercados": 336,
-    "t_cluster_mercado": 0.63,
-    "wallets": 83,
-    "top5_share": 1.93,
-    "ev_sin_top5": -0.0209,
-    "t_cluster_sin_top5": 0.17
+    "n": 2140,
+    "ev": 0.0014,
+    "t_iid": 0.04,
+    "n_mercados": 348,
+    "t_cluster_mercado": -0.86,
+    "wallets": 63,
+    "top5_share": 32.64,
+    "ev_sin_top5": -0.0563,
+    "t_cluster_sin_top5": -2.19
    },
    "3.0": {
-    "n": 1305,
-    "ev": 0.039,
-    "t_iid": 1.31,
-    "n_mercados": 330,
-    "t_cluster_mercado": 1.5,
-    "wallets": 83,
-    "top5_share": 1.05,
-    "ev_sin_top5": -0.0024,
-    "t_cluster_sin_top5": 1.06
+    "n": 2068,
+    "ev": -0.0018,
+    "t_iid": -0.05,
+    "n_mercados": 348,
+    "t_cluster_mercado": -0.53,
+    "wallets": 64,
+    "top5_share": null,
+    "ev_sin_top5": -0.0628,
+    "t_cluster_sin_top5": -2.24
    }
   }
  },
  "pool": {
-  "dias_test": 67,
+  "dias_test": 68,
   "por_L_proxy_pf": {
    "0.3": {
-    "n": 177753,
-    "ev": 0.0065,
-    "t_iid": 2.58,
-    "n_mercados": 45886,
-    "t_cluster_mercado": 2.64,
-    "wallets": 3055,
+    "n": 179909,
+    "ev": 0.0064,
+    "t_iid": 2.54,
+    "n_mercados": 46235,
+    "t_cluster_mercado": 2.57,
+    "wallets": 3083,
     "top5_share": 0.66,
-    "ev_sin_top5": 0.0023,
-    "t_cluster_sin_top5": 1.67
+    "ev_sin_top5": 0.0022,
+    "t_cluster_sin_top5": 1.59
    },
    "1.0": {
-    "n": 174773,
+    "n": 176913,
     "ev": 0.0045,
-    "t_iid": 1.79,
-    "n_mercados": 45067,
-    "t_cluster_mercado": 1.99,
-    "wallets": 3056,
+    "t_iid": 1.77,
+    "n_mercados": 45415,
+    "t_cluster_mercado": 1.92,
+    "wallets": 3084,
     "top5_share": 1.01,
-    "ev_sin_top5": -0.0001,
-    "t_cluster_sin_top5": 0.82
+    "ev_sin_top5": -0.0,
+    "t_cluster_sin_top5": 0.75
    },
    "3.0": {
-    "n": 163186,
-    "ev": 0.0043,
-    "t_iid": 1.61,
-    "n_mercados": 42628,
-    "t_cluster_mercado": 1.27,
-    "wallets": 3045,
+    "n": 165254,
+    "ev": 0.0042,
+    "t_iid": 1.58,
+    "n_mercados": 42976,
+    "t_cluster_mercado": 1.21,
+    "wallets": 3073,
     "top5_share": 1.13,
     "ev_sin_top5": -0.0006,
-    "t_cluster_sin_top5": 0.3
+    "t_cluster_sin_top5": 0.24
    }
   },
   "por_precio_L1_proxy": {
    "0.0": {
-    "n": 3365,
-    "ev": 0.291
+    "n": 3454,
+    "ev": 0.292
    },
    "0.1": {
-    "n": 4995,
-    "ev": 0.145
+    "n": 5173,
+    "ev": 0.141
    },
    "0.2": {
-    "n": 6591,
-    "ev": 0.057
+    "n": 6765,
+    "ev": 0.053
    },
    "0.3": {
-    "n": 9992,
-    "ev": -0.009
+    "n": 10182,
+    "ev": -0.008
    },
    "0.4": {
-    "n": 16544,
-    "ev": -0.001
+    "n": 16839,
+    "ev": 0.0
    },
    "0.5": {
-    "n": 22427,
+    "n": 22745,
     "ev": -0.011
    },
    "0.6": {
-    "n": 15143,
-    "ev": -0.022
+    "n": 15366,
+    "ev": -0.023
    },
    "0.7": {
-    "n": 15294,
+    "n": 15459,
     "ev": -0.019
    },
    "0.8": {
-    "n": 25172,
-    "ev": -0.011
+    "n": 25379,
+    "ev": -0.012
    },
    "0.9": {
-    "n": 55250,
+    "n": 55551,
     "ev": -0.001
    }
   },
   "composicion_L1_ask_real": {
    "longshot_pf<0.3": {
-    "n": 8675,
-    "ev": 0.0117,
-    "t_iid": 0.44,
-    "n_mercados": 6380,
-    "t_cluster_mercado": -0.93,
-    "wallets": 859,
-    "top5_share": 3.69,
-    "ev_sin_top5": -0.0334,
-    "t_cluster_sin_top5": -2.65,
-    "dias": 64,
+    "n": 8936,
+    "ev": 0.0103,
+    "t_iid": 0.4,
+    "n_mercados": 6534,
+    "t_cluster_mercado": -0.98,
+    "wallets": 870,
+    "top5_share": 4.07,
+    "ev_sin_top5": -0.0335,
+    "t_cluster_sin_top5": -2.68,
+    "dias": 65,
     "ic90_dias": [
-     -0.0484,
-     0.0837
+     -0.0475,
+     0.0749
     ],
     "mitades_dias": [
      -0.0254,
-     0.0323
+     0.0292
     ],
     "robusto": false
    },
    "resto_pf>=0.3": {
-    "n": 96667,
+    "n": 97792,
     "ev": -0.0213,
-    "t_iid": -9.3,
-    "n_mercados": 31592,
-    "t_cluster_mercado": -3.52,
-    "wallets": 2667,
+    "t_iid": -9.34,
+    "n_mercados": 31863,
+    "t_cluster_mercado": -3.57,
+    "wallets": 2691,
     "top5_share": null,
     "ev_sin_top5": -0.024,
-    "t_cluster_sin_top5": -4.7,
-    "dias": 64,
+    "t_cluster_sin_top5": -4.74,
+    "dias": 65,
     "ic90_dias": [
      -0.026,
-     -0.0167
+     -0.016
     ],
     "mitades_dias": [
      -0.0131,
-     -0.031
+     -0.0308
     ],
     "robusto": false
    }
   },
   "ask_real": {
-   "n_fillable": 127247,
+   "n_fillable": 128886,
    "gate_agregado": {
-    "n": 127247,
-    "ev": -0.0186,
-    "t_iid": -6.7,
-    "n_mercados": 40950,
-    "t_cluster_mercado": -5.53,
-    "wallets": 2708,
+    "n": 128886,
+    "ev": -0.0187,
+    "t_iid": -6.76,
+    "n_mercados": 41248,
+    "t_cluster_mercado": -5.56,
+    "wallets": 2734,
     "top5_share": null,
     "ev_sin_top5": -0.0222,
-    "t_cluster_sin_top5": -7.04,
-    "dias": 64,
+    "t_cluster_sin_top5": -7.06,
+    "dias": 65,
     "ic90_dias": [
-     -0.0253,
-     -0.0119
+     -0.0252,
+     -0.0118
     ],
     "mitades_dias": [
      -0.0162,
-     -0.0213
+     -0.0215
     ],
     "robusto": false
    }
   }
  },
- "veredicto": "agregado NO robusta | longshot(pf<0.3) no robusta (n=8675, dias=64, t_cl=-0.93, IC90=[-0.0484, 0.0837]) | resto(pf>=0.3) no robusta (n=96667, dias=64, t_cl=-3.52, IC90=[-0.026, -0.0167])"
+ "veredicto": "agregado NO robusta | longshot(pf<0.3) no robusta (n=8936, dias=65, t_cl=-0.98, IC90=[-0.0475, 0.0749]) | resto(pf>=0.3) no robusta (n=97792, dias=65, t_cl=-3.57, IC90=[-0.026, -0.016])"
 }
