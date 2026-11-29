@@ -1,28 +1,28 @@
 {
   "SNIPER#BTC#5min": {
     "n_dias": 81,
-    "pnl_sin_mejores_dias": -0.6861,
+    "pnl_sin_mejores_dias": -0.6866,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 3720,
-    "pnl_medio": -0.6303,
-    "diff_vs_resto": -0.5722,
+    "n": 3726,
+    "pnl_medio": -0.6309,
+    "diff_vs_resto": -0.5731,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.6538,
-      -0.4905
+      -0.6546,
+      -0.4915
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.666,
+    "pnl_medio_loo": -0.6665,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.7495,
-      -0.5006
+      -0.7415,
+      -0.5056
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
-    "g_kelly_f10": -0.09074,
+    "g_kelly_f10": -0.09076,
     "veredicto_crudo_hoy": "malo_confirmado",
     "historial_crudo": [
       "malo_confirmado"
@@ -32,28 +32,28 @@
   },
   "DISPERSO#BTC#5min": {
     "n_dias": 81,
-    "pnl_sin_mejores_dias": -0.4121,
+    "pnl_sin_mejores_dias": -0.4129,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 2241,
-    "pnl_medio": -0.2969,
-    "diff_vs_resto": -0.2408,
-    "p_valor": 0.0,
+    "n": 2244,
+    "pnl_medio": -0.2979,
+    "diff_vs_resto": -0.2418,
+    "p_valor": 0.0005,
     "split_half_diff": [
-      -0.2507,
-      -0.2308
+      -0.2521,
+      -0.2316
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.3382,
+    "pnl_medio_loo": -0.3391,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.522,
-      -0.0545
+      -0.5192,
+      -0.0456
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
-    "g_kelly_f10": -0.07989,
+    "g_kelly_f10": -0.07993,
     "veredicto_crudo_hoy": "malo_confirmado",
     "historial_crudo": [
       "malo_confirmado"
@@ -125,24 +125,24 @@
   },
   "SNIPER#ETH#5min": {
     "n_dias": 81,
-    "pnl_sin_mejores_dias": -0.6662,
+    "pnl_sin_mejores_dias": -0.6663,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 2290,
-    "pnl_medio": -0.5559,
+    "n": 2291,
+    "pnl_medio": -0.5561,
     "diff_vs_resto": -0.4972,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.5549,
-      -0.4395
+      -0.5547,
+      -0.4397
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.5964,
+    "pnl_medio_loo": -0.5965,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.7118,
-      -0.3729
+      -0.7153,
+      -0.3764
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
@@ -162,11 +162,11 @@
     "hi": 0.05,
     "n": 991,
     "pnl_medio": -0.5537,
-    "diff_vs_resto": -0.5085,
+    "diff_vs_resto": -0.5084,
     "p_valor": 0.009,
     "split_half_diff": [
-      -0.3436,
-      -0.6731
+      -0.3435,
+      -0.673
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.6473,
@@ -224,11 +224,11 @@
     "hi": 0.05,
     "n": 564,
     "pnl_medio": -0.7385,
-    "diff_vs_resto": -0.6901,
+    "diff_vs_resto": -0.69,
     "p_valor": 0.0,
     "split_half_diff": [
       -0.7586,
-      -0.6215
+      -0.6214
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.9034,
@@ -499,11 +499,11 @@
     "hi": 0.06,
     "n": 97,
     "pnl_medio": -1.0,
-    "diff_vs_resto": -0.9401,
+    "diff_vs_resto": -0.9402,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.9401,
-      -0.9401
+      -0.9402,
+      -0.9402
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -1.0,
@@ -537,11 +537,11 @@
     "hi": 0.06,
     "n": 107,
     "pnl_medio": -1.0,
-    "diff_vs_resto": -0.9589,
+    "diff_vs_resto": -0.9592,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.9589,
-      -0.9589
+      -0.9592,
+      -0.9592
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -1.0,
@@ -582,11 +582,11 @@
     "hi": 0.23,
     "n": 86,
     "pnl_medio": 0.5209,
-    "diff_vs_resto": 0.5502,
-    "p_valor": 0.0175,
+    "diff_vs_resto": 0.5514,
+    "p_valor": 0.016,
     "split_half_diff": [
-      0.5379,
-      0.5625
+      0.5391,
+      0.5637
     ],
     "split_half_ok": true,
     "pnl_medio_loo": 0.4771,
