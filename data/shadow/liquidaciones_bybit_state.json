@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-29T09:30:30+00:00",
+ "generado_utc": "2026-11-29T09:36:31+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -30,27 +30,27 @@
  "BTC": {
   "2min": {
    "usd_long": 0.0,
-   "usd_short": 0.0,
-   "n": 0,
-   "imbalance": null
+   "usd_short": 49486.7,
+   "n": 2,
+   "imbalance": 1.0
   },
   "5min": {
    "usd_long": 0.0,
-   "usd_short": 0.0,
-   "n": 0,
-   "imbalance": null
+   "usd_short": 54981.36,
+   "n": 5,
+   "imbalance": 1.0
   },
   "15min": {
-   "usd_long": 2067.45,
-   "usd_short": 0.0,
-   "n": 2,
-   "imbalance": -1.0
+   "usd_long": 0.0,
+   "usd_short": 54981.36,
+   "n": 5,
+   "imbalance": 1.0
   },
   "60min": {
-   "usd_long": 5850.23,
-   "usd_short": 57177.67,
-   "n": 15,
-   "imbalance": 0.8144
+   "usd_long": 2067.45,
+   "usd_short": 103148.93,
+   "n": 13,
+   "imbalance": 0.9607
   }
  },
  "DOGE": {
@@ -88,21 +88,21 @@
   },
   "5min": {
    "usd_long": 0.0,
-   "usd_short": 711.27,
-   "n": 4,
+   "usd_short": 17707.96,
+   "n": 6,
    "imbalance": 1.0
   },
   "15min": {
    "usd_long": 0.0,
-   "usd_short": 711.27,
-   "n": 4,
+   "usd_short": 18419.23,
+   "n": 10,
    "imbalance": 1.0
   },
   "60min": {
-   "usd_long": 14401.83,
-   "usd_short": 19389.03,
-   "n": 11,
-   "imbalance": 0.1476
+   "usd_long": 0.0,
+   "usd_short": 18774.9,
+   "n": 12,
+   "imbalance": 1.0
   }
  },
  "SOL": {
@@ -119,16 +119,16 @@
    "imbalance": null
   },
   "15min": {
-   "usd_long": 91.51,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 1,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "60min": {
-   "usd_long": 3551.58,
+   "usd_long": 91.51,
    "usd_short": 26934.41,
-   "n": 5,
-   "imbalance": 0.767
+   "n": 4,
+   "imbalance": 0.9932
   }
  },
  "XRP": {
@@ -159,10 +159,10 @@
  },
  "lag_bybit_ws": {
   "ventana_min": 5,
-  "n_muestras": 4,
-  "ultimo_lag_s": 0.52,
-  "max_lag_s": 0.52,
-  "media_lag_s": 0.47,
+  "n_muestras": 11,
+  "ultimo_lag_s": 0.33,
+  "max_lag_s": 0.53,
+  "media_lag_s": 0.37,
   "umbral_alerta_s": 5.0
  }
 }
