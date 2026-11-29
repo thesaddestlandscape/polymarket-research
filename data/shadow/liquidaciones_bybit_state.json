@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-29T00:58:42+00:00",
+ "generado_utc": "2026-11-29T01:06:54+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -73,10 +73,10 @@
    "imbalance": null
   },
   "60min": {
-   "usd_long": 5.71,
+   "usd_long": 0.0,
    "usd_short": 6001.72,
-   "n": 4,
-   "imbalance": 0.9981
+   "n": 3,
+   "imbalance": 1.0
   }
  },
  "ETH": {
