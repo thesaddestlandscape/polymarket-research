@@ -1,66 +1,122 @@
 {
  "D_det_a_DELETE": {
+  "binance": {
+   "max": 117.879086,
+   "n": 1164,
+   "p50": 3.5609525,
+   "p90": 6.4091000000000005,
+   "p99": 14.09390455999998
+  },
+  "estado": "medido_codigo_real_en_seco",
+  "libro": {
+   "max": 107.38074900000001,
+   "n": 20000,
+   "p50": 3.0017395,
+   "p90": 5.1177321000000005,
+   "p99": 12.030006309999909
+  },
+  "limite": "run en seco 25-Nov 13:00-13:40Z, sin ordenes reales; no cubre carga de envio real",
+  "n": 20000,
+  "origen": "/root/polymarket-research-datalogs/experimento_h47_seco_BK_ledger.jsonl k_resumen.lags_ms (trig_a_dec_libro + hilo de envio del ledger P1b)",
+  "p50": 3.012,
+  "p90": 5.133,
+  "p99": 12.045,
+  "proc_hilo_envio": {
+   "n": 207,
+   "p10": 0.007,
+   "p50": 0.01,
+   "p90": 0.015
+  },
+  "reloj": "local monotono del propio proceso (rx del WS -> decision); sin red",
+  "sha256_ledger": "e30d87940e4ed55d80f73a538c35c83d34a901bc3b5ada9d57798cc3fb2c3a99",
+  "ts_resumen": "2026-11-25T13:40:35.248+00:00"
+ },
+ "D_hold_programado_CONTAMINADO": {
+  "estado": "NO_USAR_COMO_D: es el disparo programado del hold (t_send - t_trig_rx), no deteccion (ANEXO6 H2)",
   "n": 207,
-  "origen": "ledger P1b: cancel.t_send - cancel.t_trig_rx del disparo PROGRAMADO (hold): cota inferior del motor real (no incluye deteccion); el motor la medira cuando exista",
   "p50": 0.01,
   "p90": 0.015
  },
  "D_post": {
   "n": 207,
-  "origen": "ledger P1b: t_send - t_decision (decision -> envio del POST), todas las monedas, runs de las fuentes",
+  "origen": "ledger P1b: t_send - t_decision (decision -> envio del POST), todas las monedas, runs aceptados",
   "p50": 74.446,
   "p90": 87.728
  },
  "L_alta_central": {
   "BTC": {
-   "calidad": "no_medido",
+   "calidad": "no_medido (BTC sin firma de tamano o sin ancla unica; esperar al ensayo con firma de tamano)",
    "ex_ms": null,
-   "n": 27,
-   "rx_ms": null
+   "n": 0,
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": false,
+   "rx_ms": null,
+   "usable_central": false
   },
   "ETH": {
    "calidad": "PROVISIONAL (censura 51% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
    "ex_ms": 44.478,
    "n": 20,
-   "rx_ms": 66.995
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": true,
+   "rx_ms": 66.995,
+   "usable_central": false
   },
   "SOL": {
    "calidad": "PROVISIONAL (censura 20% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
    "ex_ms": 43.746,
    "n": 32,
-   "rx_ms": 72.134
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": true,
+   "rx_ms": 72.134,
+   "usable_central": false
   },
   "XRP": {
    "calidad": "PROVISIONAL (censura 19% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
    "ex_ms": 43.196,
    "n": 34,
-   "rx_ms": 65.631
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": true,
+   "rx_ms": 65.631,
+   "usable_central": false
   }
  },
  "L_cancel_central": {
   "BTC": {
-   "calidad": "no_medido (BTC: ancla no unica; esperar al ensayo con firma de tamano)",
+   "calidad": "no_medido (BTC sin firma de tamano o sin ancla unica; esperar al ensayo con firma de tamano)",
    "ex_ms": null,
-   "n": 28,
-   "rx_ms": null
+   "n": 0,
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": false,
+   "rx_ms": null,
+   "usable_central": false
   },
   "ETH": {
    "calidad": "PROVISIONAL (censura 46% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
    "ex_ms": 35.023,
    "n": 22,
-   "rx_ms": 58.889
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": true,
+   "rx_ms": 58.889,
+   "usable_central": false
   },
   "SOL": {
    "calidad": "PROVISIONAL (censura 15% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
    "ex_ms": 36.484,
    "n": 34,
-   "rx_ms": 59.176
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": true,
+   "rx_ms": 59.176,
+   "usable_central": false
   },
   "XRP": {
-   "calidad": "ACEPTADA",
+   "calidad": "PROVISIONAL (run con codigo de envio previo al vigente)",
    "ex_ms": 36.479,
    "n": 40,
-   "rx_ms": 62.622
+   "origen": "p50 medido de las anclas lo del run (NUNCA 74/111/119/147/202/1320)",
+   "provisional": true,
+   "rx_ms": 62.622,
+   "usable_central": false
   }
  },
  "anexos": [
@@ -106,21 +162,25 @@
   }
  },
  "codigo": {
-  "latencias_vigentes_py_sha256": "2a07be5eafbb00df04f1cb3a73ee34beb9785645291e01d1258e14fa36a65377"
+  "latencias_vigentes_py_sha256": "5110a33effea72607730a0bc328fbc59772a85ab63d491bd41496afd5306ab67"
+ },
+ "excluidos_btc_sin_firma": {
+  "alta": 84,
+  "cancel": 84
  },
  "fuentes": [
   {
-   "codigo_sha256": "e50616997202ddf59e5d945fc1ee8bec5c2a712d54b37a24e3aa6e5069a1ccf9",
-   "fichero": "/root/polymarket-research-datalogs/exp5bis_27nov/paso3/ancla/ancla_A_20261128.json",
-   "sha256": "9b785e7f0ff56c8cdab99e2b0b27df44ee0dfce75bcb5b0418071c18162e57d2",
-   "sha256_resultado": "bffcd796e7085b9aed53107b0ad87f066a353080d44b16c25c02065c00c71826",
+   "codigo_sha256": "bb9991a02a9fdb450885e75e5aec8077c97a96d1342dffd0034c60acf4415900",
+   "fichero": "/root/polymarket-research-datalogs/exp5bis_27nov/paso3/ancla/ancla_p1b_real_A_20261128T110605Z.json",
+   "sha256": "c5a4764ba59ed9f3f0b3fe4645119185bc5c8177fff7e05cb71f2a0dbe5fd83c",
+   "sha256_resultado": "86179dc2f6a22ae4775bf305e26be96f5b1168588841b9eab303b5b1985f227e",
    "tipo": "ancla_p1b_28nov"
   },
   {
-   "codigo_sha256": "e50616997202ddf59e5d945fc1ee8bec5c2a712d54b37a24e3aa6e5069a1ccf9",
-   "fichero": "/root/polymarket-research-datalogs/exp5bis_27nov/paso3/ancla/ancla_B_20261128.json",
-   "sha256": "309371e10ed2bc1462831bfaaeea45311de7f80ee8e591adb50ab47128f6724b",
-   "sha256_resultado": "ca0a396c1e01a4f272f1a3efa972ef2e561d7665b673ae9b7e89b7c652665607",
+   "codigo_sha256": "bb9991a02a9fdb450885e75e5aec8077c97a96d1342dffd0034c60acf4415900",
+   "fichero": "/root/polymarket-research-datalogs/exp5bis_27nov/paso3/ancla/ancla_p1b_real_B_20261128T033520Z.json",
+   "sha256": "d79dd556a8793d24b05a075090ea1bcbcabdb22bc59e0db744e3df443ca4cdd4",
+   "sha256_resultado": "48a667e327f56b1156232ecce4dc23600e54c5f6fd1d08fa0aee5de7de3d8096",
    "tipo": "ancla_p1b_28nov"
   },
   {
@@ -134,6 +194,22 @@
    "tipo": "ledger_p1b"
   }
  ],
+ "generado_utc": "2026-11-29T12:00:00Z",
+ "guardas": {
+  "btc_sin_firma_excluido": true,
+  "censura_max": 0.1,
+  "chrony_max_ms": 5.0,
+  "edad_max_dias": 14,
+  "nunca_central": [
+   74.0,
+   111.0,
+   119.0,
+   147.0,
+   202.0,
+   1320.0
+  ]
+ },
+ "permite_previo": true,
  "por_moneda": {
   "BTC": {
    "ack_http": {
@@ -150,93 +226,23 @@
      "p90": 909.2
     }
    },
-   "alta": {
-    "anclas": 27,
-    "calidad": "PROVISIONAL (censura 68% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
-    "clases": {
-     "censurada": 57,
-     "lo": 27
+   "ack_http_km": {
+    "delete": {
+     "n_censuradas": 0,
+     "n_validas": 84,
+     "p50": 130.576,
+     "p90": 986.768
     },
-    "esperado": 84,
-    "hi": null,
-    "km_ex": {
-     "p50": 914.297,
-     "p90": null
-    },
-    "lo": {
-     "ex": {
-      "n": 27,
-      "p10": 35.175,
-      "p50": 44.262,
-      "p90": 86.501
-     },
-     "rx": {
-      "n": 27,
-      "p10": 51.323,
-      "p50": 65.994,
-      "p90": 120.501
-     }
-    },
-    "tasa_censura": 0.6786,
-    "todas_las_anclas": {
-     "ex": {
-      "n": 27,
-      "p10": 35.175,
-      "p50": 44.262,
-      "p90": 86.501
-     },
-     "rx": {
-      "n": 27,
-      "p10": 51.323,
-      "p50": 65.994,
-      "p90": 120.501
-     }
+    "post": {
+     "n_censuradas": 0,
+     "n_validas": 84,
+     "p50": 161.35,
+     "p90": 909.2
     }
    },
-   "cancel": {
-    "anclas": 28,
-    "calidad": "PROVISIONAL (censura 67% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
-    "clases": {
-     "censurada": 56,
-     "lo": 28
-    },
-    "esperado": 84,
-    "hi": null,
-    "km_ex": {
-     "p50": 542.232,
-     "p90": null
-    },
-    "lo": {
-     "ex": {
-      "n": 28,
-      "p10": 31.703,
-      "p50": 35.699,
-      "p90": 50.861
-     },
-     "rx": {
-      "n": 28,
-      "p10": 48.419,
-      "p50": 58.096,
-      "p90": 81.813
-     }
-    },
-    "tasa_censura": 0.6667,
-    "todas_las_anclas": {
-     "ex": {
-      "n": 28,
-      "p10": 31.703,
-      "p50": 35.699,
-      "p90": 50.861
-     },
-     "rx": {
-      "n": 28,
-      "p10": 48.419,
-      "p50": 58.096,
-      "p90": 81.813
-     }
-    }
-   },
-   "d_det_a_delete": {
+   "alta": null,
+   "cancel": null,
+   "d_det_a_delete_hold_contaminado": {
     "n": 84,
     "p10": 0.007,
     "p50": 0.011,
@@ -264,6 +270,20 @@
      "p90": 144.202
     }
    },
+   "ack_http_km": {
+    "delete": {
+     "n_censuradas": 0,
+     "n_validas": 41,
+     "p50": 61.983,
+     "p90": 152.58
+    },
+    "post": {
+     "n_censuradas": 0,
+     "n_validas": 41,
+     "p50": 70.576,
+     "p90": 144.202
+    }
+   },
    "alta": {
     "anclas": 20,
     "calidad": "PROVISIONAL (censura 51% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
@@ -275,6 +295,10 @@
     "hi": null,
     "km_ex": {
      "p50": 70.395,
+     "p90": null
+    },
+    "km_rx": {
+     "p50": 93.603,
      "p90": null
     },
     "lo": {
@@ -291,6 +315,10 @@
       "p90": 105.84
      }
     },
+    "n_ancladas": 20,
+    "n_censuradas": 21,
+    "n_enviadas": 41,
+    "provisional": true,
     "tasa_censura": 0.5122,
     "todas_las_anclas": {
      "ex": {
@@ -305,7 +333,8 @@
       "p50": 66.995,
       "p90": 105.84
      }
-    }
+    },
+    "usable_central": false
    },
    "cancel": {
     "anclas": 22,
@@ -318,6 +347,10 @@
     "hi": null,
     "km_ex": {
      "p50": 52.851,
+     "p90": null
+    },
+    "km_rx": {
+     "p50": 77.71,
      "p90": null
     },
     "lo": {
@@ -334,6 +367,10 @@
       "p90": 106.851
      }
     },
+    "n_ancladas": 22,
+    "n_censuradas": 19,
+    "n_enviadas": 41,
+    "provisional": true,
     "tasa_censura": 0.4634,
     "todas_las_anclas": {
      "ex": {
@@ -348,9 +385,10 @@
       "p50": 58.889,
       "p90": 106.851
      }
-    }
+    },
+    "usable_central": false
    },
-   "d_det_a_delete": {
+   "d_det_a_delete_hold_contaminado": {
     "n": 41,
     "p10": 0.006,
     "p50": 0.01,
@@ -378,6 +416,20 @@
      "p90": 115.459
     }
    },
+   "ack_http_km": {
+    "delete": {
+     "n_censuradas": 0,
+     "n_validas": 40,
+     "p50": 59.886,
+     "p90": 85.364
+    },
+    "post": {
+     "n_censuradas": 0,
+     "n_validas": 40,
+     "p50": 71.465,
+     "p90": 111.719
+    }
+   },
    "alta": {
     "anclas": 32,
     "calidad": "PROVISIONAL (censura 20% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
@@ -389,6 +441,10 @@
     "hi": null,
     "km_ex": {
      "p50": 46.558,
+     "p90": null
+    },
+    "km_rx": {
+     "p50": 75.595,
      "p90": null
     },
     "lo": {
@@ -405,6 +461,10 @@
       "p90": 112.854
      }
     },
+    "n_ancladas": 32,
+    "n_censuradas": 8,
+    "n_enviadas": 40,
+    "provisional": true,
     "tasa_censura": 0.2,
     "todas_las_anclas": {
      "ex": {
@@ -419,7 +479,8 @@
       "p50": 72.134,
       "p90": 112.854
      }
-    }
+    },
+    "usable_central": false
    },
    "cancel": {
     "anclas": 34,
@@ -433,6 +494,10 @@
     "km_ex": {
      "p50": 36.5,
      "p90": 97.504
+    },
+    "km_rx": {
+     "p50": 59.956,
+     "p90": 137.504
     },
     "lo": {
      "ex": {
@@ -448,6 +513,10 @@
       "p90": 99.303
      }
     },
+    "n_ancladas": 34,
+    "n_censuradas": 6,
+    "n_enviadas": 40,
+    "provisional": true,
     "tasa_censura": 0.15,
     "todas_las_anclas": {
      "ex": {
@@ -462,9 +531,10 @@
       "p50": 59.176,
       "p90": 99.303
      }
-    }
+    },
+    "usable_central": false
    },
-   "d_det_a_delete": {
+   "d_det_a_delete_hold_contaminado": {
     "n": 40,
     "p10": 0.007,
     "p50": 0.01,
@@ -492,6 +562,20 @@
      "p90": 95.056
     }
    },
+   "ack_http_km": {
+    "delete": {
+     "n_censuradas": 0,
+     "n_validas": 42,
+     "p50": 60.477,
+     "p90": 108.593
+    },
+    "post": {
+     "n_censuradas": 0,
+     "n_validas": 42,
+     "p50": 67.625,
+     "p90": 95.056
+    }
+   },
    "alta": {
     "anclas": 34,
     "calidad": "PROVISIONAL (censura 19% > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)",
@@ -504,6 +588,10 @@
     "km_ex": {
      "p50": 43.831,
      "p90": null
+    },
+    "km_rx": {
+     "p50": 70.666,
+     "p90": 140.514
     },
     "lo": {
      "ex": {
@@ -519,6 +607,10 @@
       "p90": 96.939
      }
     },
+    "n_ancladas": 34,
+    "n_censuradas": 8,
+    "n_enviadas": 42,
+    "provisional": true,
     "tasa_censura": 0.1905,
     "todas_las_anclas": {
      "ex": {
@@ -533,11 +625,12 @@
       "p50": 65.631,
       "p90": 96.939
      }
-    }
+    },
+    "usable_central": false
    },
    "cancel": {
     "anclas": 40,
-    "calidad": "ACEPTADA",
+    "calidad": "PROVISIONAL (run con codigo de envio previo al vigente)",
     "clases": {
      "censurada": 2,
      "lo": 40
@@ -547,6 +640,10 @@
     "km_ex": {
      "p50": 36.479,
      "p90": 68.481
+    },
+    "km_rx": {
+     "p50": 62.622,
+     "p90": 105.695
     },
     "lo": {
      "ex": {
@@ -562,6 +659,10 @@
       "p90": 105.695
      }
     },
+    "n_ancladas": 40,
+    "n_censuradas": 2,
+    "n_enviadas": 42,
+    "provisional": true,
     "tasa_censura": 0.0476,
     "todas_las_anclas": {
      "ex": {
@@ -576,9 +677,10 @@
       "p50": 62.622,
       "p90": 105.695
      }
-    }
+    },
+    "usable_central": false
    },
-   "d_det_a_delete": {
+   "d_det_a_delete_hold_contaminado": {
     "n": 42,
     "p10": 0.007,
     "p50": 0.009,
@@ -653,26 +755,26 @@
     "status": "COMPLETE"
    }
   ],
-  "origen": "ANEXO_V2 \u00a73 / ANEXO3 \u00a70; canal de USUARIO, reloj ex(usuario); referencia, NO sustituye a la medicion de mercado"
+  "origen": "ANEXO_V2 \u00a73 / ANEXO3 \u00a70; canal de USUARIO, reloj ex(usuario); referencia/control de invarianza, NO se mezcla"
  },
- "reloj": "t_envio/t_ack=local (chrony); ex=sello mercado libro5_ms; rx=recepcion local; formula C: t_arr_rx = t_dec_rx + D_post + L_alta_rx ; t_end_rx = t_trig_rx + D_det_a_DELETE + L_cancel_rx",
+ "reloj": "t_envio/t_ack=local (chrony); ex=sello mercado libro5_ms; rx=recepcion local; formula C: t_arr_rx = t_dec_rx + D_post + L_alta_rx ; t_end_rx = t_trig_rx + D_det + L_cancel_rx",
  "runs": [
   {
-   "estado": "COMPLETE",
-   "firma_tamano": false,
-   "intenciones": 113,
-   "libro": [
-    {
-     "bytes_leidos": 28966912,
-     "fichero": "libro5_ms_2026-11-28_408086.csv.gz",
-     "sha256_prefijo_leido": "2f3a3b1f7b981fbf5abba205157d95a23f07d64da4cd6d9e33efd962d8c1e245"
-    }
+   "anclas_filas_usadas": 112,
+   "avisos": [
+    "bloqueado_por_cola_lenta(ack_lento_seguidos_1261ms)",
+    "envio_previo(paquete_l_v23 != paquete_l_v24)",
+    "sin_firma_de_tamano"
    ],
-   "run": "p1b_real_B_20261128T033520Z"
-  },
-  {
+   "chrony_offset_s": -1.1783e-05,
+   "chrony_ref": "65D8456C",
+   "chrony_system_time_s": -1.6402e-05,
+   "codigo_sha": "f437e63df941d101804852ce8252973c7f34768be0a55bcb649bc562bfce7e37",
+   "config_sha": "15fd3c045c36912fbc34133c1fb92793b1aa752a5fba1c29586718b5a23730fa",
    "estado": "COMPLETE",
+   "fin_utc": "2026-11-28T11:11:24.662973+00:00",
    "firma_tamano": false,
+   "inicio_utc": "2026-11-28T11:06:09.165902+00:00",
    "intenciones": 94,
    "libro": [
     {
@@ -681,10 +783,42 @@
      "sha256_prefijo_leido": "172611ab7f4777be00287e7c63025b0867da154195e3ea131680c80df32d2968"
     }
    ],
-   "run": "p1b_real_A_20261128T110605Z"
+   "run": "p1b_real_A_20261128T110605Z",
+   "run_id": "real-p1b-A-20261128T110605Z",
+   "sello_motor": "passT_v4",
+   "version_envio": "paquete_l_v23"
+  },
+  {
+   "anclas_filas_usadas": 134,
+   "avisos": [
+    "envio_previo(paquete_l_v23 != paquete_l_v24)",
+    "sin_firma_de_tamano"
+   ],
+   "chrony_offset_s": 4.63e-06,
+   "chrony_ref": "65D8456C",
+   "chrony_system_time_s": 4.601e-06,
+   "codigo_sha": "f437e63df941d101804852ce8252973c7f34768be0a55bcb649bc562bfce7e37",
+   "config_sha": "15fd3c045c36912fbc34133c1fb92793b1aa752a5fba1c29586718b5a23730fa",
+   "estado": "COMPLETE",
+   "fin_utc": "2026-11-28T03:41:33.054497+00:00",
+   "firma_tamano": false,
+   "inicio_utc": "2026-11-28T03:35:24.161837+00:00",
+   "intenciones": 113,
+   "libro": [
+    {
+     "bytes_leidos": 28966912,
+     "fichero": "libro5_ms_2026-11-28_408086.csv.gz",
+     "sha256_prefijo_leido": "2f3a3b1f7b981fbf5abba205157d95a23f07d64da4cd6d9e33efd962d8c1e245"
+    }
+   ],
+   "run": "p1b_real_B_20261128T033520Z",
+   "run_id": "real-p1b-B-20261128T033520Z",
+   "sello_motor": "passT_v4",
+   "version_envio": "paquete_l_v23"
   }
  ],
- "sha256_contenido": "68f6eedce89cc69ba83ad0643ae507bbb1515f14c9b6b1e58f82bc9041868f85",
+ "sello_motor": "passT_v4",
+ "sha256_contenido": "4f6cd3fedd98991ced649d5607ba22b4e6ed81967e56153c74594f2864ffd01e",
  "todas_monedas_ledger": {
   "d_det_delete": {
    "n": 207,
@@ -711,5 +845,6 @@
    "p90": 524.636
   }
  },
- "version": "latencias_vigentes_28nov_v1"
+ "version": "latencias_vigentes_29nov_v4",
+ "version_envio_vigente": "paquete_l_v24"
 }

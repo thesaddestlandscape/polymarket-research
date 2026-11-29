@@ -60,7 +60,7 @@ class Paquete:
         self.lim = Limitador(reloj, cfg.req_por_s); self._t_kill_ns = None; self.kill = None; self.kill_status = None; self.kill_sev = -1; self.exc = []; self.cnt = collections.Counter(); self.seguidos_429 = 0; self.seguidos_rech = 0; self.seguidos_ack_lentos = 0; self.acks_lentos_ms = []; self.saldo_ileg = 0
         self.t_inicio_ns = reloj.now_ns(); self.logf = None; self.vivas = {}                      # vivas: clave -> dict(oid, tok, deadline_ns, slot, modo, hold_s)
         self.slots = C.plan_slots(cfg, n=cfg.max_ordenes + 100); self.fase = 'A'; self.sin_mercado = 0
-        self.pres = None; self.led = None; self.ordenes = {}; self.senal = None; self.post_no_antes_ns = 0; self.ilegibles = []; self.abiertas_res = False; self.fills_b = 0; self.gasto_b = 0.0; self.t_ini_iso = dt.datetime.now(dt.timezone.utc).isoformat()
+        self._tabla_firma = None; self.k_quemados = set(); self.pres = None; self.led = None; self.ordenes = {}; self.senal = None; self.post_no_antes_ns = 0; self.ilegibles = []; self.abiertas_res = False; self.fills_b = 0; self.gasto_b = 0.0; self.t_ini_iso = dt.datetime.now(dt.timezone.utc).isoformat()
         self.ultimo_rechazo = None; self.alertas = []; self.n_senales = 0; self.lote_n0 = 0; self.ilegible_n0 = 0; self.io_fallos = 0
         self._locks = locks; self.n_filas0 = 0; self.corr_pend = 0; self.corr_total = 0; self.corr_json = {}; self.corr_json_fallo = False; self.resume = False; self.operado = False; self.kills = {}; self.kills_resueltos = []; self.t_lim_ns = None; self.fase_b_fin = None; self.fase_b_parar = None; self.anclas_ult = (None, {}); self.anclas_ev = None; self.evid_ilegibles = []
 
@@ -415,6 +415,16 @@ class Paquete:
             return (r[0], r[1]) if isinstance(r, (tuple, list)) and len(r) == 2 else (None, None)
         except Exception: return None, None
 
+    def _size_firma(self, clave):
+        """v24 (REDTEAM A): (k, size) de la SIGUIENTE intencion. Sin firma: (None, cfg.size). Con firma: k = 1 + mayor k_firma ya escrito en el ledger (`intencion` o `saltado` firmado: robusto a reanudaciones) y no quemado en memoria; size = tabla_firma[k] (permutacion determinista por run). k unico por run => por run x token. Agotada la tabla => Invariante (no se envia)."""
+        cfg = self.cfg
+        if not cfg.firma_tamano: return None, cfg.size
+        if self._tabla_firma is None: self._tabla_firma = C.tabla_firma(cfg, self.run_id)
+        ya = [r.get('k_firma') for r in self.led.filas if r.get('k') in ('intencion', 'saltado') and r.get('k_firma') is not None]
+        k = max(ya + list(self.k_quemados), default=-1) + 1
+        C.exigir(k < len(self._tabla_firma), f'firma de tamano agotada (k={k} >= {len(self._tabla_firma)})')
+        return k, self._tabla_firma[k]
+
     def post_slot(self, slot, sel):
         o_prev = self.ordenes.get(f'{self.run_id}|s{slot.i}')
         if o_prev is not None: self.cnt['slot_ya_en_ledger'] += 1; return None
@@ -424,9 +434,12 @@ class Paquete:
         if self.lim.espera_s() > 0: self.cnt['post_diferido_por_limitador'] += 1; return 'diferido'                      # v7 (hallazgo 2a): un POST NUNCA espera el cupo dentro del bucle (bloquearia las cancelaciones vencidas): se difiere y el bucle sigue cancelando
         slug, fin, tok, neg, info = sel; clave = f'{self.run_id}|s{slot.i}'; cfg = self.cfg
         if not self._vida_ok(slot, fin): return self._saltar_vida(slot, clave, fin)                          # v7 (hallazgo 1): la vida minima se revalida AQUI (antes de firmar) y otra vez justo antes del POST: una preparacion/espera larga NO deja salir un slot con poca vida
-        try: t_dec = self.r.now_ns(); oid_local, handle = self.s.colocar(tok, cfg.precio, cfg.size, clave, neg_risk=neg, expira_s=cfg.gtd_expira_s)      # neg_risk de gamma (verificado) + expiracion dura GTD (hallazgos 10 y 3)
+        try: k_firma, size = self._size_firma(clave)
+        except C.Invariante as e:
+            self.cnt['saltados_firma'] += 1; self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'firma_tamano:{str(e)[:80]}', t_ns=self.r.now_ns()); return 'saltado'
+        try: t_dec = self.r.now_ns(); oid_local, handle = self.s.colocar(tok, cfg.precio, size, clave, neg_risk=neg, expira_s=cfg.gtd_expira_s)      # neg_risk de gamma (verificado) + expiracion dura GTD (hallazgos 10 y 3); v24: size por intencion (firma de tamano)
         except Exception as e:
-            self.cnt['saltados_firma'] += 1; self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'prepost:{type(e).__name__}:{str(e)[:80]}', t_ns=self.r.now_ns()); return 'saltado'
+            self.cnt['saltados_firma'] += 1; k_firma is not None and self.k_quemados.add(k_firma); self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'prepost:{type(e).__name__}:{str(e)[:80]}', t_ns=self.r.now_ns(), k_firma=k_firma, size=size); return 'saltado'
         # hallazgo 2: el libro se REVALIDA justo antes del POST (el de la fase de preparacion tiene hasta ~40 s). Orden ya firmada pero sin ledger ni envio: descartarla no deja rastro.
         t_l0 = self.r.now_ns(); info2, why = self._libro_ok(slot, tok); dt_libro = (self.r.now_ns() - t_l0) / 1e9
         if info2 is None or dt_libro > cfg.libro_max_s:
@@ -436,8 +449,8 @@ class Paquete:
         if not self._vida_ok(slot, fin): return self._saltar_vida(slot, clave, fin)                          # tras firmar y leer el libro: la ultima comprobacion antes de dejar rastro (intencion)
         info = info2
         gv, cv = self._version_firma(tok)                                                  # 27-Nov: version de firma del mercado (cache del selector, 0 red; None si no disponible: el slot no cuenta para L3b de SIM-L, el run NO se bloquea)
-        self.led.add('intencion', clave, 0, slot=slot.i, coin=slot.coin, slug=slug, tok=tok, modo=slot.modo, precio=cfg.precio, size=cfg.size, hold_s=slot.hold_s, oid_local=oid_local, t_decision_ns=t_dec, libro=info, fin_s=fin, neg_risk=neg, expira_s=(cfg.gtd_expira_s or None), gamma_version=gv, clob_v=cv)
-        o = C.Orden(clave=clave, slot=slot.i, coin=slot.coin, tok=tok, modo=slot.modo, precio=cfg.precio, size=cfg.size, oid=oid_local); o.t_intencion_ns = t_dec; self.ordenes[clave] = o; self.cnt['intenciones'] += 1
+        self.led.add('intencion', clave, 0, slot=slot.i, coin=slot.coin, slug=slug, tok=tok, modo=slot.modo, precio=cfg.precio, size=size, k_firma=k_firma, firma_tamano=cfg.firma_tamano, importes_esperados=list(C.importes_esperados(cfg.precio, size)), hold_s=slot.hold_s, oid_local=oid_local, t_decision_ns=t_dec, libro=info, fin_s=fin, neg_risk=neg, expira_s=(cfg.gtd_expira_s or None), gamma_version=gv, clob_v=cv)
+        o = C.Orden(clave=clave, slot=slot.i, coin=slot.coin, tok=tok, modo=slot.modo, precio=cfg.precio, size=size, oid=oid_local); o.t_intencion_ns = t_dec; self.ordenes[clave] = o; self.cnt['intenciones'] += 1
         self._req(); t_send = self.r.now_ns(); resp = None; clase = None; err = None
         try: resp = self.s.enviar(handle); t_ack = self.r.now_ns(); clase = C.clasificar_post(resp)
         except Exception as e:

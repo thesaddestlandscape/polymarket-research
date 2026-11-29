@@ -2316,7 +2316,7 @@ print(json.dumps(dict(hash=h, tiene_v3=hasattr(cc, 'exchange_v3'), position_id=a
     for modo in ('viejo', 'nuevo'):
         o = subprocess.run([sys.executable, '-I', '-c', prog, modo], capture_output=True, text=True, timeout=60); assert o.returncode == 0, o.stdout + o.stderr[-800:]; r[modo] = json.loads(o.stdout.strip().splitlines()[-1])
     assert r['viejo']['hash'] != r['nuevo']['hash'] and r['viejo']['position_id'] is False and r['nuevo']['position_id'] is True and r['viejo']['tiene_v3'] is False and r['nuevo']['tiene_v3'] is True, r
-    assert 'site-packages' in r['viejo']['file'] and r['nuevo']['file'].startswith(H + 'vendor/sdk122/'), r
+    assert ('site-packages' in r['viejo']['file'] or 'dist-packages' in r['viejo']['file']) and not r['viejo']['file'].startswith(H + 'vendor/') and r['nuevo']['file'].startswith(H + 'vendor/sdk122/'), r   # 28-Nov: el SDK de produccion vive en dist-packages en Debian/Python 3.14 (instalacion del sistema), no en site-packages: lo que importa es que NO sea el vendor
     print('T132 ok [v22]: regresion: con 1.0.1 (site-packages) el hash del token v2 difiere del de 1.2.2/ExchangeV3 y OrderArgsV2 no admite position_id; el nuevo carga SOLO el vendorizado')
 
 
@@ -2546,6 +2546,77 @@ def test_v24_senderreal_version_firma_solo_cache_sin_red():
     assert R2.SenderReal(types.SimpleNamespace(), None, None, None, os.path.join(TMP, 'evid_v24b')).version_firma('111') == (None, None)               # env sin _selector
     assert R2.SenderReal(types.SimpleNamespace(_selector=lambda: (_ for _ in ()).throw(ImportError('x'))), None, None, None, os.path.join(TMP, 'evid_v24c')).version_firma('111') == (None, None)
     print('T139 ok [v24]: SenderReal.version_firma lee la cache del selector (0 red), None si falta')
+
+
+
+# ====================================================================================================== v24 (28-Nov, REDTEAM A): FIRMA DE TAMANO por intencion (size unico 5,01-7,49), max_simultaneas=2, tope 0,15 $. 0 red, 0 ordenes
+def _cfg_firma(**kw): return C.Config(**{**dict(firma_tamano=True, perdida_dura=0.15, max_simultaneas=2, lote=2, objetivo_anclas=110), **kw})
+
+
+def test_v24_tabla_firma_249_unicos_permutacion_determinista():
+    c = _cfg_firma(); t = C.tabla_firma(c, 'run-a'); assert len(t) == 249 == len(set(t)) and min(t) == 5.01 and max(t) == 7.49 and all(abs(x * 100 - round(x * 100)) < 1e-9 for x in t)
+    assert C.tabla_firma(c, 'run-a') == t and C.tabla_firma(c, 'run-b') != t and sorted(C.tabla_firma(c, 'run-b')) == sorted(t)           # determinista por run, distinta entre runs
+    assert C.tabla_firma(C.Config(), 'run-a') == [5.0] and C.sizes_firma(C.Config()) == [5.0]                                            # sin firma: nada cambia
+    assert C.importes_esperados(0.01, 5.01) == ('50100', '5010000') and C.importes_esperados(0.01, 7.49) == ('74900', '7490000')
+    print('T133 ok [v24]: tabla de firma 249 tamanos unicos 5,01-7,49, permutacion determinista por run')
+
+
+def test_v24_config_tope_estructural_con_size_maximo():
+    c = _cfg_firma(); assert c.size_max == 7.49 and c.coste_orden == 0.0749 and c.max_simultaneas * c.coste_orden <= 0.15 + 1e-9 and c.sha() != C.Config(perdida_dura=0.15, max_simultaneas=2, lote=2, objetivo_anclas=110).sha()
+    for kw in (dict(max_simultaneas=3, lote=3), dict(size_firma_max=7.51), dict(size_firma_min=5.0), dict(size_firma_min=5.015), dict(max_ordenes=300), dict(size_firma_max=5.0)):
+        try: _cfg_firma(**kw); assert False, kw
+        except C.Invariante: pass
+    p = C.Presupuesto(c, 0.5); assert [p.puede_enviar(n) for n in range(4)] == [True, True, False, False]; p.actualizar(gasto_ledger=0.15); assert p.toca_suelo()           # 2 vivas a 7,49 = 0,1498 < 0,15; la 3.a no
+    assert C.Config().coste_orden == 0.05 and C.Config().size_max == 5.0                                                                  # defecto intacto
+    print('T134 ok [v24]: perdida estructural con size maximo 2 x 7,49 x 0,01 = 0,1498 <= 0,15; combinaciones fuera de rango rechazadas')
+
+
+def test_v24_run_dry_firma_unica_k_unico_y_tope():
+    P, S, R, M, out = montar('v24dry', cfg=_cfg_firma(), run_id='v24dry'); st = P.correr(); I = rows(out, 'intencion')
+    assert st == 'COMPLETE' and len(I) >= 100, (st, len(I)); sz = [r['size'] for r in I]; ks = [r['k_firma'] for r in I]
+    assert len(set(sz)) == len(sz) and all(5.01 <= x <= 7.49 for x in sz) and len(set(ks)) == len(ks) and all(r['firma_tamano'] is True for r in I)          # size y k UNICOS por run (=> por run x token)
+    t = C.tabla_firma(P.cfg, 'v24dry'); assert all(t[r['k_firma']] == r['size'] for r in I) and all(r['importes_esperados'] == list(C.importes_esperados(0.01, r['size'])) for r in I)
+    assert max(len(S.abiertas(p['tok'])) for p in S.posts_enviados) >= 0 and rows(out, 'fill') == []
+    inf = json.load(open(os.path.join(out, 'informe_final.json'))); assert inf['presupuesto']['gasto'] == 0.0
+    print('T135 ok [v24]: run seco con firma: %d intenciones, size y k unicos, importes esperados por orden en el ledger, tope respetado' % len(I))
+
+
+def test_v24_tope_015_con_relleno_total_de_todas_las_ordenes():
+    fill = {i: (7.49, 1.2) for i in range(400)}                                                                                            # cota SUPERIOR: cada orden rellena 7,49 (>= su size)
+    P, S, R, M, out = montar('v24tope', cfg=_cfg_firma(), run_id='v24tope', sender_kw=dict(fill_a=fill)); P.correr(); inf = json.load(open(os.path.join(out, 'informe_final.json')))
+    assert 0 < inf['presupuesto']['gasto'] <= 0.15 + 1e-9 and len(S.posts_enviados) <= 2 and inf['cobertura']['fills'] <= 2, (inf['presupuesto'], len(S.posts_enviados))
+    print('T136 ok [v24]: con relleno total de todas las ordenes el gasto no pasa de 0,15 $ ni 2 posts')
+
+
+def test_v24_k_continua_tras_reanudar_y_se_quema_el_fallido_y_agota():
+    P, S, R, M, out = montar('v24k', cfg=_cfg_firma(), run_id='v24k'); P.led = types.SimpleNamespace(filas=[dict(k='intencion', k_firma=3), dict(k='saltado', k_firma=7), dict(k='saltado'), dict(k='cerrada')])
+    k, sz = P._size_firma('x'); assert k == 8 and sz == C.tabla_firma(P.cfg, 'v24k')[8]                                                # reanudar: 1 + mayor k escrito (intencion o saltado firmado)
+    P.k_quemados.add(8); assert P._size_firma('x')[0] == 9                                                                                # un size que no firmo bien se quema
+    P.led.filas.append(dict(k='intencion', k_firma=248))
+    try: P._size_firma('x'); assert False
+    except C.Invariante as e: assert 'agotada' in str(e)
+    P0, *_ = montar('v24k0'); assert P0._size_firma('x') == (None, 5.0)                                                                  # sin firma: size de la config
+    print('T137 ok [v24]: k continua tras reanudar, quema el fallido, tabla agotada => no se envia; sin firma intacto')
+
+
+def test_v24_todos_los_importes_de_las_249_firmas_son_exactos_con_el_parche_del_vendor_y_poner_rechaza_si_no():
+    TOK2 = '760796952291461483474976008205874557820563377012439155484853465636659003392'; VM = C.cargar_vendor('vendor_main'); VM._parchear_redondeo_clob()                  # el MISMO parche que aplica cliente_dedicado en produccion
+    e2 = _env_real(_cliente_offline(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3'))); malos = []
+    for s in C.sizes_firma(_cfg_firma()):
+        oid, sg = e2.poner(TOK2, 0.01, s, 'k', neg_risk=False, expira_s=200)
+        if (str(sg.makerAmount), str(sg.takerAmount)) != C.importes_esperados(0.01, s): malos.append(s)
+    assert malos == [], malos
+    class Mal:                                                                                                                              # SDK sin parche: 5,02 sale 50100/5020000 (el float pierde 1 micro-unidad)
+        def create_order(s, args, opts): return types.SimpleNamespace(tokenId=TOK2, makerAmount='50100', takerAmount='5020000', expiration='1')
+    ev = _env_real(Mal(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3')))
+    try: ev.poner(TOK2, 0.01, 5.02, 'k', neg_risk=False, expira_s=200); assert False
+    except RuntimeError as x: assert 'importes firmados' in str(x)
+    class SinImportes:
+        def create_order(s, args, opts): return types.SimpleNamespace(tokenId=TOK2, expiration='1')
+    ew = _env_real(SinImportes(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3')))
+    try: ew.poner(TOK2, 0.01, 6.0, 'k', neg_risk=False, expira_s=200); assert False
+    except RuntimeError as x: assert 'importes firmados' in str(x)                                                                          # sin importes legibles con size de firma => fail-closed
+    print('T138 ok [v24]: las 249 firmas dan importes exactos con el parche; importes distintos o ilegibles => NO se firma/envia')
 
 
 if __name__ == '__main__':

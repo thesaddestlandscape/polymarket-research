@@ -38,7 +38,8 @@ def test_central_reproducible_desde_anclas():
     """El central coincide con el recalculo desde las salidas de ancla (las mismas fuentes con sha)."""
     d = LV.carga()
     anclas = [f['fichero'] for f in d['fuentes'] if f['tipo'] == 'ancla_p1b_28nov']
-    d2 = LV.construye(anclas)
+    import datetime as dt
+    d2 = LV.construye(anclas, hoy=dt.datetime.fromisoformat(d['generado_utc'].replace('Z', '+00:00')), permite_previo=d['permite_previo'], version_vigente=d['version_envio_vigente'])   # v2 (29-Nov): mismas guardas y misma fecha de generacion
     d2['sha256_contenido'] = None
     for k in ('L_cancel_central', 'L_alta_central', 'D_post', 'D_det_a_DELETE', 'por_moneda'):
         assert json.dumps(d2[k], sort_keys=True) == json.dumps(d[k], sort_keys=True), k

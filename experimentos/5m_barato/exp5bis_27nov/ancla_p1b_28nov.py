@@ -307,9 +307,9 @@ def ancla_orden(oid, led, ev_tok, SC=None, todas_coin=None):
             else:
                 f['clase'] = 'sin_clase'
         elif len(m) == 0:
-            f.update(estado='censurada_0', censura_ms=round(fin - t0, 3))
+            f.update(estado='censurada_0', censura_ms=round(fin - t0, 3), censura_ex_ms=round(fin - t0, 3), censura_rx_ms=round(fin - t0, 3))      # review conf 8: sin evento en [t0-m, fin] en reloj EX => L_ex > fin-t0; L_rx = L_ex + (rx-ex>0) => la misma cota vale (laxa) en rx
         else:
-            f.update(estado='censurada_multi', censura_ms=round(min(z[0] for z in m) - t0, 3))
+            f.update(estado='censurada_multi', censura_ms=round(min(z[0] for z in m) - t0, 3), censura_ex_ms=round(min(z[0] for z in m) - t0, 3), censura_rx_ms=round(min(z[2] for z in m) - t0, 3))      # review conf 8: cota inferior en CADA reloj (el ancla real es uno de los candidatos); censura_ms = ex (compat)
         out.append(f)
     return out
 

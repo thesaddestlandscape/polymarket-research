@@ -17,7 +17,7 @@ def exigir(cond, msg):
     if not cond: raise Invariante(msg)
 
 
-VERSION = 'paquete_l_v23'                                 # v16 (13-Nov): 14o /code-review (3 hallazgos + pasada corta); invalida cualquier confirmacion escrita para v2..v15
+VERSION = 'paquete_l_v24'                                 # v24 (28-Nov, REDTEAM A): firma de tamano por intencion; v16 (13-Nov): 14o /code-review (3 hallazgos + pasada corta); invalida cualquier confirmacion escrita para v2..v15
 WALLET_DEDICADA = '0x659a40FF9920fEBc5a66836213040924343d297F'
 COINS = ('BTC', 'ETH', 'SOL', 'XRP')
 FALLBACK_DIR = '/tmp'                                       # v4 (hallazgo 10): si el informe final no se puede escribir en el out, se deja aqui (y en stderr)
@@ -32,6 +32,9 @@ class Config:
     perdida_dura: float = 0.61                  # $: techo de perdida; el suelo = saldo_inicial - perdida_dura
     precio: float = 0.01
     size: float = 5.0                           # minimo del CLOB (shares)
+    firma_tamano: bool = False                  # v24 (28-Nov, REDTEAM A): True => CADA intencion usa un size unico en [size_firma_min, size_firma_max] (centimos; k unico por run, ver `tabla_firma`): el salto de +-s en el nivel 0,01 del libro la identifica sin ruido (BTC 24 ev/s, 40 % |delta|=5)
+    size_firma_min: float = 5.01
+    size_firma_max: float = 7.49                # 2 x 7,49 x 0,01 = 0,1498 <= 0,15 (P1b, max_simultaneas=2): la perdida estructural maxima se calcula con el size MAXIMO de la firma
     max_simultaneas: int = 12
     lote: int = 8                               # ordenes por lote (secuencial; colateral reutilizado entre lotes)
     hold_min_s: float = 1.5                     # get_order devuelve null hasta ~1,06-1,41 s tras el POST (calibracion Sonda): hold >= 1,5 s para que el DELETE vea la orden indexada
@@ -81,19 +84,44 @@ class Config:
     seed: int = 20261112
 
     def __post_init__(self):
-        exigir(self.max_simultaneas * self.size * self.precio <= self.perdida_dura + 1e-9, 'perdida estructural maxima > perdida dura')
+        exigir(self.max_simultaneas * self.size_max * self.precio <= self.perdida_dura + 1e-9, 'perdida estructural maxima > perdida dura')
         exigir(self.perdida_dura <= self.saldo_autorizado + 1e-9, 'perdida dura > saldo autorizado')
         exigir(self.precio <= 0.02 + 1e-12 and self.size >= 5.0 and 0 < self.lote <= self.max_simultaneas, 'precio/size/lote fuera de rango')
-        exigir(self.fase_b_max_rellenos * self.size * self.precio <= self.fase_b_tope_usd + 1e-9, 'fase B: rellenos x coste > tope fase B')
+        exigir(self.fase_b_max_rellenos * self.size_max * self.precio <= self.fase_b_tope_usd + 1e-9, 'fase B: rellenos x coste > tope fase B')
+        if self.firma_tamano:
+            exigir(self.size < self.size_firma_min <= self.size_firma_max and abs(self.size_firma_min * 100 - round(self.size_firma_min * 100)) < 1e-6 and abs(self.size_firma_max * 100 - round(self.size_firma_max * 100)) < 1e-6, 'firma de tamano: limites fuera de rango o no multiplos de 0,01')
+            exigir(self.max_ordenes <= len(sizes_firma(self)), 'firma de tamano: menos tamanos distintos que max_ordenes (k no seria unico por run)')
         exigir(self.fase_b_tope_usd <= self.perdida_dura, 'tope fase B > perdida dura')
         exigir(0 < self.tol_saldo_usd < self.precio, 'tolerancia de saldo >= 1 share: no veria un relleno minimo')
         exigir(self.fase_b_min_vida_s > 0 and self.fase_b_espera_s > 0, 'fase B: vida minima/espera > 0')
         exigir(self.gtd_expira_s >= 185, 'GTD obligatorio (sin modo GTC): el CLOB exige expiracion >= now+3 min (180 s; docs 12-Nov) y se deja >= 5 s de margen')
 
     @property
-    def coste_orden(self): return round(self.size * self.precio, 6)
+    def size_max(self): return self.size_firma_max if self.firma_tamano else self.size            # el mayor size que puede salir: de el dependen el coste por orden y la perdida estructural maxima
+
+    @property
+    def coste_orden(self): return round(self.size_max * self.precio, 6)                           # PEOR caso (v24): con firma de tamano el presupuesto reserva el size maximo por orden
 
     def sha(self): return hashlib.sha256(json.dumps(dataclasses.asdict(self), sort_keys=True, default=str).encode()).hexdigest()
+
+
+def sizes_firma(cfg):
+    """[5,01 .. 7,49] en pasos de 0,01 (249 valores), o [cfg.size] sin firma. Exactos: se construyen desde centimos enteros."""
+    if not cfg.firma_tamano: return [cfg.size]
+    return [c / 100 for c in range(int(round(cfg.size_firma_min * 100)), int(round(cfg.size_firma_max * 100)) + 1)]
+
+
+def tabla_firma(cfg, run_id):
+    """Permutacion DETERMINISTA de `sizes_firma` por (seed, run_id): el indice k es unico por run (y por run x token); distinta entre runs. Sin firma: [cfg.size]."""
+    t = sizes_firma(cfg)
+    if not cfg.firma_tamano: return t
+    import random
+    random.Random(int(hashlib.sha256(f'{cfg.seed}|{run_id}'.encode()).hexdigest(), 16)).shuffle(t); return t
+
+
+def importes_esperados(precio, size):
+    """(makerAmount, takerAmount) esperados de un BUY limit a `precio` de `size` acciones, en micro-unidades (6 decimales), como STRINGS exactos (misma formula que pl_sender_real._esperado_orden)."""
+    return str(int(round(precio * size * 1e6))), str(int(round(size * 1e6)))
 
 
 FICHEROS_CODIGO = ('pl_core.py', 'pl_sender.py', 'pl_sender_real.py', 'paquete_l.py')
