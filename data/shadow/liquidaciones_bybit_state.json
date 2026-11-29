@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-29T14:17:43+00:00",
+ "generado_utc": "2026-11-29T14:23:24+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -21,10 +21,10 @@
    "imbalance": null
   },
   "60min": {
-   "usd_long": 13595.88,
+   "usd_long": 0.0,
    "usd_short": 362.57,
-   "n": 10,
-   "imbalance": -0.948
+   "n": 1,
+   "imbalance": 1.0
   }
  },
  "BTC": {
@@ -41,16 +41,16 @@
    "imbalance": null
   },
   "15min": {
-   "usd_long": 359.58,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 2,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "60min": {
-   "usd_long": 4537575.92,
-   "usd_short": 327063.28,
-   "n": 356,
-   "imbalance": -0.8655
+   "usd_long": 393490.01,
+   "usd_short": 324652.53,
+   "n": 89,
+   "imbalance": -0.0959
   }
  },
  "DOGE": {
@@ -73,10 +73,10 @@
    "imbalance": null
   },
   "60min": {
-   "usd_long": 377009.01,
+   "usd_long": 7755.48,
    "usd_short": 1997.13,
-   "n": 24,
-   "imbalance": -0.9895
+   "n": 4,
+   "imbalance": -0.5904
   }
  },
  "ETH": {
@@ -93,16 +93,16 @@
    "imbalance": null
   },
   "15min": {
-   "usd_long": 3455.73,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 1,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "60min": {
-   "usd_long": 1120421.72,
-   "usd_short": 58940.46,
-   "n": 127,
-   "imbalance": -0.9
+   "usd_long": 23745.79,
+   "usd_short": 58923.88,
+   "n": 22,
+   "imbalance": 0.4255
   }
  },
  "SOL": {
@@ -125,10 +125,10 @@
    "imbalance": null
   },
   "60min": {
-   "usd_long": 253460.67,
+   "usd_long": 1511.75,
    "usd_short": 2696.82,
-   "n": 84,
-   "imbalance": -0.9789
+   "n": 7,
+   "imbalance": 0.2816
   }
  },
  "XRP": {
@@ -146,15 +146,15 @@
   },
   "15min": {
    "usd_long": 0.0,
-   "usd_short": 60.75,
-   "n": 1,
-   "imbalance": 1.0
+   "usd_short": 0.0,
+   "n": 0,
+   "imbalance": null
   },
   "60min": {
-   "usd_long": 220254.07,
+   "usd_long": 85958.65,
    "usd_short": 512.14,
-   "n": 47,
-   "imbalance": -0.9954
+   "n": 13,
+   "imbalance": -0.9882
   }
  },
  "lag_bybit_ws": {
