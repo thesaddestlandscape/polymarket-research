@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-29T17:43:11+00:00",
+ "generado_utc": "2026-11-29T17:48:13+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -47,10 +47,10 @@
    "imbalance": null
   },
   "60min": {
-   "usd_long": 132430.24,
+   "usd_long": 132129.23,
    "usd_short": 20474.06,
-   "n": 34,
-   "imbalance": -0.7322
+   "n": 33,
+   "imbalance": -0.7317
   }
  },
  "DOGE": {
@@ -73,10 +73,10 @@
    "imbalance": null
   },
   "60min": {
-   "usd_long": 6500.2,
+   "usd_long": 6471.75,
    "usd_short": 164.99,
-   "n": 8,
-   "imbalance": -0.9505
+   "n": 7,
+   "imbalance": -0.9503
   }
  },
  "ETH": {
@@ -94,15 +94,15 @@
   },
   "15min": {
    "usd_long": 0.0,
-   "usd_short": 149825.1,
-   "n": 2,
-   "imbalance": 1.0
+   "usd_short": 0.0,
+   "n": 0,
+   "imbalance": null
   },
   "60min": {
-   "usd_long": 8588.29,
+   "usd_long": 0.0,
    "usd_short": 182175.0,
-   "n": 10,
-   "imbalance": 0.91
+   "n": 9,
+   "imbalance": 1.0
   }
  },
  "SOL": {
@@ -125,10 +125,10 @@
    "imbalance": null
   },
   "60min": {
-   "usd_long": 1058.21,
+   "usd_long": 0.0,
    "usd_short": 8448.01,
-   "n": 9,
-   "imbalance": 0.7774
+   "n": 8,
+   "imbalance": 1.0
   }
  },
  "XRP": {
