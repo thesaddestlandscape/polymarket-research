@@ -1,4 +1,4 @@
-# Estado del bot — 2026-11-30 03:45 UTC
+# Estado del bot — 2026-11-30 03:51 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -17,7 +17,7 @@
 | P&L sim compuesto | 🟢 +232596.29 $ (ficción Kelly: +914294% s/ operativo) |
 | P&L sim hoy (2026-11-30) | 🟢 +473.09 $ |
 | Operaciones resueltas | 1655946 (948635 WIN / 707311 LOSS) — 57.3% |
-| Señales abiertas | 192483 |
+| Señales abiertas | 193330 |
 
 ## Estrategias (visión global)
 
@@ -38,7 +38,7 @@
 | MOMENTUM_IBS_5M_BALLENA | 193523 | 42.2% | -0.078 | 📉 agota (-0.04) (últ. 1000) | +2080.46$ | 0.50$ | ⚠️ IC negativo |
 | UPDOWN_GBM_IBS_ALTO | 2196 | 78.5% | +0.284 | ➡️ estable (últ. 1000) | +1853.16$ | 2.00$ | ✅ activa |
 | LEADLAG_BTC_XRP_15M | 5667 | 59.1% | +0.091 | ➡️ estable (últ. 1000) | +1166.35$ | 0.96$ | ✅ activa |
-| ORDER_FLOW_5M | 4119 | 57.6% | +0.076 | 📉 agota (-0.05) (últ. 1000) | +997.92$ | 1.17$ | ✅ activa |
+| ORDER_FLOW_5M | 4119 | 57.6% | +0.076 | 📉 agota (-0.05) (últ. 1000) | +997.92$ | 1.18$ | ✅ activa |
 | GBM_LATE_60M_PYCONFIRMADO | 2803 | 59.5% | +0.095 | 📈 madura (+0.03) (últ. 1000) | +782.85$ | 0.94$ | ✅ activa |
 | RESOLUTION_SNIPER | 631 | 87.5% | +0.374 | 📉 agota (-0.07) | +558.12$ | 2.00$ | ✅ activa |
 | LATE_WINDOW_5MIN | 856 | 63.6% | +0.135 | 📈 madura (+0.34) | +538.57$ | 2.00$ | ✅ activa |
@@ -91,23 +91,23 @@
 
 ## Calidad de datos
 
-✅ **OK** — última verificación 2026-11-30T03:44 UTC
+✅ **OK** — última verificación 2026-11-30T03:50 UTC
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
-| ✅ BTC | $60,239.00 | 0.1min |  |
-| ✅ ETH | $1,666.18 | 0.1min |  |
-| ✅ SOL | $71.95 | 0.1min |  |
+| ✅ BTC | $60,502.88 | 0.1min |  |
+| ✅ ETH | $1,678.59 | 0.1min |  |
+| ✅ SOL | $72.04 | 0.1min |  |
 | ✅ XRP | $0.95 | 0.1min |  |
 
 **Cross-source** (binance, coinbase, kraken):
 
 | Asset | Consenso | Fuente | Estado |
 |---|---|---|---|
-| BTC | $60,266.10 | consenso |  |
-| ETH | $1,666.93 | consenso |  |
-| SOL | $71.77 | consenso |  |
-| XRP | $0.94 | consenso |  |
+| BTC | $60,515.40 | consenso |  |
+| ETH | $1,678.59 | consenso |  |
+| SOL | $72.17 | consenso |  |
+| XRP | $0.95 | consenso |  |
 
 ---
 *Actualizado automáticamente cada ~60s por el fast loop*
