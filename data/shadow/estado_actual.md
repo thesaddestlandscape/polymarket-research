@@ -1,4 +1,4 @@
-# Estado del bot — 2026-11-30 07:40 UTC
+# Estado del bot — 2026-11-30 07:46 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -13,11 +13,11 @@
 ## Shadow — MODELO SIMULADO (no cobrable)
 | | |
 |---|---|
-| P&L fiel (stake fijo 1$) | +82361.72 $ |
-| P&L sim compuesto | 🟢 +233012.59 $ (ficción Kelly: +915930% s/ operativo) |
-| P&L sim hoy (2026-11-30) | 🟢 +889.39 $ |
-| Operaciones resueltas | 1658112 (949907 WIN / 708205 LOSS) — 57.3% |
-| Señales abiertas | 219676 |
+| P&L fiel (stake fijo 1$) | +82363.39 $ |
+| P&L sim compuesto | 🟢 +233014.48 $ (ficción Kelly: +915937% s/ operativo) |
+| P&L sim hoy (2026-11-30) | 🟢 +891.28 $ |
+| Operaciones resueltas | 1658117 (949911 WIN / 708206 LOSS) — 57.3% |
+| Señales abiertas | 220261 |
 
 ## Estrategias (visión global)
 
@@ -34,8 +34,8 @@
 | MOMENTUM_IBS_15M_BALLENA | 79196 | 49.9% | -0.001 | ➡️ estable (últ. 1000) | +4106.60$ | 0.50$ | ⚠️ IC negativo |
 | GBM_LATE_60M | 7492 | 59.5% | +0.095 | ➡️ estable (últ. 1000) | +2946.03$ | 0.95$ | ✅ activa |
 | WEEKLY_PRICE | 5723 | 79.0% | +0.290 | ➡️ estable (últ. 1000) | +2438.46$ | 2.00$ | ✅ activa |
-| CANDIDATA10_CONFIRMACION_CRUZADA | 60696 | 48.8% | -0.012 | ➡️ estable (últ. 1000) | +2386.89$ | 0.50$ | ⚠️ IC negativo |
-| MOMENTUM_IBS_5M_BALLENA | 193612 | 42.2% | -0.078 | 📉 agota (-0.03) (últ. 1000) | +2048.59$ | 0.50$ | ⚠️ IC negativo |
+| CANDIDATA10_CONFIRMACION_CRUZADA | 60697 | 48.8% | -0.012 | ➡️ estable (últ. 1000) | +2385.81$ | 0.50$ | ⚠️ IC negativo |
+| MOMENTUM_IBS_5M_BALLENA | 193613 | 42.2% | -0.078 | 📉 agota (-0.03) (últ. 1000) | +2049.33$ | 0.50$ | ⚠️ IC negativo |
 | UPDOWN_GBM_IBS_ALTO | 2197 | 78.5% | +0.284 | ➡️ estable (últ. 1000) | +1855.82$ | 2.00$ | ✅ activa |
 | LEADLAG_BTC_XRP_15M | 5681 | 59.1% | +0.091 | ➡️ estable (últ. 1000) | +1166.01$ | 0.96$ | ✅ activa |
 | ORDER_FLOW_5M | 4123 | 57.6% | +0.076 | 📉 agota (-0.05) (últ. 1000) | +998.58$ | 1.17$ | ✅ activa |
@@ -73,40 +73,40 @@
 | CANDIDATA9_BOT_CONSENSO | 1488 | 39.8% | -0.102 | ➡️ estable (últ. 1000) | -189.14$ | 0.50$ | ⚠️ IC negativo |
 | MOMENTUM_IBS_15M | 14666 | 48.8% | -0.012 | ➡️ estable (últ. 1000) | -217.20$ | 0.50$ | ⚠️ IC negativo |
 | LIQUIDACIONES_DEPTH_FASE0 | 23431 | 46.8% | -0.032 | ➡️ estable (últ. 1000) | -245.81$ | 0.50$ | ⚠️ IC negativo |
-| FAVORITO_CONFIRMADO_DEPTH_FASE0 | 103269 | 60.1% | +0.101 | ➡️ estable (últ. 1000) | -2143.22$ | 1.01$ | ✅ activa |
+| FAVORITO_CONFIRMADO_DEPTH_FASE0 | 103270 | 60.1% | +0.101 | ➡️ estable (últ. 1000) | -2142.38$ | 1.01$ | ✅ activa |
 | FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION | 38415 | 68.8% | +0.188 | ➡️ estable (últ. 1000) | -2974.38$ | 1.88$ | ✅ activa |
 | BALLENAS_TARDIAS | 57633 | 41.9% | -0.081 | 📈 madura (+0.05) (últ. 1000) | -7454.73$ | 0.50$ | ⚠️ IC negativo |
-| FAVORITO_CONFIRMADO | 255931 | 61.1% | +0.111 | ➡️ estable (últ. 1000) | -10386.64$ | 1.12$ | ✅ activa |
+| FAVORITO_CONFIRMADO | 255933 | 61.1% | +0.111 | ➡️ estable (últ. 1000) | -10385.26$ | 1.12$ | ✅ activa |
 | FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 146920 | 69.9% | +0.199 | 📉 agota (-0.06) (últ. 1000) | -10884.68$ | 1.99$ | ✅ activa |
 
 ## Últimas 5 resoluciones
 
 | Timestamp | Estrategia | Mercado | Resultado | PNL |
 |---|---|---|---|---|
-| 2026-11-30T07:39 | GBM_LATE_5M#DOGE#5min | Dogecoin Up or Down - November 30, 2:30AM-2:35AM E… | ✅ WIN | +1.96$ |
-| 2026-11-30T07:39 | FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min | … | ✅ WIN | +0.80$ |
-| 2026-11-30T07:39 | FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min | … | ✅ WIN | +0.84$ |
-| 2026-11-30T07:39 | FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min | … | ❌ LOSS | -1.07$ |
-| 2026-11-30T07:39 | FAVORITO_CONFIRMADO#XRP#5min | … | ❌ LOSS | -1.07$ |
+| 2026-11-30T07:44 | FAVORITO_CONFIRMADO#SOL#5min | … | ✅ WIN | +0.54$ |
+| 2026-11-30T07:44 | MOMENTUM_IBS_5M_BALLENA#BTC#5min | … | ✅ WIN | +0.74$ |
+| 2026-11-30T07:44 | FAVORITO_CONFIRMADO#BTC#5min | … | ✅ WIN | +0.84$ |
+| 2026-11-30T07:44 | FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | … | ✅ WIN | +0.84$ |
+| 2026-11-30T07:44 | CANDIDATA10_CONFIRMACION_CRUZADA#BTC#5min | … | ❌ LOSS | -1.07$ |
 
 ## Calidad de datos
 
-✅ **OK** — última verificación 2026-11-30T07:38 UTC
+✅ **OK** — última verificación 2026-11-30T07:44 UTC
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
-| ✅ BTC | $59,686.01 | 0.1min |  |
-| ✅ ETH | $1,663.77 | 0.1min |  |
-| ✅ SOL | $71.63 | 0.1min |  |
+| ✅ BTC | $59,539.32 | 0.1min |  |
+| ✅ ETH | $1,660.51 | 0.1min |  |
+| ✅ SOL | $71.69 | 0.1min |  |
 | ✅ XRP | $0.94 | 0.1min |  |
 
 **Cross-source** (binance, coinbase, kraken):
 
 | Asset | Consenso | Fuente | Estado |
 |---|---|---|---|
-| BTC | $59,686.01 | consenso |  |
-| ETH | $1,663.86 | consenso |  |
-| SOL | $71.67 | consenso |  |
+| BTC | $59,560.40 | consenso |  |
+| ETH | $1,660.64 | consenso |  |
+| SOL | $71.56 | consenso |  |
 | XRP | $0.94 | consenso |  |
 
 ---
