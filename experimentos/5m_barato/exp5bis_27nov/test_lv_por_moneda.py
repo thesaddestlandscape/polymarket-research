@@ -50,3 +50,10 @@ SL.carga(); print("carga OK")
     r = subprocess.run([sys.executable, '-I', '-c', code], capture_output=True, text=True, timeout=300)
     assert r.returncode == 0, r.stderr[-800:]
     assert "[928, 934] KeyError ['ETH', 'SOL', 'XRP']" in r.stdout and 'carga OK' in r.stdout, r.stdout
+
+
+def test_override_l1_47_cambia_tabla_y_sello(monkeypatch):
+    base = LVA.tabla_por_moneda(); s0 = LVA.sello()
+    monkeypatch.setenv('LV_L1_OVERRIDE', '47')
+    t = LVA.tabla_por_moneda()
+    assert all(v['l1'] == 47 for v in t.values()) and all(t[c]['LA'] < base[c]['LA'] for c in t) and LVA.sello() != s0

@@ -38,7 +38,8 @@ def _vals(LV, coins):
         if any(x is None for x in v): raise LatenciasBase(f'{tabla}.{k} no medido en {coins}')
         return statistics.median(v)
     km = lambda f: statistics.median([LV['por_moneda'][c]['ack_http_km'][f]['p50'] for c in coins])
-    return dict(d_env=float(LV['D_post']['p50']), l_alta_rx=g('L_alta_central', 'rx_ms'), l_cancel_rx=g('L_cancel_central', 'rx_ms'), d_det=float(LV['D_det_a_DELETE']['p50']),
+    l1o = os.environ.get('LV_L1_OVERRIDE')                                   # brazo de robustez l1_47 (prereg 1bis): L_alta rx := valor, SOLO para esa corrida (el sello cambia)
+    return dict(d_env=float(LV['D_post']['p50']), l_alta_rx=(float(l1o) if l1o else g('L_alta_central', 'rx_ms')), l_cancel_rx=g('L_cancel_central', 'rx_ms'), d_det=float(LV['D_det_a_DELETE']['p50']),
                 post_http=km('post'), delete_http=km('delete'))
 
 
