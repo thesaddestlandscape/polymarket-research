@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-29T09:50:01+00:00",
+ "generado": "2026-11-30T09:50:00+00:00",
  "ventana_h": 24,
  "dias_alerta": 3,
  "unidades": [
@@ -15,15 +15,15 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#BNB#5min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-10-17T08:34:16",
-   "dias_sin_operar": 43.1,
+   "dias_sin_operar": 44.1,
    "senales_24h": 0,
    "motivos_24h": []
   },
   {
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#BTC#15min",
-   "estado": "OPERA",
+   "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-11-26T16:59:15",
-   "dias_sin_operar": 2.7,
+   "dias_sin_operar": 3.7,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -31,7 +31,7 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#BTC#5min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-11-20T04:54:15",
-   "dias_sin_operar": 9.2,
+   "dias_sin_operar": 10.2,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -39,7 +39,7 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#DOGE#15min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-11-22T11:29:15",
-   "dias_sin_operar": 6.9,
+   "dias_sin_operar": 7.9,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -47,7 +47,7 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#DOGE#5min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-11-20T00:09:17",
-   "dias_sin_operar": 9.4,
+   "dias_sin_operar": 10.4,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -55,15 +55,15 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#ETH#15min",
    "estado": "OPERA",
    "ultimo_trade": "2026-11-28T18:59:15",
-   "dias_sin_operar": 0.6,
+   "dias_sin_operar": 1.6,
    "senales_24h": 0,
    "motivos_24h": []
   },
   {
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#ETH#5min",
-   "estado": "SIN_SEÑALES",
-   "ultimo_trade": "2026-10-31T11:14:17",
-   "dias_sin_operar": 28.9,
+   "estado": "OPERA",
+   "ultimo_trade": "2026-11-30T00:34:15",
+   "dias_sin_operar": 0.4,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -71,7 +71,7 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#SOL#15min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-11-23T04:14:15",
-   "dias_sin_operar": 6.2,
+   "dias_sin_operar": 7.2,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -79,7 +79,7 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#SOL#5min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-11-21T01:39:17",
-   "dias_sin_operar": 8.3,
+   "dias_sin_operar": 9.3,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -87,7 +87,7 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#XRP#15min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-11-15T19:29:15",
-   "dias_sin_operar": 13.6,
+   "dias_sin_operar": 14.6,
    "senales_24h": 0,
    "motivos_24h": []
   },
@@ -95,7 +95,7 @@
    "unidad": "RESOLUTION_SNIPER_PRECIERRE#XRP#5min",
    "estado": "SIN_SEÑALES",
    "ultimo_trade": "2026-10-30T09:44:15",
-   "dias_sin_operar": 30.0,
+   "dias_sin_operar": 31.0,
    "senales_24h": 0,
    "motivos_24h": []
   }
