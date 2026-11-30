@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-11-30T04:55:18+00:00",
-  "bankroll_sim": 232692.77,
-  "pnl_total": 232672.77,
-  "n_ops": 1655837,
+  "timestamp_utc": "2026-11-30T05:05:24+00:00",
+  "bankroll_sim": 232684.51,
+  "pnl_total": 232664.51,
+  "n_ops": 1655941,
   "win_rate": 0.5729,
-  "estrategias_activas": 638,
+  "estrategias_activas": 637,
   "desactivadas": [
     "SMART_FLOW_1H",
     "GBM_LATE_60M_FADE",
@@ -21,6 +21,7 @@
     "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#SOL",
     "FAVORITO_CONFIRMADO#BNB#240min",
     "PRICE_TARGET_GBM_FADE#SOL#reach",
+    "PRICE_TARGET_GBM_FADE#BTC#reach",
     "FAVORITO_CONFIRMADO#DOGE#240min"
   ],
   "top3_ic": [
