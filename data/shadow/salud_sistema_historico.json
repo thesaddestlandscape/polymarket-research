@@ -1,161 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-09-06T07:08:01+00:00",
-    "pipeline": {
-      "n_ciclos_resolve_postmortem": 423,
-      "resolve_postmortem_p50_s": 238.0,
-      "resolve_postmortem_p95_s": 498.0,
-      "resolve_postmortem_max_s": 1443.0,
-      "n_ciclos_live_trade": 4479,
-      "hueco_live_trade_max_s": 81.0
-    },
-    "procesos_colgados": [
-      {
-        "pid": "3327332",
-        "cmd": "/root/polymarket-research/.venv/bin/python /root/polymarket-research/shadow_postmortem.py",
-        "segundos_vivo": 218
-      }
-    ],
-    "deploy": {
-      "n_screens": 14,
-      "stale": []
-    },
-    "disco": {
-      "pct_usado": 92.0,
-      "gb_libres": 5.76,
-      "git_gb": 0.0,
-      "data_gb": 32.95,
-      "datalogs_gb": 7.99
-    },
-    "ram": {
-      "ram_total_gb": 7.56,
-      "ram_disponible_gb": 2.7,
-      "ram_pct_libre": 35.7
-    },
-    "integridad_datos": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 535,
-      "n_results_total": 414782
-    },
-    "integridad_datos_sports": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 5
-    },
-    "carga_sistema": {
-      "load1": 7.93,
-      "load5": 11.54,
-      "load15": 11.84,
-      "nproc": 4,
-      "ratio5": 2.88,
-      "n_procesos_total": 228
-    },
-    "oom_kills": {
-      "n_oom_kills_24h": 15,
-      "eventos": [
-        {
-          "ts": "Sep 05 07:22:12",
-          "pid": "3027931",
-          "nombre": "python",
-          "rss_mb": 1551.1
-        },
-        {
-          "ts": "Sep 05 07:25:43",
-          "pid": "3036487",
-          "nombre": "python",
-          "rss_mb": 3944.8
-        },
-        {
-          "ts": "Sep 05 08:00:14",
-          "pid": "3036939",
-          "nombre": "python",
-          "rss_mb": 2599.9
-        },
-        {
-          "ts": "Sep 05 18:59:12",
-          "pid": "3069905",
-          "nombre": "python",
-          "rss_mb": 3427.1
-        },
-        {
-          "ts": "Sep 05 19:03:05",
-          "pid": "3176847",
-          "nombre": "python",
-          "rss_mb": 3359.5
-        },
-        {
-          "ts": "Sep 06 00:38:37",
-          "pid": "3177784",
-          "nombre": "python",
-          "rss_mb": 3851.6
-        },
-        {
-          "ts": "Sep 06 00:41:15",
-          "pid": "3239888",
-          "nombre": "python",
-          "rss_mb": 2598.1
-        },
-        {
-          "ts": "Sep 06 03:16:10",
-          "pid": "3240156",
-          "nombre": "python",
-          "rss_mb": 2136.4
-        },
-        {
-          "ts": "Sep 06 06:32:40",
-          "pid": "3273815",
-          "nombre": "python",
-          "rss_mb": 3538.4
-        },
-        {
-          "ts": "Sep 06 06:36:40",
-          "pid": "3314636",
-          "nombre": "python",
-          "rss_mb": 3030.3
-        },
-        {
-          "ts": "Sep 06 06:39:54",
-          "pid": "3315536",
-          "nombre": "python",
-          "rss_mb": 4296.7
-        },
-        {
-          "ts": "Sep 06 06:42:53",
-          "pid": "3316639",
-          "nombre": "python",
-          "rss_mb": 3951.5
-        },
-        {
-          "ts": "Sep 06 06:47:30",
-          "pid": "3323231",
-          "nombre": "python",
-          "rss_mb": 4369.6
-        },
-        {
-          "ts": "Sep 06 06:49:52",
-          "pid": "3324142",
-          "nombre": "python",
-          "rss_mb": 3211.8
-        },
-        {
-          "ts": "Sep 06 06:51:04",
-          "pid": "3310240",
-          "nombre": "python",
-          "rss_mb": 354.4
-        }
-      ]
-    },
-    "git_push": {
-      "commits_sin_pushear": 0
-    },
-    "anomalias": [
-      "⏱️ ciclo resolve+postmortem tardó 1443s (umbral 120s)",
-      "🚨 proceso colgado: /root/polymarket-research/.venv/bin/python /root/polymarket-research/shadow_postmortem.py (218s vivo)",
-      "💾 disco al 92% (5.76GB libres)",
-      "💀 15 OOM-kill(s) del kernel en 24h: python(pid 3027931, 1551.1MB), python(pid 3036487, 3944.8MB), python(pid 3036939, 2599.9MB), python(pid 3069905, 3427.1MB), python(pid 3176847, 3359.5MB), python(pid 3177784, 3851.6MB), python(pid 3239888, 2598.1MB), python(pid 3240156, 2136.4MB), python(pid 3273815, 3538.4MB), python(pid 3314636, 3030.3MB), python(pid 3315536, 4296.7MB), python(pid 3316639, 3951.5MB), python(pid 3323231, 4369.6MB), python(pid 3324142, 3211.8MB), python(pid 3310240, 354.4MB)"
-    ],
-    "estado": "ANOMALIA"
-  },
-  {
     "timestamp_utc": "2026-09-07T07:08:01+00:00",
     "pipeline": {
       "n_ciclos_resolve_postmortem": 621,
@@ -19066,6 +18910,233 @@
       "⚠️ screens STALE (código en disco != código cargado): ejeclive, walletmirror, curvacierre, sportsfase0, freezeestado",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 281.5h (máx 2.25h)",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 281.3h (máx 2.25h)"
+    ],
+    "estado": "ANOMALIA"
+  },
+  {
+    "timestamp_utc": "2026-11-30T07:57:01+00:00",
+    "pipeline": {
+      "n_ciclos_resolve_postmortem": 134,
+      "resolve_postmortem_p50_s": 157.3,
+      "resolve_postmortem_p95_s": 287.2,
+      "resolve_postmortem_max_s": 1098.3,
+      "resolve_postmortem_duraciones_s": [
+        183.3,
+        117.3,
+        183.4,
+        127.4,
+        149.3,
+        258.5,
+        193.7,
+        117.8,
+        119.8,
+        129.0,
+        128.9,
+        158.2,
+        867.5,
+        92.1,
+        121.8,
+        112.4,
+        148.4,
+        118.5,
+        242.7,
+        169.6,
+        118.1,
+        223.3,
+        210.1,
+        126.1,
+        287.2,
+        256.4,
+        120.6,
+        134.1,
+        104.8,
+        122.2,
+        162.9,
+        1098.3,
+        138.3,
+        224.6,
+        242.0,
+        103.8,
+        115.5,
+        271.0,
+        157.1,
+        120.8,
+        127.0,
+        171.8,
+        259.9,
+        528.8,
+        225.4,
+        220.3,
+        163.7,
+        192.7,
+        177.5,
+        223.7,
+        219.5,
+        181.5,
+        110.3,
+        228.7,
+        130.7,
+        171.7,
+        171.4,
+        119.5,
+        149.3,
+        121.1,
+        201.0,
+        109.0,
+        175.5,
+        116.8,
+        110.9,
+        128.5,
+        208.2,
+        236.8,
+        206.1,
+        120.4,
+        119.5,
+        113.4,
+        117.3,
+        144.2,
+        198.1,
+        206.8,
+        130.7,
+        160.4,
+        145.5,
+        170.0,
+        207.1,
+        204.0,
+        126.6,
+        148.2,
+        116.7,
+        120.3,
+        166.1,
+        305.5,
+        114.4,
+        221.8,
+        168.7,
+        105.5,
+        160.5,
+        214.3,
+        110.8,
+        118.8,
+        109.9,
+        104.3,
+        157.3,
+        185.8,
+        105.2,
+        128.8,
+        158.0,
+        118.4,
+        175.4,
+        107.3,
+        218.8,
+        144.8,
+        121.6,
+        170.8,
+        171.8,
+        331.5,
+        255.9,
+        159.6,
+        120.1,
+        111.2,
+        173.5,
+        123.6,
+        119.6,
+        265.4,
+        114.2,
+        147.3,
+        159.7,
+        106.0,
+        119.1,
+        152.8,
+        304.6,
+        144.2,
+        195.1,
+        196.2,
+        171.1,
+        142.7,
+        165.7,
+        229.9
+      ],
+      "n_ciclos_live_trade": 4178,
+      "hueco_live_trade_max_s": 82.0
+    },
+    "procesos_colgados": [
+      {
+        "pid": "2617167",
+        "cmd": "/root/polymarket-research/.venv/bin/python /root/polymarket-research/shadow_postmortem.py",
+        "segundos_vivo": 331
+      }
+    ],
+    "deploy": {
+      "n_screens": 25,
+      "stale": [
+        "ejeclive",
+        "walletmirror",
+        "curvacierre",
+        "sportsfase0",
+        "freezeestado"
+      ]
+    },
+    "disco": {
+      "pct_usado": 90.0,
+      "gb_libres": 7.53,
+      "git_gb": 0.0,
+      "data_gb": 14.37,
+      "datalogs_gb": 8.62
+    },
+    "ram": {
+      "ram_total_gb": 15.24,
+      "ram_disponible_gb": 5.26,
+      "ram_pct_libre": 34.5
+    },
+    "integridad_datos": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 793,
+      "n_results_total": 1657421
+    },
+    "integridad_datos_sports": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 56
+    },
+    "carga_sistema": {
+      "load1": 5.43,
+      "load5": 5.4,
+      "load15": 6.41,
+      "nproc": 8,
+      "ratio5": 0.68,
+      "n_procesos_total": 306
+    },
+    "oom_kills": {
+      "n_oom_kills_24h": 0,
+      "eventos": []
+    },
+    "git_push": {
+      "commits_sin_pushear": 0
+    },
+    "vigias_rotos": {
+      "n_vigias_rotos": 0,
+      "vigias": []
+    },
+    "gates_obsoletos": {
+      "n_gates_obsoletos": 2,
+      "gates": [
+        {
+          "gate": "wallet_mirror_gate_bucket.json",
+          "antiguedad_h": 305.5,
+          "maximo_h": 2.25
+        },
+        {
+          "gate": "wallet_mirror_gate_bucket_fino.json",
+          "antiguedad_h": 305.3,
+          "maximo_h": 2.25
+        }
+      ]
+    },
+    "anomalias": [
+      "⏱️ ciclo resolve+postmortem tardó 1098s (umbral 400s)",
+      "🚨 proceso colgado: /root/polymarket-research/.venv/bin/python /root/polymarket-research/shadow_postmortem.py (331s vivo)",
+      "⚠️ screens STALE (código en disco != código cargado): ejeclive, walletmirror, curvacierre, sportsfase0, freezeestado",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 305.5h (máx 2.25h)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 305.3h (máx 2.25h)"
     ],
     "estado": "ANOMALIA"
   }

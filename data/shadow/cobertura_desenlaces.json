@@ -1,88 +1,88 @@
 {
- "generado_utc": "2026-11-29T07:58:11+00:00",
+ "generado_utc": "2026-11-30T07:58:12+00:00",
  "umbral": 0.9,
  "avisos": [],
  "ficheros": [
   {
    "fichero": "data/shadow/ballenas_15min_dry_run.csv",
-   "n": 219,
-   "resueltas": 219,
+   "n": 217,
+   "resueltas": 217,
    "cobertura": 1.0,
    "por_activo": {
     "ETH": [
-     219,
-     219
+     217,
+     217
     ]
    }
   },
   {
    "fichero": "data/shadow/ballenas_5min_dry_run.csv",
-   "n": 556,
-   "resueltas": 556,
+   "n": 579,
+   "resueltas": 579,
    "cobertura": 1.0,
    "por_activo": {
     "ETH": [
-     556,
-     556
+     579,
+     579
     ]
    }
   },
   {
    "fichero": "data/shadow/ballenas_btc15m_adelantado_dry.csv",
-   "n": 50,
-   "resueltas": 50,
+   "n": 57,
+   "resueltas": 57,
    "cobertura": 1.0,
    "por_activo": {}
   },
   {
    "fichero": "data/shadow/ballenas_timing_history.csv",
-   "n": 747248,
-   "resueltas": 747248,
+   "n": 749098,
+   "resueltas": 749098,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     16246,
-     16246
+     17364,
+     17364
     ],
     "BTC": [
-     471662,
-     471662
+     468236,
+     468236
     ],
     "DOGE": [
-     17374,
-     17374
+     17498,
+     17498
     ],
     "ETH": [
-     156586,
-     156586
+     157032,
+     157032
     ],
     "SOL": [
-     49978,
-     49978
+     52066,
+     52066
     ],
     "XRP": [
-     35402,
-     35402
+     36902,
+     36902
     ]
    }
   },
   {
    "fichero": "data/shadow/bot_consenso_amplio_fase0.csv",
-   "n": 1237,
-   "resueltas": 1237,
+   "n": 1245,
+   "resueltas": 1245,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     3,
-     3
+     4,
+     4
     ],
     "BTC": [
-     1167,
-     1167
+     1156,
+     1156
     ],
     "ETH": [
-     62,
-     62
+     80,
+     80
     ],
     "SOL": [
      5,
@@ -92,85 +92,65 @@
   },
   {
    "fichero": "data/shadow/bot_wallets_gate_bucket_fase0.csv",
-   "n": 26687,
-   "resueltas": 26659,
-   "cobertura": 0.999,
+   "n": 27486,
+   "resueltas": 27465,
+   "cobertura": 0.9992,
    "por_activo": {
     "BNB": [
-     115,
-     115
+     116,
+     116
     ],
     "BTC": [
-     19227,
-     19227
+     19723,
+     19723
     ],
     "DOGE": [
-     58,
-     58
+     57,
+     57
     ],
     "ETH": [
-     6993,
-     6993
+     7279,
+     7279
     ],
     "SOL": [
-     125,
-     125
+     138,
+     138
     ],
     "XRP": [
-     121,
-     121
+     136,
+     136
     ]
    }
   },
   {
    "fichero": "data/shadow/desfase_twap_apertura_fase0.csv",
-   "n": 6351,
-   "resueltas": 6141,
-   "cobertura": 0.9669,
+   "n": 6389,
+   "resueltas": 6155,
+   "cobertura": 0.9634,
    "por_activo": {
     "BNB": [
-     1056,
-     1091
-    ],
-    "BTC": [
-     972,
-     1007
-    ],
-    "DOGE": [
-     1055,
+     1051,
      1090
     ],
-    "ETH": [
-     1007,
-     1042
-    ],
-    "SOL": [
-     1020,
-     1055
-    ],
-    "XRP": [
-     1031,
-     1066
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/favorito_ultimosegundo_2026-11-26.csv",
-   "n": 692,
-   "resueltas": 692,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BNB": [
-     237,
-     237
+    "BTC": [
+     989,
+     1028
     ],
     "DOGE": [
-     235,
-     235
+     1053,
+     1092
+    ],
+    "ETH": [
+     1002,
+     1041
+    ],
+    "SOL": [
+     1022,
+     1061
     ],
     "XRP": [
-     220,
-     220
+     1038,
+     1077
     ]
    }
   },
@@ -216,17 +196,37 @@
   },
   {
    "fichero": "data/shadow/favorito_ultimosegundo_2026-11-29.csv",
-   "n": 63,
-   "resueltas": 63,
+   "n": 694,
+   "resueltas": 694,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     23,
-     23
+     242,
+     242
     ],
     "DOGE": [
-     21,
-     21
+     239,
+     239
+    ],
+    "XRP": [
+     213,
+     213
+    ]
+   }
+  },
+  {
+   "fichero": "data/shadow/favorito_ultimosegundo_2026-11-30.csv",
+   "n": 57,
+   "resueltas": 57,
+   "cobertura": 1.0,
+   "por_activo": {
+    "BNB": [
+     20,
+     20
+    ],
+    "DOGE": [
+     18,
+     18
     ],
     "XRP": [
      19,
@@ -236,97 +236,65 @@
   },
   {
    "fichero": "data/shadow/libro_multinivel_fase0.csv",
-   "n": 25445,
-   "resueltas": 25445,
+   "n": 25391,
+   "resueltas": 25391,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     4237,
-     4237
+     4227,
+     4227
     ],
     "BTC": [
-     4244,
-     4244
+     4235,
+     4235
     ],
     "DOGE": [
+     4227,
+     4227
+    ],
+    "ETH": [
      4236,
      4236
     ],
-    "ETH": [
-     4244,
-     4244
-    ],
     "SOL": [
-     4244,
-     4244
+     4235,
+     4235
     ],
     "XRP": [
-     4240,
-     4240
+     4231,
+     4231
     ]
    }
   },
   {
    "fichero": "data/shadow/mean_reversion_reactivo_fase0.csv",
-   "n": 2759,
-   "resueltas": 2759,
+   "n": 2755,
+   "resueltas": 2755,
    "cobertura": 1.0,
    "por_activo": {
     "BTC": [
-     1397,
-     1397
+     1394,
+     1394
     ],
     "ETH": [
-     1362,
-     1362
+     1361,
+     1361
     ]
    }
   },
   {
    "fichero": "data/shadow/penny_clipper_fase0.csv",
-   "n": 4856,
-   "resueltas": 4856,
+   "n": 4882,
+   "resueltas": 4882,
    "cobertura": 1.0,
    "por_activo": {
     "BTC": [
-     2621,
-     2621
+     2599,
+     2599
     ],
     "ETH": [
-     2235,
-     2235
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/photo_finish_2026-11-26.csv",
-   "n": 1623,
-   "resueltas": 1623,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BNB": [
-     298,
-     298
-    ],
-    "BTC": [
-     282,
-     282
-    ],
-    "DOGE": [
-     261,
-     261
-    ],
-    "ETH": [
-     282,
-     282
-    ],
-    "SOL": [
-     253,
-     253
-    ],
-    "XRP": [
-     247,
-     247
+     2283,
+     2283
     ]
    }
   },
@@ -396,57 +364,65 @@
   },
   {
    "fichero": "data/shadow/photo_finish_2026-11-29.csv",
-   "n": 166,
-   "resueltas": 166,
+   "n": 1575,
+   "resueltas": 1575,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     28,
-     28
+     281,
+     281
     ],
     "BTC": [
-     30,
-     30
+     277,
+     277
     ],
     "DOGE": [
-     25,
-     25
+     239,
+     239
     ],
     "ETH": [
-     28,
-     28
+     269,
+     269
     ],
     "SOL": [
-     26,
-     26
+     241,
+     241
     ],
     "XRP": [
-     29,
-     29
+     268,
+     268
     ]
    }
   },
   {
-   "fichero": "data/shadow/punto_confirmacion_2026-11-26.csv",
-   "n": 898,
-   "resueltas": 898,
+   "fichero": "data/shadow/photo_finish_2026-11-30.csv",
+   "n": 78,
+   "resueltas": 78,
    "cobertura": 1.0,
    "por_activo": {
+    "BNB": [
+     13,
+     13
+    ],
     "BTC": [
-     90,
-     90
+     14,
+     14
+    ],
+    "DOGE": [
+     15,
+     15
     ],
     "ETH": [
-     359,
-     359
+     12,
+     12
     ],
     "SOL": [
-     359,
-     359
+     10,
+     10
     ],
     "XRP": [
-     90,
-     90
+     14,
+     14
     ]
    }
   },
@@ -500,6 +476,30 @@
   },
   {
    "fichero": "data/shadow/punto_confirmacion_2026-11-29.csv",
+   "n": 899,
+   "resueltas": 899,
+   "cobertura": 1.0,
+   "por_activo": {
+    "BTC": [
+     90,
+     90
+    ],
+    "ETH": [
+     359,
+     359
+    ],
+    "SOL": [
+     360,
+     360
+    ],
+    "XRP": [
+     90,
+     90
+    ]
+   }
+  },
+  {
+   "fichero": "data/shadow/punto_confirmacion_2026-11-30.csv",
    "n": 78,
    "resueltas": 78,
    "cobertura": 1.0,
@@ -519,38 +519,6 @@
     "XRP": [
      8,
      8
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/resolution_sniper_obs_2026-11-26.csv",
-   "n": 23650,
-   "resueltas": 23650,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BNB": [
-     3940,
-     3940
-    ],
-    "BTC": [
-     3950,
-     3950
-    ],
-    "DOGE": [
-     3930,
-     3930
-    ],
-    "ETH": [
-     3950,
-     3950
-    ],
-    "SOL": [
-     3950,
-     3950
-    ],
-    "XRP": [
-     3930,
-     3930
     ]
    }
   },
@@ -620,6 +588,38 @@
   },
   {
    "fichero": "data/shadow/resolution_sniper_obs_2026-11-29.csv",
+   "n": 23670,
+   "resueltas": 23670,
+   "cobertura": 1.0,
+   "por_activo": {
+    "BNB": [
+     3940,
+     3940
+    ],
+    "BTC": [
+     3950,
+     3950
+    ],
+    "DOGE": [
+     3940,
+     3940
+    ],
+    "ETH": [
+     3950,
+     3950
+    ],
+    "SOL": [
+     3950,
+     3950
+    ],
+    "XRP": [
+     3940,
+     3940
+    ]
+   }
+  },
+  {
+   "fichero": "data/shadow/resolution_sniper_obs_2026-11-30.csv",
    "n": 1890,
    "resueltas": 1890,
    "cobertura": 1.0,
@@ -652,17 +652,17 @@
   },
   {
    "fichero": "data/shadow/wallet_first_buy_longshot_executor_dryrun.csv",
-   "n": 2240,
-   "resueltas": 2127,
-   "cobertura": 0.9496,
+   "n": 2665,
+   "resueltas": 2506,
+   "cobertura": 0.9403,
    "por_activo": {
     "BTC": [
-     1266,
-     1340
+     1722,
+     1832
     ],
     "ETH": [
-     861,
-     900
+     784,
+     833
     ]
    }
   }
