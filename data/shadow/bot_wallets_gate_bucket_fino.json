@@ -10,7 +10,7 @@
     "diff_vs_resto": -0.557,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.6623,
+      -0.6624,
       -0.4517
     ],
     "split_half_ok": true,
@@ -38,11 +38,11 @@
     "hi": 0.05,
     "n": 2258,
     "pnl_medio": -0.3022,
-    "diff_vs_resto": -0.2464,
+    "diff_vs_resto": -0.2463,
     "p_valor": 0.0005,
     "split_half_diff": [
-      -0.2566,
-      -0.2362
+      -0.2565,
+      -0.2361
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.3432,
@@ -162,11 +162,11 @@
     "hi": 0.05,
     "n": 993,
     "pnl_medio": -0.5546,
-    "diff_vs_resto": -0.5091,
-    "p_valor": 0.0095,
+    "diff_vs_resto": -0.5089,
+    "p_valor": 0.007,
     "split_half_diff": [
-      -0.3445,
-      -0.6733
+      -0.3444,
+      -0.6732
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.648,
@@ -227,8 +227,8 @@
     "diff_vs_resto": -0.6936,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.7615,
-      -0.6258
+      -0.7614,
+      -0.6257
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.9044,
@@ -499,11 +499,11 @@
     "hi": 0.06,
     "n": 97,
     "pnl_medio": -1.0,
-    "diff_vs_resto": -0.9411,
+    "diff_vs_resto": -0.9412,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.9411,
-      -0.9411
+      -0.9412,
+      -0.9412
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -1.0,
@@ -544,11 +544,11 @@
     "hi": 0.06,
     "n": 108,
     "pnl_medio": -1.0,
-    "diff_vs_resto": -0.9599,
+    "diff_vs_resto": -0.9598,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.9599,
-      -0.9599
+      -0.9598,
+      -0.9598
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -1.0,
@@ -582,37 +582,13 @@
     "fecha_historial": "2026-11-02"
   },
   "?#BTC#15min": {
-    "n_dias": 36,
-    "pnl_sin_mejores_dias": 0.2156,
-    "robusto_dias": true,
-    "lo": 0.18,
-    "hi": 0.23,
-    "n": 90,
-    "pnl_medio": 0.4533,
-    "diff_vs_resto": 0.4834,
-    "p_valor": 0.0415,
-    "split_half_diff": [
-      0.4716,
-      0.4951
-    ],
-    "split_half_ok": true,
-    "pnl_medio_loo": 0.4108,
-    "robusto_loo": true,
-    "ci90_bootstrap": [
-      0.0903,
-      0.8417
-    ],
-    "robusto_bootstrap": true,
-    "n_posiciones_buscadas": 72,
-    "g_kelly_f10": 0.02464,
-    "veredicto_crudo_hoy": "bueno_confirmado",
+    "veredicto": "sin_concluir",
     "historial_crudo": [
       "bueno_confirmado",
       "bueno_confirmado",
       "bueno_confirmado"
     ],
-    "fecha_historial": "2026-11-30",
-    "veredicto": "bueno_confirmado"
+    "fecha_historial": "2026-11-30"
   },
   "?#SOL#5min": {
     "veredicto": "sin_concluir",
