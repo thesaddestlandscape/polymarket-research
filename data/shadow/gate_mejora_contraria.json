@@ -1,5 +1,5 @@
 {
- "actualizado_utc": "2026-11-29T08:35:07+00:00",
+ "actualizado_utc": "2026-11-30T08:35:14+00:00",
  "umbral_mejora": 2.0,
  "umbral_empeora": 1.0,
  "n_min": 15,
@@ -26,18 +26,36 @@
     "veredicto": "confirmado"
    },
    {
-    "key": "BALLENAS_TARDIAS#ETH#5min",
-    "n_grupo": 940,
-    "hit_grupo": 0.5691,
-    "pnl_medio_grupo": 0.1037,
-    "n_resto": 1951,
-    "hit_resto": 0.1379,
-    "pnl_medio_resto": -0.7981,
-    "diff_hit_pp": 43.13,
+    "key": "LIQUIDACIONES_15M#XRP#15min",
+    "n_grupo": 18,
+    "hit_grupo": 0.6667,
+    "pnl_medio_grupo": 0.1692,
+    "n_resto": 144,
+    "hit_resto": 0.2014,
+    "pnl_medio_resto": -0.319,
+    "diff_hit_pp": 46.53,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.5128,
-     0.6255
+     0.5556,
+     0.7778
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "BALLENAS_TARDIAS#ETH#5min",
+    "n_grupo": 972,
+    "hit_grupo": 0.5761,
+    "pnl_medio_grupo": 0.2064,
+    "n_resto": 2027,
+    "hit_resto": 0.1411,
+    "pnl_medio_resto": -0.7955,
+    "diff_hit_pp": 43.5,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.5123,
+     0.6399
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -62,32 +80,14 @@
     "veredicto": "confirmado"
    },
    {
-    "key": "LIQUIDACIONES_15M#XRP#15min",
-    "n_grupo": 16,
-    "hit_grupo": 0.625,
-    "pnl_medio_grupo": 0.1297,
-    "n_resto": 136,
-    "hit_resto": 0.2132,
-    "pnl_medio_resto": -0.3077,
-    "diff_hit_pp": 41.18,
-    "p_shuffle": 0.0005,
-    "split_half_grupo": [
-     0.625,
-     0.625
-    ],
-    "p_bh": 0.00133,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
     "key": "LIQUIDACIONES_5M#ETH#5min",
     "n_grupo": 42,
     "hit_grupo": 0.5476,
     "pnl_medio_grupo": 0.0431,
-    "n_resto": 207,
-    "hit_resto": 0.1643,
-    "pnl_medio_resto": -0.344,
-    "diff_hit_pp": 38.34,
+    "n_resto": 218,
+    "hit_resto": 0.1651,
+    "pnl_medio_resto": -0.3428,
+    "diff_hit_pp": 38.25,
     "p_shuffle": 0.0,
     "split_half_grupo": [
      0.5238,
@@ -116,54 +116,72 @@
     "veredicto": "confirmado"
    },
    {
-    "key": "STREAK_FADE_15M#XRP#15min",
-    "n_grupo": 17,
-    "hit_grupo": 0.6471,
-    "pnl_medio_grupo": 0.1892,
-    "n_resto": 107,
-    "hit_resto": 0.271,
-    "pnl_medio_resto": -0.5939,
-    "diff_hit_pp": 37.6,
-    "p_shuffle": 0.002,
-    "split_half_grupo": [
-     0.625,
-     0.6667
-    ],
-    "p_bh": 0.0049,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
     "key": "STREAK_MOM_5M#DOGE#5min",
-    "n_grupo": 30,
-    "hit_grupo": 0.4333,
-    "pnl_medio_grupo": -0.0709,
-    "n_resto": 98,
-    "hit_resto": 0.0918,
-    "pnl_medio_resto": -0.417,
-    "diff_hit_pp": 34.15,
+    "n_grupo": 31,
+    "hit_grupo": 0.4516,
+    "pnl_medio_grupo": -0.0522,
+    "n_resto": 100,
+    "hit_resto": 0.1,
+    "pnl_medio_resto": -0.4084,
+    "diff_hit_pp": 35.16,
     "p_shuffle": 0.0,
     "split_half_grupo": [
      0.4667,
-     0.4
+     0.4375
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "confirmado"
    },
    {
+    "key": "STREAK_FADE_15M#XRP#15min",
+    "n_grupo": 18,
+    "hit_grupo": 0.6111,
+    "pnl_medio_grupo": 0.1503,
+    "n_resto": 108,
+    "hit_resto": 0.2685,
+    "pnl_medio_resto": -0.5931,
+    "diff_hit_pp": 34.26,
+    "p_shuffle": 0.005,
+    "split_half_grupo": [
+     0.5556,
+     0.6667
+    ],
+    "p_bh": 0.01179,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min",
-    "n_grupo": 1870,
-    "hit_grupo": 0.7898,
-    "pnl_medio_grupo": 0.0578,
-    "n_resto": 2268,
-    "hit_resto": 0.4493,
-    "pnl_medio_resto": -0.4291,
-    "diff_hit_pp": 34.05,
+    "n_grupo": 1911,
+    "hit_grupo": 0.7912,
+    "pnl_medio_grupo": 0.0598,
+    "n_resto": 2313,
+    "hit_resto": 0.4496,
+    "pnl_medio_resto": -0.4285,
+    "diff_hit_pp": 34.16,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.7872,
-     0.7925
+     0.7874,
+     0.795
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "STREAK_MOM_5M#XRP#5min",
+    "n_grupo": 25,
+    "hit_grupo": 0.52,
+    "pnl_medio_grupo": 0.0136,
+    "n_resto": 136,
+    "hit_resto": 0.1838,
+    "pnl_medio_resto": -0.326,
+    "diff_hit_pp": 33.62,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.25,
+     0.7692
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -188,20 +206,20 @@
     "veredicto": "confirmado"
    },
    {
-    "key": "STREAK_MOM_5M#XRP#5min",
-    "n_grupo": 25,
-    "hit_grupo": 0.52,
-    "pnl_medio_grupo": 0.0136,
-    "n_resto": 136,
-    "hit_resto": 0.1838,
-    "pnl_medio_resto": -0.326,
-    "diff_hit_pp": 33.62,
-    "p_shuffle": 0.001,
+    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min",
+    "n_grupo": 1986,
+    "hit_grupo": 0.7724,
+    "pnl_medio_grupo": 0.0472,
+    "n_resto": 2192,
+    "hit_resto": 0.4539,
+    "pnl_medio_resto": -0.4133,
+    "diff_hit_pp": 31.85,
+    "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.25,
-     0.7692
+     0.7875,
+     0.7573
     ],
-    "p_bh": 0.00255,
+    "p_bh": 0.0,
     "significativo": true,
     "veredicto": "confirmado"
    },
@@ -214,28 +232,28 @@
     "hit_resto": 0.3077,
     "pnl_medio_resto": -0.7814,
     "diff_hit_pp": 31.73,
-    "p_shuffle": 0.0515,
+    "p_shuffle": 0.0615,
     "split_half_grupo": [
      0.625,
      0.625
     ],
-    "p_bh": 0.11294,
+    "p_bh": 0.13254,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min",
-    "n_grupo": 1942,
-    "hit_grupo": 0.7719,
-    "pnl_medio_grupo": 0.0461,
-    "n_resto": 2150,
-    "hit_resto": 0.4549,
-    "pnl_medio_resto": -0.412,
-    "diff_hit_pp": 31.7,
+    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min",
+    "n_grupo": 1745,
+    "hit_grupo": 0.784,
+    "pnl_medio_grupo": 0.0466,
+    "n_resto": 2658,
+    "hit_resto": 0.4714,
+    "pnl_medio_resto": -0.4011,
+    "diff_hit_pp": 31.25,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.7889,
-     0.7549
+     0.7833,
+     0.7847
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -243,71 +261,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min",
-    "n_grupo": 1483,
-    "hit_grupo": 0.679,
-    "pnl_medio_grupo": 0.1097,
-    "n_resto": 2134,
-    "hit_resto": 0.3669,
-    "pnl_medio_resto": -0.4319,
-    "diff_hit_pp": 31.21,
+    "n_grupo": 1495,
+    "hit_grupo": 0.6789,
+    "pnl_medio_grupo": 0.1098,
+    "n_resto": 2175,
+    "hit_resto": 0.3664,
+    "pnl_medio_resto": -0.4326,
+    "diff_hit_pp": 31.25,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.6842,
-     0.6739
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min",
-    "n_grupo": 1711,
-    "hit_grupo": 0.7832,
-    "pnl_medio_grupo": 0.0453,
-    "n_resto": 2612,
-    "hit_resto": 0.4713,
-    "pnl_medio_resto": -0.4014,
-    "diff_hit_pp": 31.19,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.7848,
-     0.7815
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min",
-    "n_grupo": 2061,
-    "hit_grupo": 0.7744,
-    "pnl_medio_grupo": 0.0471,
-    "n_resto": 2125,
-    "hit_resto": 0.4711,
-    "pnl_medio_resto": -0.3903,
-    "diff_hit_pp": 30.33,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.7699,
-     0.7789
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min",
-    "n_grupo": 1963,
-    "hit_grupo": 0.7896,
-    "pnl_medio_grupo": 0.042,
-    "n_resto": 4093,
-    "hit_resto": 0.4884,
-    "pnl_medio_resto": -0.3904,
-    "diff_hit_pp": 30.12,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.7982,
-     0.7811
+     0.6854,
+     0.6725
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -315,17 +279,71 @@
    },
    {
     "key": "BALLENAS_CONFIRMADAS_15M#ETH#15min",
-    "n_grupo": 46,
-    "hit_grupo": 0.587,
-    "pnl_medio_grupo": 0.0303,
-    "n_resto": 177,
-    "hit_resto": 0.2881,
-    "pnl_medio_resto": -0.714,
-    "diff_hit_pp": 29.88,
+    "n_grupo": 47,
+    "hit_grupo": 0.5957,
+    "pnl_medio_grupo": 0.0983,
+    "n_resto": 180,
+    "hit_resto": 0.2889,
+    "pnl_medio_resto": -0.7132,
+    "diff_hit_pp": 30.69,
     "p_shuffle": 0.0,
     "split_half_grupo": [
      0.4783,
-     0.6957
+     0.7083
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min",
+    "n_grupo": 2109,
+    "hit_grupo": 0.7743,
+    "pnl_medio_grupo": 0.047,
+    "n_resto": 2178,
+    "hit_resto": 0.4688,
+    "pnl_medio_resto": -0.3935,
+    "diff_hit_pp": 30.55,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.7723,
+     0.7763
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min",
+    "n_grupo": 1988,
+    "hit_grupo": 0.7902,
+    "pnl_medio_grupo": 0.0427,
+    "n_resto": 4204,
+    "hit_resto": 0.4874,
+    "pnl_medio_resto": -0.392,
+    "diff_hit_pp": 30.28,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.7998,
+     0.7807
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO#BTC#15min",
+    "n_grupo": 81,
+    "hit_grupo": 0.6296,
+    "pnl_medio_grupo": 0.1172,
+    "n_resto": 283,
+    "hit_resto": 0.3392,
+    "pnl_medio_resto": -0.8601,
+    "diff_hit_pp": 29.04,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.675,
+     0.5854
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -333,17 +351,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO#SOL#15min",
-    "n_grupo": 263,
-    "hit_grupo": 0.8099,
-    "pnl_medio_grupo": 0.0589,
-    "n_resto": 367,
-    "hit_resto": 0.515,
-    "pnl_medio_resto": -0.3643,
-    "diff_hit_pp": 29.49,
+    "n_grupo": 269,
+    "hit_grupo": 0.7955,
+    "pnl_medio_grupo": 0.0256,
+    "n_resto": 374,
+    "hit_resto": 0.5107,
+    "pnl_medio_resto": -0.3769,
+    "diff_hit_pp": 28.48,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.8168,
-     0.803
+     0.8134,
+     0.7778
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -351,53 +369,35 @@
    },
    {
     "key": "MOMENTUM_IBS_5M_FADE#BTC#5min",
-    "n_grupo": 24,
-    "hit_grupo": 0.5417,
-    "pnl_medio_grupo": 0.0649,
-    "n_resto": 125,
-    "hit_resto": 0.248,
-    "pnl_medio_resto": -0.2418,
-    "diff_hit_pp": 29.37,
+    "n_grupo": 27,
+    "hit_grupo": 0.5185,
+    "pnl_medio_grupo": 0.04,
+    "n_resto": 141,
+    "hit_resto": 0.2411,
+    "pnl_medio_resto": -0.2495,
+    "diff_hit_pp": 27.74,
     "p_shuffle": 0.005,
     "split_half_grupo": [
-     0.3333,
-     0.75
+     0.3846,
+     0.6429
     ],
     "p_bh": 0.01179,
     "significativo": true,
     "veredicto": "confirmado"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#BTC#15min",
-    "n_grupo": 79,
-    "hit_grupo": 0.6329,
-    "pnl_medio_grupo": 0.127,
-    "n_resto": 275,
-    "hit_resto": 0.3418,
-    "pnl_medio_resto": -0.8515,
-    "diff_hit_pp": 29.11,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.6667,
-     0.6
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min",
-    "n_grupo": 1888,
-    "hit_grupo": 0.7669,
-    "pnl_medio_grupo": 0.0373,
-    "n_resto": 2193,
-    "hit_resto": 0.4902,
-    "pnl_medio_resto": -0.3621,
-    "diff_hit_pp": 27.68,
+    "n_grupo": 1929,
+    "hit_grupo": 0.7662,
+    "pnl_medio_grupo": 0.0364,
+    "n_resto": 2236,
+    "hit_resto": 0.4893,
+    "pnl_medio_resto": -0.3634,
+    "diff_hit_pp": 27.69,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.7807,
-     0.7532
+     0.7811,
+     0.7513
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -405,71 +405,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min",
-    "n_grupo": 1860,
-    "hit_grupo": 0.657,
-    "pnl_medio_grupo": 0.0676,
-    "n_resto": 2365,
-    "hit_resto": 0.3839,
-    "pnl_medio_resto": -0.4058,
-    "diff_hit_pp": 27.31,
+    "n_grupo": 1899,
+    "hit_grupo": 0.6572,
+    "pnl_medio_grupo": 0.068,
+    "n_resto": 2417,
+    "hit_resto": 0.3852,
+    "pnl_medio_resto": -0.4035,
+    "diff_hit_pp": 27.2,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.671,
-     0.643
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "LIQUIDACIONES_15M#BTC#15min",
-    "n_grupo": 17,
-    "hit_grupo": 0.4706,
-    "pnl_medio_grupo": 0.0143,
-    "n_resto": 95,
-    "hit_resto": 0.2105,
-    "pnl_medio_resto": -0.2994,
-    "diff_hit_pp": 26.01,
-    "p_shuffle": 0.041,
-    "split_half_grupo": [
-     0.375,
-     0.5556
-    ],
-    "p_bh": 0.09152,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO#XRP#5min",
-    "n_grupo": 1945,
-    "hit_grupo": 0.6658,
-    "pnl_medio_grupo": 0.0447,
-    "n_resto": 2850,
-    "hit_resto": 0.4154,
-    "pnl_medio_resto": -0.3816,
-    "diff_hit_pp": 25.04,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.6708,
-     0.6608
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO#BNB#5min",
-    "n_grupo": 748,
-    "hit_grupo": 0.6671,
-    "pnl_medio_grupo": 0.0613,
-    "n_resto": 1213,
-    "hit_resto": 0.4229,
-    "pnl_medio_resto": -0.3506,
-    "diff_hit_pp": 24.42,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.6257,
-     0.7086
+     0.6712,
+     0.6432
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -480,122 +426,158 @@
     "n_grupo": 17,
     "hit_grupo": 0.5882,
     "pnl_medio_grupo": 0.1453,
-    "n_resto": 26,
-    "hit_resto": 0.3462,
-    "pnl_medio_resto": -0.1229,
-    "diff_hit_pp": 24.21,
-    "p_shuffle": 0.2395,
+    "n_resto": 30,
+    "hit_resto": 0.3333,
+    "pnl_medio_resto": -0.1375,
+    "diff_hit_pp": 25.49,
+    "p_shuffle": 0.1335,
     "split_half_grupo": [
      0.5,
      0.6667
     ],
-    "p_bh": 0.39391,
+    "p_bh": 0.25284,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "STREAK_MOM_5M#ETH#5min",
-    "n_grupo": 47,
-    "hit_grupo": 0.383,
-    "pnl_medio_grupo": -0.1173,
-    "n_resto": 154,
-    "hit_resto": 0.1429,
-    "pnl_medio_resto": -0.3638,
-    "diff_hit_pp": 24.01,
+    "key": "FAVORITO_CONFIRMADO#XRP#5min",
+    "n_grupo": 1986,
+    "hit_grupo": 0.6641,
+    "pnl_medio_grupo": 0.0415,
+    "n_resto": 2929,
+    "hit_resto": 0.4169,
+    "pnl_medio_resto": -0.3795,
+    "diff_hit_pp": 24.73,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.5217,
-     0.25
+     0.6727,
+     0.6556
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO#BNB#5min",
+    "n_grupo": 754,
+    "hit_grupo": 0.6658,
+    "pnl_medio_grupo": 0.0598,
+    "n_resto": 1224,
+    "hit_resto": 0.4248,
+    "pnl_medio_resto": -0.3466,
+    "diff_hit_pp": 24.09,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.6233,
+     0.7082
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "GBM_LATE_5M#ETH#5min",
+    "n_grupo": 26,
+    "hit_grupo": 0.5385,
+    "pnl_medio_grupo": 1.2424,
+    "n_resto": 97,
+    "hit_resto": 0.299,
+    "pnl_medio_resto": -0.8992,
+    "diff_hit_pp": 23.95,
+    "p_shuffle": 0.0285,
+    "split_half_grupo": [
+     0.3846,
+     0.6923
+    ],
+    "p_bh": 0.06477,
+    "significativo": false,
+    "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO#ETH#5min",
-    "n_grupo": 2757,
-    "hit_grupo": 0.6649,
-    "pnl_medio_grupo": 0.0872,
-    "n_resto": 3803,
-    "hit_resto": 0.4299,
-    "pnl_medio_resto": -0.3368,
-    "diff_hit_pp": 23.49,
+    "n_grupo": 2802,
+    "hit_grupo": 0.6652,
+    "pnl_medio_grupo": 0.089,
+    "n_resto": 3882,
+    "hit_resto": 0.431,
+    "pnl_medio_resto": -0.335,
+    "diff_hit_pp": 23.43,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.6604,
-     0.6693
+     0.6617,
+     0.6688
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "confirmado"
+   },
+   {
+    "key": "LIQUIDACIONES_15M#BTC#15min",
+    "n_grupo": 18,
+    "hit_grupo": 0.4444,
+    "pnl_medio_grupo": -0.0177,
+    "n_resto": 95,
+    "hit_resto": 0.2105,
+    "pnl_medio_resto": -0.2994,
+    "diff_hit_pp": 23.39,
+    "p_shuffle": 0.042,
+    "split_half_grupo": [
+     0.4444,
+     0.4444
+    ],
+    "p_bh": 0.09375,
+    "significativo": false,
+    "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO#DOGE#5min",
-    "n_grupo": 1964,
-    "hit_grupo": 0.6716,
-    "pnl_medio_grupo": 0.031,
-    "n_resto": 3623,
-    "hit_resto": 0.44,
-    "pnl_medio_resto": -0.3642,
-    "diff_hit_pp": 23.16,
+    "n_grupo": 1997,
+    "hit_grupo": 0.671,
+    "pnl_medio_grupo": 0.0302,
+    "n_resto": 3700,
+    "hit_resto": 0.4408,
+    "pnl_medio_resto": -0.3627,
+    "diff_hit_pp": 23.02,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.669,
-     0.6741
+     0.6703,
+     0.6717
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "confirmado"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#SOL#60min",
-    "n_grupo": 76,
-    "hit_grupo": 0.6579,
-    "pnl_medio_grupo": 0.0865,
-    "n_resto": 358,
-    "hit_resto": 0.4469,
-    "pnl_medio_resto": -0.4166,
-    "diff_hit_pp": 21.1,
+    "key": "STREAK_MOM_5M#ETH#5min",
+    "n_grupo": 48,
+    "hit_grupo": 0.375,
+    "pnl_medio_grupo": -0.1255,
+    "n_resto": 163,
+    "hit_resto": 0.1472,
+    "pnl_medio_resto": -0.3588,
+    "diff_hit_pp": 22.78,
     "p_shuffle": 0.0015,
     "split_half_grupo": [
-     0.5263,
-     0.7895
+     0.5,
+     0.25
     ],
-    "p_bh": 0.00375,
+    "p_bh": 0.00383,
     "significativo": true,
     "veredicto": "confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min",
-    "n_grupo": 574,
-    "hit_grupo": 0.7596,
-    "pnl_medio_grupo": 0.0364,
-    "n_resto": 1980,
-    "hit_resto": 0.549,
-    "pnl_medio_resto": -0.312,
-    "diff_hit_pp": 21.06,
+    "n_grupo": 578,
+    "hit_grupo": 0.7612,
+    "pnl_medio_grupo": 0.0375,
+    "n_resto": 2051,
+    "hit_resto": 0.5451,
+    "pnl_medio_resto": -0.3189,
+    "diff_hit_pp": 21.61,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.8014,
-     0.7178
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO#SOL#5min",
-    "n_grupo": 2905,
-    "hit_grupo": 0.642,
-    "pnl_medio_grupo": 0.0547,
-    "n_resto": 4073,
-    "hit_resto": 0.4356,
-    "pnl_medio_resto": -0.3231,
-    "diff_hit_pp": 20.64,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.6625,
-     0.6215
+     0.7993,
+     0.7232
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -603,17 +585,107 @@
    },
    {
     "key": "MOMENTUM_IBS_5M_BALLENA#BTC#5min",
-    "n_grupo": 2524,
-    "hit_grupo": 0.4223,
-    "pnl_medio_grupo": 0.0422,
-    "n_resto": 4274,
-    "hit_resto": 0.2174,
-    "pnl_medio_resto": -0.5263,
-    "diff_hit_pp": 20.5,
+    "n_grupo": 2575,
+    "hit_grupo": 0.4225,
+    "pnl_medio_grupo": 0.0415,
+    "n_resto": 4359,
+    "hit_resto": 0.2166,
+    "pnl_medio_resto": -0.5291,
+    "diff_hit_pp": 20.6,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.416,
-     0.4287
+     0.4126,
+     0.4325
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO#SOL#5min",
+    "n_grupo": 2964,
+    "hit_grupo": 0.641,
+    "pnl_medio_grupo": 0.0541,
+    "n_resto": 4177,
+    "hit_resto": 0.4376,
+    "pnl_medio_resto": -0.3191,
+    "diff_hit_pp": 20.34,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.6619,
+     0.6201
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "MOMENTUM_IBS_5M_BALLENA#ETH#5min",
+    "n_grupo": 2639,
+    "hit_grupo": 0.4134,
+    "pnl_medio_grupo": -0.0045,
+    "n_resto": 4040,
+    "hit_resto": 0.2109,
+    "pnl_medio_resto": -0.5349,
+    "diff_hit_pp": 20.25,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.4185,
+     0.4083
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO#BTC#5min",
+    "n_grupo": 2533,
+    "hit_grupo": 0.6494,
+    "pnl_medio_grupo": 0.0383,
+    "n_resto": 3701,
+    "hit_resto": 0.4529,
+    "pnl_medio_resto": -0.3084,
+    "diff_hit_pp": 19.66,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.6556,
+     0.6433
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO#SOL#60min",
+    "n_grupo": 81,
+    "hit_grupo": 0.642,
+    "pnl_medio_grupo": 0.0474,
+    "n_resto": 375,
+    "hit_resto": 0.4533,
+    "pnl_medio_resto": -0.4097,
+    "diff_hit_pp": 18.86,
+    "p_shuffle": 0.0025,
+    "split_half_grupo": [
+     0.55,
+     0.7317
+    ],
+    "p_bh": 0.00625,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "LEADLAG_BTC_XRP_15M#XRP#15min",
+    "n_grupo": 120,
+    "hit_grupo": 0.5167,
+    "pnl_medio_grupo": 0.0171,
+    "n_resto": 508,
+    "hit_resto": 0.3307,
+    "pnl_medio_resto": -0.3548,
+    "diff_hit_pp": 18.6,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.4833,
+     0.55
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -621,127 +693,55 @@
    },
    {
     "key": "GBM_LATE_5M#SOL#5min",
-    "n_grupo": 38,
-    "hit_grupo": 0.5526,
-    "pnl_medio_grupo": -0.0563,
-    "n_resto": 69,
-    "hit_resto": 0.3478,
-    "pnl_medio_resto": -0.6124,
-    "diff_hit_pp": 20.48,
-    "p_shuffle": 0.0395,
+    "n_grupo": 43,
+    "hit_grupo": 0.5581,
+    "pnl_medio_grupo": -0.0022,
+    "n_resto": 84,
+    "hit_resto": 0.381,
+    "pnl_medio_resto": -0.4892,
+    "diff_hit_pp": 17.72,
+    "p_shuffle": 0.061,
     "split_half_grupo": [
-     0.5263,
-     0.5789
+     0.5714,
+     0.5455
     ],
-    "p_bh": 0.08977,
+    "p_bh": 0.13254,
     "significativo": false,
     "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_5M#ETH#5min",
-    "n_grupo": 25,
-    "hit_grupo": 0.52,
-    "pnl_medio_grupo": 1.2768,
-    "n_resto": 92,
-    "hit_resto": 0.3152,
-    "pnl_medio_resto": -0.8372,
-    "diff_hit_pp": 20.48,
-    "p_shuffle": 0.071,
-    "split_half_grupo": [
-     0.3333,
-     0.6923
-    ],
-    "p_bh": 0.15042,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "MOMENTUM_IBS_5M_BALLENA#ETH#5min",
-    "n_grupo": 2580,
-    "hit_grupo": 0.4128,
-    "pnl_medio_grupo": -0.0049,
-    "n_resto": 3965,
-    "hit_resto": 0.2116,
-    "pnl_medio_resto": -0.5322,
-    "diff_hit_pp": 20.12,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.4225,
-     0.4031
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "GBM_LATE_15M_MULTIHORIZONTE#XRP#15min",
-    "n_grupo": 15,
-    "hit_grupo": 0.6,
-    "pnl_medio_grupo": 0.2495,
-    "n_resto": 20,
-    "hit_resto": 0.4,
-    "pnl_medio_resto": -0.2921,
-    "diff_hit_pp": 20.0,
-    "p_shuffle": 0.317,
-    "split_half_grupo": [
-     0.7143,
-     0.5
-    ],
-    "p_bh": 0.48323,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO#BTC#5min",
-    "n_grupo": 2488,
-    "hit_grupo": 0.6503,
-    "pnl_medio_grupo": 0.0393,
-    "n_resto": 3605,
-    "hit_resto": 0.451,
-    "pnl_medio_resto": -0.3124,
-    "diff_hit_pp": 19.93,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.6551,
-     0.6455
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "LEADLAG_BTC_XRP_15M#XRP#15min",
-    "n_grupo": 116,
-    "hit_grupo": 0.5259,
-    "pnl_medio_grupo": 0.0357,
-    "n_resto": 493,
-    "hit_resto": 0.3347,
-    "pnl_medio_resto": -0.347,
-    "diff_hit_pp": 19.12,
-    "p_shuffle": 0.0005,
-    "split_half_grupo": [
-     0.4828,
-     0.569
-    ],
-    "p_bh": 0.00133,
-    "significativo": true,
-    "veredicto": "confirmado"
    },
    {
     "key": "GBM_LATE_5M#BTC#5min",
-    "n_grupo": 24,
-    "hit_grupo": 0.4167,
-    "pnl_medio_grupo": -0.5314,
+    "n_grupo": 25,
+    "hit_grupo": 0.4,
+    "pnl_medio_grupo": -0.5918,
     "n_resto": 53,
     "hit_resto": 0.2264,
     "pnl_medio_resto": -1.0735,
-    "diff_hit_pp": 19.03,
-    "p_shuffle": 0.118,
+    "diff_hit_pp": 17.36,
+    "p_shuffle": 0.1865,
     "split_half_grupo": [
      0.3333,
+     0.4615
+    ],
+    "p_bh": 0.31935,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_MULTIHORIZONTE#XRP#15min",
+    "n_grupo": 16,
+    "hit_grupo": 0.5625,
+    "pnl_medio_grupo": 0.1064,
+    "n_resto": 20,
+    "hit_resto": 0.4,
+    "pnl_medio_resto": -0.2921,
+    "diff_hit_pp": 16.25,
+    "p_shuffle": 0.4875,
+    "split_half_grupo": [
+     0.625,
      0.5
     ],
-    "p_bh": 0.22692,
+    "p_bh": 0.63531,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -754,46 +754,64 @@
     "hit_resto": 0.3852,
     "pnl_medio_resto": -0.3484,
     "diff_hit_pp": 15.82,
-    "p_shuffle": 0.082,
+    "p_shuffle": 0.0755,
     "split_half_grupo": [
      0.5652,
      0.5217
     ],
-    "p_bh": 0.16803,
+    "p_bh": 0.15729,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "LIQUIDACIONES_60M#SOL#60min",
+    "n_grupo": 21,
+    "hit_grupo": 0.5238,
+    "pnl_medio_grupo": 0.0919,
+    "n_resto": 174,
+    "hit_resto": 0.3736,
+    "pnl_medio_resto": -0.0743,
+    "diff_hit_pp": 15.02,
+    "p_shuffle": 0.243,
+    "split_half_grupo": [
+     0.5,
+     0.5455
+    ],
+    "p_bh": 0.39967,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "MOMENTUM_IBS_15M_FADE#SOL#15min",
+    "n_grupo": 38,
+    "hit_grupo": 0.5263,
+    "pnl_medio_grupo": 0.1507,
+    "n_resto": 160,
+    "hit_resto": 0.3812,
+    "pnl_medio_resto": -0.0972,
+    "diff_hit_pp": 14.51,
+    "p_shuffle": 0.1395,
+    "split_half_grupo": [
+     0.5789,
+     0.4737
+    ],
+    "p_bh": 0.25725,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE#15min",
-    "n_grupo": 744,
-    "hit_grupo": 0.7137,
-    "pnl_medio_grupo": -0.0239,
-    "n_resto": 1454,
-    "hit_resto": 0.5743,
-    "pnl_medio_resto": -0.2414,
-    "diff_hit_pp": 13.94,
+    "n_grupo": 755,
+    "hit_grupo": 0.7152,
+    "pnl_medio_grupo": -0.0223,
+    "n_resto": 1491,
+    "hit_resto": 0.5761,
+    "pnl_medio_resto": -0.2391,
+    "diff_hit_pp": 13.91,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.7097,
-     0.7177
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min",
-    "n_grupo": 677,
-    "hit_grupo": 0.808,
-    "pnl_medio_grupo": 0.0165,
-    "n_resto": 768,
-    "hit_resto": 0.6706,
-    "pnl_medio_resto": -0.1812,
-    "diff_hit_pp": 13.74,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.8195,
-     0.7965
+     0.7135,
+     0.7169
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -801,17 +819,71 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#XRP#15min",
-    "n_grupo": 873,
-    "hit_grupo": 0.6976,
-    "pnl_medio_grupo": -0.0467,
-    "n_resto": 1048,
-    "hit_resto": 0.5611,
-    "pnl_medio_resto": -0.2484,
+    "n_grupo": 896,
+    "hit_grupo": 0.6987,
+    "pnl_medio_grupo": -0.0451,
+    "n_resto": 1069,
+    "hit_resto": 0.5622,
+    "pnl_medio_resto": -0.2468,
     "diff_hit_pp": 13.65,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.7225,
-     0.6728
+     0.7188,
+     0.6786
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min",
+    "n_grupo": 693,
+    "hit_grupo": 0.8066,
+    "pnl_medio_grupo": 0.0153,
+    "n_resto": 784,
+    "hit_resto": 0.6722,
+    "pnl_medio_resto": -0.1777,
+    "diff_hit_pp": 13.44,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.8208,
+     0.7925
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "UPDOWN_GBM_15M_TARDIO#ETH#15min",
+    "n_grupo": 101,
+    "hit_grupo": 0.5149,
+    "pnl_medio_grupo": -0.071,
+    "n_resto": 89,
+    "hit_resto": 0.382,
+    "pnl_medio_resto": -0.5998,
+    "diff_hit_pp": 13.28,
+    "p_shuffle": 0.086,
+    "split_half_grupo": [
+     0.48,
+     0.549
+    ],
+    "p_bh": 0.17623,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "UPDOWN_GBM_15M_TARDIO#SOL#15min",
+    "n_grupo": 583,
+    "hit_grupo": 0.47,
+    "pnl_medio_grupo": 0.1601,
+    "n_resto": 701,
+    "hit_resto": 0.3409,
+    "pnl_medio_resto": -0.1916,
+    "diff_hit_pp": 12.9,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.4639,
+     0.476
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -819,75 +891,39 @@
    },
    {
     "key": "LIQUIDACIONES_60M#ETH#60min",
-    "n_grupo": 55,
-    "hit_grupo": 0.4727,
-    "pnl_medio_grupo": 0.0109,
-    "n_resto": 249,
+    "n_grupo": 56,
+    "hit_grupo": 0.4643,
+    "pnl_medio_grupo": 0.0016,
+    "n_resto": 252,
     "hit_resto": 0.3373,
-    "pnl_medio_resto": -0.1303,
-    "diff_hit_pp": 13.54,
-    "p_shuffle": 0.0675,
+    "pnl_medio_resto": -0.1304,
+    "diff_hit_pp": 12.7,
+    "p_shuffle": 0.0905,
     "split_half_grupo": [
-     0.4444,
-     0.5
+     0.4643,
+     0.4643
     ],
-    "p_bh": 0.14547,
+    "p_bh": 0.18246,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM_15M_TARDIO#ETH#15min",
-    "n_grupo": 101,
-    "hit_grupo": 0.5149,
-    "pnl_medio_grupo": -0.071,
-    "n_resto": 88,
-    "hit_resto": 0.3864,
-    "pnl_medio_resto": -0.5834,
-    "diff_hit_pp": 12.85,
-    "p_shuffle": 0.0925,
+    "key": "GBM_LATE_15M_PYCONFIRMADO#BTC#15min",
+    "n_grupo": 59,
+    "hit_grupo": 0.4237,
+    "pnl_medio_grupo": -0.0473,
+    "n_resto": 84,
+    "hit_resto": 0.2976,
+    "pnl_medio_resto": -0.3016,
+    "diff_hit_pp": 12.61,
+    "p_shuffle": 0.152,
     "split_half_grupo": [
-     0.48,
-     0.549
+     0.3793,
+     0.4667
     ],
-    "p_bh": 0.18649,
+    "p_bh": 0.26937,
     "significativo": false,
     "veredicto": "no_significativo"
-   },
-   {
-    "key": "MOMENTUM_IBS_15M_FADE#SOL#15min",
-    "n_grupo": 37,
-    "hit_grupo": 0.5135,
-    "pnl_medio_grupo": 0.1371,
-    "n_resto": 153,
-    "hit_resto": 0.3856,
-    "pnl_medio_resto": -0.0928,
-    "diff_hit_pp": 12.79,
-    "p_shuffle": 0.201,
-    "split_half_grupo": [
-     0.6111,
-     0.4211
-    ],
-    "p_bh": 0.3476,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM_15M_TARDIO#SOL#15min",
-    "n_grupo": 573,
-    "hit_grupo": 0.4677,
-    "pnl_medio_grupo": 0.1563,
-    "n_resto": 692,
-    "hit_resto": 0.341,
-    "pnl_medio_resto": -0.1879,
-    "diff_hit_pp": 12.67,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.4615,
-     0.4739
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
    },
    {
     "key": "MOMENTUM_IBS_5M_BALLENA#BNB#5min",
@@ -908,40 +944,22 @@
     "veredicto": "confirmado"
    },
    {
-    "key": "LIQUIDACIONES_60M#SOL#60min",
-    "n_grupo": 18,
-    "hit_grupo": 0.5,
-    "pnl_medio_grupo": 0.0666,
-    "n_resto": 170,
-    "hit_resto": 0.3765,
-    "pnl_medio_resto": -0.071,
-    "diff_hit_pp": 12.35,
-    "p_shuffle": 0.329,
+    "key": "UPDOWN_GBM#XRP#5min",
+    "n_grupo": 413,
+    "hit_grupo": 0.54,
+    "pnl_medio_grupo": 0.0513,
+    "n_resto": 556,
+    "hit_resto": 0.4263,
+    "pnl_medio_resto": -0.1102,
+    "diff_hit_pp": 11.37,
+    "p_shuffle": 0.0015,
     "split_half_grupo": [
-     0.4444,
-     0.5556
+     0.5437,
+     0.5362
     ],
-    "p_bh": 0.49548,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_PYCONFIRMADO#BTC#15min",
-    "n_grupo": 56,
-    "hit_grupo": 0.4107,
-    "pnl_medio_grupo": -0.1115,
-    "n_resto": 82,
-    "hit_resto": 0.2927,
-    "pnl_medio_resto": -0.3032,
-    "diff_hit_pp": 11.8,
-    "p_shuffle": 0.203,
-    "split_half_grupo": [
-     0.3571,
-     0.4643
-    ],
-    "p_bh": 0.3476,
-    "significativo": false,
-    "veredicto": "no_significativo"
+    "p_bh": 0.00383,
+    "significativo": true,
+    "veredicto": "confirmado"
    },
    {
     "key": "MOMENTUM_IBS_5M_BALLENA#XRP#5min",
@@ -962,24 +980,6 @@
     "veredicto": "confirmado"
    },
    {
-    "key": "UPDOWN_GBM#XRP#5min",
-    "n_grupo": 404,
-    "hit_grupo": 0.5396,
-    "pnl_medio_grupo": 0.0484,
-    "n_resto": 542,
-    "hit_resto": 0.428,
-    "pnl_medio_resto": -0.1094,
-    "diff_hit_pp": 11.16,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.5446,
-     0.5347
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
     "key": "GBM_LATE_15M_TARDIO#BNB#15min",
     "n_grupo": 22,
     "hit_grupo": 0.5455,
@@ -988,104 +988,104 @@
     "hit_resto": 0.439,
     "pnl_medio_resto": -0.1162,
     "diff_hit_pp": 10.64,
-    "p_shuffle": 0.457,
+    "p_shuffle": 0.4385,
     "split_half_grupo": [
      0.5455,
      0.5455
     ],
-    "p_bh": 0.62769,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "MOMENTUM_IBS_15M_FADE#BTC#15min",
-    "n_grupo": 43,
-    "hit_grupo": 0.5116,
-    "pnl_medio_grupo": 0.0476,
-    "n_resto": 283,
-    "hit_resto": 0.4064,
-    "pnl_medio_resto": -0.075,
-    "diff_hit_pp": 10.53,
-    "p_shuffle": 0.2365,
-    "split_half_grupo": [
-     0.4286,
-     0.5909
-    ],
-    "p_bh": 0.39391,
+    "p_bh": 0.60903,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM_15M_TARDIO#BTC#15min",
-    "n_grupo": 502,
+    "n_grupo": 516,
     "hit_grupo": 0.4283,
-    "pnl_medio_grupo": 0.1487,
-    "n_resto": 779,
-    "hit_resto": 0.3261,
-    "pnl_medio_resto": -0.1359,
-    "diff_hit_pp": 10.22,
-    "p_shuffle": 0.0005,
+    "pnl_medio_grupo": 0.156,
+    "n_resto": 791,
+    "hit_resto": 0.3249,
+    "pnl_medio_resto": -0.1399,
+    "diff_hit_pp": 10.34,
+    "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3865,
-     0.4701
+     0.3837,
+     0.4729
     ],
-    "p_bh": 0.00133,
+    "p_bh": 0.0,
     "significativo": true,
     "veredicto": "confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min",
-    "n_grupo": 827,
-    "hit_grupo": 0.7037,
-    "pnl_medio_grupo": -0.0358,
-    "n_resto": 1067,
-    "hit_resto": 0.6017,
-    "pnl_medio_resto": -0.1862,
-    "diff_hit_pp": 10.21,
+    "n_grupo": 843,
+    "hit_grupo": 0.7011,
+    "pnl_medio_grupo": -0.0396,
+    "n_resto": 1088,
+    "hit_resto": 0.6011,
+    "pnl_medio_resto": -0.187,
+    "diff_hit_pp": 10.0,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.7191,
-     0.6884
+     0.7197,
+     0.6825
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "confirmado"
+   },
+   {
+    "key": "GBM_LATE_60M_PYCONFIRMADO#BTC#60min",
+    "n_grupo": 31,
+    "hit_grupo": 0.4839,
+    "pnl_medio_grupo": -0.0052,
+    "n_resto": 130,
+    "hit_resto": 0.3846,
+    "pnl_medio_resto": -0.1885,
+    "diff_hit_pp": 9.93,
+    "p_shuffle": 0.4255,
+    "split_half_grupo": [
+     0.4,
+     0.5625
+    ],
+    "p_bh": 0.59972,
+    "significativo": false,
+    "veredicto": "no_significativo"
    },
    {
     "key": "BALLENAS_TARDIAS#BTC#15min",
-    "n_grupo": 437,
-    "hit_grupo": 0.7048,
-    "pnl_medio_grupo": -0.0385,
-    "n_resto": 511,
-    "hit_resto": 0.6067,
-    "pnl_medio_resto": -0.1881,
-    "diff_hit_pp": 9.82,
-    "p_shuffle": 0.0,
+    "n_grupo": 440,
+    "hit_grupo": 0.7023,
+    "pnl_medio_grupo": -0.0407,
+    "n_resto": 521,
+    "hit_resto": 0.6046,
+    "pnl_medio_resto": -0.1817,
+    "diff_hit_pp": 9.77,
+    "p_shuffle": 0.0015,
     "split_half_grupo": [
-     0.7064,
-     0.7032
+     0.7045,
+     0.7
     ],
-    "p_bh": 0.0,
+    "p_bh": 0.00383,
     "significativo": true,
     "veredicto": "confirmado"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#ETH#15min",
-    "n_grupo": 1135,
-    "hit_grupo": 0.689,
-    "pnl_medio_grupo": -0.0777,
-    "n_resto": 1780,
-    "hit_resto": 0.591,
-    "pnl_medio_resto": -0.244,
-    "diff_hit_pp": 9.8,
-    "p_shuffle": 0.0,
+    "key": "LIQUIDACIONES_15M#ETH#15min",
+    "n_grupo": 25,
+    "hit_grupo": 0.4,
+    "pnl_medio_grupo": -0.1945,
+    "n_resto": 119,
+    "hit_resto": 0.3025,
+    "pnl_medio_resto": -0.3393,
+    "diff_hit_pp": 9.75,
+    "p_shuffle": 0.3575,
     "split_half_grupo": [
-     0.6914,
-     0.6866
+     0.1667,
+     0.6154
     ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "confirmado"
+    "p_bh": 0.53664,
+    "significativo": false,
+    "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO_60MIN_EXTREMO#ETH#60min",
@@ -1096,46 +1096,28 @@
     "hit_resto": 0.9027,
     "pnl_medio_resto": -0.0877,
     "diff_hit_pp": 9.73,
-    "p_shuffle": 0.2165,
+    "p_shuffle": 0.2125,
     "split_half_grupo": [
      1.0,
      1.0
     ],
-    "p_bh": 0.36571,
+    "p_bh": 0.35833,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "GBM_LATE_60M_PYCONFIRMADO#BTC#60min",
-    "n_grupo": 31,
-    "hit_grupo": 0.4839,
-    "pnl_medio_grupo": -0.0052,
-    "n_resto": 129,
-    "hit_resto": 0.3876,
-    "pnl_medio_resto": -0.1841,
-    "diff_hit_pp": 9.63,
-    "p_shuffle": 0.425,
-    "split_half_grupo": [
-     0.4,
-     0.5625
-    ],
-    "p_bh": 0.59691,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM#DOGE#5min",
-    "n_grupo": 787,
-    "hit_grupo": 0.54,
-    "pnl_medio_grupo": 0.0375,
-    "n_resto": 1283,
-    "hit_resto": 0.4451,
-    "pnl_medio_resto": -0.0781,
-    "diff_hit_pp": 9.5,
+    "key": "FAVORITO_CONFIRMADO#ETH#15min",
+    "n_grupo": 1156,
+    "hit_grupo": 0.6877,
+    "pnl_medio_grupo": -0.0782,
+    "n_resto": 1827,
+    "hit_resto": 0.5911,
+    "pnl_medio_resto": -0.2416,
+    "diff_hit_pp": 9.66,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.5623,
-     0.5178
+     0.6938,
+     0.6817
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -1146,70 +1128,70 @@
     "n_grupo": 31,
     "hit_grupo": 0.6129,
     "pnl_medio_grupo": 0.4564,
-    "n_resto": 56,
-    "hit_resto": 0.5179,
-    "pnl_medio_resto": 0.0891,
-    "diff_hit_pp": 9.5,
-    "p_shuffle": 0.4975,
+    "n_resto": 58,
+    "hit_resto": 0.5172,
+    "pnl_medio_resto": 0.0846,
+    "diff_hit_pp": 9.57,
+    "p_shuffle": 0.4925,
     "split_half_grupo": [
      0.6,
      0.625
     ],
-    "p_bh": 0.63839,
+    "p_bh": 0.63531,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "MOMENTUM_IBS_5M_FADE#XRP#5min",
-    "n_grupo": 19,
-    "hit_grupo": 0.4211,
-    "pnl_medio_grupo": -0.069,
-    "n_resto": 113,
-    "hit_resto": 0.3274,
-    "pnl_medio_resto": -0.1522,
-    "diff_hit_pp": 9.36,
-    "p_shuffle": 0.4635,
+    "key": "UPDOWN_GBM#DOGE#5min",
+    "n_grupo": 794,
+    "hit_grupo": 0.5378,
+    "pnl_medio_grupo": 0.0348,
+    "n_resto": 1298,
+    "hit_resto": 0.4445,
+    "pnl_medio_resto": -0.0787,
+    "diff_hit_pp": 9.33,
+    "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4444,
-     0.4
+     0.5617,
+     0.5139
     ],
-    "p_bh": 0.62769,
-    "significativo": false,
-    "veredicto": "no_significativo"
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
    },
    {
-    "key": "LIQUIDACIONES_60M#BTC#60min",
-    "n_grupo": 47,
-    "hit_grupo": 0.4468,
-    "pnl_medio_grupo": -0.0416,
-    "n_resto": 195,
-    "hit_resto": 0.3538,
-    "pnl_medio_resto": -0.1216,
-    "diff_hit_pp": 9.3,
-    "p_shuffle": 0.247,
+    "key": "GBM_LATE_60M#SOL#60min",
+    "n_grupo": 87,
+    "hit_grupo": 0.5977,
+    "pnl_medio_grupo": 0.162,
+    "n_resto": 443,
+    "hit_resto": 0.5056,
+    "pnl_medio_resto": -0.1305,
+    "diff_hit_pp": 9.21,
+    "p_shuffle": 0.14,
     "split_half_grupo": [
-     0.4348,
-     0.4583
+     0.5581,
+     0.6364
     ],
-    "p_bh": 0.40097,
+    "p_bh": 0.25725,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM_15M_TARDIO#XRP#15min",
-    "n_grupo": 472,
-    "hit_grupo": 0.4831,
-    "pnl_medio_grupo": 0.25,
-    "n_resto": 687,
-    "hit_resto": 0.3945,
-    "pnl_medio_resto": -0.0377,
-    "diff_hit_pp": 8.86,
-    "p_shuffle": 0.004,
+    "n_grupo": 481,
+    "hit_grupo": 0.4823,
+    "pnl_medio_grupo": 0.2472,
+    "n_resto": 689,
+    "hit_resto": 0.3933,
+    "pnl_medio_resto": -0.0407,
+    "diff_hit_pp": 8.9,
+    "p_shuffle": 0.003,
     "split_half_grupo": [
-     0.4492,
-     0.5169
+     0.4542,
+     0.5104
     ],
-    "p_bh": 0.00962,
+    "p_bh": 0.00735,
     "significativo": true,
     "veredicto": "confirmado"
    },
@@ -1222,32 +1204,32 @@
     "hit_resto": 0.3882,
     "pnl_medio_resto": -0.0878,
     "diff_hit_pp": 8.8,
-    "p_shuffle": 0.627,
+    "p_shuffle": 0.6205,
     "split_half_grupo": [
      0.5,
      0.4545
     ],
-    "p_bh": 0.73939,
+    "p_bh": 0.73172,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "GBM_LATE_60M#SOL#60min",
-    "n_grupo": 85,
-    "hit_grupo": 0.5882,
-    "pnl_medio_grupo": 0.161,
-    "n_resto": 435,
-    "hit_resto": 0.5011,
-    "pnl_medio_resto": -0.1312,
-    "diff_hit_pp": 8.71,
-    "p_shuffle": 0.155,
+    "key": "UPDOWN_GBM#SOL#5min",
+    "n_grupo": 731,
+    "hit_grupo": 0.528,
+    "pnl_medio_grupo": 0.0413,
+    "n_resto": 1069,
+    "hit_resto": 0.4415,
+    "pnl_medio_resto": -0.0745,
+    "diff_hit_pp": 8.65,
+    "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.5476,
-     0.6279
+     0.5397,
+     0.5164
     ],
-    "p_bh": 0.2808,
-    "significativo": false,
-    "veredicto": "no_significativo"
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "confirmado"
    },
    {
     "key": "MOMENTUM_IBS_5M_BALLENA#SOL#5min",
@@ -1268,6 +1250,24 @@
     "veredicto": "confirmado"
    },
    {
+    "key": "MOMENTUM_IBS_15M_FADE#BTC#15min",
+    "n_grupo": 46,
+    "hit_grupo": 0.5,
+    "pnl_medio_grupo": 0.0341,
+    "n_resto": 304,
+    "hit_resto": 0.4145,
+    "pnl_medio_resto": -0.0663,
+    "diff_hit_pp": 8.55,
+    "p_shuffle": 0.32,
+    "split_half_grupo": [
+     0.4348,
+     0.5652
+    ],
+    "p_bh": 0.50791,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
     "key": "MOMENTUM_IBS_5M_BALLENA#DOGE#5min",
     "n_grupo": 2008,
     "hit_grupo": 0.4527,
@@ -1286,6 +1286,42 @@
     "veredicto": "confirmado"
    },
    {
+    "key": "MOMENTUM_IBS_5M_FADE#XRP#5min",
+    "n_grupo": 21,
+    "hit_grupo": 0.4286,
+    "pnl_medio_grupo": -0.0598,
+    "n_resto": 119,
+    "hit_resto": 0.3445,
+    "pnl_medio_resto": -0.1344,
+    "diff_hit_pp": 8.4,
+    "p_shuffle": 0.627,
+    "split_half_grupo": [
+     0.5,
+     0.3636
+    ],
+    "p_bh": 0.73248,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "LIQUIDACIONES_60M#BTC#60min",
+    "n_grupo": 48,
+    "hit_grupo": 0.4375,
+    "pnl_medio_grupo": -0.0514,
+    "n_resto": 197,
+    "hit_resto": 0.3553,
+    "pnl_medio_resto": -0.1203,
+    "diff_hit_pp": 8.22,
+    "p_shuffle": 0.321,
+    "split_half_grupo": [
+     0.4167,
+     0.4583
+    ],
+    "p_bh": 0.50791,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
     "key": "FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#BTC#60min",
     "n_grupo": 28,
     "hit_grupo": 0.8214,
@@ -1294,66 +1330,30 @@
     "hit_resto": 0.7396,
     "pnl_medio_resto": -0.1677,
     "diff_hit_pp": 8.18,
-    "p_shuffle": 0.478,
+    "p_shuffle": 0.493,
     "split_half_grupo": [
      0.7857,
      0.8571
     ],
-    "p_bh": 0.63564,
+    "p_bh": 0.63531,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM#SOL#5min",
-    "n_grupo": 715,
-    "hit_grupo": 0.5231,
-    "pnl_medio_grupo": 0.0338,
-    "n_resto": 1054,
-    "hit_resto": 0.4431,
-    "pnl_medio_resto": -0.0728,
-    "diff_hit_pp": 8.0,
-    "p_shuffle": 0.0005,
+    "key": "UPDOWN_GBM#ETH#15min",
+    "n_grupo": 239,
+    "hit_grupo": 0.569,
+    "pnl_medio_grupo": 0.1734,
+    "n_resto": 2080,
+    "hit_resto": 0.5038,
+    "pnl_medio_resto": 0.0768,
+    "diff_hit_pp": 6.52,
+    "p_shuffle": 0.068,
     "split_half_grupo": [
-     0.5378,
-     0.5084
+     0.5798,
+     0.5583
     ],
-    "p_bh": 0.00133,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "STRUCT_NO_15M#ETH#15min",
-    "n_grupo": 66,
-    "hit_grupo": 0.5909,
-    "pnl_medio_grupo": 0.0644,
-    "n_resto": 1383,
-    "hit_resto": 0.5206,
-    "pnl_medio_resto": 0.0027,
-    "diff_hit_pp": 7.03,
-    "p_shuffle": 0.3035,
-    "split_half_grupo": [
-     0.6061,
-     0.5758
-    ],
-    "p_bh": 0.46836,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "LIQUIDACIONES_15M#ETH#15min",
-    "n_grupo": 24,
-    "hit_grupo": 0.375,
-    "pnl_medio_grupo": -0.2235,
-    "n_resto": 117,
-    "hit_resto": 0.3077,
-    "pnl_medio_resto": -0.3363,
-    "diff_hit_pp": 6.73,
-    "p_shuffle": 0.62,
-    "split_half_grupo": [
-     0.1667,
-     0.5833
-    ],
-    "p_bh": 0.7381,
+    "p_bh": 0.14407,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1362,16 +1362,16 @@
     "n_grupo": 73,
     "hit_grupo": 0.5479,
     "pnl_medio_grupo": 0.2115,
-    "n_resto": 58,
-    "hit_resto": 0.4828,
-    "pnl_medio_resto": -0.0971,
-    "diff_hit_pp": 6.52,
-    "p_shuffle": 0.4985,
+    "n_resto": 60,
+    "hit_resto": 0.4833,
+    "pnl_medio_resto": -0.0945,
+    "diff_hit_pp": 6.46,
+    "p_shuffle": 0.501,
     "split_half_grupo": [
      0.5833,
      0.5135
     ],
-    "p_bh": 0.63839,
+    "p_bh": 0.63903,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1384,66 +1384,48 @@
     "hit_resto": 0.8714,
     "pnl_medio_resto": -0.157,
     "diff_hit_pp": 6.41,
-    "p_shuffle": 0.4965,
+    "p_shuffle": 0.5165,
     "split_half_grupo": [
      1.0,
      0.875
     ],
-    "p_bh": 0.63839,
+    "p_bh": 0.65215,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "PRICE_TARGET_GBM_FADE#ETH#atexpiry",
+    "n_grupo": 15,
+    "hit_grupo": 0.4667,
+    "pnl_medio_grupo": 0.1272,
+    "n_resto": 121,
+    "hit_resto": 0.405,
+    "pnl_medio_resto": 0.1131,
+    "diff_hit_pp": 6.17,
+    "p_shuffle": 0.78,
+    "split_half_grupo": [
+     0.4286,
+     0.5
+    ],
+    "p_bh": 0.85526,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min",
-    "n_grupo": 217,
-    "hit_grupo": 0.5161,
-    "pnl_medio_grupo": 0.7157,
-    "n_resto": 341,
-    "hit_resto": 0.4545,
-    "pnl_medio_resto": 0.0539,
-    "diff_hit_pp": 6.16,
-    "p_shuffle": 0.164,
+    "n_grupo": 220,
+    "hit_grupo": 0.5182,
+    "pnl_medio_grupo": 0.7341,
+    "n_resto": 343,
+    "hit_resto": 0.4577,
+    "pnl_medio_resto": 0.063,
+    "diff_hit_pp": 6.05,
+    "p_shuffle": 0.1655,
     "split_half_grupo": [
-     0.5185,
-     0.5138
+     0.5091,
+     0.5273
     ],
-    "p_bh": 0.29286,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM#ETH#15min",
-    "n_grupo": 236,
-    "hit_grupo": 0.5678,
-    "pnl_medio_grupo": 0.1804,
-    "n_resto": 2033,
-    "hit_resto": 0.5066,
-    "pnl_medio_resto": 0.0789,
-    "diff_hit_pp": 6.12,
-    "p_shuffle": 0.0785,
-    "split_half_grupo": [
-     0.5847,
-     0.5508
-    ],
-    "p_bh": 0.16354,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_60M#ETH#60min",
-    "n_grupo": 102,
-    "hit_grupo": 0.4804,
-    "pnl_medio_grupo": 0.1071,
-    "n_resto": 403,
-    "hit_resto": 0.4194,
-    "pnl_medio_resto": -0.1868,
-    "diff_hit_pp": 6.1,
-    "p_shuffle": 0.301,
-    "split_half_grupo": [
-     0.4902,
-     0.4706
-    ],
-    "p_bh": 0.46836,
+    "p_bh": 0.28733,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1456,82 +1438,118 @@
     "hit_resto": 0.5,
     "pnl_medio_resto": -0.006,
     "diff_hit_pp": 6.04,
-    "p_shuffle": 0.467,
+    "p_shuffle": 0.459,
     "split_half_grupo": [
      0.5778,
      0.5435
     ],
-    "p_bh": 0.62769,
+    "p_bh": 0.63049,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "PRICE_TARGET_GBM_FADE#ETH#atexpiry",
-    "n_grupo": 15,
-    "hit_grupo": 0.4667,
-    "pnl_medio_grupo": 0.1272,
-    "n_resto": 118,
-    "hit_resto": 0.4068,
-    "pnl_medio_resto": 0.1143,
-    "diff_hit_pp": 5.99,
-    "p_shuffle": 0.7875,
+    "key": "GBM_LATE_60M#ETH#60min",
+    "n_grupo": 108,
+    "hit_grupo": 0.4815,
+    "pnl_medio_grupo": 0.0697,
+    "n_resto": 411,
+    "hit_resto": 0.4234,
+    "pnl_medio_resto": -0.1751,
+    "diff_hit_pp": 5.81,
+    "p_shuffle": 0.344,
     "split_half_grupo": [
-     0.4286,
-     0.5
+     0.5,
+     0.463
     ],
-    "p_bh": 0.87113,
+    "p_bh": 0.52439,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "MOMENTUM_IBS_15M_BALLENA#BTC#15min",
-    "n_grupo": 1060,
-    "hit_grupo": 0.4679,
-    "pnl_medio_grupo": -0.0145,
-    "n_resto": 2156,
-    "hit_resto": 0.4096,
-    "pnl_medio_resto": -0.1262,
-    "diff_hit_pp": 5.84,
-    "p_shuffle": 0.001,
+    "key": "UPDOWN_GBM_15M_TARDIO#BNB#15min",
+    "n_grupo": 101,
+    "hit_grupo": 0.4752,
+    "pnl_medio_grupo": 0.1939,
+    "n_resto": 184,
+    "hit_resto": 0.4185,
+    "pnl_medio_resto": -0.0624,
+    "diff_hit_pp": 5.68,
+    "p_shuffle": 0.3735,
     "split_half_grupo": [
-     0.4943,
-     0.4415
+     0.42,
+     0.5294
     ],
-    "p_bh": 0.00255,
-    "significativo": true,
-    "veredicto": "confirmado"
+    "p_bh": 0.53664,
+    "significativo": false,
+    "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM#ETH#5min",
-    "n_grupo": 1995,
-    "hit_grupo": 0.5383,
-    "pnl_medio_grupo": 0.0345,
-    "n_resto": 3142,
-    "hit_resto": 0.4857,
-    "pnl_medio_resto": -0.0196,
-    "diff_hit_pp": 5.27,
-    "p_shuffle": 0.0,
+    "n_grupo": 2032,
+    "hit_grupo": 0.5399,
+    "pnl_medio_grupo": 0.0363,
+    "n_resto": 3190,
+    "hit_resto": 0.4843,
+    "pnl_medio_resto": -0.021,
+    "diff_hit_pp": 5.55,
+    "p_shuffle": 0.0005,
     "split_half_grupo": [
-     0.5416,
-     0.5351
+     0.5423,
+     0.5374
     ],
-    "p_bh": 0.0,
+    "p_bh": 0.00139,
     "significativo": true,
     "veredicto": "confirmado"
    },
    {
+    "key": "MOMENTUM_IBS_15M_BALLENA#BTC#15min",
+    "n_grupo": 1082,
+    "hit_grupo": 0.4667,
+    "pnl_medio_grupo": -0.0187,
+    "n_resto": 2207,
+    "hit_resto": 0.4114,
+    "pnl_medio_resto": -0.1222,
+    "diff_hit_pp": 5.53,
+    "p_shuffle": 0.001,
+    "split_half_grupo": [
+     0.4917,
+     0.4418
+    ],
+    "p_bh": 0.00272,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "STRUCT_NO_15M#ETH#15min",
+    "n_grupo": 68,
+    "hit_grupo": 0.5735,
+    "pnl_medio_grupo": 0.0475,
+    "n_resto": 1446,
+    "hit_resto": 0.5221,
+    "pnl_medio_resto": 0.0042,
+    "diff_hit_pp": 5.14,
+    "p_shuffle": 0.472,
+    "split_half_grupo": [
+     0.5882,
+     0.5588
+    ],
+    "p_bh": 0.63531,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
     "key": "UPDOWN_GBM#BTC#5min",
-    "n_grupo": 2230,
-    "hit_grupo": 0.5448,
-    "pnl_medio_grupo": 0.0484,
-    "n_resto": 4124,
-    "hit_resto": 0.4952,
-    "pnl_medio_resto": -0.0191,
-    "diff_hit_pp": 4.97,
+    "n_grupo": 2289,
+    "hit_grupo": 0.5452,
+    "pnl_medio_grupo": 0.0494,
+    "n_resto": 4188,
+    "hit_resto": 0.4947,
+    "pnl_medio_resto": -0.0193,
+    "diff_hit_pp": 5.05,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.5587,
-     0.5309
+     0.5568,
+     0.5336
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -1546,30 +1564,30 @@
     "hit_resto": 0.771,
     "pnl_medio_resto": -0.0951,
     "diff_hit_pp": 4.95,
-    "p_shuffle": 0.6555,
+    "p_shuffle": 0.646,
     "split_half_grupo": [
      0.8947,
      0.75
     ],
-    "p_bh": 0.75172,
+    "p_bh": 0.74769,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM_15M_TARDIO#BNB#15min",
-    "n_grupo": 97,
-    "hit_grupo": 0.4639,
-    "pnl_medio_grupo": 0.158,
-    "n_resto": 180,
-    "hit_resto": 0.4167,
-    "pnl_medio_resto": -0.0665,
-    "diff_hit_pp": 4.73,
-    "p_shuffle": 0.5335,
+    "key": "GBM_LATE_15M#SOL#15min",
+    "n_grupo": 537,
+    "hit_grupo": 0.419,
+    "pnl_medio_grupo": 0.0635,
+    "n_resto": 730,
+    "hit_resto": 0.3726,
+    "pnl_medio_resto": -0.0438,
+    "diff_hit_pp": 4.64,
+    "p_shuffle": 0.105,
     "split_half_grupo": [
-     0.4375,
-     0.4898
+     0.3918,
+     0.4461
     ],
-    "p_bh": 0.67361,
+    "p_bh": 0.20508,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1578,178 +1596,160 @@
     "n_grupo": 131,
     "hit_grupo": 0.542,
     "pnl_medio_grupo": 0.0266,
-    "n_resto": 911,
-    "hit_resto": 0.4951,
-    "pnl_medio_resto": -0.0198,
-    "diff_hit_pp": 4.69,
-    "p_shuffle": 0.352,
+    "n_resto": 936,
+    "hit_resto": 0.4957,
+    "pnl_medio_resto": -0.0192,
+    "diff_hit_pp": 4.63,
+    "p_shuffle": 0.3645,
     "split_half_grupo": [
      0.5538,
      0.5303
     ],
-    "p_bh": 0.50575,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "MOMENTUM_IBS_15M_BALLENA#ETH#15min",
-    "n_grupo": 1079,
-    "hit_grupo": 0.443,
-    "pnl_medio_grupo": -0.0316,
-    "n_resto": 2216,
-    "hit_resto": 0.3962,
-    "pnl_medio_resto": -0.1451,
-    "diff_hit_pp": 4.68,
-    "p_shuffle": 0.008,
-    "split_half_grupo": [
-     0.436,
-     0.45
-    ],
-    "p_bh": 0.01852,
-    "significativo": true,
-    "veredicto": "confirmado"
-   },
-   {
-    "key": "GBM_LATE_15M_MULTIHORIZONTE#SOL#15min",
-    "n_grupo": 155,
-    "hit_grupo": 0.5032,
-    "pnl_medio_grupo": 0.8181,
-    "n_resto": 315,
-    "hit_resto": 0.4571,
-    "pnl_medio_resto": 0.2011,
-    "diff_hit_pp": 4.61,
-    "p_shuffle": 0.3785,
-    "split_half_grupo": [
-     0.4805,
-     0.5256
-    ],
-    "p_bh": 0.53764,
+    "p_bh": 0.53664,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO_15MIN_EXTREMO#BTC#15min",
-    "n_grupo": 35,
-    "hit_grupo": 0.9429,
-    "pnl_medio_grupo": -0.0056,
-    "n_resto": 98,
-    "hit_resto": 0.898,
-    "pnl_medio_resto": -0.1056,
-    "diff_hit_pp": 4.49,
-    "p_shuffle": 0.5005,
+    "n_grupo": 36,
+    "hit_grupo": 0.9444,
+    "pnl_medio_grupo": -0.0033,
+    "n_resto": 99,
+    "hit_resto": 0.899,
+    "pnl_medio_resto": -0.1037,
+    "diff_hit_pp": 4.55,
+    "p_shuffle": 0.532,
     "split_half_grupo": [
-     0.8824,
+     0.8889,
      1.0
     ],
-    "p_bh": 0.63839,
+    "p_bh": 0.665,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "MOMENTUM_IBS_15M_BALLENA#ETH#15min",
+    "n_grupo": 1091,
+    "hit_grupo": 0.4436,
+    "pnl_medio_grupo": -0.0278,
+    "n_resto": 2289,
+    "hit_resto": 0.3989,
+    "pnl_medio_resto": -0.14,
+    "diff_hit_pp": 4.48,
+    "p_shuffle": 0.011,
+    "split_half_grupo": [
+     0.4367,
+     0.4505
+    ],
+    "p_bh": 0.02546,
+    "significativo": true,
+    "veredicto": "confirmado"
+   },
+   {
+    "key": "GBM_LATE_15M_MULTIHORIZONTE#SOL#15min",
+    "n_grupo": 156,
+    "hit_grupo": 0.5,
+    "pnl_medio_grupo": 0.7998,
+    "n_resto": 319,
+    "hit_resto": 0.4577,
+    "pnl_medio_resto": 0.1961,
+    "diff_hit_pp": 4.23,
+    "p_shuffle": 0.427,
+    "split_half_grupo": [
+     0.4872,
+     0.5128
+    ],
+    "p_bh": 0.59972,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_ESPACIO_ATR#SOL#15min",
-    "n_grupo": 494,
-    "hit_grupo": 0.4636,
-    "pnl_medio_grupo": 0.266,
-    "n_resto": 716,
-    "hit_resto": 0.419,
-    "pnl_medio_resto": 0.0546,
-    "diff_hit_pp": 4.46,
-    "p_shuffle": 0.12,
+    "n_grupo": 514,
+    "hit_grupo": 0.463,
+    "pnl_medio_grupo": 0.261,
+    "n_resto": 736,
+    "hit_resto": 0.4212,
+    "pnl_medio_resto": 0.0602,
+    "diff_hit_pp": 4.18,
+    "p_shuffle": 0.153,
     "split_half_grupo": [
-     0.4494,
-     0.4777
+     0.4514,
+     0.4747
     ],
-    "p_bh": 0.22727,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M#SOL#15min",
-    "n_grupo": 532,
-    "hit_grupo": 0.4154,
-    "pnl_medio_grupo": 0.0567,
-    "n_resto": 717,
-    "hit_resto": 0.3724,
-    "pnl_medio_resto": -0.0422,
-    "diff_hit_pp": 4.3,
-    "p_shuffle": 0.126,
-    "split_half_grupo": [
-     0.391,
-     0.4398
-    ],
-    "p_bh": 0.23507,
+    "p_bh": 0.26937,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_TARDIO#ETH#15min",
-    "n_grupo": 282,
-    "hit_grupo": 0.4965,
-    "pnl_medio_grupo": 0.3397,
-    "n_resto": 530,
-    "hit_resto": 0.4547,
-    "pnl_medio_resto": -0.0045,
-    "diff_hit_pp": 4.17,
-    "p_shuffle": 0.258,
+    "n_grupo": 290,
+    "hit_grupo": 0.4966,
+    "pnl_medio_grupo": 0.3306,
+    "n_resto": 545,
+    "hit_resto": 0.4569,
+    "pnl_medio_resto": -0.0047,
+    "diff_hit_pp": 3.97,
+    "p_shuffle": 0.2785,
     "split_half_grupo": [
-     0.4823,
-     0.5106
+     0.4897,
+     0.5034
     ],
-    "p_bh": 0.41346,
+    "p_bh": 0.45211,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M#ETH#15min",
-    "n_grupo": 508,
-    "hit_grupo": 0.4665,
-    "pnl_medio_grupo": 0.1011,
-    "n_resto": 735,
-    "hit_resto": 0.4286,
-    "pnl_medio_resto": -0.0411,
-    "diff_hit_pp": 3.8,
-    "p_shuffle": 0.192,
+    "n_grupo": 527,
+    "hit_grupo": 0.4668,
+    "pnl_medio_grupo": 0.099,
+    "n_resto": 773,
+    "hit_resto": 0.4308,
+    "pnl_medio_resto": -0.0365,
+    "diff_hit_pp": 3.6,
+    "p_shuffle": 0.215,
     "split_half_grupo": [
-     0.4567,
-     0.4764
+     0.4563,
+     0.4773
     ],
-    "p_bh": 0.33803,
+    "p_bh": 0.35833,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO#SOL#240min",
-    "n_grupo": 54,
-    "hit_grupo": 0.5926,
-    "pnl_medio_grupo": 0.0229,
-    "n_resto": 285,
-    "hit_resto": 0.5579,
-    "pnl_medio_resto": -0.055,
-    "diff_hit_pp": 3.47,
-    "p_shuffle": 0.6525,
+    "n_grupo": 56,
+    "hit_grupo": 0.5893,
+    "pnl_medio_grupo": -0.0022,
+    "n_resto": 292,
+    "hit_resto": 0.5582,
+    "pnl_medio_resto": -0.0564,
+    "diff_hit_pp": 3.11,
+    "p_shuffle": 0.764,
     "split_half_grupo": [
-     0.5556,
-     0.6296
+     0.5357,
+     0.6429
     ],
-    "p_bh": 0.75172,
+    "p_bh": 0.84513,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_ESPACIO_ATR#ETH#15min",
-    "n_grupo": 1361,
-    "hit_grupo": 0.5187,
-    "pnl_medio_grupo": 0.3154,
-    "n_resto": 1838,
-    "hit_resto": 0.4897,
-    "pnl_medio_resto": 0.197,
-    "diff_hit_pp": 2.91,
-    "p_shuffle": 0.1085,
+    "n_grupo": 1386,
+    "hit_grupo": 0.5188,
+    "pnl_medio_grupo": 0.326,
+    "n_resto": 1860,
+    "hit_resto": 0.4898,
+    "pnl_medio_resto": 0.1977,
+    "diff_hit_pp": 2.9,
+    "p_shuffle": 0.0995,
     "split_half_grupo": [
-     0.4971,
-     0.5404
+     0.4978,
+     0.5397
     ],
-    "p_bh": 0.21289,
+    "p_bh": 0.19742,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1762,66 +1762,48 @@
     "hit_resto": 0.5064,
     "pnl_medio_resto": -0.0047,
     "diff_hit_pp": 2.89,
-    "p_shuffle": 0.109,
+    "p_shuffle": 0.107,
     "split_half_grupo": [
      0.5368,
      0.5339
     ],
-    "p_bh": 0.21289,
+    "p_bh": 0.20577,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_TARDIO#SOL#15min",
-    "n_grupo": 417,
+    "n_grupo": 421,
     "hit_grupo": 0.5036,
-    "pnl_medio_grupo": 0.3831,
-    "n_resto": 842,
-    "hit_resto": 0.4762,
-    "pnl_medio_resto": 0.0622,
-    "diff_hit_pp": 2.74,
-    "p_shuffle": 0.352,
+    "pnl_medio_grupo": 0.3948,
+    "n_resto": 853,
+    "hit_resto": 0.476,
+    "pnl_medio_resto": 0.0577,
+    "diff_hit_pp": 2.76,
+    "p_shuffle": 0.369,
     "split_half_grupo": [
-     0.4904,
-     0.5167
+     0.4905,
+     0.5166
     ],
-    "p_bh": 0.50575,
+    "p_bh": 0.53664,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#BTC#60min",
-    "n_grupo": 551,
-    "hit_grupo": 0.5771,
-    "pnl_medio_grupo": -0.0378,
-    "n_resto": 1156,
-    "hit_resto": 0.5502,
-    "pnl_medio_resto": -0.0951,
-    "diff_hit_pp": 2.7,
-    "p_shuffle": 0.285,
+    "key": "GBM_LATE_15M_TARDIO#BTC#15min",
+    "n_grupo": 249,
+    "hit_grupo": 0.4659,
+    "pnl_medio_grupo": 0.4261,
+    "n_resto": 502,
+    "hit_resto": 0.4382,
+    "pnl_medio_resto": -0.0741,
+    "diff_hit_pp": 2.76,
+    "p_shuffle": 0.4745,
     "split_half_grupo": [
-     0.56,
-     0.5942
+     0.4355,
+     0.496
     ],
-    "p_bh": 0.45095,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM#BTC#60min",
-    "n_grupo": 135,
-    "hit_grupo": 0.5111,
-    "pnl_medio_grupo": 0.0763,
-    "n_resto": 1493,
-    "hit_resto": 0.4843,
-    "pnl_medio_resto": 0.0101,
-    "diff_hit_pp": 2.69,
-    "p_shuffle": 0.5745,
-    "split_half_grupo": [
-     0.5224,
-     0.5
-    ],
-    "p_bh": 0.70146,
+    "p_bh": 0.63531,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1830,52 +1812,70 @@
     "n_grupo": 106,
     "hit_grupo": 0.5094,
     "pnl_medio_grupo": 0.0803,
-    "n_resto": 1179,
-    "hit_resto": 0.4835,
-    "pnl_medio_resto": 0.0065,
-    "diff_hit_pp": 2.6,
-    "p_shuffle": 0.6075,
+    "n_resto": 1208,
+    "hit_resto": 0.4826,
+    "pnl_medio_resto": 0.0061,
+    "diff_hit_pp": 2.68,
+    "p_shuffle": 0.603,
     "split_half_grupo": [
      0.5094,
      0.5094
     ],
-    "p_bh": 0.73017,
+    "p_bh": 0.71786,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "GBM_LATE_15M_TARDIO#BTC#15min",
-    "n_grupo": 245,
-    "hit_grupo": 0.4653,
-    "pnl_medio_grupo": 0.408,
-    "n_resto": 487,
-    "hit_resto": 0.4394,
-    "pnl_medio_resto": -0.0627,
-    "diff_hit_pp": 2.59,
-    "p_shuffle": 0.5535,
+    "key": "FAVORITO_CONFIRMADO#BTC#60min",
+    "n_grupo": 564,
+    "hit_grupo": 0.5762,
+    "pnl_medio_grupo": -0.0381,
+    "n_resto": 1180,
+    "hit_resto": 0.5508,
+    "pnl_medio_resto": -0.0936,
+    "diff_hit_pp": 2.54,
+    "p_shuffle": 0.3405,
     "split_half_grupo": [
-     0.4344,
-     0.4959
+     0.5638,
+     0.5887
     ],
-    "p_bh": 0.68502,
+    "p_bh": 0.52439,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "UPDOWN_GBM#BTC#60min",
+    "n_grupo": 139,
+    "hit_grupo": 0.5108,
+    "pnl_medio_grupo": 0.0737,
+    "n_resto": 1526,
+    "hit_resto": 0.4856,
+    "pnl_medio_resto": 0.0128,
+    "diff_hit_pp": 2.52,
+    "p_shuffle": 0.601,
+    "split_half_grupo": [
+     0.5217,
+     0.5
+    ],
+    "p_bh": 0.71786,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_ESPACIO_ATR#BTC#15min",
-    "n_grupo": 1503,
-    "hit_grupo": 0.5096,
-    "pnl_medio_grupo": 0.3368,
-    "n_resto": 2400,
-    "hit_resto": 0.4846,
-    "pnl_medio_resto": 0.2486,
-    "diff_hit_pp": 2.51,
-    "p_shuffle": 0.135,
+    "n_grupo": 1528,
+    "hit_grupo": 0.5092,
+    "pnl_medio_grupo": 0.3363,
+    "n_resto": 2457,
+    "hit_resto": 0.4851,
+    "pnl_medio_resto": 0.2475,
+    "diff_hit_pp": 2.4,
+    "p_shuffle": 0.142,
     "split_half_grupo": [
-     0.5007,
-     0.5186
+     0.5013,
+     0.517
     ],
-    "p_bh": 0.24816,
+    "p_bh": 0.25725,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1899,19 +1899,19 @@
    },
    {
     "key": "GBM_LATE_15M_ESPACIO_ATR#BNB#15min",
-    "n_grupo": 760,
-    "hit_grupo": 0.5105,
-    "pnl_medio_grupo": 0.4382,
-    "n_resto": 1341,
-    "hit_resto": 0.4884,
-    "pnl_medio_resto": 0.2512,
-    "diff_hit_pp": 2.21,
-    "p_shuffle": 0.341,
+    "n_grupo": 776,
+    "hit_grupo": 0.509,
+    "pnl_medio_grupo": 0.4295,
+    "n_resto": 1365,
+    "hit_resto": 0.4879,
+    "pnl_medio_resto": 0.2515,
+    "diff_hit_pp": 2.11,
+    "p_shuffle": 0.3715,
     "split_half_grupo": [
      0.4974,
-     0.5237
+     0.5206
     ],
-    "p_bh": 0.50294,
+    "p_bh": 0.53664,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1924,66 +1924,102 @@
     "hit_resto": 0.508,
     "pnl_medio_resto": 0.062,
     "diff_hit_pp": 1.86,
-    "p_shuffle": 0.342,
+    "p_shuffle": 0.343,
     "split_half_grupo": [
      0.531,
      0.5222
     ],
-    "p_bh": 0.50294,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M#XRP#15min",
-    "n_grupo": 1266,
-    "hit_grupo": 0.5024,
-    "pnl_medio_grupo": 0.3076,
-    "n_resto": 1878,
-    "hit_resto": 0.4883,
-    "pnl_medio_resto": 0.2291,
-    "diff_hit_pp": 1.41,
-    "p_shuffle": 0.439,
-    "split_half_grupo": [
-     0.5008,
-     0.5039
-    ],
-    "p_bh": 0.60972,
+    "p_bh": 0.52439,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M#BTC#15min",
-    "n_grupo": 226,
-    "hit_grupo": 0.5133,
-    "pnl_medio_grupo": 0.5636,
-    "n_resto": 414,
-    "hit_resto": 0.5,
-    "pnl_medio_resto": 0.1142,
-    "diff_hit_pp": 1.33,
-    "p_shuffle": 0.81,
+    "n_grupo": 229,
+    "hit_grupo": 0.5153,
+    "pnl_medio_grupo": 0.5958,
+    "n_resto": 419,
+    "hit_resto": 0.4988,
+    "pnl_medio_resto": 0.1101,
+    "diff_hit_pp": 1.65,
+    "p_shuffle": 0.7365,
     "split_half_grupo": [
-     0.4956,
-     0.531
+     0.4912,
+     0.5391
     ],
-    "p_bh": 0.88816,
+    "p_bh": 0.83671,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M#XRP#15min",
+    "n_grupo": 1297,
+    "hit_grupo": 0.5004,
+    "pnl_medio_grupo": 0.3015,
+    "n_resto": 1914,
+    "hit_resto": 0.4875,
+    "pnl_medio_resto": 0.226,
+    "diff_hit_pp": 1.29,
+    "p_shuffle": 0.493,
+    "split_half_grupo": [
+     0.5,
+     0.5008
+    ],
+    "p_bh": 0.63531,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO#ETH#60min",
-    "n_grupo": 427,
-    "hit_grupo": 0.5714,
-    "pnl_medio_grupo": -0.1057,
-    "n_resto": 943,
-    "hit_resto": 0.5589,
-    "pnl_medio_resto": -0.1353,
+    "n_grupo": 435,
+    "hit_grupo": 0.5701,
+    "pnl_medio_grupo": -0.0846,
+    "n_resto": 956,
+    "hit_resto": 0.5575,
+    "pnl_medio_resto": -0.1401,
     "diff_hit_pp": 1.26,
-    "p_shuffle": 0.667,
+    "p_shuffle": 0.686,
     "split_half_grupo": [
-     0.5681,
-     0.5748
+     0.5668,
+     0.5734
     ],
-    "p_bh": 0.75795,
+    "p_bh": 0.7867,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_TARDIO#XRP#15min",
+    "n_grupo": 75,
+    "hit_grupo": 0.5333,
+    "pnl_medio_grupo": 0.0766,
+    "n_resto": 78,
+    "hit_resto": 0.5256,
+    "pnl_medio_resto": 0.2607,
+    "diff_hit_pp": 0.77,
+    "p_shuffle": 1.0,
+    "split_half_grupo": [
+     0.5676,
+     0.5
+    ],
+    "p_bh": 1.0,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "STRUCT_NO_15M#BTC#15min",
+    "n_grupo": 91,
+    "hit_grupo": 0.5275,
+    "pnl_medio_grupo": -0.0001,
+    "n_resto": 1741,
+    "hit_resto": 0.5204,
+    "pnl_medio_resto": 0.0019,
+    "diff_hit_pp": 0.71,
+    "p_shuffle": 0.9125,
+    "split_half_grupo": [
+     0.5778,
+     0.4783
+    ],
+    "p_bh": 0.96663,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -1996,12 +2032,12 @@
     "hit_resto": 0.4868,
     "pnl_medio_resto": -0.0227,
     "diff_hit_pp": 0.64,
-    "p_shuffle": 0.7575,
+    "p_shuffle": 0.743,
     "split_half_grupo": [
      0.4977,
      0.4886
     ],
-    "p_bh": 0.84542,
+    "p_bh": 0.83671,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -2014,46 +2050,46 @@
     "hit_resto": 0.5179,
     "pnl_medio_resto": 0.0332,
     "diff_hit_pp": 0.63,
-    "p_shuffle": 0.757,
+    "p_shuffle": 0.7565,
     "split_half_grupo": [
      0.5194,
      0.529
     ],
-    "p_bh": 0.84542,
+    "p_bh": 0.84431,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "STRUCT_NO_15M#BTC#15min",
-    "n_grupo": 90,
-    "hit_grupo": 0.5222,
-    "pnl_medio_grupo": -0.0054,
-    "n_resto": 1682,
-    "hit_resto": 0.522,
-    "pnl_medio_resto": 0.0035,
-    "diff_hit_pp": 0.02,
+    "key": "UPDOWN_GBM#SOL#15min",
+    "n_grupo": 475,
+    "hit_grupo": 0.5137,
+    "pnl_medio_grupo": 0.0546,
+    "n_resto": 3288,
+    "hit_resto": 0.5143,
+    "pnl_medio_resto": -0.018,
+    "diff_hit_pp": -0.06,
     "p_shuffle": 1.0,
     "split_half_grupo": [
-     0.5778,
-     0.4667
+     0.519,
+     0.5084
     ],
     "p_bh": 1.0,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM#SOL#15min",
-    "n_grupo": 471,
-    "hit_grupo": 0.5138,
-    "pnl_medio_grupo": 0.0552,
-    "n_resto": 3238,
-    "hit_resto": 0.5148,
-    "pnl_medio_resto": -0.018,
-    "diff_hit_pp": -0.1,
+    "key": "UPDOWN_GBM#ETH#240min",
+    "n_grupo": 16,
+    "hit_grupo": 0.5,
+    "pnl_medio_grupo": -0.0273,
+    "n_resto": 292,
+    "hit_resto": 0.5034,
+    "pnl_medio_resto": 0.0057,
+    "diff_hit_pp": -0.34,
     "p_shuffle": 1.0,
     "split_half_grupo": [
-     0.5191,
-     0.5085
+     0.5,
+     0.5
     ],
     "p_bh": 1.0,
     "significativo": false,
@@ -2078,74 +2114,20 @@
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM#ETH#240min",
-    "n_grupo": 16,
-    "hit_grupo": 0.5,
-    "pnl_medio_grupo": -0.0273,
-    "n_resto": 284,
-    "hit_resto": 0.5035,
-    "pnl_medio_resto": 0.0044,
-    "diff_hit_pp": -0.35,
-    "p_shuffle": 1.0,
-    "split_half_grupo": [
-     0.5,
-     0.5
-    ],
-    "p_bh": 1.0,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_TARDIO#XRP#15min",
-    "n_grupo": 71,
-    "hit_grupo": 0.5211,
-    "pnl_medio_grupo": 0.0262,
-    "n_resto": 78,
-    "hit_resto": 0.5256,
-    "pnl_medio_resto": 0.2607,
-    "diff_hit_pp": -0.45,
-    "p_shuffle": 1.0,
-    "split_half_grupo": [
-     0.5429,
-     0.5
-    ],
-    "p_bh": 1.0,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_PYCONFIRMADO#ETH#15min",
-    "n_grupo": 32,
-    "hit_grupo": 0.4688,
-    "pnl_medio_grupo": 0.6671,
-    "n_resto": 99,
-    "hit_resto": 0.4747,
-    "pnl_medio_resto": -0.2156,
-    "diff_hit_pp": -0.6,
-    "p_shuffle": 1.0,
-    "split_half_grupo": [
-     0.4375,
-     0.5
-    ],
-    "p_bh": 1.0,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
     "key": "GBM_LATE_60M#BTC#60min",
-    "n_grupo": 97,
-    "hit_grupo": 0.4227,
-    "pnl_medio_grupo": 0.1397,
-    "n_resto": 407,
-    "hit_resto": 0.43,
-    "pnl_medio_resto": -0.0947,
-    "diff_hit_pp": -0.73,
-    "p_shuffle": 0.914,
+    "n_grupo": 99,
+    "hit_grupo": 0.4242,
+    "pnl_medio_grupo": 0.1334,
+    "n_resto": 409,
+    "hit_resto": 0.4303,
+    "pnl_medio_resto": -0.098,
+    "diff_hit_pp": -0.61,
+    "p_shuffle": 1.0,
     "split_half_grupo": [
-     0.4583,
-     0.3878
+     0.449,
+     0.4
     ],
-    "p_bh": 0.98491,
+    "p_bh": 1.0,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -2154,10 +2136,10 @@
     "n_grupo": 38,
     "hit_grupo": 0.4737,
     "pnl_medio_grupo": 0.0746,
-    "n_resto": 251,
-    "hit_resto": 0.4861,
-    "pnl_medio_resto": 0.0094,
-    "diff_hit_pp": -1.24,
+    "n_resto": 263,
+    "hit_resto": 0.4867,
+    "pnl_medio_resto": 0.0173,
+    "diff_hit_pp": -1.3,
     "p_shuffle": 1.0,
     "split_half_grupo": [
      0.4737,
@@ -2168,56 +2150,74 @@
     "veredicto": "no_significativo"
    },
    {
-    "key": "GBM_LATE_15M_MULTIHORIZONTE#BTC#15min",
-    "n_grupo": 79,
-    "hit_grupo": 0.443,
-    "pnl_medio_grupo": 0.1768,
-    "n_resto": 248,
-    "hit_resto": 0.4597,
-    "pnl_medio_resto": -0.0698,
-    "diff_hit_pp": -1.66,
-    "p_shuffle": 0.898,
+    "key": "UPDOWN_GBM#XRP#15min",
+    "n_grupo": 386,
+    "hit_grupo": 0.5259,
+    "pnl_medio_grupo": -0.0176,
+    "n_resto": 2301,
+    "hit_resto": 0.5437,
+    "pnl_medio_resto": 0.1052,
+    "diff_hit_pp": -1.78,
+    "p_shuffle": 0.54,
     "split_half_grupo": [
-     0.3846,
-     0.5
+     0.5389,
+     0.513
     ],
-    "p_bh": 0.97609,
+    "p_bh": 0.66832,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM#XRP#15min",
-    "n_grupo": 382,
-    "hit_grupo": 0.5262,
-    "pnl_medio_grupo": -0.0167,
-    "n_resto": 2281,
-    "hit_resto": 0.5432,
-    "pnl_medio_resto": 0.1033,
-    "diff_hit_pp": -1.7,
-    "p_shuffle": 0.5455,
+    "key": "GBM_LATE_15M_MULTIHORIZONTE#BTC#15min",
+    "n_grupo": 79,
+    "hit_grupo": 0.443,
+    "pnl_medio_grupo": 0.1768,
+    "n_resto": 256,
+    "hit_resto": 0.4609,
+    "pnl_medio_resto": -0.051,
+    "diff_hit_pp": -1.79,
+    "p_shuffle": 0.793,
     "split_half_grupo": [
-     0.5393,
-     0.5131
+     0.3846,
+     0.5
     ],
-    "p_bh": 0.68188,
+    "p_bh": 0.86196,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_PYCONFIRMADO#ETH#15min",
+    "n_grupo": 33,
+    "hit_grupo": 0.4545,
+    "pnl_medio_grupo": 0.5928,
+    "n_resto": 101,
+    "hit_resto": 0.4752,
+    "pnl_medio_resto": -0.207,
+    "diff_hit_pp": -2.07,
+    "p_shuffle": 0.852,
+    "split_half_grupo": [
+     0.4375,
+     0.4706
+    ],
+    "p_bh": 0.91026,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM#BTC#15min",
-    "n_grupo": 186,
-    "hit_grupo": 0.4677,
-    "pnl_medio_grupo": 0.0422,
-    "n_resto": 972,
-    "hit_resto": 0.4877,
-    "pnl_medio_resto": 0.0311,
-    "diff_hit_pp": -1.99,
-    "p_shuffle": 0.6355,
+    "n_grupo": 189,
+    "hit_grupo": 0.4656,
+    "pnl_medio_grupo": 0.0304,
+    "n_resto": 992,
+    "hit_resto": 0.4889,
+    "pnl_medio_resto": 0.0327,
+    "diff_hit_pp": -2.33,
+    "p_shuffle": 0.5885,
     "split_half_grupo": [
-     0.4194,
-     0.5161
+     0.4255,
+     0.5053
     ],
-    "p_bh": 0.74241,
+    "p_bh": 0.7142,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -2226,16 +2226,16 @@
     "n_grupo": 23,
     "hit_grupo": 0.5652,
     "pnl_medio_grupo": -0.2088,
-    "n_resto": 78,
-    "hit_resto": 0.5897,
-    "pnl_medio_resto": 0.1961,
-    "diff_hit_pp": -2.45,
-    "p_shuffle": 1.0,
+    "n_resto": 79,
+    "hit_resto": 0.5949,
+    "pnl_medio_resto": 0.2014,
+    "diff_hit_pp": -2.97,
+    "p_shuffle": 0.8295,
     "split_half_grupo": [
      0.6364,
      0.5
     ],
-    "p_bh": 1.0,
+    "p_bh": 0.89386,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -2244,24 +2244,24 @@
     "n_grupo": 30,
     "hit_grupo": 0.4333,
     "pnl_medio_grupo": -0.061,
-    "n_resto": 295,
-    "hit_resto": 0.4983,
-    "pnl_medio_resto": -0.0006,
-    "diff_hit_pp": -6.5,
-    "p_shuffle": 0.578,
+    "n_resto": 309,
+    "hit_resto": 0.5016,
+    "pnl_medio_resto": 0.003,
+    "diff_hit_pp": -6.83,
+    "p_shuffle": 0.58,
     "split_half_grupo": [
      0.4667,
      0.4
     ],
-    "p_bh": 0.70146,
+    "p_bh": 0.71078,
     "significativo": false,
     "veredicto": "no_significativo"
    }
   ]
  },
  "empeora_veto": {
-  "n_familias_evaluadas": 129,
-  "n_veto_confirmado": 64,
+  "n_familias_evaluadas": 130,
+  "n_veto_confirmado": 70,
   "resultados": [
    {
     "key": "BALLENAS_TARDIAS#DOGE#5min",
@@ -2283,37 +2283,37 @@
    },
    {
     "key": "LIQUIDACIONES_5M#BTC#5min",
-    "n_grupo": 82,
-    "hit_grupo": 0.1341,
-    "pnl_medio_grupo": -0.4063,
-    "n_resto": 16,
-    "hit_resto": 0.5625,
-    "pnl_medio_resto": 0.0721,
-    "diff_hit_pp": -42.84,
+    "n_grupo": 92,
+    "hit_grupo": 0.1304,
+    "pnl_medio_grupo": -0.4147,
+    "n_resto": 18,
+    "hit_resto": 0.5556,
+    "pnl_medio_resto": 0.0624,
+    "diff_hit_pp": -42.51,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.122,
-     0.1463
+     0.1087,
+     0.1522
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "STREAK_FADE_15M#XRP#15min",
-    "n_grupo": 106,
-    "hit_grupo": 0.2642,
-    "pnl_medio_grupo": -0.6156,
-    "n_resto": 18,
-    "hit_resto": 0.6667,
-    "pnl_medio_resto": 0.2736,
-    "diff_hit_pp": -40.25,
-    "p_shuffle": 0.003,
+    "key": "LIQUIDACIONES_15M#XRP#15min",
+    "n_grupo": 141,
+    "hit_grupo": 0.1986,
+    "pnl_medio_grupo": -0.322,
+    "n_resto": 21,
+    "hit_resto": 0.619,
+    "pnl_medio_resto": 0.1198,
+    "diff_hit_pp": -42.05,
+    "p_shuffle": 0.0005,
     "split_half_grupo": [
-     0.3396,
-     0.1887
+     0.2,
+     0.1972
     ],
-    "p_bh": 0.00667,
+    "p_bh": 0.00118,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
@@ -2336,36 +2336,72 @@
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "LIQUIDACIONES_15M#XRP#15min",
-    "n_grupo": 133,
-    "hit_grupo": 0.2105,
-    "pnl_medio_grupo": -0.3107,
+    "key": "STREAK_FADE_15M#XRP#15min",
+    "n_grupo": 107,
+    "hit_grupo": 0.2617,
+    "pnl_medio_grupo": -0.6147,
     "n_resto": 19,
-    "hit_resto": 0.5789,
-    "pnl_medio_resto": 0.0813,
-    "diff_hit_pp": -36.84,
-    "p_shuffle": 0.0025,
+    "hit_resto": 0.6316,
+    "pnl_medio_resto": 0.2324,
+    "diff_hit_pp": -36.99,
+    "p_shuffle": 0.0065,
     "split_half_grupo": [
-     0.2121,
-     0.209
+     0.3396,
+     0.1852
     ],
-    "p_bh": 0.00566,
+    "p_bh": 0.01385,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
     "key": "LIQUIDACIONES_5M#ETH#5min",
-    "n_grupo": 203,
-    "hit_grupo": 0.1626,
-    "pnl_medio_grupo": -0.3456,
+    "n_grupo": 214,
+    "hit_grupo": 0.1636,
+    "pnl_medio_grupo": -0.3443,
     "n_resto": 46,
     "hit_resto": 0.5217,
     "pnl_medio_resto": 0.0166,
-    "diff_hit_pp": -35.92,
+    "diff_hit_pp": -35.82,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.1683,
-     0.1569
+     0.1776,
+     0.1495
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO_15MIN_EXTREMO#SOL#15min",
+    "n_grupo": 15,
+    "hit_grupo": 0.6,
+    "pnl_medio_grupo": -0.7487,
+    "n_resto": 23,
+    "hit_resto": 0.9565,
+    "pnl_medio_resto": 0.0273,
+    "diff_hit_pp": -35.65,
+    "p_shuffle": 0.008,
+    "split_half_grupo": [
+     0.5714,
+     0.625
+    ],
+    "p_bh": 0.01625,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "STREAK_MOM_5M#DOGE#5min",
+    "n_grupo": 100,
+    "hit_grupo": 0.1,
+    "pnl_medio_grupo": -0.4084,
+    "n_resto": 31,
+    "hit_resto": 0.4516,
+    "pnl_medio_resto": -0.0522,
+    "diff_hit_pp": -35.16,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.08,
+     0.12
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2373,53 +2409,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min",
-    "n_grupo": 2035,
-    "hit_grupo": 0.4275,
-    "pnl_medio_grupo": -0.4597,
-    "n_resto": 2103,
-    "hit_resto": 0.7732,
-    "pnl_medio_resto": 0.0336,
-    "diff_hit_pp": -34.57,
+    "n_grupo": 2075,
+    "hit_grupo": 0.428,
+    "pnl_medio_grupo": -0.459,
+    "n_resto": 2149,
+    "hit_resto": 0.7743,
+    "pnl_medio_resto": 0.0352,
+    "diff_hit_pp": -34.64,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4376,
-     0.4175
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "MOMENTUM_IBS_5M_FADE#BTC#5min",
-    "n_grupo": 97,
-    "hit_grupo": 0.1753,
-    "pnl_medio_grupo": -0.3179,
-    "n_resto": 52,
-    "hit_resto": 0.5192,
-    "pnl_medio_resto": 0.0418,
-    "diff_hit_pp": -34.4,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.125,
-     0.2245
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "STREAK_MOM_5M#DOGE#5min",
-    "n_grupo": 98,
-    "hit_grupo": 0.0918,
-    "pnl_medio_grupo": -0.417,
-    "n_resto": 30,
-    "hit_resto": 0.4333,
-    "pnl_medio_resto": -0.0709,
-    "diff_hit_pp": -34.15,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.0816,
-     0.102
+     0.4349,
+     0.421
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2427,35 +2427,35 @@
    },
    {
     "key": "BALLENAS_TARDIAS#ETH#5min",
-    "n_grupo": 1592,
-    "hit_grupo": 0.1256,
-    "pnl_medio_grupo": -0.8304,
-    "n_resto": 1299,
-    "hit_resto": 0.465,
-    "pnl_medio_resto": -0.1059,
-    "diff_hit_pp": -33.93,
+    "n_grupo": 1662,
+    "hit_grupo": 0.1288,
+    "pnl_medio_grupo": -0.8274,
+    "n_resto": 1337,
+    "hit_resto": 0.4727,
+    "pnl_medio_resto": -0.0274,
+    "diff_hit_pp": -34.39,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.1068,
-     0.1445
+     0.1035,
+     0.154
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#SOL#15min",
-    "n_grupo": 316,
-    "hit_grupo": 0.4747,
-    "pnl_medio_grupo": -0.4167,
-    "n_resto": 314,
-    "hit_resto": 0.8025,
-    "pnl_medio_resto": 0.0429,
-    "diff_hit_pp": -32.79,
+    "key": "MOMENTUM_IBS_5M_FADE#BTC#5min",
+    "n_grupo": 109,
+    "hit_grupo": 0.1651,
+    "pnl_medio_grupo": -0.3294,
+    "n_resto": 59,
+    "hit_resto": 0.5085,
+    "pnl_medio_resto": 0.0306,
+    "diff_hit_pp": -34.33,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.519,
-     0.4304
+     0.1481,
+     0.1818
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2481,17 +2481,35 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min",
-    "n_grupo": 1683,
-    "hit_grupo": 0.4284,
-    "pnl_medio_grupo": -0.4507,
-    "n_resto": 2398,
-    "hit_resto": 0.7515,
-    "pnl_medio_resto": 0.0146,
-    "diff_hit_pp": -32.31,
+    "n_grupo": 1723,
+    "hit_grupo": 0.4283,
+    "pnl_medio_grupo": -0.4508,
+    "n_resto": 2442,
+    "hit_resto": 0.751,
+    "pnl_medio_resto": 0.0141,
+    "diff_hit_pp": -32.27,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4376,
-     0.4192
+     0.4355,
+     0.4211
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO#SOL#15min",
+    "n_grupo": 322,
+    "hit_grupo": 0.472,
+    "pnl_medio_grupo": -0.4252,
+    "n_resto": 321,
+    "hit_resto": 0.7882,
+    "pnl_medio_resto": 0.0088,
+    "diff_hit_pp": -31.61,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.5217,
+     0.4224
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2499,17 +2517,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min",
-    "n_grupo": 2455,
-    "hit_grupo": 0.4591,
-    "pnl_medio_grupo": -0.4188,
-    "n_resto": 1868,
-    "hit_resto": 0.773,
-    "pnl_medio_resto": 0.0307,
-    "diff_hit_pp": -31.4,
+    "n_grupo": 2501,
+    "hit_grupo": 0.4594,
+    "pnl_medio_grupo": -0.4182,
+    "n_resto": 1902,
+    "hit_resto": 0.7739,
+    "pnl_medio_resto": 0.0321,
+    "diff_hit_pp": -31.45,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4523,
-     0.4658
+     0.4552,
+     0.4636
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2517,17 +2535,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min",
-    "n_grupo": 1826,
-    "hit_grupo": 0.4458,
-    "pnl_medio_grupo": -0.4267,
-    "n_resto": 2360,
-    "hit_resto": 0.7555,
-    "pnl_medio_resto": 0.0198,
-    "diff_hit_pp": -30.97,
+    "n_grupo": 1870,
+    "hit_grupo": 0.4439,
+    "pnl_medio_grupo": -0.4294,
+    "n_resto": 2417,
+    "hit_resto": 0.7547,
+    "pnl_medio_resto": 0.0186,
+    "diff_hit_pp": -31.08,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4491,
-     0.4425
+     0.4481,
+     0.4396
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2535,17 +2553,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min",
-    "n_grupo": 1778,
-    "hit_grupo": 0.4314,
-    "pnl_medio_grupo": -0.4463,
-    "n_resto": 2314,
-    "hit_resto": 0.739,
-    "pnl_medio_resto": -0.0011,
-    "diff_hit_pp": -30.76,
+    "n_grupo": 1811,
+    "hit_grupo": 0.4313,
+    "pnl_medio_grupo": -0.4464,
+    "n_resto": 2367,
+    "hit_resto": 0.7385,
+    "pnl_medio_resto": -0.0015,
+    "diff_hit_pp": -30.72,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4364,
-     0.4263
+     0.4387,
+     0.4238
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2553,53 +2571,35 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min",
-    "n_grupo": 1915,
-    "hit_grupo": 0.3514,
-    "pnl_medio_grupo": -0.459,
-    "n_resto": 1702,
-    "hit_resto": 0.6563,
-    "pnl_medio_resto": 0.0705,
-    "diff_hit_pp": -30.49,
+    "n_grupo": 1955,
+    "hit_grupo": 0.3509,
+    "pnl_medio_grupo": -0.4598,
+    "n_resto": 1715,
+    "hit_resto": 0.6566,
+    "pnl_medio_resto": 0.0713,
+    "diff_hit_pp": -30.57,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3344,
-     0.3685
+     0.3388,
+     0.363
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "GBM_LATE_5M#SOL#5min",
-    "n_grupo": 57,
-    "hit_grupo": 0.2807,
-    "pnl_medio_grupo": -0.8074,
-    "n_resto": 50,
-    "hit_resto": 0.58,
-    "pnl_medio_resto": 0.0325,
-    "diff_hit_pp": -29.93,
-    "p_shuffle": 0.001,
-    "split_half_grupo": [
-     0.1786,
-     0.3793
-    ],
-    "p_bh": 0.00235,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
     "key": "BALLENAS_CONFIRMADAS_15M#ETH#15min",
-    "n_grupo": 171,
-    "hit_grupo": 0.2807,
-    "pnl_medio_grupo": -0.7288,
-    "n_resto": 52,
-    "hit_resto": 0.5769,
-    "pnl_medio_resto": -0.0067,
-    "diff_hit_pp": -29.62,
+    "n_grupo": 174,
+    "hit_grupo": 0.2816,
+    "pnl_medio_grupo": -0.7278,
+    "n_resto": 53,
+    "hit_resto": 0.5849,
+    "pnl_medio_resto": 0.0542,
+    "diff_hit_pp": -30.33,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3412,
-     0.2209
+     0.3333,
+     0.2299
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2607,17 +2607,17 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min",
-    "n_grupo": 3896,
-    "hit_grupo": 0.4805,
-    "pnl_medio_grupo": -0.4021,
-    "n_resto": 2160,
-    "hit_resto": 0.7764,
-    "pnl_medio_resto": 0.0238,
-    "diff_hit_pp": -29.59,
+    "n_grupo": 4005,
+    "hit_grupo": 0.4797,
+    "pnl_medio_grupo": -0.4035,
+    "n_resto": 2187,
+    "hit_resto": 0.7769,
+    "pnl_medio_resto": 0.0242,
+    "diff_hit_pp": -29.72,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4805,
-     0.4805
+     0.482,
+     0.4773
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2650,46 +2650,28 @@
     "hit_resto": 0.5789,
     "pnl_medio_resto": 0.2656,
     "diff_hit_pp": -27.46,
-    "p_shuffle": 0.1095,
+    "p_shuffle": 0.125,
     "split_half_grupo": [
      0.3636,
      0.25
     ],
-    "p_bh": 0.17439,
+    "p_bh": 0.19577,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min",
-    "n_grupo": 2067,
-    "hit_grupo": 0.3667,
-    "pnl_medio_grupo": -0.4343,
-    "n_resto": 2158,
-    "hit_resto": 0.6358,
-    "pnl_medio_resto": 0.0296,
-    "diff_hit_pp": -26.91,
+    "n_grupo": 2113,
+    "hit_grupo": 0.3677,
+    "pnl_medio_grupo": -0.4324,
+    "n_resto": 2203,
+    "hit_resto": 0.6364,
+    "pnl_medio_resto": 0.0306,
+    "diff_hit_pp": -26.87,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3582,
-     0.3752
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "STREAK_MOM_5M#ETH#5min",
-    "n_grupo": 151,
-    "hit_grupo": 0.1325,
-    "pnl_medio_grupo": -0.3744,
-    "n_resto": 50,
-    "hit_resto": 0.4,
-    "pnl_medio_resto": -0.1001,
-    "diff_hit_pp": -26.75,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.1867,
-     0.0789
+     0.3608,
+     0.3746
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2697,17 +2679,35 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO#BTC#15min",
-    "n_grupo": 253,
-    "hit_grupo": 0.332,
-    "pnl_medio_grupo": -0.886,
-    "n_resto": 101,
-    "hit_resto": 0.5941,
-    "pnl_medio_resto": 0.0003,
-    "diff_hit_pp": -26.2,
+    "n_grupo": 259,
+    "hit_grupo": 0.3282,
+    "pnl_medio_grupo": -0.8994,
+    "n_resto": 105,
+    "hit_resto": 0.5905,
+    "pnl_medio_resto": -0.0094,
+    "diff_hit_pp": -26.23,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.2937,
-     0.3701
+     0.2946,
+     0.3615
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "STREAK_MOM_5M#ETH#5min",
+    "n_grupo": 160,
+    "hit_grupo": 0.1375,
+    "pnl_medio_grupo": -0.3687,
+    "n_resto": 51,
+    "hit_resto": 0.3922,
+    "pnl_medio_resto": -0.1081,
+    "diff_hit_pp": -25.47,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.175,
+     0.1
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2718,50 +2718,50 @@
     "n_grupo": 42,
     "hit_grupo": 0.1667,
     "pnl_medio_grupo": -1.2584,
-    "n_resto": 35,
-    "hit_resto": 0.4286,
-    "pnl_medio_resto": -0.4799,
-    "diff_hit_pp": -26.19,
-    "p_shuffle": 0.0285,
+    "n_resto": 36,
+    "hit_resto": 0.4167,
+    "pnl_medio_resto": -0.5233,
+    "diff_hit_pp": -25.0,
+    "p_shuffle": 0.0245,
     "split_half_grupo": [
      0.0952,
      0.2381
     ],
-    "p_bh": 0.05487,
-    "significativo": false,
-    "veredicto": "no_significativo"
+    "p_bh": 0.04616,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
    },
    {
-    "key": "LIQUIDACIONES_15M#BTC#15min",
-    "n_grupo": 90,
-    "hit_grupo": 0.2,
-    "pnl_medio_grupo": -0.3109,
-    "n_resto": 22,
-    "hit_resto": 0.4545,
-    "pnl_medio_resto": -0.0099,
-    "diff_hit_pp": -25.45,
-    "p_shuffle": 0.0265,
+    "key": "GBM_LATE_5M#SOL#5min",
+    "n_grupo": 72,
+    "hit_grupo": 0.3333,
+    "pnl_medio_grupo": -0.623,
+    "n_resto": 55,
+    "hit_resto": 0.5818,
+    "pnl_medio_resto": 0.0667,
+    "diff_hit_pp": -24.85,
+    "p_shuffle": 0.007,
     "split_half_grupo": [
-     0.2444,
-     0.1556
+     0.25,
+     0.4167
     ],
-    "p_bh": 0.0518,
-    "significativo": false,
-    "veredicto": "no_significativo"
+    "p_bh": 0.01468,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO#BNB#5min",
-    "n_grupo": 1088,
-    "hit_grupo": 0.4072,
-    "pnl_medio_grupo": -0.3762,
-    "n_resto": 873,
-    "hit_resto": 0.6518,
-    "pnl_medio_resto": 0.0343,
-    "diff_hit_pp": -24.46,
+    "n_grupo": 1099,
+    "hit_grupo": 0.4095,
+    "pnl_medio_grupo": -0.3716,
+    "n_resto": 879,
+    "hit_resto": 0.6507,
+    "pnl_medio_resto": 0.0332,
+    "diff_hit_pp": -24.13,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4099,
-     0.4044
+     0.408,
+     0.4109
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2769,35 +2769,53 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO#DOGE#5min",
-    "n_grupo": 3459,
-    "hit_grupo": 0.4308,
-    "pnl_medio_grupo": -0.3792,
-    "n_resto": 2128,
+    "n_grupo": 3533,
+    "hit_grupo": 0.4314,
+    "pnl_medio_grupo": -0.3782,
+    "n_resto": 2164,
     "hit_resto": 0.6687,
-    "pnl_medio_resto": 0.025,
-    "diff_hit_pp": -23.79,
+    "pnl_medio_resto": 0.0251,
+    "diff_hit_pp": -23.73,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4344,
-     0.4272
+     0.432,
+     0.4307
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
+    "key": "LIQUIDACIONES_15M#BTC#15min",
+    "n_grupo": 90,
+    "hit_grupo": 0.2,
+    "pnl_medio_grupo": -0.3109,
+    "n_resto": 23,
+    "hit_resto": 0.4348,
+    "pnl_medio_resto": -0.0339,
+    "diff_hit_pp": -23.48,
+    "p_shuffle": 0.0225,
+    "split_half_grupo": [
+     0.2444,
+     0.1556
+    ],
+    "p_bh": 0.04301,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
     "key": "FAVORITO_CONFIRMADO#ETH#5min",
-    "n_grupo": 3172,
-    "hit_grupo": 0.4073,
-    "pnl_medio_grupo": -0.3808,
-    "n_resto": 3388,
+    "n_grupo": 3240,
+    "hit_grupo": 0.409,
+    "pnl_medio_grupo": -0.3781,
+    "n_resto": 3444,
     "hit_resto": 0.6423,
-    "pnl_medio_resto": 0.0495,
-    "diff_hit_pp": -23.5,
+    "pnl_medio_resto": 0.0504,
+    "diff_hit_pp": -23.33,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3997,
-     0.4149
+     0.3981,
+     0.4198
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2812,28 +2830,28 @@
     "hit_resto": 0.4167,
     "pnl_medio_resto": -0.0911,
     "diff_hit_pp": -23.27,
-    "p_shuffle": 0.009,
+    "p_shuffle": 0.0065,
     "split_half_grupo": [
      0.1774,
      0.1905
     ],
-    "p_bh": 0.01873,
+    "p_bh": 0.01385,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO#XRP#5min",
-    "n_grupo": 2523,
-    "hit_grupo": 0.4071,
-    "pnl_medio_grupo": -0.395,
-    "n_resto": 2272,
-    "hit_resto": 0.6391,
-    "pnl_medio_resto": -0.0018,
-    "diff_hit_pp": -23.2,
+    "n_grupo": 2597,
+    "hit_grupo": 0.4085,
+    "pnl_medio_grupo": -0.393,
+    "n_resto": 2318,
+    "hit_resto": 0.6381,
+    "pnl_medio_resto": -0.0036,
+    "diff_hit_pp": -22.95,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4163,
-     0.3978
+     0.4191,
+     0.398
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2841,125 +2859,53 @@
    },
    {
     "key": "FAVORITO_CONFIRMADO#BTC#5min",
-    "n_grupo": 2775,
-    "hit_grupo": 0.4108,
-    "pnl_medio_grupo": -0.3805,
-    "n_resto": 3318,
-    "hit_resto": 0.6341,
-    "pnl_medio_resto": 0.0083,
-    "diff_hit_pp": -22.33,
+    "n_grupo": 2857,
+    "hit_grupo": 0.4137,
+    "pnl_medio_grupo": -0.3748,
+    "n_resto": 3377,
+    "hit_resto": 0.6334,
+    "pnl_medio_resto": 0.0078,
+    "diff_hit_pp": -21.97,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4218,
-     0.3999
+     0.4258,
+     0.4017
     ],
     "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "GBM_LATE_5M#ETH#5min",
+    "n_grupo": 78,
+    "hit_grupo": 0.2692,
+    "pnl_medio_grupo": -0.9703,
+    "n_resto": 45,
+    "hit_resto": 0.4889,
+    "pnl_medio_resto": 0.4614,
+    "diff_hit_pp": -21.97,
+    "p_shuffle": 0.0115,
+    "split_half_grupo": [
+     0.2308,
+     0.3077
+    ],
+    "p_bh": 0.02265,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO#SOL#5min",
-    "n_grupo": 3565,
-    "hit_grupo": 0.418,
-    "pnl_medio_grupo": -0.3555,
-    "n_resto": 3413,
-    "hit_resto": 0.6297,
-    "pnl_medio_resto": 0.0323,
-    "diff_hit_pp": -21.17,
+    "n_grupo": 3661,
+    "hit_grupo": 0.4204,
+    "pnl_medio_grupo": -0.3509,
+    "n_resto": 3480,
+    "hit_resto": 0.629,
+    "pnl_medio_resto": 0.0322,
+    "diff_hit_pp": -20.86,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4299,
-     0.4061
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "UPDOWN_GBM#BTC#15min",
-    "n_grupo": 182,
-    "hit_grupo": 0.3077,
-    "pnl_medio_grupo": -0.1977,
-    "n_resto": 976,
-    "hit_resto": 0.5174,
-    "pnl_medio_resto": 0.0759,
-    "diff_hit_pp": -20.97,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.3187,
-     0.2967
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "LEADLAG_BTC_XRP_15M#XRP#15min",
-    "n_grupo": 470,
-    "hit_grupo": 0.3234,
-    "pnl_medio_grupo": -0.3692,
-    "n_resto": 139,
-    "hit_resto": 0.5324,
-    "pnl_medio_resto": 0.0474,
-    "diff_hit_pp": -20.9,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.3362,
-     0.3106
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "MOMENTUM_IBS_15M_FADE#BTC#15min",
-    "n_grupo": 122,
-    "hit_grupo": 0.2951,
-    "pnl_medio_grupo": -0.1865,
-    "n_resto": 204,
-    "hit_resto": 0.4951,
-    "pnl_medio_resto": 0.0174,
-    "diff_hit_pp": -20.0,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.2623,
-     0.3279
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min",
-    "n_grupo": 1880,
-    "hit_grupo": 0.5436,
-    "pnl_medio_grupo": -0.3223,
-    "n_resto": 674,
-    "hit_resto": 0.7433,
-    "pnl_medio_resto": 0.0135,
-    "diff_hit_pp": -19.97,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.5628,
-     0.5245
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "MOMENTUM_IBS_5M_BALLENA#BTC#5min",
-    "n_grupo": 3281,
-    "hit_grupo": 0.1911,
-    "pnl_medio_grupo": -0.5974,
-    "n_resto": 3517,
-    "hit_resto": 0.389,
-    "pnl_medio_resto": -0.052,
-    "diff_hit_pp": -19.79,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.1951,
-     0.1871
+     0.4284,
+     0.4123
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -2967,35 +2913,125 @@
    },
    {
     "key": "MOMENTUM_IBS_15M_FADE#SOL#15min",
-    "n_grupo": 110,
-    "hit_grupo": 0.3273,
-    "pnl_medio_grupo": -0.1472,
-    "n_resto": 80,
-    "hit_resto": 0.525,
-    "pnl_medio_resto": 0.0883,
-    "diff_hit_pp": -19.77,
-    "p_shuffle": 0.0105,
+    "n_grupo": 117,
+    "hit_grupo": 0.3248,
+    "pnl_medio_grupo": -0.15,
+    "n_resto": 81,
+    "hit_resto": 0.5309,
+    "pnl_medio_resto": 0.0953,
+    "diff_hit_pp": -20.61,
+    "p_shuffle": 0.0055,
     "split_half_grupo": [
-     0.3455,
-     0.3091
+     0.3448,
+     0.3051
     ],
-    "p_bh": 0.0215,
+    "p_bh": 0.01233,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#SOL#60min",
-    "n_grupo": 316,
-    "hit_grupo": 0.4304,
-    "pnl_medio_grupo": -0.4625,
-    "n_resto": 118,
-    "hit_resto": 0.6271,
-    "pnl_medio_resto": 0.0303,
-    "diff_hit_pp": -19.67,
+    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min",
+    "n_grupo": 1951,
+    "hit_grupo": 0.5397,
+    "pnl_medio_grupo": -0.3292,
+    "n_resto": 678,
+    "hit_resto": 0.7448,
+    "pnl_medio_resto": 0.0146,
+    "diff_hit_pp": -20.51,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3418,
-     0.519
+     0.5631,
+     0.5164
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "LEADLAG_BTC_XRP_15M#XRP#15min",
+    "n_grupo": 485,
+    "hit_grupo": 0.3196,
+    "pnl_medio_grupo": -0.3767,
+    "n_resto": 143,
+    "hit_resto": 0.5245,
+    "pnl_medio_resto": 0.0315,
+    "diff_hit_pp": -20.49,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.343,
+     0.2963
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "LIQUIDACIONES_15M#ETH#15min",
+    "n_grupo": 115,
+    "hit_grupo": 0.2783,
+    "pnl_medio_grupo": -0.3809,
+    "n_resto": 29,
+    "hit_resto": 0.4828,
+    "pnl_medio_resto": -0.0494,
+    "diff_hit_pp": -20.45,
+    "p_shuffle": 0.036,
+    "split_half_grupo": [
+     0.2982,
+     0.2586
+    ],
+    "p_bh": 0.065,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "MOMENTUM_IBS_5M_BALLENA#BTC#5min",
+    "n_grupo": 3355,
+    "hit_grupo": 0.1902,
+    "pnl_medio_grupo": -0.6003,
+    "n_resto": 3579,
+    "hit_resto": 0.3895,
+    "pnl_medio_resto": -0.0519,
+    "diff_hit_pp": -19.93,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.1938,
+     0.1865
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "MOMENTUM_IBS_15M_FADE#BTC#15min",
+    "n_grupo": 127,
+    "hit_grupo": 0.2992,
+    "pnl_medio_grupo": -0.1815,
+    "n_resto": 223,
+    "hit_resto": 0.4978,
+    "pnl_medio_resto": 0.02,
+    "diff_hit_pp": -19.85,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.254,
+     0.3438
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "UPDOWN_GBM#BTC#15min",
+    "n_grupo": 187,
+    "hit_grupo": 0.3209,
+    "pnl_medio_grupo": -0.1773,
+    "n_resto": 994,
+    "hit_resto": 0.5161,
+    "pnl_medio_resto": 0.0718,
+    "diff_hit_pp": -19.52,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.3226,
+     0.3191
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -3010,82 +3046,82 @@
     "hit_resto": 0.9552,
     "pnl_medio_resto": 0.0259,
     "diff_hit_pp": -19.05,
-    "p_shuffle": 0.0065,
+    "p_shuffle": 0.0045,
     "split_half_grupo": [
      0.7647,
      0.7647
     ],
-    "p_bh": 0.01375,
+    "p_bh": 0.01026,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "GBM_LATE_5M#ETH#5min",
-    "n_grupo": 73,
-    "hit_grupo": 0.2877,
-    "pnl_medio_grupo": -0.897,
-    "n_resto": 44,
-    "hit_resto": 0.4773,
-    "pnl_medio_resto": 0.4632,
-    "diff_hit_pp": -18.96,
-    "p_shuffle": 0.05,
-    "split_half_grupo": [
-     0.2222,
-     0.3514
-    ],
-    "p_bh": 0.09085,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
     "key": "GBM_LATE_15M_PYCONFIRMADO#BTC#15min",
-    "n_grupo": 66,
-    "hit_grupo": 0.2424,
-    "pnl_medio_grupo": -0.623,
-    "n_resto": 72,
-    "hit_resto": 0.4306,
-    "pnl_medio_resto": 0.1391,
-    "diff_hit_pp": -18.81,
-    "p_shuffle": 0.033,
+    "n_grupo": 68,
+    "hit_grupo": 0.25,
+    "pnl_medio_grupo": -0.6117,
+    "n_resto": 75,
+    "hit_resto": 0.44,
+    "pnl_medio_resto": 0.1796,
+    "diff_hit_pp": -19.0,
+    "p_shuffle": 0.0205,
     "split_half_grupo": [
-     0.2424,
-     0.2424
+     0.2353,
+     0.2647
     ],
-    "p_bh": 0.0617,
-    "significativo": false,
-    "veredicto": "no_significativo"
+    "p_bh": 0.03978,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
    },
    {
-    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min",
-    "n_grupo": 548,
-    "hit_grupo": 0.6186,
-    "pnl_medio_grupo": -0.2421,
-    "n_resto": 897,
-    "hit_resto": 0.806,
-    "pnl_medio_resto": 0.0052,
-    "diff_hit_pp": -18.74,
+    "key": "MOMENTUM_IBS_5M_BALLENA#ETH#5min",
+    "n_grupo": 3308,
+    "hit_grupo": 0.1965,
+    "pnl_medio_grupo": -0.5766,
+    "n_resto": 3371,
+    "hit_resto": 0.3836,
+    "pnl_medio_resto": -0.0788,
+    "diff_hit_pp": -18.71,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.6277,
-     0.6095
+     0.1995,
+     0.1935
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "MOMENTUM_IBS_5M_BALLENA#ETH#5min",
-    "n_grupo": 3251,
-    "hit_grupo": 0.1972,
-    "pnl_medio_grupo": -0.5742,
-    "n_resto": 3294,
-    "hit_resto": 0.3834,
-    "pnl_medio_resto": -0.0778,
-    "diff_hit_pp": -18.63,
+    "key": "FAVORITO_CONFIRMADO#SOL#60min",
+    "n_grupo": 327,
+    "hit_grupo": 0.4343,
+    "pnl_medio_grupo": -0.4583,
+    "n_resto": 129,
+    "hit_resto": 0.6202,
+    "pnl_medio_resto": 0.0007,
+    "diff_hit_pp": -18.59,
+    "p_shuffle": 0.0005,
+    "split_half_grupo": [
+     0.3436,
+     0.5244
+    ],
+    "p_bh": 0.00118,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "STRUCT_NO_15M#BTC#15min",
+    "n_grupo": 143,
+    "hit_grupo": 0.3497,
+    "pnl_medio_grupo": -0.1718,
+    "n_resto": 1689,
+    "hit_resto": 0.5352,
+    "pnl_medio_resto": 0.0165,
+    "diff_hit_pp": -18.56,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.1994,
-     0.195
+     0.3803,
+     0.3194
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -3096,68 +3132,50 @@
     "n_grupo": 48,
     "hit_grupo": 0.7917,
     "pnl_medio_grupo": -0.3288,
-    "n_resto": 85,
-    "hit_resto": 0.9765,
-    "pnl_medio_resto": 0.0616,
-    "diff_hit_pp": -18.48,
-    "p_shuffle": 0.001,
+    "n_resto": 87,
+    "hit_resto": 0.977,
+    "pnl_medio_resto": 0.062,
+    "diff_hit_pp": -18.53,
+    "p_shuffle": 0.0005,
     "split_half_grupo": [
      0.8333,
      0.75
     ],
-    "p_bh": 0.00235,
+    "p_bh": 0.00118,
     "significativo": true,
     "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "STRUCT_NO_15M#BTC#15min",
-    "n_grupo": 141,
-    "hit_grupo": 0.3546,
-    "pnl_medio_grupo": -0.167,
-    "n_resto": 1631,
-    "hit_resto": 0.5365,
-    "pnl_medio_resto": 0.0177,
-    "diff_hit_pp": -18.19,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.3857,
-     0.3239
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "LIQUIDACIONES_15M#ETH#15min",
-    "n_grupo": 113,
-    "hit_grupo": 0.2832,
-    "pnl_medio_grupo": -0.3786,
-    "n_resto": 28,
-    "hit_resto": 0.4643,
-    "pnl_medio_resto": -0.069,
-    "diff_hit_pp": -18.11,
-    "p_shuffle": 0.0765,
-    "split_half_grupo": [
-     0.3036,
-     0.2632
-    ],
-    "p_bh": 0.13155,
-    "significativo": false,
-    "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_60M#SOL#60min",
-    "n_grupo": 381,
-    "hit_grupo": 0.4672,
-    "pnl_medio_grupo": -0.1375,
-    "n_resto": 139,
-    "hit_resto": 0.6475,
-    "pnl_medio_resto": 0.0646,
-    "diff_hit_pp": -18.03,
+    "n_grupo": 385,
+    "hit_grupo": 0.4701,
+    "pnl_medio_grupo": -0.134,
+    "n_resto": 145,
+    "hit_resto": 0.6552,
+    "pnl_medio_resto": 0.0544,
+    "diff_hit_pp": -18.5,
+    "p_shuffle": 0.0005,
+    "split_half_grupo": [
+     0.4062,
+     0.5337
+    ],
+    "p_bh": 0.00118,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min",
+    "n_grupo": 562,
+    "hit_grupo": 0.6228,
+    "pnl_medio_grupo": -0.2349,
+    "n_resto": 915,
+    "hit_resto": 0.8044,
+    "pnl_medio_resto": 0.0036,
+    "diff_hit_pp": -18.16,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4053,
-     0.5288
+     0.6192,
+     0.6263
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -3165,111 +3183,75 @@
    },
    {
     "key": "UPDOWN_GBM_15M_TARDIO#ETH#15min",
-    "n_grupo": 62,
-    "hit_grupo": 0.3387,
-    "pnl_medio_grupo": -0.6585,
+    "n_grupo": 63,
+    "hit_grupo": 0.3333,
+    "pnl_medio_grupo": -0.6804,
     "n_resto": 127,
     "hit_resto": 0.5118,
     "pnl_medio_resto": -0.1392,
-    "diff_hit_pp": -17.31,
-    "p_shuffle": 0.0265,
+    "diff_hit_pp": -17.85,
+    "p_shuffle": 0.0255,
     "split_half_grupo": [
      0.2581,
-     0.4194
+     0.4062
     ],
-    "p_bh": 0.0518,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "MOMENTUM_IBS_5M_FADE#ETH#5min",
-    "n_grupo": 22,
-    "hit_grupo": 0.3636,
-    "pnl_medio_grupo": -0.1036,
-    "n_resto": 21,
-    "hit_resto": 0.5238,
-    "pnl_medio_resto": 0.074,
-    "diff_hit_pp": -16.02,
-    "p_shuffle": 0.3625,
-    "split_half_grupo": [
-     0.3636,
-     0.3636
-    ],
-    "p_bh": 0.46956,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE#15min",
-    "n_grupo": 1325,
-    "hit_grupo": 0.5592,
-    "pnl_medio_grupo": -0.2647,
-    "n_resto": 873,
-    "hit_resto": 0.7159,
-    "pnl_medio_resto": -0.0206,
-    "diff_hit_pp": -15.67,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.565,
-     0.5535
-    ],
-    "p_bh": 0.0,
+    "p_bh": 0.04736,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
     "key": "UPDOWN_GBM#XRP#5min",
-    "n_grupo": 305,
-    "hit_grupo": 0.3705,
-    "pnl_medio_grupo": -0.1796,
-    "n_resto": 641,
-    "hit_resto": 0.5257,
-    "pnl_medio_resto": 0.0235,
-    "diff_hit_pp": -15.52,
+    "n_grupo": 314,
+    "hit_grupo": 0.3694,
+    "pnl_medio_grupo": -0.1788,
+    "n_resto": 655,
+    "hit_resto": 0.5252,
+    "pnl_medio_resto": 0.0245,
+    "diff_hit_pp": -15.58,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3816,
-     0.3595
+     0.3885,
+     0.3503
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "MOMENTUM_IBS_5M_FADE#XRP#5min",
-    "n_grupo": 55,
-    "hit_grupo": 0.2545,
-    "pnl_medio_grupo": -0.209,
-    "n_resto": 77,
-    "hit_resto": 0.4026,
-    "pnl_medio_resto": -0.0911,
-    "diff_hit_pp": -14.81,
-    "p_shuffle": 0.1,
+    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE#15min",
+    "n_grupo": 1359,
+    "hit_grupo": 0.5614,
+    "pnl_medio_grupo": -0.262,
+    "n_resto": 887,
+    "hit_resto": 0.717,
+    "pnl_medio_resto": -0.0195,
+    "diff_hit_pp": -15.56,
+    "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.1852,
-     0.3214
+     0.567,
+     0.5559
     ],
-    "p_bh": 0.16125,
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "LIQUIDACIONES_60M#SOL#60min",
+    "n_grupo": 164,
+    "hit_grupo": 0.3659,
+    "pnl_medio_grupo": -0.0822,
+    "n_resto": 31,
+    "hit_resto": 0.5161,
+    "pnl_medio_resto": 0.0802,
+    "diff_hit_pp": -15.03,
+    "p_shuffle": 0.169,
+    "split_half_grupo": [
+     0.3537,
+     0.378
+    ],
+    "p_bh": 0.25253,
     "significativo": false,
     "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM#DOGE#5min",
-    "n_grupo": 604,
-    "hit_grupo": 0.3775,
-    "pnl_medio_grupo": -0.1606,
-    "n_resto": 1466,
-    "hit_resto": 0.5239,
-    "pnl_medio_resto": 0.0179,
-    "diff_hit_pp": -14.64,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.3543,
-     0.4007
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
    },
    {
     "key": "GBM_LATE_60M_PYCONFIRMADO#ETH#60min",
@@ -3280,30 +3262,48 @@
     "hit_resto": 0.4889,
     "pnl_medio_resto": 0.4418,
     "diff_hit_pp": -14.46,
-    "p_shuffle": 0.158,
+    "p_shuffle": 0.1685,
     "split_half_grupo": [
      0.3667,
      0.3226
     ],
-    "p_bh": 0.23979,
+    "p_bh": 0.25253,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "GBM_LATE_60M#ETH#60min",
-    "n_grupo": 327,
-    "hit_grupo": 0.3823,
-    "pnl_medio_grupo": -0.2051,
-    "n_resto": 178,
-    "hit_resto": 0.5225,
-    "pnl_medio_resto": 0.0154,
-    "diff_hit_pp": -14.02,
-    "p_shuffle": 0.0025,
+    "key": "UPDOWN_GBM#DOGE#5min",
+    "n_grupo": 616,
+    "hit_grupo": 0.3782,
+    "pnl_medio_grupo": -0.1597,
+    "n_resto": 1476,
+    "hit_resto": 0.5224,
+    "pnl_medio_resto": 0.0161,
+    "diff_hit_pp": -14.41,
+    "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3497,
-     0.4146
+     0.3506,
+     0.4058
     ],
-    "p_bh": 0.00566,
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "GBM_LATE_60M#ETH#60min",
+    "n_grupo": 333,
+    "hit_grupo": 0.3844,
+    "pnl_medio_grupo": -0.1922,
+    "n_resto": 186,
+    "hit_resto": 0.5269,
+    "pnl_medio_resto": -0.0023,
+    "diff_hit_pp": -14.25,
+    "p_shuffle": 0.003,
+    "split_half_grupo": [
+     0.3494,
+     0.4192
+    ],
+    "p_bh": 0.00696,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
@@ -3316,14 +3316,68 @@
     "hit_resto": 0.5517,
     "pnl_medio_resto": 0.2138,
     "diff_hit_pp": -14.0,
-    "p_shuffle": 0.313,
+    "p_shuffle": 0.3295,
     "split_half_grupo": [
      0.3529,
      0.4706
     ],
-    "p_bh": 0.42502,
+    "p_bh": 0.44056,
     "significativo": false,
     "veredicto": "no_significativo"
+   },
+   {
+    "key": "MOMENTUM_IBS_5M_FADE#ETH#5min",
+    "n_grupo": 25,
+    "hit_grupo": 0.36,
+    "pnl_medio_grupo": -0.1079,
+    "n_resto": 22,
+    "hit_resto": 0.5,
+    "pnl_medio_resto": 0.0474,
+    "diff_hit_pp": -14.0,
+    "p_shuffle": 0.4065,
+    "split_half_grupo": [
+     0.4167,
+     0.3077
+    ],
+    "p_bh": 0.52322,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "MOMENTUM_IBS_5M_FADE#XRP#5min",
+    "n_grupo": 58,
+    "hit_grupo": 0.2759,
+    "pnl_medio_grupo": -0.1879,
+    "n_resto": 82,
+    "hit_resto": 0.4146,
+    "pnl_medio_resto": -0.0774,
+    "diff_hit_pp": -13.88,
+    "p_shuffle": 0.1265,
+    "split_half_grupo": [
+     0.2069,
+     0.3448
+    ],
+    "p_bh": 0.19577,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "UPDOWN_GBM#SOL#5min",
+    "n_grupo": 551,
+    "hit_grupo": 0.3829,
+    "pnl_medio_grupo": -0.1508,
+    "n_resto": 1249,
+    "hit_resto": 0.518,
+    "pnl_medio_resto": 0.0269,
+    "diff_hit_pp": -13.51,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.36,
+     0.4058
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO_60MIN_EXTREMO#ETH#60min",
@@ -3334,30 +3388,12 @@
     "hit_resto": 0.9659,
     "pnl_medio_resto": 0.0449,
     "diff_hit_pp": -13.26,
-    "p_shuffle": 0.0115,
+    "p_shuffle": 0.0095,
     "split_half_grupo": [
      0.9583,
      0.7083
     ],
-    "p_bh": 0.02318,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "UPDOWN_GBM#SOL#5min",
-    "n_grupo": 542,
-    "hit_grupo": 0.3838,
-    "pnl_medio_grupo": -0.1507,
-    "n_resto": 1227,
-    "hit_resto": 0.5159,
-    "pnl_medio_resto": 0.0237,
-    "diff_hit_pp": -13.21,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.3579,
-     0.4096
-    ],
-    "p_bh": 0.0,
+    "p_bh": 0.019,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
@@ -3370,100 +3406,64 @@
     "hit_resto": 0.5075,
     "pnl_medio_resto": 0.3706,
     "diff_hit_pp": -13.12,
-    "p_shuffle": 0.113,
+    "p_shuffle": 0.109,
     "split_half_grupo": [
      0.28,
      0.4706
     ],
-    "p_bh": 0.17777,
+    "p_bh": 0.17494,
     "significativo": false,
     "veredicto": "no_significativo"
-   },
-   {
-    "key": "LIQUIDACIONES_60M#SOL#60min",
-    "n_grupo": 160,
-    "hit_grupo": 0.3688,
-    "pnl_medio_grupo": -0.079,
-    "n_resto": 28,
-    "hit_resto": 0.5,
-    "pnl_medio_resto": 0.0627,
-    "diff_hit_pp": -13.12,
-    "p_shuffle": 0.208,
-    "split_half_grupo": [
-     0.3625,
-     0.375
-    ],
-    "p_bh": 0.30221,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min",
-    "n_grupo": 734,
-    "hit_grupo": 0.5668,
-    "pnl_medio_grupo": -0.2392,
-    "n_resto": 1160,
-    "hit_resto": 0.6966,
-    "pnl_medio_resto": -0.0455,
-    "diff_hit_pp": -12.98,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.5886,
-     0.545
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#XRP#15min",
-    "n_grupo": 853,
-    "hit_grupo": 0.551,
-    "pnl_medio_grupo": -0.265,
-    "n_resto": 1068,
-    "hit_resto": 0.6807,
-    "pnl_medio_resto": -0.0702,
-    "diff_hit_pp": -12.97,
+    "n_grupo": 872,
+    "hit_grupo": 0.5528,
+    "pnl_medio_grupo": -0.2625,
+    "n_resto": 1093,
+    "hit_resto": 0.6816,
+    "pnl_medio_resto": -0.0689,
+    "diff_hit_pp": -12.89,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.5446,
-     0.5574
+     0.5413,
+     0.5642
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "LIQUIDACIONES_60M#BTC#60min",
-    "n_grupo": 168,
-    "hit_grupo": 0.3333,
-    "pnl_medio_grupo": -0.1441,
-    "n_resto": 74,
-    "hit_resto": 0.4595,
-    "pnl_medio_resto": -0.0197,
-    "diff_hit_pp": -12.61,
-    "p_shuffle": 0.0805,
+    "key": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min",
+    "n_grupo": 750,
+    "hit_grupo": 0.5667,
+    "pnl_medio_grupo": -0.2392,
+    "n_resto": 1181,
+    "hit_resto": 0.6943,
+    "pnl_medio_resto": -0.0486,
+    "diff_hit_pp": -12.77,
+    "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3571,
-     0.3095
+     0.5867,
+     0.5467
     ],
-    "p_bh": 0.13486,
-    "significativo": false,
-    "veredicto": "no_significativo"
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO#ETH#15min",
-    "n_grupo": 1378,
-    "hit_grupo": 0.5631,
-    "pnl_medio_grupo": -0.2666,
-    "n_resto": 1537,
-    "hit_resto": 0.6884,
-    "pnl_medio_resto": -0.101,
-    "diff_hit_pp": -12.52,
+    "n_grupo": 1415,
+    "hit_grupo": 0.5633,
+    "pnl_medio_grupo": -0.2637,
+    "n_resto": 1568,
+    "hit_resto": 0.6875,
+    "pnl_medio_resto": -0.1012,
+    "diff_hit_pp": -12.42,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.5806,
-     0.5457
+     0.5771,
+     0.5494
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -3506,6 +3506,24 @@
     "veredicto": "veto_confirmado"
    },
    {
+    "key": "LIQUIDACIONES_60M#BTC#60min",
+    "n_grupo": 170,
+    "hit_grupo": 0.3353,
+    "pnl_medio_grupo": -0.1423,
+    "n_resto": 75,
+    "hit_resto": 0.4533,
+    "pnl_medio_resto": -0.0262,
+    "diff_hit_pp": -11.8,
+    "p_shuffle": 0.0955,
+    "split_half_grupo": [
+     0.3529,
+     0.3176
+    ],
+    "p_bh": 0.15917,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
     "key": "MOMENTUM_IBS_5M_BALLENA#XRP#5min",
     "n_grupo": 3554,
     "hit_grupo": 0.3264,
@@ -3524,36 +3542,18 @@
     "veredicto": "veto_confirmado"
    },
    {
-    "key": "LIQUIDACIONES_60M#ETH#60min",
-    "n_grupo": 206,
-    "hit_grupo": 0.3252,
-    "pnl_medio_grupo": -0.1467,
-    "n_resto": 98,
-    "hit_resto": 0.4388,
-    "pnl_medio_resto": -0.0166,
-    "diff_hit_pp": -11.35,
-    "p_shuffle": 0.06,
-    "split_half_grupo": [
-     0.3689,
-     0.2816
-    ],
-    "p_bh": 0.10603,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
     "key": "UPDOWN_GBM_15M_TARDIO#SOL#15min",
-    "n_grupo": 457,
-    "hit_grupo": 0.3282,
-    "pnl_medio_grupo": -0.2866,
-    "n_resto": 808,
-    "hit_resto": 0.4381,
-    "pnl_medio_resto": 0.112,
-    "diff_hit_pp": -10.99,
+    "n_grupo": 462,
+    "hit_grupo": 0.329,
+    "pnl_medio_grupo": -0.2872,
+    "n_resto": 822,
+    "hit_resto": 0.4392,
+    "pnl_medio_resto": 0.1116,
+    "diff_hit_pp": -11.02,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3114,
-     0.345
+     0.3074,
+     0.3506
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -3568,12 +3568,30 @@
     "hit_resto": 0.8395,
     "pnl_medio_resto": 0.059,
     "diff_hit_pp": -10.92,
-    "p_shuffle": 0.096,
+    "p_shuffle": 0.097,
     "split_half_grupo": [
      0.7727,
      0.6889
     ],
-    "p_bh": 0.15676,
+    "p_bh": 0.15925,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "LIQUIDACIONES_60M#ETH#60min",
+    "n_grupo": 209,
+    "hit_grupo": 0.3254,
+    "pnl_medio_grupo": -0.1466,
+    "n_resto": 99,
+    "hit_resto": 0.4343,
+    "pnl_medio_resto": -0.0216,
+    "diff_hit_pp": -10.9,
+    "p_shuffle": 0.071,
+    "split_half_grupo": [
+     0.3654,
+     0.2857
+    ],
+    "p_bh": 0.12145,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -3597,53 +3615,53 @@
    },
    {
     "key": "BALLENAS_TARDIAS#BTC#15min",
-    "n_grupo": 333,
-    "hit_grupo": 0.5886,
-    "pnl_medio_grupo": -0.2372,
-    "n_resto": 615,
-    "hit_resto": 0.6862,
-    "pnl_medio_resto": -0.0552,
-    "diff_hit_pp": -9.76,
-    "p_shuffle": 0.0045,
+    "n_grupo": 337,
+    "hit_grupo": 0.5905,
+    "pnl_medio_grupo": -0.2264,
+    "n_resto": 624,
+    "hit_resto": 0.6811,
+    "pnl_medio_resto": -0.0581,
+    "diff_hit_pp": -9.06,
+    "p_shuffle": 0.006,
     "split_half_grupo": [
-     0.5783,
-     0.5988
+     0.5833,
+     0.5976
     ],
-    "p_bh": 0.00984,
+    "p_bh": 0.01322,
     "significativo": true,
     "veredicto": "veto_confirmado"
    },
    {
     "key": "GBM_LATE_15M_TARDIO#DOGE#15min",
-    "n_grupo": 47,
-    "hit_grupo": 0.5106,
-    "pnl_medio_grupo": 0.0713,
+    "n_grupo": 49,
+    "hit_grupo": 0.5102,
+    "pnl_medio_grupo": 0.0667,
     "n_resto": 40,
     "hit_resto": 0.6,
     "pnl_medio_resto": 0.3947,
-    "diff_hit_pp": -8.94,
-    "p_shuffle": 0.5155,
+    "diff_hit_pp": -8.98,
+    "p_shuffle": 0.514,
     "split_half_grupo": [
-     0.4783,
-     0.5417
+     0.4583,
+     0.56
     ],
-    "p_bh": 0.62149,
+    "p_bh": 0.61303,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM#BTC#5min",
-    "n_grupo": 1454,
-    "hit_grupo": 0.445,
-    "pnl_medio_grupo": -0.0855,
-    "n_resto": 4900,
-    "hit_resto": 0.5327,
-    "pnl_medio_resto": 0.0313,
-    "diff_hit_pp": -8.77,
+    "n_grupo": 1478,
+    "hit_grupo": 0.4438,
+    "pnl_medio_grupo": -0.0868,
+    "n_resto": 4999,
+    "hit_resto": 0.5329,
+    "pnl_medio_resto": 0.0321,
+    "diff_hit_pp": -8.91,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4691,
-     0.4209
+     0.4709,
+     0.4168
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -3651,17 +3669,17 @@
    },
    {
     "key": "UPDOWN_GBM#ETH#5min",
-    "n_grupo": 1414,
-    "hit_grupo": 0.4427,
-    "pnl_medio_grupo": -0.0657,
-    "n_resto": 3723,
-    "hit_resto": 0.5302,
-    "pnl_medio_resto": 0.0269,
-    "diff_hit_pp": -8.75,
+    "n_grupo": 1445,
+    "hit_grupo": 0.4415,
+    "pnl_medio_grupo": -0.0669,
+    "n_resto": 3777,
+    "hit_resto": 0.5306,
+    "pnl_medio_resto": 0.0274,
+    "diff_hit_pp": -8.91,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.4427,
-     0.4427
+     0.4446,
+     0.4385
     ],
     "p_bh": 0.0,
     "significativo": true,
@@ -3669,109 +3687,109 @@
    },
    {
     "key": "MOMENTUM_IBS_15M_BALLENA#ETH#15min",
-    "n_grupo": 976,
-    "hit_grupo": 0.3514,
-    "pnl_medio_grupo": -0.271,
-    "n_resto": 2319,
-    "hit_resto": 0.4368,
-    "pnl_medio_resto": -0.0393,
-    "diff_hit_pp": -8.54,
+    "n_grupo": 1004,
+    "hit_grupo": 0.3536,
+    "pnl_medio_grupo": -0.2647,
+    "n_resto": 2376,
+    "hit_resto": 0.4386,
+    "pnl_medio_resto": -0.0358,
+    "diff_hit_pp": -8.5,
     "p_shuffle": 0.0,
     "split_half_grupo": [
-     0.3443,
-     0.3586
+     0.3466,
+     0.3606
     ],
     "p_bh": 0.0,
     "significativo": true,
     "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "GBM_LATE_15M#ETH#15min",
-    "n_grupo": 449,
-    "hit_grupo": 0.392,
-    "pnl_medio_grupo": -0.17,
-    "n_resto": 794,
-    "hit_resto": 0.4736,
-    "pnl_medio_resto": 0.1228,
-    "diff_hit_pp": -8.16,
-    "p_shuffle": 0.0055,
-    "split_half_grupo": [
-     0.3884,
-     0.3956
-    ],
-    "p_bh": 0.01182,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min",
-    "n_grupo": 266,
-    "hit_grupo": 0.4361,
-    "pnl_medio_grupo": -0.0859,
-    "n_resto": 292,
-    "hit_resto": 0.5171,
-    "pnl_medio_resto": 0.6731,
-    "diff_hit_pp": -8.1,
-    "p_shuffle": 0.0575,
-    "split_half_grupo": [
-     0.4361,
-     0.4361
-    ],
-    "p_bh": 0.10302,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "MOMENTUM_IBS_15M_BALLENA#BTC#15min",
-    "n_grupo": 943,
-    "hit_grupo": 0.3722,
-    "pnl_medio_grupo": -0.2315,
-    "n_resto": 2273,
-    "hit_resto": 0.4523,
-    "pnl_medio_resto": -0.0304,
-    "diff_hit_pp": -8.0,
-    "p_shuffle": 0.0,
-    "split_half_grupo": [
-     0.3928,
-     0.3517
-    ],
-    "p_bh": 0.0,
-    "significativo": true,
-    "veredicto": "veto_confirmado"
-   },
-   {
-    "key": "GBM_LATE_15M#BNB#15min",
-    "n_grupo": 45,
-    "hit_grupo": 0.4667,
-    "pnl_medio_grupo": -0.1545,
-    "n_resto": 86,
-    "hit_resto": 0.5465,
-    "pnl_medio_resto": 0.1949,
-    "diff_hit_pp": -7.98,
-    "p_shuffle": 0.4755,
-    "split_half_grupo": [
-     0.4545,
-     0.4783
-    ],
-    "p_bh": 0.58419,
-    "significativo": false,
-    "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_60M_PYCONFIRMADO#BTC#60min",
-    "n_grupo": 84,
-    "hit_grupo": 0.369,
-    "pnl_medio_grupo": -0.3768,
+    "n_grupo": 85,
+    "hit_grupo": 0.3647,
+    "pnl_medio_grupo": -0.3814,
     "n_resto": 76,
     "hit_resto": 0.4474,
     "pnl_medio_resto": 0.1019,
-    "diff_hit_pp": -7.83,
-    "p_shuffle": 0.3325,
+    "diff_hit_pp": -8.27,
+    "p_shuffle": 0.333,
     "split_half_grupo": [
      0.3333,
-     0.4048
+     0.3953
     ],
-    "p_bh": 0.43768,
+    "p_bh": 0.44056,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min",
+    "n_grupo": 267,
+    "hit_grupo": 0.4382,
+    "pnl_medio_grupo": -0.0738,
+    "n_resto": 296,
+    "hit_resto": 0.5203,
+    "pnl_medio_resto": 0.6851,
+    "diff_hit_pp": -8.21,
+    "p_shuffle": 0.0455,
+    "split_half_grupo": [
+     0.4361,
+     0.4403
+    ],
+    "p_bh": 0.07993,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M#BNB#15min",
+    "n_grupo": 47,
+    "hit_grupo": 0.4681,
+    "pnl_medio_grupo": -0.1488,
+    "n_resto": 86,
+    "hit_resto": 0.5465,
+    "pnl_medio_resto": 0.1949,
+    "diff_hit_pp": -7.84,
+    "p_shuffle": 0.456,
+    "split_half_grupo": [
+     0.4783,
+     0.4583
+    ],
+    "p_bh": 0.56457,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M#ETH#15min",
+    "n_grupo": 467,
+    "hit_grupo": 0.3961,
+    "pnl_medio_grupo": -0.162,
+    "n_resto": 833,
+    "hit_resto": 0.473,
+    "pnl_medio_resto": 0.1196,
+    "diff_hit_pp": -7.68,
+    "p_shuffle": 0.0075,
+    "split_half_grupo": [
+     0.3863,
+     0.406
+    ],
+    "p_bh": 0.01548,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
+   },
+   {
+    "key": "GBM_LATE_60M#BTC#60min",
+    "n_grupo": 315,
+    "hit_grupo": 0.4,
+    "pnl_medio_grupo": -0.1535,
+    "n_resto": 193,
+    "hit_resto": 0.4767,
+    "pnl_medio_resto": 0.1113,
+    "diff_hit_pp": -7.67,
+    "p_shuffle": 0.098,
+    "split_half_grupo": [
+     0.3694,
+     0.4304
+    ],
+    "p_bh": 0.15925,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -3784,14 +3802,32 @@
     "hit_resto": 0.531,
     "pnl_medio_resto": 0.1293,
     "diff_hit_pp": -7.65,
-    "p_shuffle": 0.6595,
+    "p_shuffle": 0.6465,
     "split_half_grupo": [
      0.3636,
      0.5455
     ],
-    "p_bh": 0.73341,
+    "p_bh": 0.73083,
     "significativo": false,
     "veredicto": "no_significativo"
+   },
+   {
+    "key": "MOMENTUM_IBS_15M_BALLENA#BTC#15min",
+    "n_grupo": 961,
+    "hit_grupo": 0.3757,
+    "pnl_medio_grupo": -0.2213,
+    "n_resto": 2328,
+    "hit_resto": 0.4519,
+    "pnl_medio_resto": -0.0332,
+    "diff_hit_pp": -7.62,
+    "p_shuffle": 0.0,
+    "split_half_grupo": [
+     0.3979,
+     0.3534
+    ],
+    "p_bh": 0.0,
+    "significativo": true,
+    "veredicto": "veto_confirmado"
    },
    {
     "key": "FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#BTC#60min",
@@ -3802,48 +3838,12 @@
     "hit_resto": 0.8,
     "pnl_medio_resto": -0.0123,
     "diff_hit_pp": -7.56,
-    "p_shuffle": 0.308,
+    "p_shuffle": 0.304,
     "split_half_grupo": [
      0.7143,
      0.7344
     ],
-    "p_bh": 0.42268,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_PYCONFIRMADO#ETH#15min",
-    "n_grupo": 60,
-    "hit_grupo": 0.4333,
-    "pnl_medio_grupo": -0.2829,
-    "n_resto": 71,
-    "hit_resto": 0.507,
-    "pnl_medio_resto": 0.2391,
-    "diff_hit_pp": -7.37,
-    "p_shuffle": 0.4705,
-    "split_half_grupo": [
-     0.3667,
-     0.5
-    ],
-    "p_bh": 0.58419,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_60M#BTC#60min",
-    "n_grupo": 314,
-    "hit_grupo": 0.4013,
-    "pnl_medio_grupo": -0.1491,
-    "n_resto": 190,
-    "hit_resto": 0.4737,
-    "pnl_medio_resto": 0.1147,
-    "diff_hit_pp": -7.24,
-    "p_shuffle": 0.1205,
-    "split_half_grupo": [
-     0.3694,
-     0.4331
-    ],
-    "p_bh": 0.18505,
+    "p_bh": 0.42495,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -3856,30 +3856,30 @@
     "hit_resto": 0.9375,
     "pnl_medio_resto": -0.0148,
     "diff_hit_pp": -7.08,
-    "p_shuffle": 0.2055,
+    "p_shuffle": 0.204,
     "split_half_grupo": [
      0.8182,
      0.913
     ],
-    "p_bh": 0.30221,
+    "p_bh": 0.29798,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "STRUCT_NO_15M#ETH#15min",
-    "n_grupo": 169,
-    "hit_grupo": 0.4615,
-    "pnl_medio_grupo": -0.0597,
-    "n_resto": 1280,
-    "hit_resto": 0.532,
-    "pnl_medio_resto": 0.0141,
-    "diff_hit_pp": -7.05,
-    "p_shuffle": 0.095,
+    "key": "GBM_LATE_15M_PYCONFIRMADO#ETH#15min",
+    "n_grupo": 62,
+    "hit_grupo": 0.4355,
+    "pnl_medio_grupo": -0.2667,
+    "n_resto": 72,
+    "hit_resto": 0.5,
+    "pnl_medio_resto": 0.211,
+    "diff_hit_pp": -6.45,
+    "p_shuffle": 0.4865,
     "split_half_grupo": [
-     0.4643,
-     0.4588
+     0.3871,
+     0.4839
     ],
-    "p_bh": 0.15676,
+    "p_bh": 0.59665,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -3888,124 +3888,124 @@
     "n_grupo": 447,
     "hit_grupo": 0.3915,
     "pnl_medio_grupo": -0.116,
-    "n_resto": 712,
-    "hit_resto": 0.4551,
-    "pnl_medio_resto": 0.2022,
-    "diff_hit_pp": -6.36,
-    "p_shuffle": 0.0395,
+    "n_resto": 723,
+    "hit_resto": 0.4537,
+    "pnl_medio_resto": 0.1974,
+    "diff_hit_pp": -6.22,
+    "p_shuffle": 0.042,
     "split_half_grupo": [
      0.4036,
      0.3795
     ],
-    "p_bh": 0.07279,
+    "p_bh": 0.07479,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#ETH#60min",
-    "n_grupo": 590,
-    "hit_grupo": 0.5288,
-    "pnl_medio_grupo": -0.2236,
-    "n_resto": 780,
-    "hit_resto": 0.5885,
-    "pnl_medio_resto": -0.0522,
-    "diff_hit_pp": -5.96,
-    "p_shuffle": 0.0295,
+    "key": "STRUCT_NO_15M#ETH#15min",
+    "n_grupo": 172,
+    "hit_grupo": 0.4709,
+    "pnl_medio_grupo": -0.0503,
+    "n_resto": 1342,
+    "hit_resto": 0.5313,
+    "pnl_medio_resto": 0.0134,
+    "diff_hit_pp": -6.04,
+    "p_shuffle": 0.146,
     "split_half_grupo": [
-     0.5288,
-     0.5288
+     0.4651,
+     0.4767
     ],
-    "p_bh": 0.05596,
+    "p_bh": 0.22329,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM_15M_TARDIO#BTC#15min",
-    "n_grupo": 346,
-    "hit_grupo": 0.3266,
-    "pnl_medio_grupo": -0.2058,
-    "n_resto": 935,
-    "hit_resto": 0.3807,
-    "pnl_medio_resto": 0.0428,
-    "diff_hit_pp": -5.42,
-    "p_shuffle": 0.0775,
+    "n_grupo": 356,
+    "hit_grupo": 0.323,
+    "pnl_medio_grupo": -0.2135,
+    "n_resto": 951,
+    "hit_resto": 0.3817,
+    "pnl_medio_resto": 0.0482,
+    "diff_hit_pp": -5.87,
+    "p_shuffle": 0.0595,
     "split_half_grupo": [
-     0.3526,
-     0.3006
+     0.3427,
+     0.3034
     ],
-    "p_bh": 0.13155,
+    "p_bh": 0.10313,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM#XRP#15min",
-    "n_grupo": 440,
-    "hit_grupo": 0.5,
-    "pnl_medio_grupo": -0.0256,
-    "n_resto": 2223,
-    "hit_resto": 0.5488,
-    "pnl_medio_resto": 0.1082,
-    "diff_hit_pp": -4.88,
-    "p_shuffle": 0.069,
+    "key": "FAVORITO_CONFIRMADO#ETH#60min",
+    "n_grupo": 596,
+    "hit_grupo": 0.5285,
+    "pnl_medio_grupo": -0.2258,
+    "n_resto": 795,
+    "hit_resto": 0.5862,
+    "pnl_medio_resto": -0.0455,
+    "diff_hit_pp": -5.76,
+    "p_shuffle": 0.031,
     "split_half_grupo": [
-     0.4955,
-     0.5045
+     0.5268,
+     0.5302
     ],
-    "p_bh": 0.12028,
+    "p_bh": 0.05676,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_TARDIO#BTC#15min",
-    "n_grupo": 343,
-    "hit_grupo": 0.4227,
-    "pnl_medio_grupo": -0.1044,
-    "n_resto": 389,
-    "hit_resto": 0.4704,
-    "pnl_medio_resto": 0.2706,
-    "diff_hit_pp": -4.77,
-    "p_shuffle": 0.2165,
+    "n_grupo": 352,
+    "hit_grupo": 0.4205,
+    "pnl_medio_grupo": -0.1199,
+    "n_resto": 399,
+    "hit_resto": 0.4712,
+    "pnl_medio_resto": 0.2785,
+    "diff_hit_pp": -5.07,
+    "p_shuffle": 0.18,
     "split_half_grupo": [
-     0.4269,
-     0.4186
+     0.4205,
+     0.4205
     ],
-    "p_bh": 0.31032,
+    "p_bh": 0.26591,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "UPDOWN_GBM#SOL#60min",
-    "n_grupo": 70,
-    "hit_grupo": 0.4571,
-    "pnl_medio_grupo": -0.0699,
-    "n_resto": 255,
-    "hit_resto": 0.502,
-    "pnl_medio_resto": 0.0114,
-    "diff_hit_pp": -4.48,
-    "p_shuffle": 0.572,
+    "key": "UPDOWN_GBM#XRP#15min",
+    "n_grupo": 453,
+    "hit_grupo": 0.5033,
+    "pnl_medio_grupo": -0.0175,
+    "n_resto": 2234,
+    "hit_resto": 0.5488,
+    "pnl_medio_resto": 0.1089,
+    "diff_hit_pp": -4.55,
+    "p_shuffle": 0.079,
     "split_half_grupo": [
-     0.4857,
-     0.4286
+     0.4956,
+     0.511
     ],
-    "p_bh": 0.68322,
+    "p_bh": 0.13338,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "GBM_LATE_15M_ESPACIO_ATR#SOL#15min",
-    "n_grupo": 398,
-    "hit_grupo": 0.4095,
-    "pnl_medio_grupo": -0.0686,
-    "n_resto": 812,
-    "hit_resto": 0.4507,
-    "pnl_medio_resto": 0.2436,
+    "key": "FAVORITO_CONFIRMADO#BTC#60min",
+    "n_grupo": 539,
+    "hit_grupo": 0.5306,
+    "pnl_medio_grupo": -0.142,
+    "n_resto": 1205,
+    "hit_resto": 0.5718,
+    "pnl_medio_resto": -0.0459,
     "diff_hit_pp": -4.12,
-    "p_shuffle": 0.165,
+    "p_shuffle": 0.116,
     "split_half_grupo": [
-     0.402,
-     0.4171
+     0.5279,
+     0.5333
     ],
-    "p_bh": 0.2475,
+    "p_bh": 0.1839,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4018,174 +4018,192 @@
     "hit_resto": 0.5472,
     "pnl_medio_resto": 0.157,
     "diff_hit_pp": -4.07,
-    "p_shuffle": 0.657,
+    "p_shuffle": 0.6335,
     "split_half_grupo": [
      0.4737,
      0.5385
     ],
-    "p_bh": 0.73341,
+    "p_bh": 0.72241,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "FAVORITO_CONFIRMADO#BTC#60min",
-    "n_grupo": 533,
-    "hit_grupo": 0.531,
-    "pnl_medio_grupo": -0.1413,
-    "n_resto": 1174,
-    "hit_resto": 0.5716,
-    "pnl_medio_resto": -0.0472,
-    "diff_hit_pp": -4.06,
-    "p_shuffle": 0.12,
+    "key": "GBM_LATE_15M_ESPACIO_ATR#SOL#15min",
+    "n_grupo": 411,
+    "hit_grupo": 0.4136,
+    "pnl_medio_grupo": -0.0512,
+    "n_resto": 839,
+    "hit_resto": 0.4505,
+    "pnl_medio_resto": 0.2378,
+    "diff_hit_pp": -3.69,
+    "p_shuffle": 0.214,
     "split_half_grupo": [
-     0.5263,
-     0.5356
+     0.3902,
+     0.4369
     ],
-    "p_bh": 0.18505,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM#ETH#15min",
-    "n_grupo": 248,
-    "hit_grupo": 0.4798,
-    "pnl_medio_grupo": -0.1412,
-    "n_resto": 2021,
-    "hit_resto": 0.5171,
-    "pnl_medio_resto": 0.1177,
-    "diff_hit_pp": -3.72,
-    "p_shuffle": 0.271,
-    "split_half_grupo": [
-     0.4597,
-     0.5
-    ],
-    "p_bh": 0.38416,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_TARDIO#ETH#15min",
-    "n_grupo": 388,
-    "hit_grupo": 0.451,
-    "pnl_medio_grupo": -0.0165,
-    "n_resto": 424,
-    "hit_resto": 0.4858,
-    "pnl_medio_resto": 0.2354,
-    "diff_hit_pp": -3.48,
-    "p_shuffle": 0.3225,
-    "split_half_grupo": [
-     0.4433,
-     0.4588
-    ],
-    "p_bh": 0.42889,
+    "p_bh": 0.30911,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M#BTC#15min",
-    "n_grupo": 283,
-    "hit_grupo": 0.4876,
-    "pnl_medio_grupo": 0.0416,
-    "n_resto": 357,
-    "hit_resto": 0.5182,
-    "pnl_medio_resto": 0.4563,
-    "diff_hit_pp": -3.06,
-    "p_shuffle": 0.4755,
+    "n_grupo": 288,
+    "hit_grupo": 0.4861,
+    "pnl_medio_grupo": 0.0369,
+    "n_resto": 360,
+    "hit_resto": 0.5194,
+    "pnl_medio_resto": 0.4777,
+    "diff_hit_pp": -3.33,
+    "p_shuffle": 0.438,
     "split_half_grupo": [
-     0.4894,
-     0.4859
+     0.4861,
+     0.4861
     ],
-    "p_bh": 0.58419,
+    "p_bh": 0.55282,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_TARDIO#ETH#15min",
+    "n_grupo": 399,
+    "hit_grupo": 0.4536,
+    "pnl_medio_grupo": -0.0117,
+    "n_resto": 436,
+    "hit_resto": 0.4862,
+    "pnl_medio_resto": 0.2247,
+    "diff_hit_pp": -3.26,
+    "p_shuffle": 0.3545,
+    "split_half_grupo": [
+     0.4422,
+     0.465
+    ],
+    "p_bh": 0.46085,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "UPDOWN_GBM#ETH#15min",
+    "n_grupo": 261,
+    "hit_grupo": 0.4828,
+    "pnl_medio_grupo": -0.131,
+    "n_resto": 2058,
+    "hit_resto": 0.5141,
+    "pnl_medio_resto": 0.1144,
+    "diff_hit_pp": -3.13,
+    "p_shuffle": 0.3355,
+    "split_half_grupo": [
+     0.4692,
+     0.4962
+    ],
+    "p_bh": 0.44056,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_TARDIO#SOL#15min",
-    "n_grupo": 656,
-    "hit_grupo": 0.471,
-    "pnl_medio_grupo": 0.1122,
-    "n_resto": 603,
+    "n_grupo": 665,
+    "hit_grupo": 0.4707,
+    "pnl_medio_grupo": 0.1087,
+    "n_resto": 609,
     "hit_resto": 0.5008,
-    "pnl_medio_resto": 0.2298,
-    "diff_hit_pp": -2.98,
-    "p_shuffle": 0.307,
+    "pnl_medio_resto": 0.2351,
+    "diff_hit_pp": -3.01,
+    "p_shuffle": 0.292,
     "split_half_grupo": [
-     0.4726,
-     0.4695
+     0.4729,
+     0.4685
     ],
-    "p_bh": 0.42268,
+    "p_bh": 0.41261,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM#ETH#60min",
-    "n_grupo": 216,
-    "hit_grupo": 0.463,
+    "n_grupo": 222,
+    "hit_grupo": 0.464,
     "pnl_medio_grupo": -0.012,
-    "n_resto": 1069,
-    "hit_resto": 0.4902,
-    "pnl_medio_resto": 0.0176,
-    "diff_hit_pp": -2.72,
-    "p_shuffle": 0.501,
+    "n_resto": 1092,
+    "hit_resto": 0.489,
+    "pnl_medio_resto": 0.017,
+    "diff_hit_pp": -2.5,
+    "p_shuffle": 0.507,
     "split_half_grupo": [
-     0.4444,
-     0.4815
+     0.4414,
+     0.4865
     ],
-    "p_bh": 0.60971,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_MULTIHORIZONTE#SOL#15min",
-    "n_grupo": 262,
-    "hit_grupo": 0.4618,
-    "pnl_medio_grupo": 0.2281,
-    "n_resto": 208,
-    "hit_resto": 0.4856,
-    "pnl_medio_resto": 0.6269,
-    "diff_hit_pp": -2.37,
-    "p_shuffle": 0.645,
-    "split_half_grupo": [
-     0.4275,
-     0.4962
-    ],
-    "p_bh": 0.73341,
+    "p_bh": 0.61303,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM#SOL#15min",
-    "n_grupo": 703,
-    "hit_grupo": 0.4964,
-    "pnl_medio_grupo": -0.1168,
-    "n_resto": 3006,
-    "hit_resto": 0.519,
-    "pnl_medio_resto": 0.0165,
-    "diff_hit_pp": -2.25,
-    "p_shuffle": 0.291,
+    "n_grupo": 731,
+    "hit_grupo": 0.4966,
+    "pnl_medio_grupo": -0.1121,
+    "n_resto": 3032,
+    "hit_resto": 0.5185,
+    "pnl_medio_resto": 0.0161,
+    "diff_hit_pp": -2.19,
+    "p_shuffle": 0.317,
     "split_half_grupo": [
-     0.4729,
-     0.5199
+     0.4712,
+     0.5219
     ],
-    "p_bh": 0.40803,
+    "p_bh": 0.4384,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "STRUCT_NO_15M#SOL#15min",
-    "n_grupo": 298,
-    "hit_grupo": 0.4866,
-    "pnl_medio_grupo": -0.0282,
-    "n_resto": 744,
-    "hit_resto": 0.5067,
-    "pnl_medio_resto": -0.0083,
-    "diff_hit_pp": -2.01,
-    "p_shuffle": 0.589,
+    "key": "GBM_LATE_15M_MULTIHORIZONTE#SOL#15min",
+    "n_grupo": 266,
+    "hit_grupo": 0.4624,
+    "pnl_medio_grupo": 0.2217,
+    "n_resto": 209,
+    "hit_resto": 0.4833,
+    "pnl_medio_resto": 0.6142,
+    "diff_hit_pp": -2.08,
+    "p_shuffle": 0.6955,
     "split_half_grupo": [
-     0.4497,
-     0.5235
+     0.4361,
+     0.4887
     ],
-    "p_bh": 0.69707,
+    "p_bh": 0.77278,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "UPDOWN_GBM#SOL#60min",
+    "n_grupo": 73,
+    "hit_grupo": 0.4795,
+    "pnl_medio_grupo": -0.0474,
+    "n_resto": 266,
+    "hit_resto": 0.5,
+    "pnl_medio_resto": 0.0096,
+    "diff_hit_pp": -2.05,
+    "p_shuffle": 0.7995,
+    "split_half_grupo": [
+     0.4722,
+     0.4865
+    ],
+    "p_bh": 0.8734,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "UPDOWN_GBM_15M_TARDIO#BNB#15min",
+    "n_grupo": 140,
+    "hit_grupo": 0.4286,
+    "pnl_medio_grupo": -0.084,
+    "n_resto": 145,
+    "hit_resto": 0.4483,
+    "pnl_medio_resto": 0.1369,
+    "diff_hit_pp": -1.97,
+    "p_shuffle": 0.8125,
+    "split_half_grupo": [
+     0.4571,
+     0.4
+    ],
+    "p_bh": 0.87562,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4198,66 +4216,84 @@
     "hit_resto": 0.5214,
     "pnl_medio_resto": 0.0477,
     "diff_hit_pp": -1.95,
-    "p_shuffle": 0.2085,
+    "p_shuffle": 0.2335,
     "split_half_grupo": [
      0.4976,
      0.5061
     ],
-    "p_bh": 0.30221,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_ESPACIO_ATR#ETH#15min",
-    "n_grupo": 990,
-    "hit_grupo": 0.4889,
-    "pnl_medio_grupo": 0.1457,
-    "n_resto": 2209,
-    "hit_resto": 0.5079,
-    "pnl_medio_resto": 0.2929,
-    "diff_hit_pp": -1.9,
-    "p_shuffle": 0.3195,
-    "split_half_grupo": [
-     0.4687,
-     0.5091
-    ],
-    "p_bh": 0.42889,
+    "p_bh": 0.33357,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM#BTC#60min",
-    "n_grupo": 240,
-    "hit_grupo": 0.4708,
-    "pnl_medio_grupo": 0.0191,
-    "n_resto": 1388,
-    "hit_resto": 0.4892,
-    "pnl_medio_resto": 0.015,
-    "diff_hit_pp": -1.84,
-    "p_shuffle": 0.621,
+    "n_grupo": 242,
+    "hit_grupo": 0.4711,
+    "pnl_medio_grupo": 0.0187,
+    "n_resto": 1423,
+    "hit_resto": 0.4905,
+    "pnl_medio_resto": 0.0177,
+    "diff_hit_pp": -1.94,
+    "p_shuffle": 0.5765,
     "split_half_grupo": [
-     0.4417,
-     0.5
+     0.4463,
+     0.4959
     ],
-    "p_bh": 0.7217,
+    "p_bh": 0.67518,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_ESPACIO_ATR#ETH#15min",
+    "n_grupo": 1006,
+    "hit_grupo": 0.4891,
+    "pnl_medio_grupo": 0.1468,
+    "n_resto": 2240,
+    "hit_resto": 0.508,
+    "pnl_medio_resto": 0.2999,
+    "diff_hit_pp": -1.9,
+    "p_shuffle": 0.3255,
+    "split_half_grupo": [
+     0.4692,
+     0.5089
+    ],
+    "p_bh": 0.44056,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M_ESPACIO_ATR#BNB#15min",
-    "n_grupo": 962,
-    "hit_grupo": 0.4865,
-    "pnl_medio_grupo": 0.2527,
-    "n_resto": 1139,
-    "hit_resto": 0.5048,
-    "pnl_medio_resto": 0.3747,
-    "diff_hit_pp": -1.83,
-    "p_shuffle": 0.4035,
+    "n_grupo": 982,
+    "hit_grupo": 0.4857,
+    "pnl_medio_grupo": 0.2531,
+    "n_resto": 1159,
+    "hit_resto": 0.5039,
+    "pnl_medio_resto": 0.3693,
+    "diff_hit_pp": -1.81,
+    "p_shuffle": 0.4195,
     "split_half_grupo": [
-     0.474,
+     0.4725,
      0.499
     ],
-    "p_bh": 0.51536,
+    "p_bh": 0.53466,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "STRUCT_NO_15M#SOL#15min",
+    "n_grupo": 311,
+    "hit_grupo": 0.4887,
+    "pnl_medio_grupo": -0.0261,
+    "n_resto": 756,
+    "hit_resto": 0.5066,
+    "pnl_medio_resto": -0.0084,
+    "diff_hit_pp": -1.79,
+    "p_shuffle": 0.629,
+    "split_half_grupo": [
+     0.4516,
+     0.5256
+    ],
+    "p_bh": 0.72241,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4270,12 +4306,30 @@
     "hit_resto": 0.4927,
     "pnl_medio_resto": 0.0031,
     "diff_hit_pp": -1.57,
-    "p_shuffle": 0.364,
+    "p_shuffle": 0.3355,
     "split_half_grupo": [
      0.4758,
      0.4783
     ],
-    "p_bh": 0.46956,
+    "p_bh": 0.44056,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "UPDOWN_GBM#SOL#240min",
+    "n_grupo": 52,
+    "hit_grupo": 0.4808,
+    "pnl_medio_grupo": 0.0222,
+    "n_resto": 87,
+    "hit_resto": 0.4943,
+    "pnl_medio_resto": 0.0031,
+    "diff_hit_pp": -1.35,
+    "p_shuffle": 1.0,
+    "split_half_grupo": [
+     0.5,
+     0.4615
+    ],
+    "p_bh": 1.0,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4288,82 +4342,46 @@
     "hit_resto": 0.5216,
     "pnl_medio_resto": 0.1095,
     "diff_hit_pp": -1.33,
-    "p_shuffle": 0.4605,
+    "p_shuffle": 0.454,
     "split_half_grupo": [
      0.5086,
      0.5079
     ],
-    "p_bh": 0.5824,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM#SOL#240min",
-    "n_grupo": 52,
-    "hit_grupo": 0.4808,
-    "pnl_medio_grupo": 0.0222,
-    "n_resto": 85,
-    "hit_resto": 0.4941,
-    "pnl_medio_resto": 0.0033,
-    "diff_hit_pp": -1.33,
-    "p_shuffle": 1.0,
-    "split_half_grupo": [
-     0.5,
-     0.4615
-    ],
-    "p_bh": 1.0,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "UPDOWN_GBM_15M_TARDIO#BNB#15min",
-    "n_grupo": 136,
-    "hit_grupo": 0.4265,
-    "pnl_medio_grupo": -0.0901,
-    "n_resto": 141,
-    "hit_resto": 0.4397,
-    "pnl_medio_resto": 0.1106,
-    "diff_hit_pp": -1.32,
-    "p_shuffle": 0.9135,
-    "split_half_grupo": [
-     0.4559,
-     0.3971
-    ],
-    "p_bh": 0.9633,
+    "p_bh": 0.56457,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_15M#XRP#15min",
-    "n_grupo": 1212,
-    "hit_grupo": 0.4876,
-    "pnl_medio_grupo": 0.1971,
-    "n_resto": 1932,
-    "hit_resto": 0.4979,
-    "pnl_medio_resto": 0.3007,
-    "diff_hit_pp": -1.03,
-    "p_shuffle": 0.605,
+    "n_grupo": 1232,
+    "hit_grupo": 0.487,
+    "pnl_medio_grupo": 0.1938,
+    "n_resto": 1979,
+    "hit_resto": 0.4962,
+    "pnl_medio_resto": 0.2955,
+    "diff_hit_pp": -0.92,
+    "p_shuffle": 0.6235,
     "split_half_grupo": [
-     0.4934,
-     0.4818
+     0.4935,
+     0.4805
     ],
-    "p_bh": 0.7095,
+    "p_bh": 0.72241,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
-    "key": "GBM_LATE_15M_MULTIHORIZONTE#BTC#15min",
-    "n_grupo": 181,
-    "hit_grupo": 0.453,
-    "pnl_medio_grupo": -0.123,
-    "n_resto": 146,
-    "hit_resto": 0.4589,
-    "pnl_medio_resto": 0.1296,
-    "diff_hit_pp": -0.59,
+    "key": "MOMENTUM_IBS_5M_FADE#SOL#5min",
+    "n_grupo": 30,
+    "hit_grupo": 0.2,
+    "pnl_medio_grupo": -0.2829,
+    "n_resto": 29,
+    "hit_resto": 0.2069,
+    "pnl_medio_resto": -0.2844,
+    "diff_hit_pp": -0.69,
     "p_shuffle": 1.0,
     "split_half_grupo": [
-     0.4111,
-     0.4945
+     0.2,
+     0.2
     ],
     "p_bh": 1.0,
     "significativo": false,
@@ -4371,19 +4389,37 @@
    },
    {
     "key": "GBM_LATE_15M#SOL#15min",
-    "n_grupo": 479,
-    "hit_grupo": 0.3883,
-    "pnl_medio_grupo": -0.0633,
-    "n_resto": 770,
-    "hit_resto": 0.3922,
-    "pnl_medio_resto": 0.0393,
-    "diff_hit_pp": -0.39,
-    "p_shuffle": 0.9185,
+    "n_grupo": 487,
+    "hit_grupo": 0.3881,
+    "pnl_medio_grupo": -0.0648,
+    "n_resto": 780,
+    "hit_resto": 0.3949,
+    "pnl_medio_resto": 0.0431,
+    "diff_hit_pp": -0.68,
+    "p_shuffle": 0.815,
     "split_half_grupo": [
-     0.3431,
-     0.4333
+     0.3498,
+     0.4262
     ],
-    "p_bh": 0.9633,
+    "p_bh": 0.87562,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_MULTIHORIZONTE#BTC#15min",
+    "n_grupo": 189,
+    "hit_grupo": 0.455,
+    "pnl_medio_grupo": -0.0953,
+    "n_resto": 146,
+    "hit_resto": 0.4589,
+    "pnl_medio_resto": 0.1296,
+    "diff_hit_pp": -0.39,
+    "p_shuffle": 1.0,
+    "split_half_grupo": [
+     0.4149,
+     0.4947
+    ],
+    "p_bh": 1.0,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4392,10 +4428,10 @@
     "n_grupo": 70,
     "hit_grupo": 0.4857,
     "pnl_medio_grupo": -0.017,
-    "n_resto": 219,
-    "hit_resto": 0.484,
-    "pnl_medio_resto": 0.0292,
-    "diff_hit_pp": 0.17,
+    "n_resto": 231,
+    "hit_resto": 0.4848,
+    "pnl_medio_resto": 0.0371,
+    "diff_hit_pp": 0.09,
     "p_shuffle": 1.0,
     "split_half_grupo": [
      0.4857,
@@ -4407,37 +4443,19 @@
    },
    {
     "key": "GBM_LATE_15M_ESPACIO_ATR#BTC#15min",
-    "n_grupo": 1134,
-    "hit_grupo": 0.4956,
-    "pnl_medio_grupo": 0.2148,
-    "n_resto": 2769,
-    "hit_resto": 0.4937,
-    "pnl_medio_resto": 0.3104,
-    "diff_hit_pp": 0.19,
-    "p_shuffle": 0.916,
-    "split_half_grupo": [
-     0.4762,
-     0.515
-    ],
-    "p_bh": 0.9633,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "FAVORITO_CONFIRMADO#SOL#240min",
-    "n_grupo": 241,
-    "hit_grupo": 0.5643,
-    "pnl_medio_grupo": -0.0531,
-    "n_resto": 98,
-    "hit_resto": 0.5612,
-    "pnl_medio_resto": -0.0167,
+    "n_grupo": 1166,
+    "hit_grupo": 0.4966,
+    "pnl_medio_grupo": 0.2142,
+    "n_resto": 2819,
+    "hit_resto": 0.4934,
+    "pnl_medio_resto": 0.3093,
     "diff_hit_pp": 0.31,
-    "p_shuffle": 1.0,
+    "p_shuffle": 0.8595,
     "split_half_grupo": [
-     0.55,
-     0.5785
+     0.4786,
+     0.5146
     ],
-    "p_bh": 1.0,
+    "p_bh": 0.90841,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4450,12 +4468,30 @@
     "hit_resto": 0.5174,
     "pnl_medio_resto": 0.0767,
     "diff_hit_pp": 0.4,
-    "p_shuffle": 0.841,
+    "p_shuffle": 0.83,
     "split_half_grupo": [
      0.5232,
      0.5195
     ],
-    "p_bh": 0.91167,
+    "p_bh": 0.88443,
+    "significativo": false,
+    "veredicto": "no_significativo"
+   },
+   {
+    "key": "GBM_LATE_15M_TARDIO#XRP#15min",
+    "n_grupo": 60,
+    "hit_grupo": 0.5333,
+    "pnl_medio_grupo": 0.2523,
+    "n_resto": 93,
+    "hit_resto": 0.5269,
+    "pnl_medio_resto": 0.1176,
+    "diff_hit_pp": 0.65,
+    "p_shuffle": 1.0,
+    "split_half_grupo": [
+     0.5,
+     0.5667
+    ],
+    "p_bh": 1.0,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4478,38 +4514,20 @@
     "veredicto": "no_significativo"
    },
    {
-    "key": "MOMENTUM_IBS_5M_FADE#SOL#5min",
-    "n_grupo": 28,
-    "hit_grupo": 0.2143,
-    "pnl_medio_grupo": -0.2667,
-    "n_resto": 29,
-    "hit_resto": 0.2069,
-    "pnl_medio_resto": -0.2844,
-    "diff_hit_pp": 0.74,
-    "p_shuffle": 1.0,
+    "key": "FAVORITO_CONFIRMADO#SOL#240min",
+    "n_grupo": 244,
+    "hit_grupo": 0.5656,
+    "pnl_medio_grupo": -0.0505,
+    "n_resto": 104,
+    "hit_resto": 0.5577,
+    "pnl_medio_resto": -0.041,
+    "diff_hit_pp": 0.79,
+    "p_shuffle": 0.918,
     "split_half_grupo": [
-     0.2143,
-     0.2143
+     0.5574,
+     0.5738
     ],
-    "p_bh": 1.0,
-    "significativo": false,
-    "veredicto": "no_significativo"
-   },
-   {
-    "key": "GBM_LATE_15M_TARDIO#XRP#15min",
-    "n_grupo": 60,
-    "hit_grupo": 0.5333,
-    "pnl_medio_grupo": 0.2523,
-    "n_resto": 89,
-    "hit_resto": 0.5169,
-    "pnl_medio_resto": 0.0793,
-    "diff_hit_pp": 1.65,
-    "p_shuffle": 0.8635,
-    "split_half_grupo": [
-     0.5,
-     0.5667
-    ],
-    "p_bh": 0.92826,
+    "p_bh": 0.96242,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4518,16 +4536,16 @@
     "n_grupo": 45,
     "hit_grupo": 0.4444,
     "pnl_medio_grupo": 0.1191,
-    "n_resto": 88,
-    "hit_resto": 0.3977,
-    "pnl_medio_resto": 0.114,
-    "diff_hit_pp": 4.67,
-    "p_shuffle": 0.715,
+    "n_resto": 91,
+    "hit_resto": 0.3956,
+    "pnl_medio_resto": 0.1124,
+    "diff_hit_pp": 4.88,
+    "p_shuffle": 0.7265,
     "split_half_grupo": [
      0.4545,
      0.4348
     ],
-    "p_bh": 0.78165,
+    "p_bh": 0.80038,
     "significativo": false,
     "veredicto": "no_significativo"
    },
@@ -4536,52 +4554,52 @@
     "n_grupo": 27,
     "hit_grupo": 0.5556,
     "pnl_medio_grupo": 0.0419,
-    "n_resto": 273,
+    "n_resto": 281,
     "hit_resto": 0.4982,
-    "pnl_medio_resto": -0.0011,
-    "diff_hit_pp": 5.74,
-    "p_shuffle": 0.6895,
+    "pnl_medio_resto": 0.0004,
+    "diff_hit_pp": 5.73,
+    "p_shuffle": 0.6855,
     "split_half_grupo": [
      0.4615,
      0.6429
     ],
-    "p_bh": 0.76022,
+    "p_bh": 0.76823,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "GBM_LATE_60M_PYCONFIRMADO#SOL#60min",
-    "n_grupo": 66,
-    "hit_grupo": 0.6061,
-    "pnl_medio_grupo": 0.2491,
+    "n_grupo": 67,
+    "hit_grupo": 0.6119,
+    "pnl_medio_grupo": 0.2544,
     "n_resto": 35,
     "hit_resto": 0.5429,
     "pnl_medio_resto": -0.1698,
-    "diff_hit_pp": 6.32,
-    "p_shuffle": 0.657,
+    "diff_hit_pp": 6.91,
+    "p_shuffle": 0.5345,
     "split_half_grupo": [
      0.5455,
-     0.6667
+     0.6765
     ],
-    "p_bh": 0.73341,
+    "p_bh": 0.63168,
     "significativo": false,
     "veredicto": "no_significativo"
    },
    {
     "key": "UPDOWN_GBM#BNB#15min",
-    "n_grupo": 32,
-    "hit_grupo": 0.5312,
-    "pnl_medio_grupo": -0.001,
-    "n_resto": 43,
-    "hit_resto": 0.4651,
-    "pnl_medio_resto": -0.0622,
-    "diff_hit_pp": 6.61,
-    "p_shuffle": 0.6445,
+    "n_grupo": 33,
+    "hit_grupo": 0.5455,
+    "pnl_medio_grupo": 0.0359,
+    "n_resto": 44,
+    "hit_resto": 0.4545,
+    "pnl_medio_resto": -0.0895,
+    "diff_hit_pp": 9.09,
+    "p_shuffle": 0.5115,
     "split_half_grupo": [
      0.4375,
-     0.625
+     0.6471
     ],
-    "p_bh": 0.73341,
+    "p_bh": 0.61303,
     "significativo": false,
     "veredicto": "no_significativo"
    }
