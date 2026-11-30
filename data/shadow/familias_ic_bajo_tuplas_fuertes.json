@@ -1,13 +1,13 @@
 {
  "LIQUIDACIONES_5M": {
-  "ic_bayes_familia": 0.0213,
+  "ic_bayes_familia": 0.0212,
   "n_tuplas_fuertes": 3,
-  "pnl_fiel_combinado_eur": 63.34,
+  "pnl_fiel_combinado_eur": 62.55,
   "tuplas": [
    {
     "k": "LIQUIDACIONES_5M#ETH#5min#BUY_YES",
-    "pnl_fiel_eur_sin_suelo": 23.3372,
-    "n_ejecutado": 605
+    "pnl_fiel_eur_sin_suelo": 22.5533,
+    "n_ejecutado": 606
    },
    {
     "k": "LIQUIDACIONES_5M#SOL#5min#BUY_YES",
