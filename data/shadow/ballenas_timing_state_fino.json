@@ -88,11 +88,11 @@
       {
         "banda_lo": 0.15,
         "banda_hi": 0.2,
-        "n": 9506,
-        "hit": 0.2335,
+        "n": 9503,
+        "hit": 0.2336,
         "precio_medio": 0.1712,
-        "z": 16.121,
-        "n_wallets": 1206,
+        "z": 16.137,
+        "n_wallets": 1205,
         "top1_share": 0.241,
         "rest_lo_min": 209.67,
         "rest_hi_min": 3507.02,
@@ -102,11 +102,11 @@
       {
         "banda_lo": 0.05,
         "banda_hi": 0.1,
-        "n": 19574,
+        "n": 19567,
         "hit": 0.0943,
         "precio_medio": 0.0714,
-        "z": 12.426,
-        "n_wallets": 1725,
+        "z": 12.444,
+        "n_wallets": 1723,
         "top1_share": 0.296,
         "rest_lo_min": 283.03,
         "rest_hi_min": 3007.12,
@@ -116,10 +116,10 @@
       {
         "banda_lo": 0.1,
         "banda_hi": 0.15,
-        "n": 13491,
-        "hit": 0.1477,
+        "n": 13494,
+        "hit": 0.1476,
         "precio_medio": 0.121,
-        "z": 9.511,
+        "z": 9.499,
         "n_wallets": 1456,
         "top1_share": 0.176,
         "rest_lo_min": 298.73,
@@ -201,6 +201,274 @@
     "n_bandas_significativas": 0,
     "bandas_significativas": []
   },
+  "SOL#60m": {
+    "significativo": true,
+    "n_bandas_significativas": 4,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.85,
+        "banda_hi": 0.9,
+        "n": 621,
+        "hit": 0.9469,
+        "precio_medio": 0.8705,
+        "z": 5.669,
+        "n_wallets": 74,
+        "top1_share": 0.134,
+        "rest_lo_min": 16.83,
+        "rest_hi_min": 36.33,
+        "rest_mediana_min": 25.98,
+        "n_ganadoras": 588
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.75,
+        "n": 681,
+        "hit": 0.7665,
+        "precio_medio": 0.72,
+        "z": 2.702,
+        "n_wallets": 56,
+        "top1_share": 0.351,
+        "rest_lo_min": 22.85,
+        "rest_hi_min": 45.03,
+        "rest_mediana_min": 31.32,
+        "n_ganadoras": 522
+      },
+      {
+        "banda_lo": 0.65,
+        "banda_hi": 0.7,
+        "n": 642,
+        "hit": 0.715,
+        "precio_medio": 0.6709,
+        "z": 2.377,
+        "n_wallets": 59,
+        "top1_share": 0.308,
+        "rest_lo_min": 24.97,
+        "rest_hi_min": 50.47,
+        "rest_mediana_min": 38.48,
+        "n_ganadoras": 459
+      },
+      {
+        "banda_lo": 0.8,
+        "banda_hi": 0.85,
+        "n": 617,
+        "hit": 0.8541,
+        "precio_medio": 0.8199,
+        "z": 2.216,
+        "n_wallets": 71,
+        "top1_share": 0.22,
+        "rest_lo_min": 19.35,
+        "rest_hi_min": 37.93,
+        "rest_mediana_min": 28.88,
+        "n_ganadoras": 527
+      }
+    ]
+  },
+  "ETH#60m": {
+    "significativo": true,
+    "n_bandas_significativas": 2,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.65,
+        "banda_hi": 0.7,
+        "n": 1752,
+        "hit": 0.7237,
+        "precio_medio": 0.671,
+        "z": 4.7,
+        "n_wallets": 125,
+        "top1_share": 0.273,
+        "rest_lo_min": 21.58,
+        "rest_hi_min": 50.57,
+        "rest_mediana_min": 36.72,
+        "n_ganadoras": 1268
+      },
+      {
+        "banda_lo": 0.1,
+        "banda_hi": 0.15,
+        "n": 807,
+        "hit": 0.1487,
+        "precio_medio": 0.1209,
+        "z": 2.419,
+        "n_wallets": 92,
+        "top1_share": 0.252,
+        "rest_lo_min": 13.5,
+        "rest_hi_min": 40.72,
+        "rest_mediana_min": 25.52,
+        "n_ganadoras": 120
+      }
+    ]
+  },
+  "XRP#60m": {
+    "significativo": true,
+    "n_bandas_significativas": 6,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.6,
+        "banda_hi": 0.65,
+        "n": 437,
+        "hit": 0.7346,
+        "precio_medio": 0.6215,
+        "z": 4.874,
+        "n_wallets": 56,
+        "top1_share": 0.206,
+        "rest_lo_min": 32.57,
+        "rest_hi_min": 57.42,
+        "rest_mediana_min": 48.58,
+        "n_ganadoras": 321
+      },
+      {
+        "banda_lo": 0.85,
+        "banda_hi": 0.9,
+        "n": 454,
+        "hit": 0.9405,
+        "precio_medio": 0.8707,
+        "z": 4.434,
+        "n_wallets": 64,
+        "top1_share": 0.127,
+        "rest_lo_min": 13.5,
+        "rest_hi_min": 38.47,
+        "rest_mediana_min": 26.52,
+        "n_ganadoras": 427
+      },
+      {
+        "banda_lo": 0.65,
+        "banda_hi": 0.7,
+        "n": 545,
+        "hit": 0.756,
+        "precio_medio": 0.67,
+        "z": 4.267,
+        "n_wallets": 52,
+        "top1_share": 0.334,
+        "rest_lo_min": 24.42,
+        "rest_hi_min": 51.43,
+        "rest_mediana_min": 39.65,
+        "n_ganadoras": 412
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.75,
+        "n": 527,
+        "hit": 0.7913,
+        "precio_medio": 0.7201,
+        "z": 3.64,
+        "n_wallets": 60,
+        "top1_share": 0.15,
+        "rest_lo_min": 20.57,
+        "rest_hi_min": 48.63,
+        "rest_mediana_min": 33.47,
+        "n_ganadoras": 417
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.55,
+        "n": 577,
+        "hit": 0.5719,
+        "precio_medio": 0.5234,
+        "z": 2.333,
+        "n_wallets": 57,
+        "top1_share": 0.26,
+        "rest_lo_min": 41.85,
+        "rest_hi_min": 60.03,
+        "rest_mediana_min": 59.18,
+        "n_ganadoras": 330
+      },
+      {
+        "banda_lo": 0.8,
+        "banda_hi": 0.85,
+        "n": 470,
+        "hit": 0.8617,
+        "precio_medio": 0.8206,
+        "z": 2.324,
+        "n_wallets": 59,
+        "top1_share": 0.168,
+        "rest_lo_min": 19.23,
+        "rest_hi_min": 41.2,
+        "rest_mediana_min": 29.55,
+        "n_ganadoras": 405
+      }
+    ]
+  },
+  "BNB#60m": {
+    "significativo": true,
+    "n_bandas_significativas": 2,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.75,
+        "banda_hi": 0.8,
+        "n": 349,
+        "hit": 0.8309,
+        "precio_medio": 0.7688,
+        "z": 2.755,
+        "n_wallets": 41,
+        "top1_share": 0.324,
+        "rest_lo_min": 24.62,
+        "rest_hi_min": 49.42,
+        "rest_mediana_min": 33.53,
+        "n_ganadoras": 290
+      },
+      {
+        "banda_lo": 0.8,
+        "banda_hi": 0.85,
+        "n": 420,
+        "hit": 0.8714,
+        "precio_medio": 0.8201,
+        "z": 2.74,
+        "n_wallets": 46,
+        "top1_share": 0.298,
+        "rest_lo_min": 24.48,
+        "rest_hi_min": 42.5,
+        "rest_mediana_min": 29.88,
+        "n_ganadoras": 366
+      }
+    ]
+  },
+  "BTC#60m": {
+    "significativo": true,
+    "n_bandas_significativas": 3,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.2,
+        "banda_hi": 0.25,
+        "n": 4473,
+        "hit": 0.239,
+        "precio_medio": 0.2206,
+        "z": 2.961,
+        "n_wallets": 412,
+        "top1_share": 0.262,
+        "rest_lo_min": 18.42,
+        "rest_hi_min": 40.12,
+        "rest_mediana_min": 26.78,
+        "n_ganadoras": 1069
+      },
+      {
+        "banda_lo": 0.25,
+        "banda_hi": 0.3,
+        "n": 4052,
+        "hit": 0.289,
+        "precio_medio": 0.2704,
+        "z": 2.661,
+        "n_wallets": 440,
+        "top1_share": 0.36,
+        "rest_lo_min": 17.3,
+        "rest_hi_min": 41.97,
+        "rest_mediana_min": 27.63,
+        "n_ganadoras": 1171
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.35,
+        "n": 4709,
+        "hit": 0.3385,
+        "precio_medio": 0.3215,
+        "z": 2.496,
+        "n_wallets": 489,
+        "top1_share": 0.258,
+        "rest_lo_min": 16.72,
+        "rest_hi_min": 43.78,
+        "rest_mediana_min": 31.57,
+        "n_ganadoras": 1594
+      }
+    ]
+  },
   "DOGE#60m": {
     "significativo": true,
     "n_bandas_significativas": 4,
@@ -208,12 +476,12 @@
       {
         "banda_lo": 0.55,
         "banda_hi": 0.6,
-        "n": 181,
-        "hit": 0.6961,
-        "precio_medio": 0.5694,
-        "z": 3.444,
+        "n": 183,
+        "hit": 0.6885,
+        "precio_medio": 0.5692,
+        "z": 3.259,
         "n_wallets": 28,
-        "top1_share": 0.314,
+        "top1_share": 0.33,
         "rest_lo_min": 49.83,
         "rest_hi_min": 59.53,
         "rest_mediana_min": 58.32,
@@ -234,394 +502,32 @@
         "n_ganadoras": 248
       },
       {
+        "banda_lo": 0.65,
+        "banda_hi": 0.7,
+        "n": 262,
+        "hit": 0.7443,
+        "precio_medio": 0.6701,
+        "z": 2.553,
+        "n_wallets": 27,
+        "top1_share": 0.247,
+        "rest_lo_min": 29.5,
+        "rest_hi_min": 54.87,
+        "rest_mediana_min": 44.23,
+        "n_ganadoras": 195
+      },
+      {
         "banda_lo": 0.7,
         "banda_hi": 0.75,
-        "n": 261,
-        "hit": 0.7893,
+        "n": 262,
+        "hit": 0.7863,
         "precio_medio": 0.7201,
-        "z": 2.488,
+        "z": 2.385,
         "n_wallets": 29,
-        "top1_share": 0.247,
+        "top1_share": 0.229,
         "rest_lo_min": 30.72,
         "rest_hi_min": 51.47,
         "rest_mediana_min": 43.62,
         "n_ganadoras": 206
-      },
-      {
-        "banda_lo": 0.65,
-        "banda_hi": 0.7,
-        "n": 258,
-        "hit": 0.7403,
-        "precio_medio": 0.6699,
-        "z": 2.405,
-        "n_wallets": 27,
-        "top1_share": 0.237,
-        "rest_lo_min": 30.48,
-        "rest_hi_min": 54.87,
-        "rest_mediana_min": 44.33,
-        "n_ganadoras": 191
-      }
-    ]
-  },
-  "XRP#60m": {
-    "significativo": true,
-    "n_bandas_significativas": 6,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.6,
-        "banda_hi": 0.65,
-        "n": 433,
-        "hit": 0.7367,
-        "precio_medio": 0.6216,
-        "z": 4.941,
-        "n_wallets": 56,
-        "top1_share": 0.197,
-        "rest_lo_min": 32.62,
-        "rest_hi_min": 57.42,
-        "rest_mediana_min": 48.72,
-        "n_ganadoras": 319
-      },
-      {
-        "banda_lo": 0.85,
-        "banda_hi": 0.9,
-        "n": 453,
-        "hit": 0.9404,
-        "precio_medio": 0.8708,
-        "z": 4.415,
-        "n_wallets": 65,
-        "top1_share": 0.127,
-        "rest_lo_min": 13.5,
-        "rest_hi_min": 38.47,
-        "rest_mediana_min": 26.52,
-        "n_ganadoras": 426
-      },
-      {
-        "banda_lo": 0.65,
-        "banda_hi": 0.7,
-        "n": 543,
-        "hit": 0.7569,
-        "precio_medio": 0.6701,
-        "z": 4.304,
-        "n_wallets": 51,
-        "top1_share": 0.325,
-        "rest_lo_min": 24.22,
-        "rest_hi_min": 51.43,
-        "rest_mediana_min": 39.65,
-        "n_ganadoras": 411
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.75,
-        "n": 524,
-        "hit": 0.7939,
-        "precio_medio": 0.7201,
-        "z": 3.76,
-        "n_wallets": 60,
-        "top1_share": 0.146,
-        "rest_lo_min": 20.57,
-        "rest_hi_min": 48.85,
-        "rest_mediana_min": 33.47,
-        "n_ganadoras": 416
-      },
-      {
-        "banda_lo": 0.8,
-        "banda_hi": 0.85,
-        "n": 467,
-        "hit": 0.863,
-        "precio_medio": 0.8207,
-        "z": 2.383,
-        "n_wallets": 58,
-        "top1_share": 0.164,
-        "rest_lo_min": 19.23,
-        "rest_hi_min": 41.23,
-        "rest_mediana_min": 29.55,
-        "n_ganadoras": 403
-      },
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.55,
-        "n": 580,
-        "hit": 0.569,
-        "precio_medio": 0.5234,
-        "z": 2.195,
-        "n_wallets": 57,
-        "top1_share": 0.276,
-        "rest_lo_min": 41.85,
-        "rest_hi_min": 60.03,
-        "rest_mediana_min": 59.18,
-        "n_ganadoras": 330
-      }
-    ]
-  },
-  "ETH#60m": {
-    "significativo": true,
-    "n_bandas_significativas": 1,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.65,
-        "banda_hi": 0.7,
-        "n": 1753,
-        "hit": 0.7233,
-        "precio_medio": 0.671,
-        "z": 4.662,
-        "n_wallets": 125,
-        "top1_share": 0.275,
-        "rest_lo_min": 21.58,
-        "rest_hi_min": 50.57,
-        "rest_mediana_min": 36.72,
-        "n_ganadoras": 1268
-      }
-    ]
-  },
-  "SOL#60m": {
-    "significativo": true,
-    "n_bandas_significativas": 4,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.85,
-        "banda_hi": 0.9,
-        "n": 620,
-        "hit": 0.9468,
-        "precio_medio": 0.8705,
-        "z": 5.656,
-        "n_wallets": 74,
-        "top1_share": 0.131,
-        "rest_lo_min": 16.75,
-        "rest_hi_min": 36.33,
-        "rest_mediana_min": 25.98,
-        "n_ganadoras": 587
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.75,
-        "n": 675,
-        "hit": 0.7689,
-        "precio_medio": 0.72,
-        "z": 2.828,
-        "n_wallets": 56,
-        "top1_share": 0.337,
-        "rest_lo_min": 22.85,
-        "rest_hi_min": 45.03,
-        "rest_mediana_min": 31.48,
-        "n_ganadoras": 519
-      },
-      {
-        "banda_lo": 0.8,
-        "banda_hi": 0.85,
-        "n": 608,
-        "hit": 0.8586,
-        "precio_medio": 0.82,
-        "z": 2.474,
-        "n_wallets": 69,
-        "top1_share": 0.215,
-        "rest_lo_min": 19.43,
-        "rest_hi_min": 38.0,
-        "rest_mediana_min": 28.98,
-        "n_ganadoras": 522
-      },
-      {
-        "banda_lo": 0.65,
-        "banda_hi": 0.7,
-        "n": 638,
-        "hit": 0.7132,
-        "precio_medio": 0.6708,
-        "z": 2.277,
-        "n_wallets": 59,
-        "top1_share": 0.298,
-        "rest_lo_min": 25.17,
-        "rest_hi_min": 50.5,
-        "rest_mediana_min": 38.63,
-        "n_ganadoras": 455
-      }
-    ]
-  },
-  "BNB#60m": {
-    "significativo": true,
-    "n_bandas_significativas": 2,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.8,
-        "banda_hi": 0.85,
-        "n": 415,
-        "hit": 0.8795,
-        "precio_medio": 0.82,
-        "z": 3.156,
-        "n_wallets": 46,
-        "top1_share": 0.286,
-        "rest_lo_min": 24.48,
-        "rest_hi_min": 42.5,
-        "rest_mediana_min": 29.88,
-        "n_ganadoras": 365
-      },
-      {
-        "banda_lo": 0.75,
-        "banda_hi": 0.8,
-        "n": 343,
-        "hit": 0.8338,
-        "precio_medio": 0.7691,
-        "z": 2.846,
-        "n_wallets": 39,
-        "top1_share": 0.305,
-        "rest_lo_min": 24.8,
-        "rest_hi_min": 49.43,
-        "rest_mediana_min": 33.82,
-        "n_ganadoras": 286
-      }
-    ]
-  },
-  "BTC#60m": {
-    "significativo": true,
-    "n_bandas_significativas": 3,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.2,
-        "banda_hi": 0.25,
-        "n": 4472,
-        "hit": 0.2379,
-        "precio_medio": 0.2206,
-        "z": 2.789,
-        "n_wallets": 412,
-        "top1_share": 0.278,
-        "rest_lo_min": 18.42,
-        "rest_hi_min": 40.02,
-        "rest_mediana_min": 26.78,
-        "n_ganadoras": 1064
-      },
-      {
-        "banda_lo": 0.25,
-        "banda_hi": 0.3,
-        "n": 4060,
-        "hit": 0.2882,
-        "precio_medio": 0.2704,
-        "z": 2.547,
-        "n_wallets": 442,
-        "top1_share": 0.376,
-        "rest_lo_min": 17.3,
-        "rest_hi_min": 41.97,
-        "rest_mediana_min": 27.63,
-        "n_ganadoras": 1170
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.35,
-        "n": 4710,
-        "hit": 0.3372,
-        "precio_medio": 0.3215,
-        "z": 2.298,
-        "n_wallets": 491,
-        "top1_share": 0.281,
-        "rest_lo_min": 16.72,
-        "rest_hi_min": 43.7,
-        "rest_mediana_min": 31.55,
-        "n_ganadoras": 1588
-      }
-    ]
-  },
-  "SOL#15m": {
-    "significativo": true,
-    "n_bandas_significativas": 1,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.85,
-        "banda_hi": 0.9,
-        "n": 1883,
-        "hit": 0.8922,
-        "precio_medio": 0.8722,
-        "z": 2.599,
-        "n_wallets": 171,
-        "top1_share": 0.24,
-        "rest_lo_min": 2.52,
-        "rest_hi_min": 8.98,
-        "rest_mediana_min": 5.77,
-        "n_ganadoras": 1680
-      }
-    ]
-  },
-  "ETH#15m": {
-    "significativo": true,
-    "n_bandas_significativas": 3,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.75,
-        "n": 6256,
-        "hit": 0.7366,
-        "precio_medio": 0.7205,
-        "z": 2.83,
-        "n_wallets": 359,
-        "top1_share": 0.166,
-        "rest_lo_min": 3.93,
-        "rest_hi_min": 12.12,
-        "rest_mediana_min": 7.8,
-        "n_ganadoras": 4608
-      },
-      {
-        "banda_lo": 0.75,
-        "banda_hi": 0.8,
-        "n": 5571,
-        "hit": 0.7853,
-        "precio_medio": 0.7699,
-        "z": 2.74,
-        "n_wallets": 356,
-        "top1_share": 0.283,
-        "rest_lo_min": 3.52,
-        "rest_hi_min": 11.07,
-        "rest_mediana_min": 6.75,
-        "n_ganadoras": 4375
-      },
-      {
-        "banda_lo": 0.85,
-        "banda_hi": 0.9,
-        "n": 5958,
-        "hit": 0.8815,
-        "precio_medio": 0.871,
-        "z": 2.411,
-        "n_wallets": 368,
-        "top1_share": 0.393,
-        "rest_lo_min": 2.37,
-        "rest_hi_min": 8.47,
-        "rest_mediana_min": 4.98,
-        "n_ganadoras": 5252
-      }
-    ]
-  },
-  "DOGE#15m": {
-    "significativo": true,
-    "n_bandas_significativas": 1,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.85,
-        "banda_hi": 0.9,
-        "n": 539,
-        "hit": 0.9221,
-        "precio_medio": 0.8739,
-        "z": 3.367,
-        "n_wallets": 65,
-        "top1_share": 0.378,
-        "rest_lo_min": 2.75,
-        "rest_hi_min": 8.98,
-        "rest_mediana_min": 5.47,
-        "n_ganadoras": 497
-      }
-    ]
-  },
-  "XRP#15m": {
-    "significativo": true,
-    "n_bandas_significativas": 1,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.8,
-        "banda_hi": 0.85,
-        "n": 1248,
-        "hit": 0.8486,
-        "precio_medio": 0.8168,
-        "z": 2.896,
-        "n_wallets": 104,
-        "top1_share": 0.162,
-        "rest_lo_min": 3.78,
-        "rest_hi_min": 12.2,
-        "rest_mediana_min": 8.87,
-        "n_ganadoras": 1059
       }
     ]
   },
@@ -632,44 +538,64 @@
       {
         "banda_lo": 0.85,
         "banda_hi": 0.9,
-        "n": 13640,
-        "hit": 0.8951,
-        "precio_medio": 0.8715,
-        "z": 8.226,
-        "n_wallets": 1114,
-        "top1_share": 0.205,
-        "rest_lo_min": 1.98,
+        "n": 13486,
+        "hit": 0.8965,
+        "precio_medio": 0.8716,
+        "z": 8.642,
+        "n_wallets": 1111,
+        "top1_share": 0.168,
+        "rest_lo_min": 2.02,
         "rest_hi_min": 8.37,
         "rest_mediana_min": 4.55,
-        "n_ganadoras": 12209
+        "n_ganadoras": 12090
       },
       {
         "banda_lo": 0.45,
         "banda_hi": 0.5,
-        "n": 16597,
-        "hit": 0.4889,
+        "n": 16521,
+        "hit": 0.4888,
         "precio_medio": 0.4715,
-        "z": 4.509,
-        "n_wallets": 1513,
-        "top1_share": 0.114,
-        "rest_lo_min": 4.93,
+        "z": 4.454,
+        "n_wallets": 1512,
+        "top1_share": 0.122,
+        "rest_lo_min": 4.95,
         "rest_hi_min": 14.78,
-        "rest_mediana_min": 11.95,
-        "n_ganadoras": 8115
+        "rest_mediana_min": 12.02,
+        "n_ganadoras": 8075
       },
       {
         "banda_lo": 0.35,
         "banda_hi": 0.4,
-        "n": 11727,
-        "hit": 0.388,
+        "n": 11666,
+        "hit": 0.3843,
         "precio_medio": 0.3711,
-        "z": 3.779,
-        "n_wallets": 1271,
-        "top1_share": 0.11,
+        "z": 2.941,
+        "n_wallets": 1275,
+        "top1_share": 0.142,
         "rest_lo_min": 3.8,
         "rest_hi_min": 12.32,
-        "rest_mediana_min": 8.1,
-        "n_ganadoras": 4550
+        "rest_mediana_min": 8.12,
+        "n_ganadoras": 4483
+      }
+    ]
+  },
+  "XRP#15m": {
+    "significativo": true,
+    "n_bandas_significativas": 1,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.8,
+        "banda_hi": 0.85,
+        "n": 1246,
+        "hit": 0.8443,
+        "precio_medio": 0.8169,
+        "z": 2.504,
+        "n_wallets": 106,
+        "top1_share": 0.144,
+        "rest_lo_min": 3.7,
+        "rest_hi_min": 12.2,
+        "rest_mediana_min": 8.83,
+        "n_ganadoras": 1052
       }
     ]
   },
@@ -678,121 +604,91 @@
     "n_bandas_significativas": 0,
     "bandas_significativas": []
   },
-  "BTC#5m": {
+  "SOL#15m": {
     "significativo": true,
-    "n_bandas_significativas": 8,
+    "n_bandas_significativas": 1,
     "bandas_significativas": [
-      {
-        "banda_lo": 0.6,
-        "banda_hi": 0.65,
-        "n": 9327,
-        "hit": 0.7254,
-        "precio_medio": 0.62,
-        "z": 20.983,
-        "n_wallets": 1867,
-        "top1_share": 0.043,
-        "rest_lo_min": 1.98,
-        "rest_hi_min": 4.22,
-        "rest_mediana_min": 3.07,
-        "n_ganadoras": 6766
-      },
-      {
-        "banda_lo": 0.65,
-        "banda_hi": 0.7,
-        "n": 9273,
-        "hit": 0.7726,
-        "precio_medio": 0.6703,
-        "z": 20.951,
-        "n_wallets": 1828,
-        "top1_share": 0.034,
-        "rest_lo_min": 1.97,
-        "rest_hi_min": 4.02,
-        "rest_mediana_min": 3.08,
-        "n_ganadoras": 7164
-      },
       {
         "banda_lo": 0.85,
         "banda_hi": 0.9,
-        "n": 14745,
-        "hit": 0.9243,
-        "precio_medio": 0.8716,
-        "z": 19.127,
-        "n_wallets": 2145,
-        "top1_share": 0.017,
-        "rest_lo_min": 1.48,
-        "rest_hi_min": 3.22,
-        "rest_mediana_min": 2.32,
-        "n_ganadoras": 13629
-      },
+        "n": 1890,
+        "hit": 0.8942,
+        "precio_medio": 0.8722,
+        "z": 2.867,
+        "n_wallets": 170,
+        "top1_share": 0.229,
+        "rest_lo_min": 2.53,
+        "rest_hi_min": 8.98,
+        "rest_mediana_min": 5.83,
+        "n_ganadoras": 1690
+      }
+    ]
+  },
+  "DOGE#15m": {
+    "significativo": true,
+    "n_bandas_significativas": 1,
+    "bandas_significativas": [
       {
-        "banda_lo": 0.55,
-        "banda_hi": 0.6,
-        "n": 8276,
-        "hit": 0.6529,
-        "precio_medio": 0.5704,
-        "z": 15.145,
-        "n_wallets": 1800,
-        "top1_share": 0.048,
-        "rest_lo_min": 1.93,
-        "rest_hi_min": 4.22,
-        "rest_mediana_min": 3.08,
-        "n_ganadoras": 5403
-      },
+        "banda_lo": 0.85,
+        "banda_hi": 0.9,
+        "n": 540,
+        "hit": 0.9222,
+        "precio_medio": 0.8739,
+        "z": 3.385,
+        "n_wallets": 65,
+        "top1_share": 0.375,
+        "rest_lo_min": 2.75,
+        "rest_hi_min": 8.98,
+        "rest_mediana_min": 5.47,
+        "n_ganadoras": 498
+      }
+    ]
+  },
+  "ETH#15m": {
+    "significativo": true,
+    "n_bandas_significativas": 3,
+    "bandas_significativas": [
       {
-        "banda_lo": 0.5,
-        "banda_hi": 0.55,
-        "n": 10694,
-        "hit": 0.5827,
-        "precio_medio": 0.5189,
-        "z": 13.198,
-        "n_wallets": 2097,
-        "top1_share": 0.034,
-        "rest_lo_min": 2.28,
-        "rest_hi_min": 4.97,
-        "rest_mediana_min": 3.58,
-        "n_ganadoras": 6231
+        "banda_lo": 0.75,
+        "banda_hi": 0.8,
+        "n": 5568,
+        "hit": 0.7892,
+        "precio_medio": 0.7699,
+        "z": 3.421,
+        "n_wallets": 356,
+        "top1_share": 0.261,
+        "rest_lo_min": 3.52,
+        "rest_hi_min": 11.07,
+        "rest_mediana_min": 6.77,
+        "n_ganadoras": 4394
       },
       {
         "banda_lo": 0.7,
         "banda_hi": 0.75,
-        "n": 9582,
-        "hit": 0.7801,
-        "precio_medio": 0.7206,
-        "z": 12.986,
-        "n_wallets": 1860,
-        "top1_share": 0.035,
-        "rest_lo_min": 1.78,
-        "rest_hi_min": 3.88,
-        "rest_mediana_min": 2.92,
-        "n_ganadoras": 7475
+        "n": 6236,
+        "hit": 0.7399,
+        "precio_medio": 0.7205,
+        "z": 3.411,
+        "n_wallets": 354,
+        "top1_share": 0.145,
+        "rest_lo_min": 3.93,
+        "rest_hi_min": 12.12,
+        "rest_mediana_min": 7.8,
+        "n_ganadoras": 4614
       },
       {
-        "banda_lo": 0.8,
-        "banda_hi": 0.85,
-        "n": 12229,
-        "hit": 0.8603,
-        "precio_medio": 0.8209,
-        "z": 11.354,
-        "n_wallets": 2105,
-        "top1_share": 0.054,
-        "rest_lo_min": 1.72,
-        "rest_hi_min": 3.57,
-        "rest_mediana_min": 2.63,
-        "n_ganadoras": 10520
-      },
-      {
-        "banda_lo": 0.75,
-        "banda_hi": 0.8,
-        "n": 10294,
-        "hit": 0.8129,
-        "precio_medio": 0.7708,
-        "z": 10.161,
-        "n_wallets": 1958,
-        "top1_share": 0.044,
-        "rest_lo_min": 1.8,
-        "rest_hi_min": 3.8,
-        "rest_mediana_min": 2.75,
-        "n_ganadoras": 8368
+        "banda_lo": 0.85,
+        "banda_hi": 0.9,
+        "n": 5954,
+        "hit": 0.8846,
+        "precio_medio": 0.8711,
+        "z": 3.121,
+        "n_wallets": 365,
+        "top1_share": 0.352,
+        "rest_lo_min": 2.37,
+        "rest_hi_min": 8.53,
+        "rest_mediana_min": 5.02,
+        "n_ganadoras": 5267
       }
     ]
   },
@@ -803,12 +699,12 @@
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
-        "n": 63,
-        "hit": 0.0794,
-        "precio_medio": 0.0188,
-        "z": 3.542,
+        "n": 67,
+        "hit": 0.0746,
+        "precio_medio": 0.0184,
+        "z": 3.431,
         "n_wallets": 25,
-        "top1_share": 0.257,
+        "top1_share": 0.26,
         "rest_lo_min": 0.82,
         "rest_hi_min": 3.12,
         "rest_mediana_min": 0.82,
@@ -816,170 +712,287 @@
       }
     ]
   },
+  "DOGE#5m": {
+    "significativo": false,
+    "n_bandas_significativas": 0,
+    "bandas_significativas": []
+  },
+  "XRP#5m": {
+    "significativo": true,
+    "n_bandas_significativas": 2,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.6,
+        "banda_hi": 0.65,
+        "n": 637,
+        "hit": 0.6656,
+        "precio_medio": 0.6213,
+        "z": 2.304,
+        "n_wallets": 124,
+        "top1_share": 0.143,
+        "rest_lo_min": 1.98,
+        "rest_hi_min": 4.68,
+        "rest_mediana_min": 3.47,
+        "n_ganadoras": 424
+      },
+      {
+        "banda_lo": 0.75,
+        "banda_hi": 0.8,
+        "n": 562,
+        "hit": 0.8096,
+        "precio_medio": 0.77,
+        "z": 2.234,
+        "n_wallets": 117,
+        "top1_share": 0.375,
+        "rest_lo_min": 1.98,
+        "rest_hi_min": 4.02,
+        "rest_mediana_min": 2.88,
+        "n_ganadoras": 455
+      }
+    ]
+  },
+  "BTC#5m": {
+    "significativo": true,
+    "n_bandas_significativas": 8,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.6,
+        "banda_hi": 0.65,
+        "n": 9356,
+        "hit": 0.7299,
+        "precio_medio": 0.62,
+        "z": 21.895,
+        "n_wallets": 1894,
+        "top1_share": 0.04,
+        "rest_lo_min": 1.98,
+        "rest_hi_min": 4.22,
+        "rest_mediana_min": 3.07,
+        "n_ganadoras": 6829
+      },
+      {
+        "banda_lo": 0.65,
+        "banda_hi": 0.7,
+        "n": 9553,
+        "hit": 0.774,
+        "precio_medio": 0.6701,
+        "z": 21.59,
+        "n_wallets": 1849,
+        "top1_share": 0.035,
+        "rest_lo_min": 2.03,
+        "rest_hi_min": 4.02,
+        "rest_mediana_min": 3.1,
+        "n_ganadoras": 7394
+      },
+      {
+        "banda_lo": 0.85,
+        "banda_hi": 0.9,
+        "n": 14581,
+        "hit": 0.9252,
+        "precio_medio": 0.8716,
+        "z": 19.348,
+        "n_wallets": 2140,
+        "top1_share": 0.016,
+        "rest_lo_min": 1.48,
+        "rest_hi_min": 3.22,
+        "rest_mediana_min": 2.32,
+        "n_ganadoras": 13490
+      },
+      {
+        "banda_lo": 0.55,
+        "banda_hi": 0.6,
+        "n": 8308,
+        "hit": 0.6505,
+        "precio_medio": 0.5703,
+        "z": 14.758,
+        "n_wallets": 1792,
+        "top1_share": 0.046,
+        "rest_lo_min": 1.95,
+        "rest_hi_min": 4.23,
+        "rest_mediana_min": 3.07,
+        "n_ganadoras": 5404
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.55,
+        "n": 10677,
+        "hit": 0.5852,
+        "precio_medio": 0.5189,
+        "z": 13.709,
+        "n_wallets": 2103,
+        "top1_share": 0.03,
+        "rest_lo_min": 2.28,
+        "rest_hi_min": 5.07,
+        "rest_mediana_min": 3.67,
+        "n_ganadoras": 6248
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.75,
+        "n": 9888,
+        "hit": 0.7821,
+        "precio_medio": 0.7204,
+        "z": 13.664,
+        "n_wallets": 1896,
+        "top1_share": 0.036,
+        "rest_lo_min": 1.78,
+        "rest_hi_min": 3.88,
+        "rest_mediana_min": 2.9,
+        "n_ganadoras": 7733
+      },
+      {
+        "banda_lo": 0.8,
+        "banda_hi": 0.85,
+        "n": 12186,
+        "hit": 0.8641,
+        "precio_medio": 0.821,
+        "z": 12.422,
+        "n_wallets": 2094,
+        "top1_share": 0.049,
+        "rest_lo_min": 1.72,
+        "rest_hi_min": 3.52,
+        "rest_mediana_min": 2.58,
+        "n_ganadoras": 10530
+      },
+      {
+        "banda_lo": 0.75,
+        "banda_hi": 0.8,
+        "n": 10292,
+        "hit": 0.8139,
+        "precio_medio": 0.7706,
+        "z": 10.445,
+        "n_wallets": 1958,
+        "top1_share": 0.041,
+        "rest_lo_min": 1.78,
+        "rest_hi_min": 3.78,
+        "rest_mediana_min": 2.73,
+        "n_ganadoras": 8377
+      }
+    ]
+  },
+  "SOL#5m": {
+    "significativo": true,
+    "n_bandas_significativas": 3,
+    "bandas_significativas": [
+      {
+        "banda_lo": 0.55,
+        "banda_hi": 0.6,
+        "n": 1374,
+        "hit": 0.6121,
+        "precio_medio": 0.5684,
+        "z": 3.266,
+        "n_wallets": 250,
+        "top1_share": 0.174,
+        "rest_lo_min": 2.45,
+        "rest_hi_min": 5.27,
+        "rest_mediana_min": 4.5,
+        "n_ganadoras": 841
+      },
+      {
+        "banda_lo": 0.75,
+        "banda_hi": 0.8,
+        "n": 686,
+        "hit": 0.8134,
+        "precio_medio": 0.7702,
+        "z": 2.687,
+        "n_wallets": 171,
+        "top1_share": 0.379,
+        "rest_lo_min": 1.52,
+        "rest_hi_min": 3.63,
+        "rest_mediana_min": 2.42,
+        "n_ganadoras": 558
+      },
+      {
+        "banda_lo": 0.6,
+        "banda_hi": 0.65,
+        "n": 929,
+        "hit": 0.6566,
+        "precio_medio": 0.6197,
+        "z": 2.318,
+        "n_wallets": 187,
+        "top1_share": 0.255,
+        "rest_lo_min": 2.07,
+        "rest_hi_min": 4.67,
+        "rest_mediana_min": 3.62,
+        "n_ganadoras": 610
+      }
+    ]
+  },
   "ETH#5m": {
     "significativo": true,
-    "n_bandas_significativas": 6,
+    "n_bandas_significativas": 5,
     "bandas_significativas": [
       {
         "banda_lo": 0.8,
         "banda_hi": 0.85,
-        "n": 2573,
-        "hit": 0.8659,
+        "n": 2526,
+        "hit": 0.8626,
         "precio_medio": 0.8211,
-        "z": 5.928,
+        "z": 5.445,
         "n_wallets": 436,
-        "top1_share": 0.14,
-        "rest_lo_min": 1.6,
-        "rest_hi_min": 3.72,
+        "top1_share": 0.142,
+        "rest_lo_min": 1.63,
+        "rest_hi_min": 3.7,
         "rest_mediana_min": 2.62,
-        "n_ganadoras": 2228
+        "n_ganadoras": 2179
+      },
+      {
+        "banda_lo": 0.75,
+        "banda_hi": 0.8,
+        "n": 2176,
+        "hit": 0.8042,
+        "precio_medio": 0.7701,
+        "z": 3.786,
+        "n_wallets": 428,
+        "top1_share": 0.078,
+        "rest_lo_min": 1.78,
+        "rest_hi_min": 3.92,
+        "rest_mediana_min": 2.77,
+        "n_ganadoras": 1750
       },
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
-        "n": 712,
-        "hit": 0.0435,
-        "precio_medio": 0.0237,
-        "z": 3.479,
-        "n_wallets": 166,
-        "top1_share": 0.21,
+        "n": 703,
+        "hit": 0.0441,
+        "precio_medio": 0.0235,
+        "z": 3.615,
+        "n_wallets": 164,
+        "top1_share": 0.205,
         "rest_lo_min": 0.47,
         "rest_hi_min": 0.5,
         "rest_mediana_min": 0.5,
         "n_ganadoras": 31
       },
       {
-        "banda_lo": 0.75,
-        "banda_hi": 0.8,
-        "n": 2226,
-        "hit": 0.7983,
-        "precio_medio": 0.7703,
-        "z": 3.145,
-        "n_wallets": 432,
-        "top1_share": 0.093,
-        "rest_lo_min": 1.77,
-        "rest_hi_min": 3.92,
-        "rest_mediana_min": 2.77,
-        "n_ganadoras": 1777
-      },
-      {
-        "banda_lo": 0.55,
-        "banda_hi": 0.6,
-        "n": 2781,
-        "hit": 0.5919,
-        "precio_medio": 0.5678,
-        "z": 2.567,
-        "n_wallets": 550,
-        "top1_share": 0.128,
-        "rest_lo_min": 2.97,
-        "rest_hi_min": 5.58,
-        "rest_mediana_min": 4.52,
-        "n_ganadoras": 1646
+        "banda_lo": 0.7,
+        "banda_hi": 0.75,
+        "n": 2139,
+        "hit": 0.7527,
+        "precio_medio": 0.7204,
+        "z": 3.329,
+        "n_wallets": 434,
+        "top1_share": 0.378,
+        "rest_lo_min": 1.87,
+        "rest_hi_min": 4.08,
+        "rest_mediana_min": 3.07,
+        "n_ganadoras": 1610
       },
       {
         "banda_lo": 0.85,
         "banda_hi": 0.9,
-        "n": 2854,
+        "n": 2811,
         "hit": 0.8858,
-        "precio_medio": 0.8706,
-        "z": 2.418,
-        "n_wallets": 453,
-        "top1_share": 0.151,
-        "rest_lo_min": 1.27,
-        "rest_hi_min": 3.05,
-        "rest_mediana_min": 2.13,
-        "n_ganadoras": 2528
-      },
-      {
-        "banda_lo": 0.4,
-        "banda_hi": 0.45,
-        "n": 2455,
-        "hit": 0.4415,
-        "precio_medio": 0.4212,
-        "z": 2.045,
-        "n_wallets": 405,
-        "top1_share": 0.229,
-        "rest_lo_min": 2.68,
-        "rest_hi_min": 4.83,
-        "rest_mediana_min": 3.93,
-        "n_ganadoras": 1084
+        "precio_medio": 0.8707,
+        "z": 2.386,
+        "n_wallets": 457,
+        "top1_share": 0.138,
+        "rest_lo_min": 1.23,
+        "rest_hi_min": 3.02,
+        "rest_mediana_min": 2.08,
+        "n_ganadoras": 2490
       }
     ]
   },
-  "DOGE#5m": {
-    "significativo": true,
-    "n_bandas_significativas": 1,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.65,
-        "banda_hi": 0.7,
-        "n": 201,
-        "hit": 0.791,
-        "precio_medio": 0.6714,
-        "z": 3.611,
-        "n_wallets": 50,
-        "top1_share": 0.387,
-        "rest_lo_min": 2.28,
-        "rest_hi_min": 4.67,
-        "rest_mediana_min": 3.62,
-        "n_ganadoras": 159
-      }
-    ]
-  },
-  "XRP#5m": {
-    "significativo": true,
-    "n_bandas_significativas": 1,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.6,
-        "banda_hi": 0.65,
-        "n": 620,
-        "hit": 0.6613,
-        "precio_medio": 0.6212,
-        "z": 2.057,
-        "n_wallets": 120,
-        "top1_share": 0.133,
-        "rest_lo_min": 1.93,
-        "rest_hi_min": 4.62,
-        "rest_mediana_min": 3.32,
-        "n_ganadoras": 410
-      }
-    ]
-  },
-  "SOL#5m": {
-    "significativo": true,
-    "n_bandas_significativas": 2,
-    "bandas_significativas": [
-      {
-        "banda_lo": 0.55,
-        "banda_hi": 0.6,
-        "n": 1363,
-        "hit": 0.6031,
-        "precio_medio": 0.5685,
-        "z": 2.58,
-        "n_wallets": 249,
-        "top1_share": 0.221,
-        "rest_lo_min": 2.42,
-        "rest_hi_min": 5.27,
-        "rest_mediana_min": 4.52,
-        "n_ganadoras": 822
-      },
-      {
-        "banda_lo": 0.6,
-        "banda_hi": 0.65,
-        "n": 922,
-        "hit": 0.654,
-        "precio_medio": 0.6197,
-        "z": 2.143,
-        "n_wallets": 188,
-        "top1_share": 0.254,
-        "rest_lo_min": 2.07,
-        "rest_hi_min": 4.65,
-        "rest_mediana_min": 3.58,
-        "n_ganadoras": 603
-      }
-    ]
-  },
-  "_actualizado": "2026-11-30T05:08:01+00:00",
+  "_actualizado": "2026-11-30T06:08:01+00:00",
   "_nota": "Multi-banda fina (paso 0.05), SEPARADO de ballenas_timing_state.json. No lo consume ningún ejecutor todavía -- puramente informativo hasta que se apruebe explícitamente conectar alguna banda a un ejecutor real."
 }
