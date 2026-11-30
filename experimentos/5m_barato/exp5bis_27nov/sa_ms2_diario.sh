@@ -15,7 +15,7 @@ for d in $DIAS; do
   for S in "ETH,SOL,XRP sa_ms2" "BTC sa_ms2_btc"; do
     C=${S% *}; O=$PRE/${S#* }/
     if [ -s $O/ms2_$d.npz ] && [ -s $O/ms2_$d.manifest.json ]; then echo "$(ts) $d $C ya extraido" >> $LOG; continue; fi
-    ( ulimit -v 3000000; SA2_COINS=$C SA2_OUT=$O nice -n 19 ionice -c3 python3 -I -B -u $MS $d ) >> $LOGD/sa_ms2_diario_ms.log 2>&1
+    ( ulimit -v 7000000; SA2_COINS=$C SA2_OUT=$O nice -n 19 ionice -c3 python3 -I -B -u $MS $d ) >> $LOGD/sa_ms2_diario_ms.log 2>&1
     if [ -s $O/ms2_$d.npz ] && [ -s $O/ms2_$d.manifest.json ]; then echo "$(ts) $d $C OK $(python3 -I -B -c "import json;m=json.load(open('$O/ms2_$d.manifest.json'));print(m['estado'],'tokens',m['tokens'],'q',m['q'],'t',m['t'])")" >> $LOG; else echo "$(ts) $d $C FALLO (sin salida)" >> $LOG; OKD=0; RC=1; fi
   done
   chmod -R go-rwx $PRE
