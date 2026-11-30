@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-29T07:28:35+00:00",
+ "generado_utc": "2026-11-30T07:28:38+00:00",
  "corte": "2026-09-30T13:30",
  "hipotesis": {
   "H1 SOLITARIO 5m (contrario)": {
@@ -11,14 +11,14 @@
     "dias_positivos": 0
    },
    "forward": {
-    "n": 3179,
-    "dias": 61,
-    "ev": -0.1715,
+    "n": 3234,
+    "dias": 62,
+    "ev": -0.1763,
     "ic90": [
-     -0.2263,
-     -0.1175
+     -0.2291,
+     -0.1264
     ],
-    "dias_positivos": 15
+    "dias_positivos": 14
    },
    "confirmada": false,
    "ev_minimo_dinero_real": false
@@ -35,12 +35,12 @@
     "dias_positivos": 4
    },
    "forward": {
-    "n": 681,
-    "dias": 60,
-    "ev": -0.0213,
+    "n": 685,
+    "dias": 61,
+    "ev": -0.0216,
     "ic90": [
-     -0.0658,
-     0.0253
+     -0.0649,
+     0.0233
     ],
     "dias_positivos": 32
    },
@@ -59,14 +59,14 @@
     "dias_positivos": 5
    },
    "forward": {
-    "n": 953,
-    "dias": 61,
-    "ev": -0.0037,
+    "n": 965,
+    "dias": 62,
+    "ev": -0.0018,
     "ic90": [
-     -0.0247,
-     0.0161
+     -0.0227,
+     0.0178
     ],
-    "dias_positivos": 32
+    "dias_positivos": 34
    },
    "confirmada": false,
    "ev_minimo_dinero_real": false
@@ -83,14 +83,14 @@
     "dias_positivos": 6
    },
    "forward": {
-    "n": 7365,
-    "dias": 61,
-    "ev": -0.0143,
+    "n": 7486,
+    "dias": 62,
+    "ev": -0.0147,
     "ic90": [
      -0.0238,
-     -0.0048
+     -0.0058
     ],
-    "dias_positivos": 26
+    "dias_positivos": 27
    },
    "confirmada": false,
    "ev_minimo_dinero_real": false
@@ -107,12 +107,12 @@
     "dias_positivos": 4
    },
    "forward": {
-    "n": 2042,
-    "dias": 60,
-    "ev": -0.0206,
+    "n": 2069,
+    "dias": 61,
+    "ev": -0.0224,
     "ic90": [
-     -0.0357,
-     -0.0037
+     -0.0383,
+     -0.0065
     ],
     "dias_positivos": 24
    },
@@ -128,14 +128,14 @@
     "dias_positivos": 0
    },
    "forward": {
-    "n": 2134,
+    "n": 2086,
     "dias": 22,
-    "ev": -0.0242,
+    "ev": -0.024,
     "ic90": [
-     -0.0438,
-     -0.0077
+     -0.0435,
+     -0.0061
     ],
-    "dias_positivos": 9
+    "dias_positivos": 10
    },
    "confirmada": false,
    "ev_minimo_dinero_real": false
@@ -152,12 +152,12 @@
     "dias_positivos": 6
    },
    "forward": {
-    "n": 5236,
-    "dias": 61,
-    "ev": -0.0101,
+    "n": 5405,
+    "dias": 62,
+    "ev": -0.011,
     "ic90": [
-     -0.0206,
-     0.0003
+     -0.0214,
+     -0.0009
     ],
     "dias_positivos": 27
    },
