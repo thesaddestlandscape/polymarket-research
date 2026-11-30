@@ -1,5 +1,5 @@
 {
- "actualizado_utc": "2026-11-29T07:35:30+00:00",
+ "actualizado_utc": "2026-11-30T07:35:26+00:00",
  "cambio": "2026-09-24T12:00:00",
  "grupos": {
   "GBM_LATE_15M_PYCONFIRMADO|15min|VIEJA": {
@@ -143,142 +143,142 @@
    "n_fillable": 22
   },
   "GBM_LATE_5M|5min|NUEVA": {
-   "n": 10480,
-   "acierto": 0.7715,
-   "brier": 0.1713,
-   "pnl_1eur_mercado": 0.5143,
-   "n_con_libro": 9010,
-   "fillable_pct": 0.064,
-   "pnl_1eur_fillable": -0.0866,
-   "n_fillable": 580
+   "n": 10707,
+   "acierto": 0.772,
+   "brier": 0.1711,
+   "pnl_1eur_mercado": 0.5149,
+   "n_con_libro": 9225,
+   "fillable_pct": 0.065,
+   "pnl_1eur_fillable": -0.0862,
+   "n_fillable": 596
   },
   "TODAS_GBM|5min|NUEVA": {
-   "n": 48615,
-   "acierto": 0.665,
-   "brier": 0.2194,
-   "pnl_1eur_mercado": 0.3187,
-   "n_con_libro": 42062,
+   "n": 49272,
+   "acierto": 0.6652,
+   "brier": 0.2192,
+   "pnl_1eur_mercado": 0.3191,
+   "n_con_libro": 42666,
    "fillable_pct": 0.146,
-   "pnl_1eur_fillable": -0.023,
-   "n_fillable": 6135
+   "pnl_1eur_fillable": -0.0209,
+   "n_fillable": 6241
   },
   "UPDOWN_GBM|5min|NUEVA": {
-   "n": 38135,
-   "acierto": 0.6358,
+   "n": 38565,
+   "acierto": 0.6356,
    "brier": 0.2326,
-   "pnl_1eur_mercado": 0.2649,
-   "n_con_libro": 33052,
-   "fillable_pct": 0.168,
-   "pnl_1eur_fillable": -0.0164,
-   "n_fillable": 5555
+   "pnl_1eur_mercado": 0.2647,
+   "n_con_libro": 33441,
+   "fillable_pct": 0.169,
+   "pnl_1eur_fillable": -0.014,
+   "n_fillable": 5645
   },
   "UPDOWN_GBM_15M_TARDIO|15min|NUEVA": {
-   "n": 18989,
-   "acierto": 0.5007,
-   "brier": 0.1995,
-   "pnl_1eur_mercado": 0.1667,
-   "n_con_libro": 18444,
-   "fillable_pct": 0.35,
-   "pnl_1eur_fillable": 0.1499,
-   "n_fillable": 6447
+   "n": 19199,
+   "acierto": 0.5003,
+   "brier": 0.1996,
+   "pnl_1eur_mercado": 0.1664,
+   "n_con_libro": 18639,
+   "fillable_pct": 0.349,
+   "pnl_1eur_fillable": 0.1503,
+   "n_fillable": 6508
   },
   "TODAS_GBM|15min|NUEVA": {
-   "n": 210124,
-   "acierto": 0.6342,
-   "brier": 0.188,
-   "pnl_1eur_mercado": 0.3672,
-   "n_con_libro": 204958,
+   "n": 213129,
+   "acierto": 0.6344,
+   "brier": 0.1879,
+   "pnl_1eur_mercado": 0.3674,
+   "n_con_libro": 207777,
    "fillable_pct": 0.178,
-   "pnl_1eur_fillable": 0.3904,
-   "n_fillable": 36472
+   "pnl_1eur_fillable": 0.3936,
+   "n_fillable": 36960
   },
   "GBM_LATE_15M|15min|NUEVA": {
-   "n": 43916,
+   "n": 44581,
    "acierto": 0.6142,
    "brier": 0.2009,
-   "pnl_1eur_mercado": 0.3371,
-   "n_con_libro": 42916,
+   "pnl_1eur_mercado": 0.3366,
+   "n_con_libro": 43539,
    "fillable_pct": 0.193,
-   "pnl_1eur_fillable": 0.2845,
-   "n_fillable": 8285
+   "pnl_1eur_fillable": 0.2895,
+   "n_fillable": 8415
   },
   "GBM_LATE_15M_ESPACIO_ATR|15min|NUEVA": {
-   "n": 46537,
-   "acierto": 0.5915,
+   "n": 47265,
+   "acierto": 0.5918,
    "brier": 0.169,
-   "pnl_1eur_mercado": 0.3711,
-   "n_con_libro": 45502,
+   "pnl_1eur_mercado": 0.3704,
+   "n_con_libro": 46181,
    "fillable_pct": 0.271,
-   "pnl_1eur_fillable": 0.9189,
-   "n_fillable": 12336
+   "pnl_1eur_fillable": 0.9242,
+   "n_fillable": 12514
   },
   "GBM_LATE_15M_MULTIHORIZONTE|15min|NUEVA": {
-   "n": 34004,
-   "acierto": 0.6873,
+   "n": 34504,
+   "acierto": 0.6878,
    "brier": 0.19,
-   "pnl_1eur_mercado": 0.4381,
-   "n_con_libro": 33346,
+   "pnl_1eur_mercado": 0.4388,
+   "n_con_libro": 33820,
    "fillable_pct": 0.086,
-   "pnl_1eur_fillable": -0.0211,
-   "n_fillable": 2881
+   "pnl_1eur_fillable": -0.0213,
+   "n_fillable": 2910
   },
   "GBM_LATE_15M_TARDIO|15min|NUEVA": {
-   "n": 44178,
-   "acierto": 0.6999,
-   "brier": 0.1871,
-   "pnl_1eur_mercado": 0.4407,
-   "n_con_libro": 43254,
+   "n": 44845,
+   "acierto": 0.7003,
+   "brier": 0.187,
+   "pnl_1eur_mercado": 0.4418,
+   "n_con_libro": 43886,
    "fillable_pct": 0.084,
-   "pnl_1eur_fillable": -0.0583,
-   "n_fillable": 3633
+   "pnl_1eur_fillable": -0.0608,
+   "n_fillable": 3681
   },
   "UPDOWN_GBM|15min|NUEVA": {
-   "n": 10869,
-   "acierto": 0.6751,
+   "n": 10976,
+   "acierto": 0.6748,
    "brier": 0.1983,
-   "pnl_1eur_mercado": 0.3552,
-   "n_con_libro": 10638,
+   "pnl_1eur_mercado": 0.3547,
+   "n_con_libro": 10735,
    "fillable_pct": 0.142,
-   "pnl_1eur_fillable": 0.0011,
-   "n_fillable": 1507
+   "pnl_1eur_fillable": 0.0064,
+   "n_fillable": 1528
   },
   "GBM_LATE_15M_PYCONFIRMADO|15min|NUEVA": {
-   "n": 9723,
-   "acierto": 0.6255,
-   "brier": 0.1939,
-   "pnl_1eur_mercado": 0.3051,
-   "n_con_libro": 9005,
+   "n": 9835,
+   "acierto": 0.6258,
+   "brier": 0.1937,
+   "pnl_1eur_mercado": 0.3049,
+   "n_con_libro": 9112,
    "fillable_pct": 0.145,
-   "pnl_1eur_fillable": -0.11,
-   "n_fillable": 1305
+   "pnl_1eur_fillable": -0.1138,
+   "n_fillable": 1325
   },
   "UPDOWN_GBM_IBS_ALTO|15min|NUEVA": {
-   "n": 1189,
-   "acierto": 0.7788,
-   "brier": 0.1495,
-   "pnl_1eur_mercado": 0.462,
-   "n_con_libro": 1155,
-   "fillable_pct": 0.035,
-   "pnl_1eur_fillable": -0.0932,
-   "n_fillable": 41
+   "n": 1196,
+   "acierto": 0.7784,
+   "brier": 0.1494,
+   "pnl_1eur_mercado": 0.4604,
+   "n_con_libro": 1161,
+   "fillable_pct": 0.036,
+   "pnl_1eur_fillable": -0.1148,
+   "n_fillable": 42
   },
   "UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD|15min|NUEVA": {
-   "n": 583,
-   "acierto": 0.8868,
-   "brier": 0.0939,
-   "pnl_1eur_mercado": 0.2397,
-   "n_con_libro": 574,
-   "fillable_pct": 0.037,
+   "n": 590,
+   "acierto": 0.8881,
+   "brier": 0.0932,
+   "pnl_1eur_mercado": 0.244,
+   "n_con_libro": 579,
+   "fillable_pct": 0.036,
    "pnl_1eur_fillable": -0.4003,
    "n_fillable": 21
   },
   "UPDOWN_GBM_ETH_15M_HORA7|15min|NUEVA": {
-   "n": 136,
-   "acierto": 0.6691,
-   "brier": 0.1924,
-   "pnl_1eur_mercado": 0.3439,
-   "n_con_libro": 124,
-   "fillable_pct": 0.129,
+   "n": 138,
+   "acierto": 0.6739,
+   "brier": 0.1914,
+   "pnl_1eur_mercado": 0.3522,
+   "n_con_libro": 125,
+   "fillable_pct": 0.128,
    "pnl_1eur_fillable": 0.4452,
    "n_fillable": 16
   }
@@ -945,14 +945,24 @@
    "n_fillable": 601
   },
   "2026-11-29": {
-   "n": 1256,
-   "acierto": 0.6202,
-   "brier": 0.1923,
-   "pnl_1eur_mercado": 0.3301,
-   "n_con_libro": 1190,
-   "fillable_pct": 0.156,
-   "pnl_1eur_fillable": 0.1223,
-   "n_fillable": 186
+   "n": 3583,
+   "acierto": 0.6601,
+   "brier": 0.1834,
+   "pnl_1eur_mercado": 0.3737,
+   "n_con_libro": 3328,
+   "fillable_pct": 0.169,
+   "pnl_1eur_fillable": 0.4889,
+   "n_fillable": 564
+  },
+  "2026-11-30": {
+   "n": 1335,
+   "acierto": 0.615,
+   "brier": 0.2075,
+   "pnl_1eur_mercado": 0.3262,
+   "n_con_libro": 1285,
+   "fillable_pct": 0.168,
+   "pnl_1eur_fillable": 0.3085,
+   "n_fillable": 216
   }
  }
 }
