@@ -1,28 +1,28 @@
 {
   "SNIPER#BTC#5min": {
     "n_dias": 82,
-    "pnl_sin_mejores_dias": -0.6652,
+    "pnl_sin_mejores_dias": -0.6657,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 3795,
-    "pnl_medio": -0.611,
-    "diff_vs_resto": -0.5531,
+    "n": 3800,
+    "pnl_medio": -0.6115,
+    "diff_vs_resto": -0.5536,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.6597,
-      -0.4466
+      -0.6601,
+      -0.4471
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.6459,
+    "pnl_medio_loo": -0.6464,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.7299,
-      -0.4801
+      -0.7361,
+      -0.4848
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
-    "g_kelly_f10": -0.08981,
+    "g_kelly_f10": -0.08983,
     "veredicto_crudo_hoy": "malo_confirmado",
     "historial_crudo": [
       "malo_confirmado"
@@ -38,11 +38,11 @@
     "hi": 0.05,
     "n": 2247,
     "pnl_medio": -0.2988,
-    "diff_vs_resto": -0.2429,
+    "diff_vs_resto": -0.2428,
     "p_valor": 0.001,
     "split_half_diff": [
       -0.2528,
-      -0.233
+      -0.2329
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.3399,
@@ -125,28 +125,28 @@
   },
   "SNIPER#ETH#5min": {
     "n_dias": 82,
-    "pnl_sin_mejores_dias": -0.6612,
+    "pnl_sin_mejores_dias": -0.6615,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 2327,
-    "pnl_medio": -0.5529,
-    "diff_vs_resto": -0.4934,
+    "n": 2329,
+    "pnl_medio": -0.5533,
+    "diff_vs_resto": -0.4938,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.56,
-      -0.4268
+      -0.5603,
+      -0.4273
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.5928,
+    "pnl_medio_loo": -0.5931,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.7064,
-      -0.3795
+      -0.7099,
+      -0.3666
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
-    "g_kelly_f10": -0.08743,
+    "g_kelly_f10": -0.08744,
     "veredicto_crudo_hoy": "malo_confirmado",
     "historial_crudo": [
       "malo_confirmado"
@@ -163,10 +163,10 @@
     "n": 991,
     "pnl_medio": -0.5537,
     "diff_vs_resto": -0.5085,
-    "p_valor": 0.008,
+    "p_valor": 0.0045,
     "split_half_diff": [
-      -0.3436,
-      -0.6731
+      -0.3435,
+      -0.673
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.6473,
@@ -224,11 +224,11 @@
     "hi": 0.05,
     "n": 566,
     "pnl_medio": -0.7395,
-    "diff_vs_resto": -0.6902,
+    "diff_vs_resto": -0.6903,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.7585,
-      -0.6218
+      -0.7587,
+      -0.622
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.9037,
@@ -544,11 +544,11 @@
     "hi": 0.06,
     "n": 108,
     "pnl_medio": -1.0,
-    "diff_vs_resto": -0.9598,
+    "diff_vs_resto": -0.9594,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.9598,
-      -0.9598
+      -0.9594,
+      -0.9594
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -1.0,
@@ -589,11 +589,11 @@
     "hi": 0.23,
     "n": 89,
     "pnl_medio": 0.4696,
-    "diff_vs_resto": 0.501,
-    "p_valor": 0.0355,
+    "diff_vs_resto": 0.5007,
+    "p_valor": 0.031,
     "split_half_diff": [
-      0.5057,
-      0.4964
+      0.5054,
+      0.4961
     ],
     "split_half_ok": true,
     "pnl_medio_loo": 0.4268,
