@@ -1,19 +1,19 @@
 {
- "generado_utc": "2026-11-29T09:00:02+00:00",
+ "generado_utc": "2026-11-30T09:00:01+00:00",
  "n_tuplas_live_hoy": 24,
  "edge_real_sin_conectar_top": [
   {
    "tupla": "UPDOWN_GBM_15M_TARDIO#BTC#15min#BUY_NO",
    "bucket": "0.70",
-   "n": 87,
-   "ev_eur": 0.6042,
+   "n": 90,
+   "ev_eur": 0.6297,
    "ic90_dias": [
-    0.2849,
-    0.9493
+    0.2961,
+    0.9577
    ],
-   "dias_pos": 17,
+   "dias_pos": 16,
    "dias": 21,
-   "fill_libro_real": 0.571,
+   "fill_libro_real": 0.572,
    "bh_ok": true,
    "forward": "sin_watchlist",
    "n_fwd": null,
@@ -22,17 +22,17 @@
    "accion": "vigilar FORWARD; promoción solo con forward confirmado + checklist 6 categorías + /code-review + OK Javi"
   },
   {
-   "tupla": "GBM_LATE_15M_ESPACIO_ATR#BNB#15min#BUY_NO",
-   "bucket": "0.85",
-   "n": 161,
-   "ev_eur": 0.3547,
+   "tupla": "GBM_LATE_15M_TARDIO#BTC#15min#BUY_NO",
+   "bucket": "0.75",
+   "n": 46,
+   "ev_eur": 0.3779,
    "ic90_dias": [
-    0.0392,
-    0.6998
+    0.0197,
+    0.7086
    ],
-   "dias_pos": 13,
-   "dias": 21,
-   "fill_libro_real": 0.193,
+   "dias_pos": 11,
+   "dias": 16,
+   "fill_libro_real": 0.517,
    "bh_ok": false,
    "forward": "sin_watchlist",
    "n_fwd": null,
@@ -44,14 +44,14 @@
    "tupla": "GBM_LATE_15M_MULTIHORIZONTE#SOL#15min#BUY_NO",
    "bucket": "0.65",
    "n": 45,
-   "ev_eur": 0.2775,
+   "ev_eur": 0.3082,
    "ic90_dias": [
-    0.0443,
-    0.4716
+    0.1018,
+    0.5032
    ],
-   "dias_pos": 13,
+   "dias_pos": 14,
    "dias": 18,
-   "fill_libro_real": 0.301,
+   "fill_libro_real": 0.299,
    "bh_ok": false,
    "forward": "sin_watchlist",
    "n_fwd": null,
@@ -61,16 +61,16 @@
   },
   {
    "tupla": "GBM_LATE_15M_TARDIO#BTC#15min#BUY_YES",
-   "bucket": "0.35",
-   "n": 55,
-   "ev_eur": 0.2756,
+   "bucket": "0.25",
+   "n": 63,
+   "ev_eur": 0.294,
    "ic90_dias": [
-    0.0608,
-    0.4754
+    0.0115,
+    0.5878
    ],
    "dias_pos": 13,
-   "dias": 15,
-   "fill_libro_real": 0.263,
+   "dias": 21,
+   "fill_libro_real": 0.417,
    "bh_ok": false,
    "forward": "sin_watchlist",
    "n_fwd": null,
@@ -81,14 +81,14 @@
   {
    "tupla": "MOMENTUM_IBS_15M_BALLENA#XRP#15min#BUY_NO",
    "bucket": "0.60",
-   "n": 61,
-   "ev_eur": 0.2355,
+   "n": 59,
+   "ev_eur": 0.2411,
    "ic90_dias": [
-    0.0101,
-    0.4853
+    0.0021,
+    0.5087
    ],
-   "dias_pos": 9,
-   "dias": 14,
+   "dias_pos": 8,
+   "dias": 13,
    "fill_libro_real": 0.415,
    "bh_ok": false,
    "forward": "sin_watchlist",
@@ -98,17 +98,17 @@
    "accion": "vigilar FORWARD; promoción solo con forward confirmado + checklist 6 categorías + /code-review + OK Javi"
   },
   {
-   "tupla": "MOMENTUM_IBS_5M_BALLENA#ETH#5min#BUY_YES",
-   "bucket": "0.60",
-   "n": 58,
-   "ev_eur": 0.1805,
+   "tupla": "GBM_LATE_15M#XRP#15min#BUY_NO",
+   "bucket": "0.70",
+   "n": 122,
+   "ev_eur": 0.1931,
    "ic90_dias": [
-    0.0454,
-    0.3154
+    0.0045,
+    0.3795
    ],
    "dias_pos": 13,
-   "dias": 19,
-   "fill_libro_real": 0.588,
+   "dias": 21,
+   "fill_libro_real": 0.435,
    "bh_ok": false,
    "forward": "sin_watchlist",
    "n_fwd": null,
@@ -119,11 +119,11 @@
   {
    "tupla": "LIQUIDACIONES_DEPTH_FASE0#XRP#15min#BUY_YES",
    "bucket": "0.60",
-   "n": 57,
-   "ev_eur": 0.1763,
+   "n": 53,
+   "ev_eur": 0.1749,
    "ic90_dias": [
-    0.0431,
-    0.3163
+    0.0318,
+    0.3273
    ],
    "dias_pos": 12,
    "dias": 18,
@@ -136,17 +136,36 @@
    "accion": "vigilar FORWARD; promoción solo con forward confirmado + checklist 6 categorías + /code-review + OK Javi"
   },
   {
-   "tupla": "LIQUIDACIONES_DEPTH_FASE0#BTC#5min#BUY_NO",
-   "bucket": "0.40",
-   "n": 59,
-   "ev_eur": 0.1731,
+   "tupla": "MOMENTUM_IBS_5M_BALLENA#ETH#5min#BUY_YES",
+   "bucket": "0.60",
+   "n": 58,
+   "ev_eur": 0.1606,
    "ic90_dias": [
-    0.0356,
-    0.3105
+    0.0302,
+    0.2996
    ],
-   "dias_pos": 15,
-   "dias": 18,
-   "fill_libro_real": null,
+   "dias_pos": 12,
+   "dias": 19,
+   "fill_libro_real": 0.586,
+   "bh_ok": false,
+   "forward": "sin_watchlist",
+   "n_fwd": null,
+   "ev_fwd": null,
+   "sospechosa_integridad": false,
+   "accion": "vigilar FORWARD; promoción solo con forward confirmado + checklist 6 categorías + /code-review + OK Javi"
+  },
+  {
+   "tupla": "GBM_LATE_15M#BTC#15min#BUY_NO",
+   "bucket": "0.40",
+   "n": 46,
+   "ev_eur": 0.1595,
+   "ic90_dias": [
+    0.0268,
+    0.2911
+   ],
+   "dias_pos": 9,
+   "dias": 13,
+   "fill_libro_real": 0.117,
    "bh_ok": false,
    "forward": "sin_watchlist",
    "n_fwd": null,
@@ -172,81 +191,62 @@
    "ev_fwd": null,
    "sospechosa_integridad": false,
    "accion": "vigilar FORWARD; promoción solo con forward confirmado + checklist 6 categorías + /code-review + OK Javi"
-  },
-  {
-   "tupla": "GBM_LATE_15M_ESPACIO_ATR#BTC#15min#BUY_NO",
-   "bucket": "0.70",
-   "n": 213,
-   "ev_eur": 0.1578,
-   "ic90_dias": [
-    0.0001,
-    0.3188
-   ],
-   "dias_pos": 13,
-   "dias": 21,
-   "fill_libro_real": 0.601,
-   "bh_ok": false,
-   "forward": "sin_watchlist",
-   "n_fwd": null,
-   "ev_fwd": null,
-   "sospechosa_integridad": false,
-   "accion": "vigilar FORWARD; promoción solo con forward confirmado + checklist 6 categorías + /code-review + OK Javi"
   }
  ],
  "pnl_fiel_sin_conectar_top": [
   {
    "tupla": "PRICE_TARGET_GBM_FADE#BTC#atexpiry#BUY_NO",
-   "pnl_fiel_eur_sin_suelo": 87.28,
+   "pnl_fiel_eur_sin_suelo": 87.39,
    "n_ejecutado": 115,
-   "fill_rate": 0.4107,
+   "fill_rate": 0.4049,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
   {
    "tupla": "FAVORITO_CONFIRMADO#ETH#15min#BUY_NO",
-   "pnl_fiel_eur_sin_suelo": 68.39,
-   "n_ejecutado": 2128,
-   "fill_rate": 0.5301,
-   "sospechosa_integridad": false,
-   "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
-  },
-  {
-   "tupla": "GBM_LATE_5M#ETH#5min#BUY_NO",
-   "pnl_fiel_eur_sin_suelo": 65.09,
-   "n_ejecutado": 46,
-   "fill_rate": 0.0254,
+   "pnl_fiel_eur_sin_suelo": 66.2,
+   "n_ejecutado": 2140,
+   "fill_rate": 0.5308,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
   {
    "tupla": "PRICE_TARGET_GBM_FADE#ETH#atexpiry#BUY_NO",
-   "pnl_fiel_eur_sin_suelo": 54.99,
-   "n_ejecutado": 115,
-   "fill_rate": 0.4792,
+   "pnl_fiel_eur_sin_suelo": 60.48,
+   "n_ejecutado": 118,
+   "fill_rate": 0.4836,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
   {
-   "tupla": "ORDER_FLOW_5M#ETH#5min#BUY_NO",
-   "pnl_fiel_eur_sin_suelo": 44.36,
-   "n_ejecutado": 163,
-   "fill_rate": 0.3614,
+   "tupla": "GBM_LATE_5M#ETH#5min#BUY_NO",
+   "pnl_fiel_eur_sin_suelo": 59.84,
+   "n_ejecutado": 46,
+   "fill_rate": 0.0253,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
   {
    "tupla": "WEEKLY_PRICE#ETH#BUY_NO",
-   "pnl_fiel_eur_sin_suelo": 37.07,
-   "n_ejecutado": 635,
-   "fill_rate": 0.3846,
+   "pnl_fiel_eur_sin_suelo": 48.57,
+   "n_ejecutado": 646,
+   "fill_rate": 0.3859,
+   "sospechosa_integridad": false,
+   "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
+  },
+  {
+   "tupla": "ORDER_FLOW_5M#ETH#5min#BUY_NO",
+   "pnl_fiel_eur_sin_suelo": 48.16,
+   "n_ejecutado": 164,
+   "fill_rate": 0.3628,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
   {
    "tupla": "PRICE_TARGET_GBM#ETH#atexpiry#BUY_NO",
-   "pnl_fiel_eur_sin_suelo": 26.94,
-   "n_ejecutado": 127,
-   "fill_rate": 0.4233,
+   "pnl_fiel_eur_sin_suelo": 30.41,
+   "n_ejecutado": 130,
+   "fill_rate": 0.4276,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
@@ -259,23 +259,23 @@
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
   {
-   "tupla": "LIQUIDACIONES_5M#ETH#5min#BUY_YES",
-   "pnl_fiel_eur_sin_suelo": 24.64,
-   "n_ejecutado": 596,
-   "fill_rate": 0.4745,
+   "tupla": "GBM_LATE_60M_PYCONFIRMADO#SOL#60min#BUY_YES",
+   "pnl_fiel_eur_sin_suelo": 24.82,
+   "n_ejecutado": 91,
+   "fill_rate": 0.1936,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   },
   {
-   "tupla": "GBM_LATE_60M_PYCONFIRMADO#SOL#60min#BUY_YES",
-   "pnl_fiel_eur_sin_suelo": 23.9,
-   "n_ejecutado": 90,
-   "fill_rate": 0.1935,
+   "tupla": "BALLENAS_CONFIRMADAS_15M#SOL#15min#BUY_YES",
+   "pnl_fiel_eur_sin_suelo": 23.71,
+   "n_ejecutado": 179,
+   "fill_rate": 0.6858,
    "sospechosa_integridad": false,
    "accion": "candidata a checklist de 6 categorías + gate riguroso propio antes de promocionar"
   }
  ],
- "pnl_fiel_sin_conectar_suma_top": 459.11,
+ "pnl_fiel_sin_conectar_suma_top": 476.03,
  "payout_inverso_sin_decidir": [],
  "buscador_edge_perdido_forward_ok": [],
  "caveats": [
