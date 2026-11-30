@@ -267,3 +267,22 @@ Un agente a la vez; cada salida → feedback Javi → siguiente.
 APARCADO (Javi 27-Nov, «más adelante», fuera de la cola): firma V2 por mercado en el SNIPER (PRECIERRE/NAIVE).
 ACTA 2026-11-27T18:25Z: PREREG_SIML_V2_27nov.md firmado con enmiendas del validador §9 (APROBADO CON CAMBIOS), sha256 d74a1fc71a1d107cb493af4a279b9e8c59c943e3584e50677e872c0ecdbef467 (v1 e5ad61ed… sustituido). Validación: seco A at 98 (out_seco_a_2026-11-27); KS v2 29-Nov 03:15-06:00Z; un intento.
 ORDEN AL RETOMAR (27-Nov 18:35Z, OK Javi a todo): ver memoria project_checkpoint_27nov_noche_v3_simlv2 → (0) revisar seco at 98 / P1b 28-N / KS v2 at 99 / cron v3 / git → (1) engineer paso 3 completo → (2) validator+red-team → (3) cola anterior.
+
+## ⭐⭐ COLA ÚNICA REINTEGRADA (30-Nov ~11:30Z, OK Javi) — SUSTITUYE A TODAS LAS ANTERIORES
+Base: PREREG_B_DECISION_K6V2_30nov.md v3 FIRMADO (sha d1e25794; datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/, FIRMA_*.md, COLA_29nov.md). Motor v2 engine_v5_ms2 (dev b8280363ac6). Un agente a la vez; feedback Javi entre salidas.
+| # | Pieza | Quién | Cuándo | Estado |
+|---|---|---|---|---|
+| H | Hecho: prio 1-5b (motor v2 = FN del motor; K6R = reglas K por estado), prereg v3, evaluador+oleadas, precinto+cron sa_ms2, ejecutor K6R+BTC ruta B (dev-bk), paridad humo 0 fallos, dashboard wallet arreglado, cert BTC 16-28N CONTAMINADO (BTC confirma solo ≥29-N) | — | 30-Nov | HECHO |
+| A1 | Cadenas automáticas: 1c v3 → K6 v2 → 30 sims K6R dev (at 104-110) → ranking ~1-D 03Z; smoke confirma 12:01Z (at 111) → engineer instala confirma_cron | auto + engineer | 30-N/1-D | EN CURSO |
+| 1 | Kill dimensionado micro-real 25 € + b_k_kill_dimensionado.json + escalera de stakes por interés compuesto (ex-prio 8) | risk-economics | 30-Nov | SIGUIENTE |
+| 2 | Enmienda banda lo (ex-prio 9) → validador (red-team solo si cambia algo material) → firma | validator | 30-N/1-D | cola |
+| 3 | Guardas BTC pendientes (ex-prio 16): par común+N1, libro cruzado en ejecutor BTC, contrato E1b BTC si aplica a ruta B, C1/C3 + adenda p20/p80 solo si el prereg los exige | execution-engineer | 1-Dic | cola |
+| 4 | Ranking dev → oleada 2/3 si DEV_SIN_CANDIDATA (§3bis) → paridad real → re-pin final (ex-prio 12) | engineer | 1-D 03Z→2-D 10Z | cola |
+| 5 | lv_btc_set.py tras ensayo (~1-D 15:40Z) + fleco A (cupo rearmes P1b) | chief + engineer | 1-D tarde | cola |
+| 6 | ÚNICO /code-review medium (ex-prio 13) | chief | 1-2 Dic | cola |
+| 7 | Plan maestro 200 k con capacidad medida (ex-prio 10) | objetivo-200k | tras ranking | cola |
+| 8 | FREEZE (2-Dic 12:00Z) → confirmación diaria ciega → mirada única 5-6 Dic → recarga 25 € + B y BTC operando 7-Dic (ex-prio 14-15) | chief + Javi | 2-7 Dic | cola |
+| 9 | Tras 7-Dic: L1b-v2 (ex-7), SIM-L M2/M3+T10 (ex-6), perro de presa (ex-11), mirada CXB60 con motor v2 (v4 = no validado), F2 con motor vigente, huérfanos observadores, ex-prio 17 | varios | ≥7-Dic | cola |
+
+### 30-Nov ~15:00Z — estado cola reintegrada
+Hecho: ítem 1 (kills e-proceso α 0,001, tope duro, escalera, ADENDA §6 y 7 firmadas, config v2 24d05329), ítem 3 (guardas BTC: PoliticaMixta, guarda par común N1, libro cruzado; E1b BTC no aplica en ruta B), cables (re-pin, dry-run auto, cinta 29-N regenerada + S0c gamma, crons sa_ms2/escalera), plan 200k borrador (horizonte dic-2027), Q_cap neto DEV. Siguiente 1-Dic: ranking → plan 200k v2 → red-team → engineer → /code-review → FREEZE. Pendiente: ítem 2 enmienda banda lo.
