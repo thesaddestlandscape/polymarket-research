@@ -248,9 +248,10 @@ def desarrollo(sims, dias, cortes, monedas_validas, oleadas_extra=None, checks_g
     # F = monedas validas (r8_v2, precondicion §3): el resto se excluye de TODA metrica
     sims = {b: dict(fills=s['fills'][s['fills'].coin.isin(monedas_validas)] if len(s['fills']) else s['fills'], bloq=(s['bloq'][s['bloq'].coin.isin(monedas_validas)] if s.get('bloq') is not None and len(s['bloq']) else s.get('bloq'))) for b, s in sims.items()}
     res = [evalua_variante(v, sims, dias, cortes, rng) for v in variantes_w1()]
-    olas = [dict(ola='W1', n_variantes=len(res))]
+    olas = [dict(ola='W1', n_variantes=len(res))]; sims_todas = dict(sims)
     for k, (vars_extra, sims_extra) in enumerate(oleadas_extra or [], start=2):
-        res += [evalua_variante(v, {**sims, **sims_extra}, dias, cortes, rng) for v in vars_extra]; olas.append(dict(ola=f'W{k}', n_variantes=len(vars_extra)))
+        sims_x = {b: dict(fills=s['fills'][s['fills'].coin.isin(monedas_validas)] if len(s['fills']) else s['fills'], bloq=(s['bloq'][s['bloq'].coin.isin(monedas_validas)] if s.get('bloq') is not None and len(s['bloq']) else s.get('bloq'))) for b, s in sims_extra.items()}   # mismas monedas validas (F) que W1
+        sims_todas.update(sims_x); res += [evalua_variante(v, {**sims, **sims_x}, dias, cortes, rng) for v in vars_extra]; olas.append(dict(ola=f'W{k}', n_variantes=len(vars_extra)))
     c, S = max_t(res, len(dias))
     for r in res:
         r['S'] = S.get(r['id'])
@@ -267,7 +268,7 @@ def desarrollo(sims, dias, cortes, monedas_validas, oleadas_extra=None, checks_g
         v = next(x for x in variantes_w1() + sum([e[0] for e in (oleadas_extra or [])], []) if x['id'] == ganadora['id'])
         monedas = {}
         for c_ in monedas_validas:
-            sc = {b: dict(fills=s['fills'][s['fills'].coin == c_] if len(s['fills']) else s['fills'], bloq=(s['bloq'][s['bloq'].coin == c_] if s.get('bloq') is not None and len(s['bloq']) else s.get('bloq'))) for b, s in sims.items()}
+            sc = {b: dict(fills=s['fills'][s['fills'].coin == c_] if len(s['fills']) else s['fills'], bloq=(s['bloq'][s['bloq'].coin == c_] if s.get('bloq') is not None and len(s['bloq']) else s.get('bloq'))) for b, s in sims_todas.items()}
             m = evalua_variante(v, sc, dias, cortes, np.random.default_rng(SEMILLA + 2))
             cd = m['condiciones']
             monedas[c_] = dict(pasa=bool(m['ev'] > 0 and cd['sin2mejores_ok'] and cd['mitades_ok'] and m['rs5']['rs5'] > 0 and cd['fbloq_ok'] and m['n'] >= N_MIN_SUBGRUPO), n=m['n'], ev=m['ev'], rs5=m['rs5']['rs5'], f_bloq=m['f_bloq'])
@@ -363,6 +364,32 @@ def confirma(freeze, d, dias_validos, recuentos, cortes, sims_conf, checks, alfa
 
 
 # ------------------------------------------------------------------------------------------------ CLI
+def variantes_oleada(bases):
+    """Variantes de una oleada W>=2 (catalogo cerrado §3bis): cada base simulada (F=ninguno, banda vigente) x F x banda; id `base|F|banda`."""
+    return [dict(id=f'{b}|{f}|{bd}', base=b, f=f, banda=bd) for b, f, bd in itertools.product(bases, FS, BANDAS)]
+
+
+def carga_oleadas(spec_path):
+    """spec JSON = lista de {ola, md (ruta OLEADA_w.md), md_sha256 (el REGISTRADO en FIRMAS), dir (sims/<base>/{fills,bloq}.pkl), bases}. Aborta (SystemExit) si el sha del md no coincide con el registrado o falta una base: una oleada no firmada NO se evalua
+    (prereg §3bis: firmada con sha antes de simular). -> lista de (variantes, sims_extra) en el orden de la spec (W2, W3...)."""
+    spec = json.load(open(spec_path)); out = []
+    for k, o in enumerate(spec, start=2):
+        if o.get('ola') != f'W{k}':
+            raise SystemExit(f"ABORT: oleadas fuera de orden o repetidas (esperaba W{k}, vino {o.get('ola')}); maximo W3 (§3bis)")
+        if k > 3:
+            raise SystemExit('ABORT: mas de 3 oleadas (W1+W2+W3 maximo, lectura conservadora §3bis)')
+        if not o.get('md_sha256') or sha256_fichero(o['md']) != o['md_sha256']:
+            raise SystemExit(f"ABORT: {o.get('ola')} no firmada (sha del md != md_sha256 registrado)")
+        sims = {}
+        for b in o['bases']:
+            pf = os.path.join(o['dir'], b, 'fills.pkl')
+            if not os.path.exists(pf):
+                raise SystemExit(f"ABORT: {o['ola']} falta simulacion {b} (missing != 0)")
+            sims[b] = dict(fills=pd.read_pickle(pf), bloq=(pd.read_pickle(os.path.join(o['dir'], b, 'bloq.pkl')) if os.path.exists(os.path.join(o['dir'], b, 'bloq.pkl')) else None))
+        out.append((variantes_oleada(o['bases']), sims))
+    return out
+
+
 def carga_sims(dir_):
     sims = {}
     for b in BASES_K6R + (BASE_K6V2,):
@@ -374,13 +401,13 @@ def carga_sims(dir_):
 
 def main_dev(argv):
     import argparse
-    ap = argparse.ArgumentParser(); ap.add_argument('--sims', required=True); ap.add_argument('--meta', required=True, help='json: dias, monedas_validas, cortes (ruta rf5_cortes.json), sello'); ap.add_argument('--checks'); ap.add_argument('--out', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--sims', required=True); ap.add_argument('--meta', required=True, help='json: dias, monedas_validas, cortes (ruta rf5_cortes.json), sello'); ap.add_argument('--checks'); ap.add_argument('--oleadas', help='spec JSON de oleadas W2/W3 (carga_oleadas); sin ella solo W1'); ap.add_argument('--out', required=True)
     a = ap.parse_args(argv); meta = json.load(open(a.meta)); sims = carga_sims(a.sims)
     faltan = [b for b in BASES_K6R + (BASE_K6V2,) if b not in sims]
     dias = meta['dias']
     if any(d >= '2026-11-29' for d in dias):
         raise SystemExit('ABORT: `dev` no admite dias >=29-N (precinto)')
-    res = desarrollo(sims, dias, json.load(open(meta['cortes'])), meta['monedas_validas'], checks_ganadora=(json.load(open(a.checks)) if a.checks else None)) if not faltan else dict(veredicto='BLOCKED', motivo=f'faltan simulaciones {faltan} (missing != 0: no se evalua nada)')
+    res = desarrollo(sims, dias, json.load(open(meta['cortes'])), meta['monedas_validas'], oleadas_extra=(carga_oleadas(a.oleadas) if a.oleadas else None), checks_ganadora=(json.load(open(a.checks)) if a.checks else None)) if not faltan else dict(veredicto='BLOCKED', motivo=f'faltan simulaciones {faltan} (missing != 0: no se evalua nada)')
     res['codigo_sha256'] = sha256_fichero(os.path.abspath(__file__)); res['sello_sims'] = meta.get('sello'); res['generado_utc'] = time.strftime('%FT%TZ', time.gmtime())
     json.dump(res, open(a.out + '.tmp', 'w'), indent=1, default=str); os.replace(a.out + '.tmp', a.out); print(res['veredicto'], 'ganadora', res.get('ganadora'))
     return 0 if res['veredicto'] != 'BLOCKED' else 2

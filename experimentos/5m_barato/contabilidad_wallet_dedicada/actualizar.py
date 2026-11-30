@@ -43,6 +43,8 @@ TOPIC_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523
 DL = Path("/root/polymarket-research-datalogs")
 EST = AQUI / "estado"
 DATA_API = "https://data-api.polymarket.com"
+sys.path.insert(0, "/root/polymarket-research")
+import data_api   # adaptador Data API v2 (v1 retirada)
 GAMMA = "https://gamma-api.polymarket.com"
 PAUSA_S = 0.35            # throttle entre llamadas a RPC/API (la API da 429 con muchas consultas)
 SCHEMA_VERSION = 1
@@ -131,9 +133,27 @@ def http_get(url, params=None, intentos=5):
     raise RuntimeError(f"GET {url} fallo tras {intentos} intentos: {ultimo}")
 
 
+RPC_GETLOGS = "https://gateway.tenderly.co/public/polygon"   # 30-Nov: unico RPC publico que sirve eth_getLogs de rango completo (drpc 100 bloques, 1rpc 50, quicknode/publicnode 10.000); verificado 297 logs 0..cabeza
+
+
+def _getlogs_directo(params):
+    """eth_getLogs al RPC que acepta rangos completos (solo lectura). Cualquier error => excepcion (el llamador cae a polygon_rpc)."""
+    import requests
+    r = requests.post(RPC_GETLOGS, json={"jsonrpc": "2.0", "id": 1, "method": "eth_getLogs", "params": params}, timeout=90)
+    r.raise_for_status(); j = r.json()
+    if "result" not in j:
+        raise RuntimeError(f"getLogs directo: {str(j.get('error'))[:120]}")
+    return j["result"]
+
+
 def rpc(metodo, params, grupo="archivo"):
     from polygon_rpc import llamar
     time.sleep(PAUSA_S)
+    if metodo == "eth_getLogs":
+        try:
+            return _getlogs_directo(params)
+        except Exception as e:  # noqa: BLE001
+            log(f"getLogs directo fallo ({str(e)[:100]}); polygon_rpc")
     try:
         return llamar(metodo, params, grupo=grupo, intentos=2, plazo_total_s=90, log=None)
     except Exception:
@@ -190,36 +210,24 @@ def descargar_actividad():
     t = ini
     while t <= ahora_s:
         fin = min(t + 86400 - 1, ahora_s + 3600)
-        off = 0
-        while True:
-            pag = http_get(f"{DATA_API}/activity", {"user": WALLET, "limit": 500, "offset": off, "start": t, "end": fin,
-                                                    "sortDirection": "ASC"})
-            for x in pag:
-                k = (x["transactionHash"], x.get("type"), x.get("asset") or x.get("conditionId"), x["timestamp"],
-                     x.get("size"), x.get("side"))
-                vistas[k] = x
-            if len(pag) < 500:
-                break
-            off += 500
-            if off >= 3000:
-                raise RuntimeError("activity: >3000 filas en un dia, ventana demasiado grande (COBERTURA INCOMPLETA)")
+        # 30-Nov: Data API v1 devuelve 410 Gone desde el 24-Oct -> adaptador v2 (data_api.py, cursor); misma forma camelCase que el v1
+        pag = data_api.get("activity", {"user": WALLET, "limit": 500, "start": t, "end": fin, "sortDirection": "ASC"}, timeout=30, paginas=7)
+        if len(pag) >= 3000:
+            raise RuntimeError("activity: >=3000 filas en un dia, ventana demasiado grande (COBERTURA INCOMPLETA)")
+        for x in pag:
+            k = (x["transactionHash"], x.get("type"), x.get("asset") or x.get("conditionId"), x["timestamp"],
+                 x.get("size"), x.get("side"))
+            vistas[k] = x
         t += 86400
     return list(vistas.values())
 
 
 def descargar_posiciones():
-    out, off = [], 0
-    while True:
-        pag = http_get(f"{DATA_API}/positions", {"user": WALLET, "sizeThreshold": 0, "limit": 500, "offset": off})
-        out += pag
-        if len(pag) < 500:
-            break
-        off += 500
-    return out
+    return data_api.get("positions", {"user": WALLET, "limit": 500}, timeout=30, paginas=10)     # v2 (data_api.py): sin offset/sizeThreshold; cursor
 
 
 def valor_data_api():
-    d = http_get(f"{DATA_API}/value", {"user": WALLET})
+    d = data_api.get("value", {"user": WALLET}, timeout=30)
     return d[0]["value"] if d else None
 
 

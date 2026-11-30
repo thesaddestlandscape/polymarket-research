@@ -133,3 +133,35 @@ def test_confirma_insufficient_aceptada_y_no_confirmada():
     a = E.confirma(fr, None, dv, {d: 12 for d in dv}, CORTES, conf(.5, .1, 30), ck); assert a['veredicto'] == 'ACEPTADA' and a['mirada_unica'] and a['mirada_dia'] == dv[5]
     n = E.confirma(fr, None, dv, {d: 12 for d in dv}, CORTES, conf(.2, 0.0, 12), ck); assert n['veredicto'] in ('NO_CONFIRMADA', 'REFUTADA') and not n['rechaza']
     assert E.confirma(fr, None, dv, {d: 12 for d in dv}, CORTES, conf(.5, .1, 30), dict(ev_sup_pos=False, ev_l1_47_pos=True))['veredicto'] == 'AMBER_MONEDA'
+
+
+def _guarda_sims(dirx, sims):
+    for b, s in sims.items():
+        d = os.path.join(dirx, b); os.makedirs(d, exist_ok=True); s['fills'].to_pickle(d + '/fills.pkl'); s['bloq'].to_pickle(d + '/bloq.pkl')
+
+
+def test_oleada_variantes_y_spec_firmada(tmp_path):
+    bases = ['K6R_CALMA_kd1', 'K6R_SINCALMA_kd1']
+    v = E.variantes_oleada(bases); assert len(v) == 2 * 3 * 3 and len({x['id'] for x in v}) == 18
+    rng = np.random.default_rng(5); s = sims_todas(rng, p_gana=0.2); extra = {b: s['K6R_CALMA'] for b in bases}
+    _guarda_sims(str(tmp_path / 'w2'), extra); md = tmp_path / 'OLEADA_2.md'; md.write_text('catalogo W2')
+    spec = [dict(ola='W2', md=str(md), md_sha256=E.sha256_fichero(str(md)), dir=str(tmp_path / 'w2'), bases=bases)]; sp = tmp_path / 'spec.json'; sp.write_text(json.dumps(spec))
+    out = E.carga_oleadas(str(sp)); assert len(out) == 1 and len(out[0][0]) == 18 and set(out[0][1]) == set(bases)
+    spec[0]['md_sha256'] = '0' * 64; sp.write_text(json.dumps(spec))
+    with pytest.raises(SystemExit): E.carga_oleadas(str(sp))                                  # no firmada => aborta
+    spec[0]['md_sha256'] = E.sha256_fichero(str(md)); spec[0]['ola'] = 'W3'; sp.write_text(json.dumps(spec))
+    with pytest.raises(SystemExit): E.carga_oleadas(str(sp))                                  # fuera de orden
+    spec[0]['ola'] = 'W2'; spec[0]['bases'] = bases + ['NO_EXISTE']; sp.write_text(json.dumps(spec))
+    with pytest.raises(SystemExit): E.carga_oleadas(str(sp))                                  # falta simulacion (missing != 0)
+
+
+def test_desarrollo_con_oleada_acumula_y_usa_monedas_validas(tmp_path):
+    rng = np.random.default_rng(11); sims = sims_todas(rng, p_gana=0.2); bases = ['K6R_CALMA_kd1']
+    extra = {bases[0]: sims['K6R_CALMA']}; vx = E.variantes_oleada(bases)
+    r1 = E.desarrollo(sims, DIAS, CORTES, ['eth', 'sol'], oleadas_extra=[(vx, extra)])
+    r0 = E.desarrollo(sims, DIAS, CORTES, ['eth', 'sol'])
+    assert len(r1['ranking']) == len(r0['ranking']) + 9 and [o['ola'] for o in r1['oleadas']] == ['W1', 'W2'] and r1['c_maxT'] >= r0['c_maxT'] - 1e-12
+    assert all(x['id'] in {y['id'] for y in r1['ranking']} for x in vx)
+    # W1 no cambia por existir W2 (mismo rng consumido en el mismo orden, W1 primero)
+    a = {x['id']: x['ev'] for x in r0['ranking']}; b = {x['id']: x['ev'] for x in r1['ranking']}
+    assert all(abs(a[k] - b[k]) < 1e-12 for k in a if a[k] == a[k])
