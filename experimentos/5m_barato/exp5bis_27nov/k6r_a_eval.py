@@ -87,5 +87,26 @@ def main(out):
     meta['sello'] = s.pop(); json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'), indent=1, default=str); print('conversion OK', meta['sello'])
 
 
+def tag_kd(kdn):
+    """Etiqueta de directorio de una oleada W2 con K_DEEP UNIFORME kdn (catalogo cerrado {1,2,3}; = k6r_v2: 'kd' + coin+valor ordenados): K6R_KDEEP='eth=n,sol=n,xrp=n'."""
+    kdn = int(kdn)
+    if kdn not in (1, 3): raise SystemExit(f'ABORT: oleada W2 admite K_DEEP uniforme 1 o 3 (OLEADA_2_BORRADOR); recibido {kdn}')
+    return f'kdeth{kdn}sol{kdn}xrp{kdn}', f'eth={kdn},sol={kdn},xrp={kdn}'
+
+
+def main_oleada(out, kdn):
+    """Conversion de la OLEADA W2 (bases `<BASE>_kd<n>`, 4 bases K6R/K6R30 x Calma; sin K6 v2: no depende de k DEEP) al mismo esquema fills/bloq; escribe out/<BASE>_kd<n>/ y meta_kd<n>.json (misma cobertura/sellos que W1)."""
+    assert not any(d >= '2026-11-29' for d in DIAS_DEV)
+    tag, _ = tag_kd(kdn); meta = dict(dias=DIAS_DEV, oleada='W2', kd=int(kdn), tag=tag, monedas_validas=['eth', 'sol', 'xrp'], cobertura={}, sellos={})
+    for base, (ksem, calma, _) in VARIANTES.items():
+        if ksem == 'K6': continue
+        F, B, cob, sello = convierte(base, ksem, calma, DIAS_DEV, suf=tag); nom = f'{base}_kd{int(kdn)}'; d = os.path.join(out, nom); os.makedirs(d, exist_ok=True)
+        F.to_pickle(d + '/fills.pkl'); B.to_pickle(d + '/bloq.pkl'); meta['cobertura'][nom] = cob; meta['sellos'][nom] = sello
+    s = set(meta['sellos'].values())
+    if len(s) != 1: raise SystemExit(f'SELLOS motor|calldata|LV distintos entre bases W2: {meta["sellos"]}')
+    meta['sello'] = s.pop(); json.dump(meta, open(os.path.join(out, f'meta_kd{int(kdn)}.json'), 'w'), indent=1, default=str); print('conversion W2 OK', kdn, meta['sello'])
+
+
 if __name__ == '__main__':
-    main(sys.argv[1])
+    if len(sys.argv) > 3 and sys.argv[2] == '--oleada': main_oleada(sys.argv[1], sys.argv[3])
+    else: main(sys.argv[1])

@@ -8,17 +8,29 @@ SEL = {'K6R_CALMA': ('K6R', 'on'), 'K6R_SINCALMA': ('K6R', 'off'), 'K6R30_CALMA'
 def elegibles(ranking, n):
     r = json.load(open(ranking)); idx = {x['id']: x for x in r['ranking']}
     return [i for i in sorted(r['elegibles'], key=lambda i: -(idx[i].get('S') or -1e9))][:n]
+import re
+def desarma_kd(base):
+    """'K6R_CALMA_kd1' -> ('K6R_CALMA', 1) ; base W1 -> (base, None). K_DEEP UNIFORME 1|3 (catalogo cerrado, OLEADA_2_BORRADOR)."""
+    m = re.fullmatch(r'(.+)_kd([13])', base); return (m.group(1), int(m.group(2))) if m else (base, None)
 def partes(i):
-    base, F, banda = i.split('|'); k, c = SEL[base]; return base, k, c, F, banda
+    base, F, banda = i.split('|'); k, c = SEL[desarma_kd(base)[0]]; return base, k, c, F, banda
+def kd_tag(kdn): return (f'kdeth{kdn}sol{kdn}xrp{kdn}', f'eth={kdn},sol={kdn},xrp={kdn}') if kdn else ('', '')
 def main(a):
     if a[0] == 'plan':
         for i in elegibles(a[1], int(a[2]) if len(a) > 2 else 3): b, k, c, F, bd = partes(i); print(i, k, c, F, bd)
         return
+    if a[0] == 'plan-w2':      # ID K C F BD KDN KDENV  (para run_k6r_checks_w2.sh; el plan de W1 NO cambia de formato)
+        for i in elegibles(a[1], int(a[2]) if len(a) > 2 else 3):
+            b, k, c, F, bd = partes(i); kdn = desarma_kd(b)[1]
+            if kdn is None: raise SystemExit(f'ABORT plan-w2: {i} no es una base W2 (_kd1/_kd3)')
+            print(i, k, c, F, bd, kdn, kd_tag(kdn)[1])
+        return
     import numpy as np, eval_prereg_b_k6v2 as E, k6r_a_eval as K
     meta = json.load(open(a[2])); cortes = json.load(open(meta['cortes'])); dias = meta['dias']; out = {}
     for i in elegibles(a[1], 3):
-        base, k, c, F, bd = partes(i); v = dict(id=i, base=base, f=F, banda=bd); det = {}
+        base, k, c, F, bd = partes(i); v = dict(id=i, base=base, f=F, banda=bd); det = {}; tag = kd_tag(desarma_kd(base)[1])[0]
         def ev_de(mode, suf, vv):
+            suf = '_'.join(x for x in (suf, tag) if x)      # orden de k6r_v2: ARM, F, banda, kd...
             try: Fl, Bq, _, _ = K.convierte(base, k, c, dias, mode=mode, suf=suf)
             except SystemExit as e: return None, str(e)[:160]
             Fl = Fl[Fl.coin.isin(meta['monedas_validas'])]; Bq = Bq[Bq.coin.isin(meta['monedas_validas'])]

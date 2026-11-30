@@ -26,27 +26,27 @@ def ficheros_dia(dia, precinto=PRECINTO):
     return sorted(out)
 
 
-def previo(dia, out=OUTDIR):
+def previo(dia, out=OUTDIR, prefijo='MANIFEST'):
     from datetime import date, timedelta
-    d = date.fromisoformat(dia) - timedelta(1); p = os.path.join(out, f'MANIFEST_{d.isoformat()}.json')
+    d = date.fromisoformat(dia) - timedelta(1); p = os.path.join(out, f'{prefijo}_{d.isoformat()}.json')
     return (p, sha(p)) if os.path.exists(p) else (None, None)
 
 
-def escribe(dia, precinto=PRECINTO, out=OUTDIR):
-    os.makedirs(out, exist_ok=True); dest = os.path.join(out, f'MANIFEST_{dia}.json')
+def escribe(dia, precinto=PRECINTO, out=OUTDIR, prefijo='MANIFEST'):
+    os.makedirs(out, exist_ok=True); dest = os.path.join(out, f'{prefijo}_{dia}.json')
     if os.path.exists(dest): raise SystemExit(f'BLOCKED: {dest} ya existe (inmutable)')
     fs = ficheros_dia(dia, precinto)
     if not fs: raise SystemExit(f'BLOCKED: sin ficheros del dia {dia} en {precinto}')
-    pp, ps = previo(dia, out)
+    pp, ps = previo(dia, out, prefijo)
     if dia > PRIMER_DIA and pp is None: print(f'AVISO: sin manifest previo ({dia}): cadena con hueco', file=sys.stderr)
-    m = dict(job='manifiesto_precinto', dia=dia, generado_utc=time.strftime('%FT%TZ', time.gmtime()), precinto=precinto, codigo_sha256=sha(os.path.abspath(__file__)),
+    m = dict(job='manifiesto_precinto', prefijo=prefijo, dia=dia, generado_utc=time.strftime('%FT%TZ', time.gmtime()), precinto=precinto, codigo_sha256=sha(os.path.abspath(__file__)),
              manifest_previo=os.path.basename(pp) if pp else None, manifest_previo_sha256=ps,
              ficheros=[dict(f=os.path.relpath(f, precinto), bytes=os.path.getsize(f), sha256=sha(f), mtime=int(os.path.getmtime(f))) for f in fs])
     tmp = dest + '.tmp'; json.dump(m, open(tmp, 'w'), indent=1); os.replace(tmp, dest); print('OK', dest, len(fs), 'ficheros'); return dest
 
 
-def verifica(dia, precinto=PRECINTO, out=OUTDIR):
-    dest = os.path.join(out, f'MANIFEST_{dia}.json'); dif = []
+def verifica(dia, precinto=PRECINTO, out=OUTDIR, prefijo='MANIFEST'):
+    dest = os.path.join(out, f'{prefijo}_{dia}.json'); dif = []
     if not os.path.exists(dest): return [f'sin manifest {dest}']
     m = json.load(open(dest)); res = {x['f']: x for x in m['ficheros']}
     for f in ficheros_dia(dia, precinto):
@@ -55,18 +55,33 @@ def verifica(dia, precinto=PRECINTO, out=OUTDIR):
         if sha(f) != res[r]['sha256']: dif.append(f'sha distinto: {r}')
     for r in res:
         if not os.path.exists(os.path.join(precinto, r)): dif.append(f'falta fichero: {r}')
-    pp, ps = previo(dia, out)
+    pp, ps = previo(dia, out, prefijo)
     if m.get('manifest_previo_sha256') != ps: dif.append('cadena rota: sha del manifest previo distinto')
+    return dif
+
+
+PIPE = '/mnt/HC_Volume_106538179/precinto_pipe_29nov'
+RAICES = ((PRECINTO, 'MANIFEST'), (PIPE, 'MANIFEST_PIPE'))      # sa_ms2 (extraccion diaria) y PIPE (cinta, r5, calldata, clases, sims ciegas): cada raiz con su manifest y su cadena
+
+
+def verifica_raices(dia, raices=RAICES, out=OUTDIR):
+    """Verifica TODAS las raices del precinto del dia (cada una contra su manifest). Un manifest/raiz que falte => diferencia (missing != OK). -> lista de diferencias etiquetadas por raiz."""
+    dif = []
+    for precinto, pref in raices:
+        dif += [f'[{pref}] {x}' for x in verifica(dia, precinto, out, pref)]
     return dif
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if len(a) < 2 or a[0] not in ('escribe', 'verifica'): raise SystemExit(__doc__)
+    if len(a) < 2 or a[0] not in ('escribe', 'verifica', 'verifica-todo'): raise SystemExit(__doc__)
     kw = {}
     for i, x in enumerate(a):
         if x == '--precinto': kw['precinto'] = a[i + 1]
         if x == '--out': kw['out'] = a[i + 1]
+        if x == '--prefijo': kw['prefijo'] = a[i + 1]
     if a[0] == 'escribe': escribe(a[1], **kw)
+    elif a[0] == 'verifica-todo':
+        d = verifica_raices(a[1], **({'out': kw['out']} if 'out' in kw else {})); print('\n'.join(d) if d else 'OK verificado (2 raices)'); raise SystemExit(1 if d else 0)
     else:
         d = verifica(a[1], **kw); print('\n'.join(d) if d else 'OK verificado'); raise SystemExit(1 if d else 0)

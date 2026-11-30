@@ -283,11 +283,11 @@ class PrecintoRoto(SystemExit):
     pass
 
 
-def verifica_precinto(dias, precinto, manifests_dir, freeze_path, aperturas_log):
+def verifica_precinto(dias, precinto, manifests_dir, freeze_path, aperturas_log, raices=None):
     """Aborta (PrecintoRoto, rc 3) si: algun sha difiere del manifest (o falta el manifest), la cadena esta rota, FREEZE no esta commiteado o su commit NO precede a la 1.a apertura registrada. Registra esta apertura."""
     import manifiesto_precinto as M
     for d in dias:
-        dif = M.verifica(d, precinto, manifests_dir)
+        dif = M.verifica_raices(d, raices, manifests_dir) if raices else M.verifica(d, precinto, manifests_dir)      # raices = ((dir, prefijo_manifest), ...): sa_ms2 y PIPE; sin ellas, una sola raiz (compatibilidad)
         if dif:
             raise PrecintoRoto('ABORT precinto: ' + '; '.join(dif[:5]))
     ct = subprocess.run(['git', '-C', os.path.dirname(os.path.abspath(freeze_path)), 'log', '-1', '--format=%ct', '--', os.path.abspath(freeze_path)], capture_output=True, text=True).stdout.strip()
