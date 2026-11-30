@@ -1,10 +1,10 @@
 {
  "https://polygon-bor-rpc.publicnode.com": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1793193800.3324585,
-   "ultimo_aviso": 1793193800.3324585
+   "ok": false,
+   "detalle": "retrasado 56 bloques",
+   "desde": 1796037864.8779986,
+   "ultimo_aviso": 1796037864.8779986
   },
   "archivo": {
    "ok": true,
@@ -21,10 +21,10 @@
  },
  "https://polygon.drpc.org": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1794954183.9826424,
-   "ultimo_aviso": 1794954183.9826424
+   "ok": false,
+   "detalle": "retrasado 55 bloques",
+   "desde": 1796037864.8779986,
+   "ultimo_aviso": 1796037864.8779986
   },
   "archivo": {
    "ok": true,
@@ -41,16 +41,16 @@
  },
  "https://1rpc.io/matic": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1795148583.103255,
-   "ultimo_aviso": 1795148583.103255
+   "ok": false,
+   "detalle": "retrasado 57 bloques",
+   "desde": 1796037864.8779986,
+   "ultimo_aviso": 1796037864.8779986
   },
   "archivo": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1795832584.3360825,
-   "ultimo_aviso": 1795832584.3360825
+   "ok": false,
+   "detalle": "ReadTimeout: HTTPSConnectionPool(host='1rpc.io', port=443): Read timed out. (read timeout=30)",
+   "desde": 1796037864.8779986,
+   "ultimo_aviso": 1796037864.8779986
   },
   "latest": {
    "ok": true,
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-11-30T10:23:07+00:00"
+ "_actualizado_utc": "2026-11-30T11:24:24+00:00"
 }
