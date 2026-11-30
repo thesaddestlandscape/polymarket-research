@@ -15,9 +15,11 @@ PARTIAL = {('xrp', '2026-11-16'), ('xrp', '2026-11-26'), ('xrp', '2026-11-27')}
 VARIANTES = {'K6R_CALMA': ('K6R', 'on', 'K6R_CALMA'), 'K6R_SINCALMA': ('K6R', 'off', 'KX_ninguno_SINCALMA'), 'K6R30_CALMA': ('K6R30', 'on', None), 'K6R30_SINCALMA': ('K6R30', 'off', None), 'K6V2_F3_CALMA': ('K6', 'on', 'K6')}
 
 
-def nombre_pol(ksem, calma):
+def nombre_pol(ksem, calma, suf=''):
+    """Nombre de politica del hook (= prefijo del fichero de ordenes). suf = sufijo del brazo (l1_47 | <F> | <banda> unidos por _): si trae una F de la lista, esa F manda."""
     import bk_k6r as BKR
-    return BKR.ConfigK6R(ksem, calma == 'on', 'ninguno' if ksem != 'K6' else 'F3', 'vigente').nombre_politica
+    f = next((x for x in suf.split('_') if x in ('F3', 'F1', 'ninguno')), 'ninguno' if ksem != 'K6' else 'F3')
+    return BKR.ConfigK6R(ksem, calma == 'on', f, 'vigente').nombre_politica
 
 
 def carga_taker(dia, txs):
@@ -33,9 +35,9 @@ def carga_taker(dia, txs):
     return out
 
 
-def convierte(base, ksem, calma, dias):
+def convierte(base, ksem, calma, dias, mode='inf', suf=''):
     import k6r_sim as KS
-    d_ = BASE + f'motor_v2_k6r_{ksem}_{calma}_inf/'; pol = nombre_pol(ksem, calma); F, B, cob, sellos = [], [], [], set()
+    d_ = BASE + f'motor_v2_k6r_{ksem}_{calma}_{mode}' + (('_' + suf) if suf else '') + '/'; pol = nombre_pol(ksem, calma, suf); F, B, cob, sellos = [], [], [], set()
     for dia in dias:
         fR = d_ + f'ordenes_{pol}_base_{dia}.pkl'; fS = d_ + f'status_motor_{dia}.pkl'; fH = d_ + f'hook_eventos_{dia}.pkl'
         if not all(os.path.exists(x) for x in (fR, fS, fH)): raise SystemExit(f'FALTA {base} {dia}: {[x for x in (fR, fS, fH) if not os.path.exists(x)]}')
