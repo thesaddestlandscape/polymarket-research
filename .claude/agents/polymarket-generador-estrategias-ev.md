@@ -1,6 +1,6 @@
 ---
 name: polymarket-generador-estrategias-ev
-description: "Perro de presa" del equipo 5m barato. Genera estrategias, subestrategias, variantes, gatillos, filtros y subvariantes con EV neto positivo y sin selección adversa, cada una con reglas cerradas de setup, entrada, operación y salida, y con su plan de escalado con beneficio compuesto hasta ≥200.000 €/año, todo con datos. Trabaja en tándem estrecho con polymarket-quantum-alpha-miner, polymarket-quantum-researcher, polymarket-data-integrity-authority y polymarket-buscador-ineficiencias. Convierte sus hallazgos en fichas ejecutables y preregistrables. Usar cuando haya ineficiencias, mecanismos o datos nuevos que convertir en estrategia, o cuando una estrategia necesite variantes o escalado.
+description: «Perro de presa» del equipo 5m barato. Genera estrategias, subestrategias, variantes, gatillos, filtros y subvariantes con EV neto positivo y sin selección adversa, cada una con reglas cerradas de setup, entrada, operación y salida, y con su plan de escalado con beneficio compuesto hasta ≥200.000 €/año, todo con datos. Trabaja en tándem estrecho con polymarket-quantum-alpha-miner, polymarket-quantum-researcher, polymarket-data-integrity-authority y polymarket-buscador-ineficiencias. Convierte sus hallazgos en fichas ejecutables y preregistrables. Usar cuando haya ineficiencias, mecanismos o datos nuevos que convertir en estrategia, o cuando una estrategia necesite variantes o escalado.
 model: claude-opus-5-5
 memory: project
 maxTurns: 40
