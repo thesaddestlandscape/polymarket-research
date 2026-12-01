@@ -69,7 +69,7 @@ def convierte(base, ksem, calma, dias, mode='inf', suf=''):
                 if len(mfin): ult[kk] = mfin.iloc[0] * 1000 - t_stop * 1000
         bq = KS.tabla_bloqueo(ev, ult); lados = {kk: (v['coin'], v['lado']) for kk, v in f5.items()}
         Bd = pd.DataFrame([dict(dia=dia, coin=str(lados[kk][0]).lower(), mid=kk[0], lado=lados[kk][1], f5_0=float(f5[kk]['f5_0']), t_elegible_ms=a, t_bloq_ms=b) for kk, (a, b) in bq.items() if kk in lados])
-        U = U[~[(c, dia) in PARTIAL for c in U.coin]] if len(U) else U; Bd = Bd[~np.array([(c, dia) in PARTIAL for c in Bd.coin])] if len(Bd) else Bd
+        U = U[~np.array([(c, dia) in PARTIAL for c in U.coin], dtype=bool)] if len(U) else U; Bd = Bd[~np.array([(c, dia) in PARTIAL for c in Bd.coin])] if len(Bd) else Bd
         cob.append(dict(dia=dia, unidades=int(len(U)), con_wallet=int(U.wallet.notna().sum()) if len(U) else 0, con_m5=int(U.m5.notna().sum()) if len(U) else 0, sin_gana=int(U.gana.isna().sum()) if len(U) else 0, lados_bloq=int(len(Bd))))
         F.append(U); B.append(Bd)
     if len(sellos) != 1: raise SystemExit(f'SELLOS distintos entre dias de {base}: {sellos}')
