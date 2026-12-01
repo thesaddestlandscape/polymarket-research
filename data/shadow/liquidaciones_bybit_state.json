@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-01T01:20:05+00:00",
+ "generado_utc": "2026-12-01T01:26:06+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -74,9 +74,9 @@
   },
   "60min": {
    "usd_long": 0.0,
-   "usd_short": 14.87,
-   "n": 1,
-   "imbalance": 1.0
+   "usd_short": 0.0,
+   "n": 0,
+   "imbalance": null
   }
  },
  "ETH": {
@@ -100,9 +100,9 @@
   },
   "60min": {
    "usd_long": 1936.13,
-   "usd_short": 9822.82,
-   "n": 6,
-   "imbalance": 0.6707
+   "usd_short": 7741.22,
+   "n": 4,
+   "imbalance": 0.5999
   }
  },
  "SOL": {
@@ -126,8 +126,8 @@
   },
   "60min": {
    "usd_long": 0.0,
-   "usd_short": 5458.11,
-   "n": 3,
+   "usd_short": 258.37,
+   "n": 1,
    "imbalance": 1.0
   }
  },
@@ -152,8 +152,8 @@
   },
   "60min": {
    "usd_long": 0.0,
-   "usd_short": 1812.68,
-   "n": 4,
+   "usd_short": 71.85,
+   "n": 2,
    "imbalance": 1.0
   }
  },
