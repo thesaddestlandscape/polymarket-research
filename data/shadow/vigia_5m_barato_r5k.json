@@ -1,22 +1,22 @@
 {
- "actualizado_utc": "2026-11-30T09:34:42+00:00",
+ "actualizado_utc": "2026-12-01T09:38:35+00:00",
  "regla": "H43 R5K congelada 17-Oct",
- "n_unidades": 3220,
- "dias": 29,
- "coste_usd": 29365.2,
- "pnl_usd": 1986.05,
- "ev_eur_ponderado": 0.0676,
- "ev_por_unidad": 0.0753,
+ "n_unidades": 3326,
+ "dias": 30,
+ "coste_usd": 30305.41,
+ "pnl_usd": 1795.84,
+ "ev_eur_ponderado": 0.0593,
+ "ev_por_unidad": 0.0661,
  "ic90_cierre": [
-  0.006,
-  0.129
+  0.0,
+  0.12
  ],
  "ic90_dias": [
-  0.003,
-  0.141
+  -0.004,
+  0.131
  ],
- "ev_sin_2_mejores_dias": 0.0342,
- "ev_sin_top20_unidades": 0.0374,
+ "ev_sin_2_mejores_dias": 0.0263,
+ "ev_sin_top20_unidades": 0.03,
  "precio_medio": 0.184,
  "por_dia": {
   "2026-11-01": {
@@ -134,6 +134,10 @@
   "2026-11-29": {
    "coste": 907.86,
    "ev": 0.2667
+  },
+  "2026-11-30": {
+   "coste": 940.21,
+   "ev": -0.2023
   }
  },
  "cobertura": {
@@ -310,8 +314,14 @@
    "con_desenlace": 288,
    "unidades": 100,
    "unidades_sin_desenlace": 0
+  },
+  "2026-11-30": {
+   "mercados": 288,
+   "con_desenlace": 288,
+   "unidades": 106,
+   "unidades_sin_desenlace": 0
   }
  },
  "errores": [],
- "veredicto": "SIGUE"
+ "veredicto": "REFUTADA (IC90 cierre cruza 0)"
 }
