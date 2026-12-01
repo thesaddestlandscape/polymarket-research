@@ -10,7 +10,7 @@
     "diff_vs_resto": -0.5607,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.6652,
+      -0.6651,
       -0.4562
     ],
     "split_half_ok": true,
@@ -39,7 +39,7 @@
     "n": 2268,
     "pnl_medio": -0.3053,
     "diff_vs_resto": -0.2494,
-    "p_valor": 0.0005,
+    "p_valor": 0.0,
     "split_half_diff": [
       -0.2596,
       -0.2393
@@ -131,11 +131,11 @@
     "hi": 0.05,
     "n": 2361,
     "pnl_medio": -0.5495,
-    "diff_vs_resto": -0.4904,
+    "diff_vs_resto": -0.4902,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.5659,
-      -0.4149
+      -0.5658,
+      -0.4147
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.5887,
@@ -162,11 +162,11 @@
     "hi": 0.05,
     "n": 997,
     "pnl_medio": -0.5564,
-    "diff_vs_resto": -0.5111,
-    "p_valor": 0.003,
+    "diff_vs_resto": -0.5114,
+    "p_valor": 0.006,
     "split_half_diff": [
-      -0.3471,
-      -0.6747
+      -0.3475,
+      -0.675
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.6494,
@@ -224,11 +224,11 @@
     "hi": 0.05,
     "n": 575,
     "pnl_medio": -0.7435,
-    "diff_vs_resto": -0.6959,
+    "diff_vs_resto": -0.6958,
     "p_valor": 0.0,
     "split_half_diff": [
       -0.7628,
-      -0.6292
+      -0.6291
     ],
     "split_half_ok": true,
     "pnl_medio_loo": -0.9052,
@@ -589,11 +589,11 @@
     "hi": 0.23,
     "n": 93,
     "pnl_medio": 0.4598,
-    "diff_vs_resto": 0.4925,
-    "p_valor": 0.038,
+    "diff_vs_resto": 0.4926,
+    "p_valor": 0.037,
     "split_half_diff": [
-      0.5567,
-      0.4296
+      0.5569,
+      0.4297
     ],
     "split_half_ok": true,
     "pnl_medio_loo": 0.4187,
