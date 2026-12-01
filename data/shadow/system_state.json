@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-12-01T11:58:23+00:00",
-  "bankroll_sim": 235865.92,
-  "pnl_total": 235845.92,
-  "n_ops": 1672695,
+  "timestamp_utc": "2026-12-01T12:09:29+00:00",
+  "bankroll_sim": 235935.24,
+  "pnl_total": 235915.24,
+  "n_ops": 1672816,
   "win_rate": 0.5731,
   "estrategias_activas": 638,
   "desactivadas": [
@@ -56,9 +56,9 @@
       "alerta_proxima": "n=608/400, CLV=-0.030/−0.030"
     },
     "of_decay": {
-      "clv_historico": 0.0776,
-      "clv_ult30": 0.0428,
-      "decay_ratio": 0.55
+      "clv_historico": 0.0778,
+      "clv_ult30": 0.1098,
+      "decay_ratio": 1.41
     },
     "alertas": []
   }
