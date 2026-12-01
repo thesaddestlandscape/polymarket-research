@@ -1,24 +1,24 @@
 {
  "SNIPER#BTC#5min": {
   "n_dias": 83,
-  "pnl_sin_mejores_dias": -0.6723,
+  "pnl_sin_mejores_dias": -0.6724,
   "robusto_dias": false,
   "lo": 0.0,
   "hi": 0.05,
-  "n": 3875,
-  "pnl_medio": -0.619,
-  "diff_vs_resto": -0.5607,
+  "n": 3876,
+  "pnl_medio": -0.6191,
+  "diff_vs_resto": -0.5608,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.6651,
+   -0.6652,
    -0.4564
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.6533,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.7355,
-   -0.4884
+   -0.735,
+   -0.4925
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 96,
@@ -32,28 +32,28 @@
  },
  "DISPERSO#BTC#5min": {
   "n_dias": 83,
-  "pnl_sin_mejores_dias": -0.4192,
+  "pnl_sin_mejores_dias": -0.4195,
   "robusto_dias": false,
   "lo": 0.0,
   "hi": 0.05,
-  "n": 2268,
-  "pnl_medio": -0.3053,
-  "diff_vs_resto": -0.2496,
-  "p_valor": 0.0005,
+  "n": 2269,
+  "pnl_medio": -0.3056,
+  "diff_vs_resto": -0.2498,
+  "p_valor": 0.0,
   "split_half_diff": [
-   -0.2598,
-   -0.2395
+   -0.2596,
+   -0.24
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.3461,
+  "pnl_medio_loo": -0.3463,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.5243,
-   -0.0693
+   -0.5278,
+   -0.0664
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 96,
-  "g_kelly_f10": -0.0802,
+  "g_kelly_f10": -0.08021,
   "veredicto_crudo_hoy": "malo_confirmado",
   "historial_crudo": [
    "malo_confirmado"
@@ -125,28 +125,28 @@
  },
  "SNIPER#ETH#5min": {
   "n_dias": 83,
-  "pnl_sin_mejores_dias": -0.6559,
+  "pnl_sin_mejores_dias": -0.6562,
   "robusto_dias": false,
   "lo": 0.0,
   "hi": 0.05,
-  "n": 2361,
-  "pnl_medio": -0.5495,
-  "diff_vs_resto": -0.4899,
+  "n": 2363,
+  "pnl_medio": -0.5499,
+  "diff_vs_resto": -0.4904,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.5655,
-   -0.4145
+   -0.5659,
+   -0.415
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.5887,
+  "pnl_medio_loo": -0.5891,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.704,
-   -0.3755
+   -0.7076,
+   -0.3758
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 96,
-  "g_kelly_f10": -0.08715,
+  "g_kelly_f10": -0.08716,
   "veredicto_crudo_hoy": "malo_confirmado",
   "historial_crudo": [
    "malo_confirmado"
@@ -156,28 +156,28 @@
  },
  "DISPERSO#ETH#5min": {
   "n_dias": 78,
-  "pnl_sin_mejores_dias": -0.7316,
+  "pnl_sin_mejores_dias": -0.7318,
   "robusto_dias": false,
   "lo": 0.0,
   "hi": 0.05,
-  "n": 997,
-  "pnl_medio": -0.5564,
-  "diff_vs_resto": -0.5114,
-  "p_valor": 0.0065,
+  "n": 998,
+  "pnl_medio": -0.5569,
+  "diff_vs_resto": -0.5117,
+  "p_valor": 0.0045,
   "split_half_diff": [
-   -0.3475,
-   -0.675
+   -0.3486,
+   -0.6749
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.6494,
+  "pnl_medio_loo": -0.6498,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.8599,
-   -0.2296
+   -0.86,
+   -0.2304
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 96,
-  "g_kelly_f10": -0.09177,
+  "g_kelly_f10": -0.09178,
   "veredicto_crudo_hoy": "malo_confirmado",
   "historial_crudo": [
    "malo_confirmado"
@@ -224,11 +224,11 @@
   "hi": 0.05,
   "n": 575,
   "pnl_medio": -0.7435,
-  "diff_vs_resto": -0.6957,
+  "diff_vs_resto": -0.6958,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.7626,
-   -0.629
+   -0.7627,
+   -0.6291
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.9052,
@@ -460,28 +460,28 @@
  },
  "DISPERSO#SOL#240min": {
   "n_dias": 33,
-  "pnl_sin_mejores_dias": 0.3088,
+  "pnl_sin_mejores_dias": 0.3209,
   "robusto_dias": true,
   "lo": 0.5,
   "hi": 0.55,
-  "n": 55,
-  "pnl_medio": 0.3915,
-  "diff_vs_resto": 0.3953,
-  "p_valor": 0.032,
+  "n": 56,
+  "pnl_medio": 0.4004,
+  "diff_vs_resto": 0.4042,
+  "p_valor": 0.033,
   "split_half_diff": [
-   0.4606,
+   0.4762,
    0.3323
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.4172,
+  "pnl_medio_loo": 0.4259,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.2116,
-   0.5612
+   0.2056,
+   0.5714
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 8,
-  "g_kelly_f10": 0.03513,
+  "g_kelly_f10": 0.03603,
   "veredicto_crudo_hoy": "bueno_confirmado",
   "historial_crudo": [
    "bueno_confirmado",
@@ -589,11 +589,11 @@
   "hi": 0.23,
   "n": 93,
   "pnl_medio": 0.4598,
-  "diff_vs_resto": 0.4937,
-  "p_valor": 0.0345,
+  "diff_vs_resto": 0.4947,
+  "p_valor": 0.033,
   "split_half_diff": [
-   0.5579,
-   0.4308
+   0.559,
+   0.4318
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 0.4187,
