@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-11-30T08:29:48+00:00",
+ "generado_utc": "2026-12-01T08:27:59+00:00",
  "corte": "2026-09-30T10:00:00",
  "offset_s": 0.6,
  "hipotesis": {
@@ -15,16 +15,16 @@
     "dias_positivos": 3
    },
    "forward": {
-    "n": 15988,
-    "dias": 62,
-    "ev": -0.0423,
+    "n": 16374,
+    "dias": 63,
+    "ev": -0.0375,
     "ic90": [
-     -0.0946,
-     0.0136
+     -0.0928,
+     0.0157
     ],
     "dias_positivos": 20
    },
-   "activo_top_pct": 30,
+   "activo_top_pct": 31,
    "confirmada": false
   },
   "H2 5m valor>=0,20": {
@@ -39,14 +39,14 @@
     "dias_positivos": 4
    },
    "forward": {
-    "n": 5212,
-    "dias": 62,
-    "ev": -0.0136,
+    "n": 5346,
+    "dias": 63,
+    "ev": -0.0116,
     "ic90": [
-     -0.1065,
-     0.0831
+     -0.1028,
+     0.0818
     ],
-    "dias_positivos": 24
+    "dias_positivos": 25
    },
    "activo_top_pct": 32,
    "confirmada": false
@@ -63,14 +63,14 @@
     "dias_positivos": 3
    },
    "forward": {
-    "n": 4166,
-    "dias": 62,
-    "ev": -0.0692,
+    "n": 4258,
+    "dias": 63,
+    "ev": -0.0682,
     "ic90": [
-     -0.1597,
-     0.0301
+     -0.1577,
+     0.0352
     ],
-    "dias_positivos": 20
+    "dias_positivos": 21
    },
    "activo_top_pct": 30,
    "confirmada": false
@@ -87,14 +87,14 @@
     "dias_positivos": 5
    },
    "forward": {
-    "n": 11942,
-    "dias": 58,
-    "ev": -0.058,
+    "n": 12179,
+    "dias": 59,
+    "ev": -0.0549,
     "ic90": [
-     -0.1304,
-     0.0155
+     -0.126,
+     0.0152
     ],
-    "dias_positivos": 18
+    "dias_positivos": 19
    },
    "activo_top_pct": 30,
    "confirmada": false
