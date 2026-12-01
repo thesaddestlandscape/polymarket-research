@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-01T02:23:24+00:00",
+ "generado_utc": "2026-12-01T02:28:25+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -9,10 +9,10 @@
    "imbalance": null
   },
   "5min": {
-   "usd_long": 3155.71,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 2,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "15min": {
    "usd_long": 3284.7,
@@ -29,28 +29,28 @@
  },
  "BTC": {
   "2min": {
-   "usd_long": 30711.23,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 2,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "5min": {
-   "usd_long": 649702.03,
-   "usd_short": 0.0,
-   "n": 109,
-   "imbalance": -1.0
+   "usd_long": 0.0,
+   "usd_short": 7254.94,
+   "n": 1,
+   "imbalance": 1.0
   },
   "15min": {
-   "usd_long": 1150457.13,
-   "usd_short": 0.0,
+   "usd_long": 1138665.24,
+   "usd_short": 7254.94,
    "n": 174,
-   "imbalance": -1.0
+   "imbalance": -0.9873
   },
   "60min": {
    "usd_long": 1169139.39,
-   "usd_short": 32450.22,
-   "n": 185,
-   "imbalance": -0.946
+   "usd_short": 39705.16,
+   "n": 186,
+   "imbalance": -0.9343
   }
  },
  "DOGE": {
@@ -61,15 +61,15 @@
    "imbalance": null
   },
   "5min": {
-   "usd_long": 11922.2,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 12,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "15min": {
-   "usd_long": 12941.66,
+   "usd_long": 12624.94,
    "usd_short": 0.0,
-   "n": 20,
+   "n": 18,
    "imbalance": -1.0
   },
   "60min": {
@@ -81,27 +81,27 @@
  },
  "ETH": {
   "2min": {
-   "usd_long": 10190.52,
+   "usd_long": 1033.9,
    "usd_short": 0.0,
    "n": 1,
    "imbalance": -1.0
   },
   "5min": {
-   "usd_long": 133133.08,
-   "usd_short": 319.27,
-   "n": 51,
-   "imbalance": -0.9952
+   "usd_long": 1033.9,
+   "usd_short": 0.0,
+   "n": 1,
+   "imbalance": -1.0
   },
   "15min": {
-   "usd_long": 229765.43,
+   "usd_long": 228201.88,
    "usd_short": 319.27,
-   "n": 72,
+   "n": 68,
    "imbalance": -0.9972
   },
   "60min": {
-   "usd_long": 256666.61,
+   "usd_long": 257700.51,
    "usd_short": 319.27,
-   "n": 78,
+   "n": 79,
    "imbalance": -0.9975
   }
  },
@@ -113,15 +113,15 @@
    "imbalance": null
   },
   "5min": {
-   "usd_long": 75670.58,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 39,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "15min": {
-   "usd_long": 82535.47,
+   "usd_long": 79850.37,
    "usd_short": 0.0,
-   "n": 54,
+   "n": 49,
    "imbalance": -1.0
   },
   "60min": {
@@ -139,15 +139,15 @@
    "imbalance": null
   },
   "5min": {
-   "usd_long": 24518.49,
+   "usd_long": 0.0,
    "usd_short": 0.0,
-   "n": 10,
-   "imbalance": -1.0
+   "n": 0,
+   "imbalance": null
   },
   "15min": {
-   "usd_long": 24597.97,
+   "usd_long": 24554.14,
    "usd_short": 0.0,
-   "n": 14,
+   "n": 12,
    "imbalance": -1.0
   },
   "60min": {
@@ -159,10 +159,10 @@
  },
  "lag_bybit_ws": {
   "ventana_min": 5,
-  "n_muestras": 223,
-  "ultimo_lag_s": 0.55,
-  "max_lag_s": 0.63,
-  "media_lag_s": 0.4,
+  "n_muestras": 2,
+  "ultimo_lag_s": 0.3,
+  "max_lag_s": 0.31,
+  "media_lag_s": 0.3,
   "umbral_alerta_s": 5.0
  }
 }
