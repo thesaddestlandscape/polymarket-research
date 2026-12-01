@@ -1,77 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-09-07T07:08:01+00:00",
-    "pipeline": {
-      "n_ciclos_resolve_postmortem": 621,
-      "resolve_postmortem_p50_s": 241.0,
-      "resolve_postmortem_p95_s": 498.0,
-      "resolve_postmortem_max_s": 667.0,
-      "n_ciclos_live_trade": 4523,
-      "hueco_live_trade_max_s": 115.0
-    },
-    "procesos_colgados": [],
-    "deploy": {
-      "n_screens": 14,
-      "stale": []
-    },
-    "disco": {
-      "pct_usado": 89.0,
-      "gb_libres": 8.33,
-      "git_gb": 0.0,
-      "data_gb": 30.4,
-      "datalogs_gb": 7.96
-    },
-    "ram": {
-      "ram_total_gb": 7.56,
-      "ram_disponible_gb": 2.38,
-      "ram_pct_libre": 31.5
-    },
-    "integridad_datos": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 535,
-      "n_results_total": 430033
-    },
-    "integridad_datos_sports": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 5
-    },
-    "carga_sistema": {
-      "load1": 11.7,
-      "load5": 13.58,
-      "load15": 13.08,
-      "nproc": 4,
-      "ratio5": 3.4,
-      "n_procesos_total": 229
-    },
-    "oom_kills": {
-      "n_oom_kills_24h": 2,
-      "eventos": [
-        {
-          "ts": "Sep 06 13:12:33",
-          "pid": "3392177",
-          "nombre": "python",
-          "rss_mb": 1596.0
-        },
-        {
-          "ts": "Sep 07 06:59:53",
-          "pid": "3614837",
-          "nombre": "python",
-          "rss_mb": 1252.6
-        }
-      ]
-    },
-    "git_push": {
-      "commits_sin_pushear": 202
-    },
-    "anomalias": [
-      "⏱️ ciclo resolve+postmortem tardó 667s (umbral 120s)",
-      "🔥 CPU sobresuscrita: load5=13.58 en 4 cores (ratio=3.4x, umbral 3.0x) -- 229 procesos vivos",
-      "💀 2 OOM-kill(s) del kernel en 24h: python(pid 3392177, 1596.0MB), python(pid 3614837, 1252.6MB)",
-      "📡 git push atascado: 202 commits locales sin llegar a GitHub (umbral 15) -- riesgo de pérdida si el VPS cae"
-    ],
-    "estado": "ANOMALIA"
-  },
-  {
     "timestamp_utc": "2026-09-07T16:49:57+00:00",
     "pipeline": {
       "n_ciclos_resolve_postmortem": 614,
@@ -19137,6 +19065,178 @@
       "⚠️ screens STALE (código en disco != código cargado): ejeclive, walletmirror, curvacierre, sportsfase0, freezeestado",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 305.5h (máx 2.25h)",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 305.3h (máx 2.25h)"
+    ],
+    "estado": "ANOMALIA"
+  },
+  {
+    "timestamp_utc": "2026-12-01T07:57:01+00:00",
+    "pipeline": {
+      "n_ciclos_resolve_postmortem": 85,
+      "resolve_postmortem_p50_s": 162.7,
+      "resolve_postmortem_p95_s": 288.3,
+      "resolve_postmortem_max_s": 433.0,
+      "resolve_postmortem_duraciones_s": [
+        142.1,
+        251.3,
+        186.4,
+        117.6,
+        247.6,
+        176.4,
+        174.1,
+        166.6,
+        433.0,
+        158.6,
+        179.1,
+        187.2,
+        253.0,
+        199.5,
+        206.7,
+        257.2,
+        220.6,
+        174.6,
+        183.4,
+        317.9,
+        112.7,
+        140.8,
+        250.9,
+        198.2,
+        227.6,
+        164.3,
+        105.8,
+        104.8,
+        156.9,
+        227.2,
+        151.5,
+        115.7,
+        134.9,
+        150.5,
+        182.4,
+        182.5,
+        262.7,
+        147.0,
+        149.7,
+        124.8,
+        166.4,
+        115.7,
+        111.2,
+        215.0,
+        110.3,
+        151.9,
+        168.1,
+        126.5,
+        108.2,
+        288.3,
+        117.0,
+        114.8,
+        222.9,
+        137.8,
+        188.8,
+        112.7,
+        305.0,
+        150.7,
+        188.3,
+        115.1,
+        120.3,
+        116.9,
+        106.6,
+        206.6,
+        186.6,
+        109.7,
+        111.1,
+        133.0,
+        119.1,
+        217.6,
+        161.5,
+        101.6,
+        121.0,
+        108.8,
+        112.7,
+        253.0,
+        187.0,
+        126.5,
+        166.3,
+        138.4,
+        168.3,
+        162.7,
+        288.5,
+        133.2,
+        212.4
+      ],
+      "n_ciclos_live_trade": 2606,
+      "hueco_live_trade_max_s": 74.0
+    },
+    "procesos_colgados": [],
+    "deploy": {
+      "n_screens": 25,
+      "stale": [
+        "ejeclive",
+        "walletmirror",
+        "curvacierre",
+        "sportsfase0",
+        "freezeestado"
+      ]
+    },
+    "disco": {
+      "pct_usado": 92.0,
+      "gb_libres": 6.16,
+      "git_gb": 0.0,
+      "data_gb": 14.39,
+      "datalogs_gb": 9.71
+    },
+    "ram": {
+      "ram_total_gb": 15.24,
+      "ram_disponible_gb": 5.59,
+      "ram_pct_libre": 36.7
+    },
+    "integridad_datos": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 793,
+      "n_results_total": 1670631
+    },
+    "integridad_datos_sports": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 56
+    },
+    "carga_sistema": {
+      "load1": 8.64,
+      "load5": 7.84,
+      "load15": 8.44,
+      "nproc": 8,
+      "ratio5": 0.98,
+      "n_procesos_total": 301
+    },
+    "oom_kills": {
+      "n_oom_kills_24h": 0,
+      "eventos": []
+    },
+    "git_push": {
+      "commits_sin_pushear": 0
+    },
+    "vigias_rotos": {
+      "n_vigias_rotos": 0,
+      "vigias": []
+    },
+    "gates_obsoletos": {
+      "n_gates_obsoletos": 2,
+      "gates": [
+        {
+          "gate": "wallet_mirror_gate_bucket.json",
+          "antiguedad_h": 329.5,
+          "maximo_h": 2.25
+        },
+        {
+          "gate": "wallet_mirror_gate_bucket_fino.json",
+          "antiguedad_h": 329.3,
+          "maximo_h": 2.25
+        }
+      ]
+    },
+    "anomalias": [
+      "⏱️ ciclo resolve+postmortem tardó 433s (umbral 400s)",
+      "⚠️ screens STALE (código en disco != código cargado): ejeclive, walletmirror, curvacierre, sportsfase0, freezeestado",
+      "💾 disco al 92% (6.16GB libres)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 329.5h (máx 2.25h)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 329.3h (máx 2.25h)"
     ],
     "estado": "ANOMALIA"
   }
