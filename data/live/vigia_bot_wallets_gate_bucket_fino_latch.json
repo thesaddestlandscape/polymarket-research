@@ -7,11 +7,11 @@
   "hi": 0.05,
   "n": 3843,
   "pnl_medio": -0.6159,
-  "diff_vs_resto": -0.5574,
+  "diff_vs_resto": -0.5575,
   "p_valor": 0.0,
   "split_half_diff": [
    -0.6627,
-   -0.4522
+   -0.4523
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.6504,
@@ -27,38 +27,38 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "DISPERSO#BTC#5min": {
-  "n_dias": 82,
-  "pnl_sin_mejores_dias": -0.4168,
+  "n_dias": 83,
+  "pnl_sin_mejores_dias": -0.4171,
   "robusto_dias": false,
   "lo": 0.0,
   "hi": 0.05,
-  "n": 2259,
-  "pnl_medio": -0.3025,
-  "diff_vs_resto": -0.2466,
+  "n": 2260,
+  "pnl_medio": -0.3028,
+  "diff_vs_resto": -0.247,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.2565,
+   -0.2572,
    -0.2368
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.3434,
+  "pnl_medio_loo": -0.3437,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.5258,
-   -0.0587
+   -0.5329,
+   -0.0624
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 96,
-  "g_kelly_f10": -0.0801,
+  "g_kelly_f10": -0.08011,
   "veredicto_crudo_hoy": "malo_confirmado",
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "DISPERSO#SOL#5min": {
@@ -89,7 +89,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#SOL#5min": {
@@ -120,7 +120,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#ETH#5min": {
@@ -151,7 +151,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "DISPERSO#ETH#5min": {
@@ -162,11 +162,11 @@
   "hi": 0.05,
   "n": 993,
   "pnl_medio": -0.5546,
-  "diff_vs_resto": -0.5094,
-  "p_valor": 0.0075,
+  "diff_vs_resto": -0.5095,
+  "p_valor": 0.0085,
   "split_half_diff": [
-   -0.3448,
-   -0.6736
+   -0.3449,
+   -0.6737
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.648,
@@ -182,7 +182,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "DISPERSO#XRP#15min": {
@@ -213,7 +213,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#BTC#15min": {
@@ -224,10 +224,10 @@
   "hi": 0.05,
   "n": 570,
   "pnl_medio": -0.7413,
-  "diff_vs_resto": -0.6939,
+  "diff_vs_resto": -0.694,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.7618,
+   -0.7619,
    -0.6261
   ],
   "split_half_ok": true,
@@ -244,7 +244,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#BNB#5min": {
@@ -275,7 +275,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#DOGE#5min": {
@@ -306,7 +306,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#XRP#5min": {
@@ -337,7 +337,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "DISPERSO#ETH#240min": {
@@ -379,7 +379,7 @@
    "bueno_confirmado",
    "bueno_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "bueno_confirmado"
  },
  "DISPERSO#BNB#5min": {
@@ -410,7 +410,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#ETH#15min": {
@@ -448,7 +448,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "SNIPER#XRP#15min": {
@@ -488,7 +488,7 @@
    "bueno_confirmado",
    "bueno_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "bueno_confirmado"
  },
  "WEEKLY_TEMPRANO#BTC#5min": {
@@ -519,7 +519,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "WEEKLY_TEMPRANO#ETH#15min": {
@@ -537,11 +537,11 @@
   "hi": 0.32,
   "n": 45,
   "pnl_medio": -0.5762,
-  "diff_vs_resto": -0.4805,
-  "p_valor": 0.0205,
+  "diff_vs_resto": -0.4815,
+  "p_valor": 0.023,
   "split_half_diff": [
-   -0.3165,
-   -0.6374
+   -0.3175,
+   -0.6383
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.6464,
@@ -557,7 +557,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "?#BTC#5min": {
@@ -568,11 +568,11 @@
   "hi": 0.06,
   "n": 108,
   "pnl_medio": -1.0,
-  "diff_vs_resto": -0.9599,
+  "diff_vs_resto": -0.9594,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.9599,
-   -0.9599
+   -0.9594,
+   -0.9594
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.0,
@@ -588,7 +588,7 @@
   "historial_crudo": [
    "malo_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "malo_confirmado"
  },
  "?#ETH#5min": {
@@ -613,11 +613,11 @@
   "hi": 0.23,
   "n": 92,
   "pnl_medio": 0.4756,
-  "diff_vs_resto": 0.5035,
-  "p_valor": 0.0285,
+  "diff_vs_resto": 0.5044,
+  "p_valor": 0.0305,
   "split_half_diff": [
-   0.5518,
-   0.4551
+   0.5528,
+   0.456
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 0.4343,
@@ -635,7 +635,7 @@
    "bueno_confirmado",
    "bueno_confirmado"
   ],
-  "fecha_historial": "2026-11-30",
+  "fecha_historial": "2026-12-01",
   "veredicto": "bueno_confirmado"
  },
  "?#SOL#5min": {
