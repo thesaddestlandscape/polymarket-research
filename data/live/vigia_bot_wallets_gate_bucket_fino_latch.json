@@ -460,28 +460,28 @@
  },
  "DISPERSO#SOL#240min": {
   "n_dias": 33,
-  "pnl_sin_mejores_dias": 0.3209,
+  "pnl_sin_mejores_dias": 0.3327,
   "robusto_dias": true,
   "lo": 0.5,
   "hi": 0.55,
-  "n": 56,
-  "pnl_medio": 0.4004,
-  "diff_vs_resto": 0.4042,
-  "p_valor": 0.033,
+  "n": 57,
+  "pnl_medio": 0.4097,
+  "diff_vs_resto": 0.4125,
+  "p_valor": 0.025,
   "split_half_diff": [
-   0.4762,
-   0.3323
+   0.4752,
+   0.352
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.4259,
+  "pnl_medio_loo": 0.4349,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.2056,
-   0.5714
+   0.2213,
+   0.5733
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 8,
-  "g_kelly_f10": 0.03603,
+  "g_kelly_f10": 0.03696,
   "veredicto_crudo_hoy": "bueno_confirmado",
   "historial_crudo": [
    "bueno_confirmado",
