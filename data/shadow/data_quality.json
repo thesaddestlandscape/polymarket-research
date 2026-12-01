@@ -1,44 +1,44 @@
 {
-  "timestamp_utc": "2026-12-01T13:27:48+00:00",
+  "timestamp_utc": "2026-12-01T13:32:12+00:00",
   "estado_global": "OK",
   "alertas": [],
   "rechazos_1h": {
     "rango": 0,
     "spike": 0,
     "total": 0,
-    "cambio_fuente": 68,
+    "cambio_fuente": 64,
     "por_sym": {}
   },
   "assets": {
     "BTC": {
       "estado": "OK",
-      "n": 3302,
-      "age_seconds": 7.4,
-      "ultimo_precio": 60884.0,
+      "n": 3306,
+      "age_seconds": 5.8,
+      "ultimo_precio": 60835.835,
       "gaps": [],
       "alertas": []
     },
     "ETH": {
       "estado": "OK",
-      "n": 3302,
-      "age_seconds": 7.4,
-      "ultimo_precio": 1708.1,
+      "n": 3306,
+      "age_seconds": 5.8,
+      "ultimo_precio": 1706.915,
       "gaps": [],
       "alertas": []
     },
     "SOL": {
       "estado": "OK",
-      "n": 3302,
-      "age_seconds": 7.4,
-      "ultimo_precio": 73.44,
+      "n": 3306,
+      "age_seconds": 5.8,
+      "ultimo_precio": 73.43,
       "gaps": [],
       "alertas": []
     },
     "XRP": {
       "estado": "OK",
-      "n": 3302,
-      "age_seconds": 7.4,
-      "ultimo_precio": 0.950618,
+      "n": 3306,
+      "age_seconds": 5.8,
+      "ultimo_precio": 0.9513,
       "gaps": [],
       "alertas": []
     }
