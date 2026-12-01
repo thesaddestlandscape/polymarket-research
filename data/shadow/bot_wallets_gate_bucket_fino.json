@@ -1,28 +1,28 @@
 {
   "SNIPER#BTC#5min": {
     "n_dias": 83,
-    "pnl_sin_mejores_dias": -0.6724,
+    "pnl_sin_mejores_dias": -0.6727,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 3876,
-    "pnl_medio": -0.6191,
-    "diff_vs_resto": -0.5608,
+    "n": 3880,
+    "pnl_medio": -0.6195,
+    "diff_vs_resto": -0.5611,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.6652,
-      -0.4564
+      -0.6654,
+      -0.4568
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.6533,
+    "pnl_medio_loo": -0.6537,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.735,
-      -0.4925
+      -0.7379,
+      -0.4935
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
-    "g_kelly_f10": -0.09014,
+    "g_kelly_f10": -0.09015,
     "veredicto_crudo_hoy": "malo_confirmado",
     "historial_crudo": [
       "malo_confirmado"
@@ -39,9 +39,9 @@
     "n": 2269,
     "pnl_medio": -0.3056,
     "diff_vs_resto": -0.2498,
-    "p_valor": 0.0,
+    "p_valor": 0.001,
     "split_half_diff": [
-      -0.2596,
+      -0.2597,
       -0.24
     ],
     "split_half_ok": true,
@@ -125,28 +125,28 @@
   },
   "SNIPER#ETH#5min": {
     "n_dias": 83,
-    "pnl_sin_mejores_dias": -0.6562,
+    "pnl_sin_mejores_dias": -0.6568,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 2363,
-    "pnl_medio": -0.5499,
-    "diff_vs_resto": -0.4904,
+    "n": 2367,
+    "pnl_medio": -0.5506,
+    "diff_vs_resto": -0.4913,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.5659,
-      -0.415
+      -0.5667,
+      -0.416
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.5891,
+    "pnl_medio_loo": -0.5898,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.7076,
-      -0.3758
+      -0.7113,
+      -0.377
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
-    "g_kelly_f10": -0.08716,
+    "g_kelly_f10": -0.08719,
     "veredicto_crudo_hoy": "malo_confirmado",
     "historial_crudo": [
       "malo_confirmado"
@@ -162,8 +162,8 @@
     "hi": 0.05,
     "n": 998,
     "pnl_medio": -0.5569,
-    "diff_vs_resto": -0.5117,
-    "p_valor": 0.0045,
+    "diff_vs_resto": -0.5118,
+    "p_valor": 0.0105,
     "split_half_diff": [
       -0.3486,
       -0.6749
@@ -218,28 +218,28 @@
   },
   "SNIPER#BTC#15min": {
     "n_dias": 76,
-    "pnl_sin_mejores_dias": -0.9578,
+    "pnl_sin_mejores_dias": -0.9579,
     "robusto_dias": false,
     "lo": 0.0,
     "hi": 0.05,
-    "n": 575,
-    "pnl_medio": -0.7435,
-    "diff_vs_resto": -0.6958,
+    "n": 576,
+    "pnl_medio": -0.744,
+    "diff_vs_resto": -0.6961,
     "p_valor": 0.0,
     "split_half_diff": [
-      -0.7627,
-      -0.6291
+      -0.7632,
+      -0.6289
     ],
     "split_half_ok": true,
-    "pnl_medio_loo": -0.9052,
+    "pnl_medio_loo": -0.9054,
     "robusto_loo": true,
     "ci90_bootstrap": [
-      -0.9594,
-      -0.4198
+      -0.9595,
+      -0.4208
     ],
     "robusto_bootstrap": true,
     "n_posiciones_buscadas": 96,
-    "g_kelly_f10": -0.09632,
+    "g_kelly_f10": -0.09633,
     "veredicto_crudo_hoy": "malo_confirmado",
     "historial_crudo": [
       "malo_confirmado"
@@ -589,11 +589,11 @@
     "hi": 0.23,
     "n": 93,
     "pnl_medio": 0.4598,
-    "diff_vs_resto": 0.4947,
-    "p_valor": 0.033,
+    "diff_vs_resto": 0.4954,
+    "p_valor": 0.0255,
     "split_half_diff": [
-      0.559,
-      0.4318
+      0.5597,
+      0.4325
     ],
     "split_half_ok": true,
     "pnl_medio_loo": 0.4187,
