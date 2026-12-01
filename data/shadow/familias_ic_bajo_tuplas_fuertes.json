@@ -51,14 +51,14 @@
   ]
  },
  "LIQUIDACIONES_60M": {
-  "ic_bayes_familia": -0.0349,
+  "ic_bayes_familia": -0.0345,
   "n_tuplas_fuertes": 1,
-  "pnl_fiel_combinado_eur": 19.55,
+  "pnl_fiel_combinado_eur": 22.84,
   "tuplas": [
    {
     "k": "LIQUIDACIONES_60M#BTC#60min#BUY_NO",
-    "pnl_fiel_eur_sin_suelo": 19.5546,
-    "n_ejecutado": 265
+    "pnl_fiel_eur_sin_suelo": 22.8363,
+    "n_ejecutado": 266
    }
   ]
  }
