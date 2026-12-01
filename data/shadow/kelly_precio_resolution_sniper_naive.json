@@ -1,5 +1,5 @@
 {
-  "generado_utc": "2026-11-30T07:01:14.501125+00:00",
+  "generado_utc": "2026-12-01T07:01:12.209523+00:00",
   "step": 0.1,
   "n_min": 15,
   "p_max": 0.05,
@@ -21,8 +21,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            3.1525,
-            1.9384
+            3.1535,
+            1.9394
           ],
           "veredicto": "confirmado"
         },
@@ -40,8 +40,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            2.5019,
-            1.975
+            2.5029,
+            1.976
           ],
           "veredicto": "confirmado"
         },
@@ -57,10 +57,10 @@
             0.208,
             0.578
           ],
-          "shuffle_p": 0.002,
+          "shuffle_p": 0.003,
           "split_half_diff": [
-            0.4894,
-            1.4107
+            0.4904,
+            1.4117
           ],
           "veredicto": "confirmado"
         },
@@ -78,8 +78,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.5542,
-            1.2885
+            1.5551,
+            1.2895
           ],
           "veredicto": "confirmado"
         },
@@ -97,8 +97,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6529,
-            1.6247
+            1.6533,
+            1.625
           ],
           "veredicto": "confirmado"
         },
@@ -116,8 +116,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.0819,
-            0.8384
+            1.0829,
+            0.8394
           ],
           "veredicto": "confirmado"
         },
@@ -133,31 +133,31 @@
             0.725,
             0.949
           ],
-          "shuffle_p": 0.002,
+          "shuffle_p": 0.0,
           "split_half_diff": [
-            1.0558,
-            0.7439
+            1.0568,
+            0.7449
           ],
           "veredicto": "confirmado"
         }
       },
       "XRP#5min": {
         "0.30": {
-          "n": 17,
-          "hit": 0.5882,
-          "pi_medio": 0.3276,
-          "pnl_medio": 0.6443,
-          "f_actual": 0.03947,
-          "f_exacto": 0.19379,
-          "ratio_correccion": 4.909,
+          "n": 18,
+          "hit": 0.5556,
+          "pi_medio": 0.3311,
+          "pnl_medio": 0.5529,
+          "f_actual": 0.025,
+          "f_exacto": 0.16777,
+          "ratio_correccion": 6.711,
           "wilson90": [
-            0.393,
-            0.759
+            0.369,
+            0.728
           ],
-          "shuffle_p": 0.005,
+          "shuffle_p": 0.004,
           "split_half_diff": [
-            1.9224,
-            0.8752
+            1.9529,
+            0.6046
           ],
           "veredicto": "confirmado"
         },
@@ -173,10 +173,10 @@
             0.88,
             0.918
           ],
-          "shuffle_p": 0.003,
+          "shuffle_p": 0.004,
           "split_half_diff": [
-            1.5344,
-            1.458
+            1.5361,
+            1.4597
           ],
           "veredicto": "confirmado"
         },
@@ -192,10 +192,10 @@
             0.576,
             0.794
           ],
-          "shuffle_p": 0.018,
+          "shuffle_p": 0.027,
           "split_half_diff": [
-            1.0474,
-            0.5549
+            1.0495,
+            0.557
           ],
           "veredicto": "confirmado"
         }
@@ -213,10 +213,10 @@
             0.444,
             0.786
           ],
-          "shuffle_p": 0.007,
+          "shuffle_p": 0.006,
           "split_half_diff": [
-            1.1485,
-            1.9297
+            1.1498,
+            1.931
           ],
           "veredicto": "confirmado"
         },
@@ -232,10 +232,10 @@
             0.466,
             0.798
           ],
-          "shuffle_p": 0.015,
+          "shuffle_p": 0.014,
           "split_half_diff": [
-            1.2941,
-            1.1351
+            1.2954,
+            1.1364
           ],
           "veredicto": "confirmado"
         },
@@ -253,8 +253,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6225,
-            1.5934
+            1.6233,
+            1.5941
           ],
           "veredicto": "confirmado"
         }
@@ -272,10 +272,10 @@
             0.192,
             0.513
           ],
-          "shuffle_p": 0.006,
+          "shuffle_p": 0.007,
           "split_half_diff": [
-            0.596,
-            1.8848
+            0.5971,
+            1.8858
           ],
           "veredicto": "confirmado"
         },
@@ -291,10 +291,10 @@
             0.436,
             0.733
           ],
-          "shuffle_p": 0.01,
+          "shuffle_p": 0.009,
           "split_half_diff": [
-            1.3859,
-            0.8858
+            1.387,
+            0.8869
           ],
           "veredicto": "confirmado"
         },
@@ -312,8 +312,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.679,
-            1.6709
+            1.6794,
+            1.6713
           ],
           "veredicto": "confirmado"
         },
@@ -329,10 +329,10 @@
             0.725,
             0.949
           ],
-          "shuffle_p": 0.01,
+          "shuffle_p": 0.006,
           "split_half_diff": [
-            1.2327,
-            1.0754
+            1.2338,
+            1.0765
           ],
           "veredicto": "confirmado"
         },
@@ -350,8 +350,8 @@
           ],
           "shuffle_p": 0.011,
           "split_half_diff": [
-            0.9312,
-            0.9009
+            0.9323,
+            0.902
           ],
           "veredicto": "confirmado"
         }
@@ -369,10 +369,10 @@
             0.29,
             0.66
           ],
-          "shuffle_p": 0.0,
+          "shuffle_p": 0.001,
           "split_half_diff": [
-            5.8343,
-            1.9621
+            5.8353,
+            1.9631
           ],
           "veredicto": "confirmado"
         },
@@ -390,8 +390,8 @@
           ],
           "shuffle_p": 0.001,
           "split_half_diff": [
-            2.3546,
-            1.3102
+            2.3556,
+            1.3112
           ],
           "veredicto": "confirmado"
         },
@@ -409,8 +409,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6519,
-            1.645
+            1.6523,
+            1.6454
           ],
           "veredicto": "confirmado"
         },
@@ -426,10 +426,10 @@
             0.506,
             0.849
           ],
-          "shuffle_p": 0.0,
+          "shuffle_p": 0.002,
           "split_half_diff": [
-            1.1814,
-            0.7658
+            1.1824,
+            0.7668
           ],
           "veredicto": "confirmado"
         }
@@ -449,8 +449,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.3167,
-            1.1971
+            1.3174,
+            1.1979
           ],
           "veredicto": "confirmado"
         },
@@ -468,8 +468,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.8901,
-            0.9751
+            1.8909,
+            0.9758
           ],
           "veredicto": "confirmado"
         },
@@ -487,8 +487,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6303,
-            1.5972
+            1.6306,
+            1.5974
           ],
           "veredicto": "confirmado"
         },
@@ -506,8 +506,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.2999,
-            1.3439
+            1.3007,
+            1.3446
           ],
           "veredicto": "confirmado"
         }
@@ -525,11 +525,11 @@
           "hi": 0.51,
           "n": 227,
           "pnl_medio": 0.7538,
-          "diff_vs_resto": 1.6537,
+          "diff_vs_resto": 1.6545,
           "p_valor": 0.0,
           "split_half_diff": [
-            1.5581,
-            1.7485
+            1.5589,
+            1.7493
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7615,
@@ -545,35 +545,6 @@
           "ratio_correccion": 2.018
         }
       ],
-      "SOL#5min": [
-        {
-          "n_dias": 12,
-          "pnl_sin_mejores_dias": 0.8014,
-          "robusto_dias": true,
-          "lo": 0.48,
-          "hi": 0.53,
-          "n": 667,
-          "pnl_medio": 0.728,
-          "diff_vs_resto": 1.6263,
-          "p_valor": 0.042,
-          "split_half_diff": [
-            1.6182,
-            1.6344
-          ],
-          "split_half_ok": true,
-          "pnl_medio_loo": 0.7306,
-          "robusto_loo": true,
-          "ci90_bootstrap": [
-            0.6922,
-            0.7624
-          ],
-          "robusto_bootstrap": true,
-          "n_posiciones_buscadas": 20,
-          "hit": 0.9085,
-          "pi_medio": 0.5075,
-          "ratio_correccion": 1.999
-        }
-      ],
       "BTC#5min": [
         {
           "n_dias": 18,
@@ -583,11 +554,11 @@
           "hi": 0.53,
           "n": 918,
           "pnl_medio": 0.7471,
-          "diff_vs_resto": 1.6893,
-          "p_valor": 0.01,
+          "diff_vs_resto": 1.6897,
+          "p_valor": 0.0155,
           "split_half_diff": [
-            1.6961,
-            1.6825
+            1.6965,
+            1.6829
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.749,
@@ -612,11 +583,11 @@
           "hi": 0.55,
           "n": 649,
           "pnl_medio": 0.7046,
-          "diff_vs_resto": 1.6535,
-          "p_valor": 0.0115,
+          "diff_vs_resto": 1.654,
+          "p_valor": 0.007,
           "split_half_diff": [
-            1.6506,
-            1.6564
+            1.651,
+            1.6568
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7073,
@@ -641,11 +612,11 @@
           "hi": 0.53,
           "n": 615,
           "pnl_medio": 0.6875,
-          "diff_vs_resto": 1.6364,
+          "diff_vs_resto": 1.6367,
           "p_valor": 0.0,
           "split_half_diff": [
-            1.6332,
-            1.6396
+            1.6335,
+            1.6398
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.6903,
