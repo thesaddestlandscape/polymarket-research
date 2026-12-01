@@ -2,11 +2,11 @@
  "LIQUIDACIONES_5M": {
   "ic_bayes_familia": 0.0216,
   "n_tuplas_fuertes": 3,
-  "pnl_fiel_combinado_eur": 52.12,
+  "pnl_fiel_combinado_eur": 54.91,
   "tuplas": [
    {
     "k": "LIQUIDACIONES_5M#SOL#5min#BUY_YES",
-    "pnl_fiel_eur_sin_suelo": 18.6812,
+    "pnl_fiel_eur_sin_suelo": 21.4707,
     "n_ejecutado": 90
    },
    {
