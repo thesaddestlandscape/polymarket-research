@@ -100,7 +100,8 @@ def cola_familias(fams, dias, kd_rot=None, sufijo=''):
 
 
 def cubiertas(n2, rot=KD_ROT):
-    """Cuenta de celdas distintas por moneda cubiertas por el plan: L1 (cribada: familia simulada con ese K_DEEP + F/banda/DUP a posteriori) y L2 (exacta: la config literal F=ninguno, banda vigente, DUP=0).
+    """ADVERTENCIA (red-team F-2, 2-Dic): esto cuenta lo PLANIFICADO (celdas con sim prevista), NO lo que tiene metrica: K6 (sin derivar), DUP=1 (cota), F3 (supuesto) y K_DEEP no simulados figuran como cubiertos. La cobertura REAL es f7_bc.cobertura_real / `f7_bc.py cobertura` (solo cuenta combinaciones con metrica).
+    Cuenta de celdas distintas por moneda cubiertas por el plan: L1 (cribada: familia simulada con ese K_DEEP + F/banda/DUP a posteriori) y L2 (exacta: la config literal F=ninguno, banda vigente, DUP=0).
     S2 = las n2 primeras familias por prioridad (W0, Calma on, K6R30, G250...)."""
     S2 = set(familias()[:n2]); fams = set(familias())
     out = {}
@@ -162,6 +163,7 @@ def informe(n2=16, t_ds=1.65, competencia=1.5, inicio='2026-12-03T02:30:00Z', fr
     for nombre_, d in (('recomendado', ds), ('completo', ds_full)):
         res['coste_' + nombre_] = dict(dia_sims=d['total'], horas_cerrojo_exclusivo=round(d['total'] * t_ds / 60, 1), horas_con_competencia=round(d['total'] * t_ds * competencia / 60, 1), cabe_en_ventana=(d['total'] * t_ds * competencia <= uso))
         res['calendario_' + nombre_] = calendario([('A1', d['A1_cribado_familias']), ('A2', d['A2_rotaciones_K']), ('B', d['B_exactas_topN']), ('C', d['C_finalistas_EVAL_INF'])], t_ds, competencia, ini, fr)
+    res['advertencia_cobertura'] = 'cobertura_recomendado/completo = PLAN (cubiertas()), no metrica: usar f7_bc.cobertura_real (K6, DUP=1, F3 y K_DEEP sin simular NO tienen metrica)'
     res['ram'] = 'pico RSS ~3,1 GB por dia-sim (1 a la vez, cron_pesado cap 2,5-5,5 GB, ulimit 8 GB); agregador explora: INSUFFICIENT para >=80 celdas (estimar con ulimit 3,5 GB; si falla, un agregado por moneda con U* comun)'
     return res
 

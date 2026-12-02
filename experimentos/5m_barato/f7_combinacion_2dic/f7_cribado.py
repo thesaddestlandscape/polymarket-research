@@ -14,6 +14,12 @@ import f7_cartera as CA  # noqa: E402
 import f7_cobertura as CO  # noqa: E402
 
 MON = ('eth', 'sol', 'xrp')
+SUF_C8 = '_c8'                                   # ENMIENDA B/C (D3): celdas simuladas con cupo 8 + tope por slug + banda ejecutor llevan este sufijo (no pisan las de cupo 5 de A1 historico)
+PARIDAD_ENV = ('F7_MAX_VIVAS=8', 'F7_SLUG_CAP=1', 'F7_BANDA_EJEC=1')
+
+
+def base_nombre(n):
+    return n[:-len(SUF_C8)] if n.endswith(SUF_C8) else n
 
 
 def registros(res, coin, solo=None, nivel='L1_cribada'):
@@ -53,19 +59,43 @@ def top_familias(res, n2, solo=None):
     while len(elegidas) < n2 and any(i < len(l) for l in listas.values()):
         for c in MON:
             if i < len(listas[c]):
-                n = listas[c][i]; f = f_de.get(n)
+                n = base_nombre(listas[c][i]); f = f_de.get(n)
                 if f is not None and f not in elegidas and len(elegidas) < n2:
                     elegidas.append(f); traza[CO.nombre(f)] = f'{c}#{i + 1}'
         i += 1
     return elegidas, traza
 
 
-def cola_a2(fams, dias=('2026-11-17', '2026-11-25', '2026-11-16')):
+def cola_a2(fams, dias=('2026-11-17', '2026-11-25', '2026-11-16'), c8=False):
+    """A2 (rotaciones de K_DEEP). c8=True (ENMIENDA): celdas con sufijo _c8 y entorno de paridad (cupo 8, tope por slug, banda ejecutor)."""
     L = []
     for j, rot in enumerate(CO.KD_ROT):
         l, _ = CO.cola_familias(fams, list(dias), kd_rot=rot, sufijo='AB'[j])
         L += l
-    return L
+    return con_c8(L) if c8 else L
+
+
+def con_c8(lineas):
+    """Sufija '_c8' al nombre de celda y anade el entorno de paridad a cada linea 'CELDA DIA W ENV...' (idempotente)."""
+    out = []
+    for l in lineas:
+        if not l.strip() or l.startswith('#'):
+            continue
+        p = l.split(' ')
+        if not p[0].endswith(SUF_C8):
+            p[0] += SUF_C8
+        out.append(' '.join(p + [e for e in PARIDAD_ENV if e not in p]))
+    return out
+
+
+def cola_a1_c8(dias=('2026-11-17', '2026-11-25', '2026-11-16')):
+    """A1 con cupo 8: LAS 80 familias (tambien las 3 ya simuladas en tanda1 con cupo 5, que no son comparables con P0C8), 3 dias de DISENO."""
+    L = []
+    for f in CO.familias():
+        env, w = CO.env_familia(f)
+        for d in dias:
+            L.append(' '.join([CO.nombre(f), d, w] + env))
+    return con_c8(L)
 
 
 def cola_b(cfgs, dias=('2026-11-16', '2026-11-17', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28')):
@@ -79,6 +109,8 @@ def cola_b(cfgs, dias=('2026-11-16', '2026-11-17', '2026-11-25', '2026-11-26', '
             env.append('K6R_BANDA=' + c['banda'])
         if c.get('dup'):
             env.append('F7_DUP=1')
+        if c.get('deepc'):
+            env.append('F7_DEEP_V2=250,1000')                                   # post-paso P1v-DEEP condicionado (f7_deepc): pseudo-celdas <etiqueta>+DEEPC250/1000 en el agregador
         if c.get('kd'):
             env.append(CO.kd_env(c['kd']))
         for d in dias:
@@ -87,12 +119,12 @@ def cola_b(cfgs, dias=('2026-11-16', '2026-11-17', '2026-11-25', '2026-11-26', '
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('a2', 'cartera')); ap.add_argument('--agrega', required=True); ap.add_argument('--n2', type=int, default=16); ap.add_argument('--out', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('a2', 'cartera')); ap.add_argument('--agrega', required=True); ap.add_argument('--n2', type=int, default=16); ap.add_argument('--out', required=True); ap.add_argument('--c8', action='store_true')
     a = ap.parse_args(argv)
     res = json.load(open(a.agrega))
     if a.cmd == 'a2':
         fams, traza = top_familias(res, a.n2)
-        open(a.out, 'w').write('# A2: rotaciones de K_DEEP para las top-%d familias del cribado A1 (ronda-robin ETH/SOL/XRP; viables AS primero, luego Pareto). Trazabilidad: %s\n' % (a.n2, json.dumps(traza)) + '\n'.join(cola_a2(fams)) + '\n')
+        open(a.out, 'w').write('# A2: rotaciones de K_DEEP para las top-%d familias del cribado A1 (ronda-robin ETH/SOL/XRP; viables AS primero, luego Pareto). Trazabilidad: %s\n' % (a.n2, json.dumps(traza)) + '\n'.join(cola_a2(fams, c8=a.c8)) + '\n')
         print(f'A2: {len(fams)} familias -> {a.out}')
     else:
         out = {c: CA.mejor_por_moneda(registros(res, c)) for c in MON}

@@ -11,9 +11,22 @@ import itertools
 OBJETIVO_ANUAL_EUR = 200000.0
 
 
-def viable(c, tol=0.0):
+def viable(c, tol=None):
+    """ENMIENDA B/C (Javi 2-Dic noche, D2 + correccion 2 del contrato de datos): VIABLE <=> pnl_dia > 0, EV incondicional por lado armado `ev_inc` >= 0 (neto de fee real; si falta se usa `ev_sin2`), EV sin 2 mejores dias >= 0 cuando existe (>=4 dias) y,
+    con `dias_ev_pos`/`n_dias`, signo positivo en >= 2 de 3 dias (>= 2 de n si n < 3: el cribado de 2 dias XRP exige los 2). La AS (`d_as`) YA NO FILTRA: se publica y se mitiga con las piezas, pero NUNCA descarta una combinacion con mas EV (D2). `tol` se acepta por compatibilidad y se ignora."""
+    if c.get('pnl_dia') is None or not c['pnl_dia'] > 0:
+        return False
+    ev = c.get('ev_inc') if c.get('ev_inc') is not None else c.get('ev_sin2')
+    if ev is None or ev < 0:
+        return False
     ev2 = c.get('ev_sin2')
-    return bool(c.get('pnl_dia') is not None and c['pnl_dia'] > 0 and ev2 is not None and ev2 >= 0 and c.get('d_as') is not None and c['d_as'] >= -tol)
+    if ev2 is not None and not c.get('sin2_no_disponible') and ev2 < 0:
+        return False
+    dp, n = c.get('dias_ev_pos'), c.get('n_dias')
+    if dp is not None and n:
+        if dp < min(2, n):
+            return False
+    return True
 
 
 def pareto(celdas):
@@ -23,10 +36,10 @@ def pareto(celdas):
     return sorted(fr, key=lambda c: (-c['pnl_dia'], -c['d_as'], c['celda']))
 
 
-def mejor_por_moneda(celdas, tol=0.0):
+def mejor_por_moneda(celdas, tol=None):
     """-> dict(ganadora (viable de mayor pnl_dia; empate: mayor d_as, luego menos piezas, luego nombre) | None, viables, frontera, anexo (True si NO hay viable)). Nunca promociona: ganadora = PROVISIONAL (EVAL consumida, placebo sin potencia)."""
     v = [c for c in celdas if viable(c, tol)]
-    g = min(v, key=lambda c: (-round(c['pnl_dia'], 9), -c['d_as'], c.get('piezas', 0), c['celda'])) if v else None
+    g = min(v, key=lambda c: (-round(c['pnl_dia'], 9), -(c['d_as'] if c.get('d_as') is not None else -9.0), c.get('piezas', 0), c['celda'])) if v else None
     return dict(ganadora=g, n_celdas=len(celdas), n_viables=len(v), frontera=pareto(celdas), anexo=(g is None), estado='PROVISIONAL' if g else 'ANEXO_SIN_COMBINACION_VIABLE')
 
 
@@ -37,8 +50,8 @@ def agrega(asig):
     return dict(pnl_dia=pnl, d_as=das, coste=w)
 
 
-def cartera_particiones(partes, top_m=8, tol=0.0, max_comb=2_000_000):
-    """partes: {particion: [registros de celda en ESA particion]} (particiones disjuntas). Elige UNA celda (o 'no operar') por particion maximizando pnl_dia TOTAL sujeto a: d_as AGREGADO >= -tol (y cada elegida con pnl_dia > 0).
+def cartera_particiones(partes, top_m=8, tol=None, max_comb=2_000_000):
+    """partes: {particion: [registros de celda en ESA particion]} (particiones disjuntas). Elige UNA celda (o 'no operar') por particion maximizando pnl_dia TOTAL (ENMIENDA D2: `tol=None` = SIN restriccion de AS: se maximiza el EV neto y la d_as agregada se REPORTA; con tol numerico se recupera la restriccion d_as >= -tol de antes) con cada elegida de pnl_dia > 0.
     La compensacion entre particiones esta permitida (restriccion sobre el agregado). Exhaustivo sobre las top_m por particion por pnl_dia (+ 'no operar'); si el producto excede max_comb: voraz por perdida de EV por unidad de AS ganada.
     -> dict(asignacion, agregado, anual_eur, frente_objetivo, frontera (pnl_dia, d_as del agregado), estado)."""
     nombres = sorted(partes)
@@ -55,14 +68,14 @@ def cartera_particiones(partes, top_m=8, tol=0.0, max_comb=2_000_000):
             asg = [c for c in combo if c is not None]
             a = agrega(asg) if asg else dict(pnl_dia=0.0, d_as=0.0, coste=0.0)
             todas.append((a['pnl_dia'], a['d_as'], combo))
-            if a['d_as'] >= -tol and (mejor is None or (round(a['pnl_dia'], 9), a['d_as']) > (round(mejor[0], 9), mejor[1])):
+            if (tol is None or a['d_as'] >= -tol) and (mejor is None or (round(a['pnl_dia'], 9), a['d_as']) > (round(mejor[0], 9), mejor[1])):
                 mejor = (a['pnl_dia'], a['d_as'], combo)
         fr = [(x, y) for x, y, _ in todas if not any((x2 >= x and y2 >= y) and (x2 > x or y2 > y) for x2, y2, _ in todas)]
     else:                                                                       # voraz: parte de lo mejor en EV y sustituye por la opcion mas segura de menor coste en EV hasta cumplir
         combo = [cand[p][0] for p in nombres]
         def ag(cb):
             a = [c for c in cb if c is not None]; return agrega(a) if a else dict(pnl_dia=0.0, d_as=0.0, coste=0.0)
-        while ag(combo)['d_as'] < -tol:
+        while tol is not None and ag(combo)['d_as'] < -tol:
             best = None
             for i, p in enumerate(nombres):
                 for alt in cand[p]:
@@ -74,7 +87,7 @@ def cartera_particiones(partes, top_m=8, tol=0.0, max_comb=2_000_000):
             if best is None:
                 break
             combo = best[1]
-        a = ag(combo); mejor = (a['pnl_dia'], a['d_as'], tuple(combo)) if a['d_as'] >= -tol else None; fr = []
+        a = ag(combo); mejor = (a['pnl_dia'], a['d_as'], tuple(combo)) if (tol is None or a['d_as'] >= -tol) else None; fr = []
     if mejor is None:
         return dict(asignacion={}, agregado=dict(pnl_dia=0.0, d_as=0.0, coste=0.0), anual_eur=0.0, frente_objetivo=0.0, frontera=[], estado='ANEXO_SIN_CARTERA_VIABLE')
     asg = {p: (c['celda'] if c else None) for p, c in zip(nombres, mejor[2])}

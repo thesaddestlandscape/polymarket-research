@@ -8,7 +8,12 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 coin = sys.argv[1].lower()
 assert coin in ('eth', 'sol', 'xrp')
-sys.argv = [sys.argv[0]] + sys.argv[2:]
+rest = sys.argv[2:]
+p0 = None
+if '--p0' in rest:                                                       # ENMIENDA B/C (D3): P0 re-simulado con el cupo de B/C (celda motor/<P0>/*_inf, p. ej. P0C8); sin la opcion = P0 historico E3
+    i = rest.index('--p0'); p0 = rest[i + 1]; rest = rest[:i] + rest[i + 2:]
+sys.argv = [sys.argv[0]] + rest
 import f7_agrega_v2 as V  # noqa: E402
 V.MON = (coin,)
+V.P0_CELDA = p0
 V.main()

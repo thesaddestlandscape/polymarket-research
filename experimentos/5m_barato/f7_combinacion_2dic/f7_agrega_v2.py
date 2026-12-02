@@ -39,7 +39,15 @@ DISENO, EVAL, MON = list(FA.DISENO), list(FA.EVAL), FA.MON
 EXIT_ABORTA = 3
 ALPHA = 0.05
 CLAVES_POL = ('mode', 'ddec', 'margen', 'g250', 'hold', 'inv', 'shift_s', 'delay', 'seed', 'sha_anclas')
-F7_POL = (('ksem', 'K6R'), ('calma', 'on'), ('dup', '0'), ('kdeep', ''), ('g_thr', ''), ('g_w', ''))
+F7_POL = (('ksem', 'K6R'), ('calma', 'on'), ('dup', '0'), ('kdeep', ''), ('g_thr', ''), ('g_w', ''), ('max_vivas', ''), ('slug_cap', ''), ('banda_ejec', ''))   # ENMIENDA 2-Dic noche (D3): cupo/tope por slug/banda-ejecutor en la politica => una celda con dias mezclados aborta (A2) y las celdas de un agregado deben compartir cupo (A6)
+P0_CELDA = None   # ENMIENDA: celda de referencia P0 re-simulada con el cupo de B/C (p. ej. 'P0C8'); None = P0 historico E3 (F3, cupo 5 del simulador)
+
+
+def cupo_de(pol):
+    """Cupo efectivo de una politica: (MAX_VIVAS, tope por slug, banda ejecutor). Sin f4_cfg (P0 historico F3) o sin la clave (runners <= v4 sin registro) = valores por defecto del simulador (5, sin tope, banda por anulacion)."""
+    if pol is None:
+        return ('5', '0', '0')
+    return (str(pol.get('max_vivas') or '5'), str(pol.get('slug_cap') or '0'), str(pol.get('banda_ejec') or '0'))
 RX_PSEUDO = re.compile(r'^(?P<base>.+)\+(?P<tag>REPEG|DEEPC)(?P<h>\d+)$')
 
 
@@ -175,6 +183,9 @@ def comprueba_manifiesto(datos, dias):
         x['up'] = next(iter(ups.values()), None)
     if len(set(pcp.values())) > 1:
         mot.append(f'A2 celdas PCP con sha_modulo/sha_anclas distintos: {pcp}')
+    cupos = {nom: cupo_de(x['pol']) for nom, x in datos.items() if not x.get('pseudo')}
+    if len(set(cupos.values())) > 1:
+        mot.append(f'A6 cupo/tope por slug/banda-ejecutor distintos entre celdas (comparacion no homogenea; re-simular P0 con el mismo cupo: --p0 P0C8): {cupos}')
     for d in dias:
         hs = {nom: sha_fich(x['dir'] + f'etapa1_latencias_{d}.json') for nom, x in datos.items() if not x.get('pseudo')}
         if len(set(hs.values())) > 1:
@@ -347,7 +358,7 @@ def main(argv=None):
         aborta(['A4 modo decide exige dias de DISENO y de EVALUACION (regla (a) del PREREG)'])
     reg = FA.registra()
     pedidas = [c for c in a.celdas.split(',') if c and c != 'P0']
-    datos = {'P0': carga_real('P0', reg['P0'], dias)}
+    datos = {'P0': carga_real((P0_CELDA or 'P0'), (dir_celda(P0_CELDA, reg) if P0_CELDA else reg['P0']), dias)}      # la cache de unidades se indexa por el NOMBRE: P0C8 no debe leer la cache del P0 historico
     for nom in [c for c in pedidas if not RX_PSEUDO.match(c)]:
         datos[nom] = carga_real(nom, dir_celda(nom, reg), dias)
     for nom in [c for c in pedidas if RX_PSEUDO.match(c)]:
@@ -373,7 +384,7 @@ def main(argv=None):
     res = dict(job='F7_agrega_v2', modo=a.modo, dias=dias, dias_por_moneda={c: dias_req(dias, c) for c in MON}, celdas=sorted(datos), U_star={c: len(v) for c, v in Ustar.items()},
                lados_P0={c: sum(1 for k in datos['P0']['K'] if k[1] == c) for c in MON},
                manifiesto=dict(f7_agrega_v2=sha_fich(os.path.abspath(__file__)), f7_agrega=sha_fich(FA.__file__), agrega=sha_fich(AG.__file__), agrega_v=sha_fich(AV.__file__), bk_fee=sha_fich(AG.BKFEE.__file__), fee_fecha=AG.BKFEE.fuente_fecha()),
-               metricas={}, emparejado_P0={}, max_stat={}, posthoc={}, placebo={}, elegibilidad={}, ganadora={})
+               p0_celda=(P0_CELDA or 'E3_F3_historico'), metricas={}, emparejado_P0={}, max_stat={}, posthoc={}, placebo={}, elegibilidad={}, ganadora={})
     # 1) metricas (U* fijo) por celda x moneda x tramo
     for nom, x in datos.items():
         r = {}

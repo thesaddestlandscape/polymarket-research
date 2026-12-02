@@ -50,7 +50,11 @@ def test_cobertura_y_dia_sims():
 
 def test_calendario_respeta_ventanas_y_el_freeze():
     ini = datetime(2026, 12, 3, 2, 30, tzinfo=timezone.utc); fr = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)
-    uso = C.minutos_usables(ini, fr)
+    f0 = C.V.FLAG_NOCHE; C.V.FLAG_NOCHE = '/nonexistente/NOCHE_ABIERTA'                                 # 2-Dic noche: el test no depende de la bandera real (la franja noche esta abierta esta noche)
+    try:
+        uso = C.minutos_usables(ini, fr)
+    finally:
+        C.V.FLAG_NOCHE = f0
     assert 1100 <= uso <= 1300                                                                          # ~20,7 h usables (sin 06:00-09:15, puertas P1b, 21:50-02:30)
     cal = C.calendario([('A1', 231)], 1.65, 1.5, ini, fr)
     assert cal['A1']['antes_del_freeze'] and cal['A1']['fin'] > '2026-12-03T06:00Z'                       # el racimo 06:00-09:15 se salta

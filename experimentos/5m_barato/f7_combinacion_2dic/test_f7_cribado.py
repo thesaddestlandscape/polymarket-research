@@ -33,8 +33,8 @@ def test_top_familias_ronda_robin_y_viables_primero():
                 nom[1]: {'eth': (9.0, 3, 0.0, 0.0, None), 'sol': (5.0, 3, 0.0, 0.0, None), 'xrp': (2.0, 3, 0.0, 0.0, None)},
                 nom[2]: {'eth': (3.0, 3, 0.1, 0.0, None), 'sol': (8.0, 3, 0.0, 0.0, None), 'xrp': (3.0, 3, 0.0, 0.0, None)}})
     el, traza = CR.top_familias(res, 3)
-    assert el[0] == fams[1] and len(el) == 3 and len(set(el)) == 3                                  # 1.o la viable de mayor EV de ETH (la de AS peor queda detras)
-    assert traza[CO.nombre(fams[1])] == 'eth#1' and fams[0] in el                                    # la de mayor EV pero no viable entra por la frontera de Pareto (intercambio visible)
+    assert el[0] == fams[0] and len(el) == 3 and len(set(el)) == 3                                  # D2 (enmienda): la de mayor EV de ETH va PRIMERA aunque su AS sea peor que la base (la AS ya no filtra)
+    assert traza[CO.nombre(fams[0])] == 'eth#1' and fams[1] in el
 
 
 def test_cola_a2_rotaciones_sin_duplicados_y_solo_diseno():
@@ -46,3 +46,26 @@ def test_cola_a2_rotaciones_sin_duplicados_y_solo_diseno():
 def test_cola_b_env_exacto():
     L = CR.cola_b([dict(familia=('K6R30', 'on', 'G250', 1000, 'W0'), f='F1', banda='G0', dup=1, kd=dict(eth=3, sol=2, xrp=2), etiqueta='W1B_x')], dias=('2026-11-16',))
     assert L == ['W1B_x 2026-11-16 0 F7_KSEM=K6R30 F4_MODE=pcp F4_UP=vigente_sup F4_G250=1 F4_HOLD=1000 K6R_F=F1 K6R_BANDA=G0 F7_DUP=1 K6R_KDEEP=eth=3,sol=2,xrp=2']
+
+
+def test_c8_sufijo_paridad_y_80_familias():
+    L = CR.cola_a1_c8()
+    assert len(L) == 80 * 3 and all(l.split()[0].endswith('_c8') for l in L) and all(all(e in l for e in CR.PARIDAD_ENV) for l in L)
+    assert len({(l.split()[0], l.split()[1]) for l in L}) == len(L) and sum(1 for l in L if l.startswith('W1_K6R30_on_G250h1000_W0_c8 ')) == 3          # incluye las 3 existentes de tanda1 (re-simuladas con cupo 8)
+    assert CR.con_c8(L) == L                                                                                                                      # idempotente
+    assert CR.base_nombre('W1_x_W0_kdA_c8') == 'W1_x_W0_kdA' and CR.base_nombre('W1_x') == 'W1_x'
+    A2 = CR.cola_a2(CO.familias()[:2], c8=True)
+    assert len(A2) == 2 * 2 * 3 and all(l.split()[0].endswith('_c8') for l in A2) and not any('c8_c8' in l for l in A2)
+
+
+def test_top_familias_acepta_celdas_c8():
+    fams = CO.familias()
+    nom = [CO.nombre(f) + '_c8' for f in fams[:2]]
+    res = sint({nom[0]: {'eth': (9.0, 3, 0.0, 0.0, None), 'sol': (5.0, 3, 0.0, 0.0, None), 'xrp': (2.0, 3, 0.0, 0.0, None)}, nom[1]: {'eth': (3.0, 3, 0.0, 0.0, None), 'sol': (1.0, 3, 0.0, 0.0, None), 'xrp': (1.0, 3, 0.0, 0.0, None)}})
+    el, _ = CR.top_familias(res, 2)
+    assert el == [fams[0], fams[1]]
+
+
+def test_cola_b_deepc_anade_env():
+    L = CR.cola_b([dict(familia=('K6R30', 'on', 'G250', 1000, 'W0'), f='ninguno', banda='vigente', dup=0, kd=None, deepc=True, etiqueta='B_x')], dias=('2026-11-16',))
+    assert L[0].endswith('F7_DEEP_V2=250,1000')

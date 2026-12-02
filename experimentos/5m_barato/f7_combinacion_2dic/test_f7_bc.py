@@ -65,13 +65,13 @@ class TestBC(unittest.TestCase):
         base = {d: rec(5, 0.05, 0.01) for d in B.DEV}; mejorB = {d: rec(9, 0.08, 0.02) for d in B.DEV}
         T = T_con({('eth', CELDA, None): base, ('eth', 'B_x0', None): mejorB, ('xrp', CELDA, None): {d: rec(5, 0.05, 0.01) for d in B.DEV[:2]}})
         cfgs = [dict(coin='eth', combo='F1|G0', etiqueta='B_x0', celda_origen=CELDA)]
-        f = B.finalistas(T, cfgs, {'eth': dict(pasa=False)}); self.assertEqual(f['eth']['celda'], CELDA)           # B excluida si no calibra
+        f = B.finalistas(T, cfgs, {'eth': dict(pasa=False)}); self.assertEqual(f['eth']['celda'], 'B_x0')            # ENMIENDA: la calibracion fallida NO excluye las re-sims EXACTAS de B
         f = B.finalistas(T, cfgs, {'eth': dict(pasa=True)}); self.assertEqual(f['eth']['celda'], 'B_x0')
-        self.assertIsNone(f['xrp']); self.assertIsNone(f['sol'])                                                      # XRP 2 dias: sin finalista; SOL sin datos: no se rellena
+        self.assertEqual(f['xrp']['celda'], CELDA); self.assertTrue(f['xrp']['informativa']); self.assertIsNone(f['sol'])  # ENMIENDA D2: XRP con 2 dias DISENO positivos puede ser finalista (informativa); SOL sin datos: no se rellena
 
     def test_viable_final_exige_signo_por_dias_y_ev_positivo(self):
-        r = B.resume({d: rec(5, 0.05, x) for d, x in zip(B.DEV, (0.01, 0.01, -0.5))}); self.assertTrue(B.viable_final(r))
-        r = B.resume({d: rec(5, 0.05, x) for d, x in zip(B.DEV, (0.01, -0.01, -0.5))}); self.assertFalse(B.viable_final(r))
+        r = B.resume({d: rec(p, 0.05, -0.5) for d, p in zip(B.DEV, (5, 5, -1))}); self.assertTrue(B.viable_final(r))                # 2 de 3 dias con EV>0; la d_as (-0,5) NO filtra (D2)
+        r = B.resume({d: rec(p, 0.05, 0.5) for d, p in zip(B.DEV, (5, -1, -1))}); self.assertFalse(B.viable_final(r))               # solo 1 dia positivo
         r = B.resume({d: rec(0, 0.0, 0.01) for d in B.DEV}); self.assertFalse(B.viable_final(r))
 
     def test_cola_c_eval_sup_y_gemela_inf_6_dias(self):
@@ -88,7 +88,7 @@ class TestBC(unittest.TestCase):
         self.assertIsNone(o['X'][None]['d_as'])                                                                         # AS ausente => None, no 0
 
     def test_con_paridad(self):
-        L = B.con_paridad(['X 2026-11-16 0 A=1', '', 'Y 2026-11-17 0 F7_MAX_VIVAS=8 F7_SLUG_CAP=1']); self.assertEqual(len(L), 2); self.assertTrue(all('F7_MAX_VIVAS=8' in l and 'F7_SLUG_CAP=1' in l for l in L)); self.assertEqual(L[1].count('F7_MAX_VIVAS'), 1)
+        L = B.con_paridad(['X 2026-11-16 0 A=1', '', 'Y 2026-11-17 0 F7_MAX_VIVAS=8 F7_SLUG_CAP=1']); self.assertEqual(len(L), 2); self.assertTrue(all('F7_MAX_VIVAS=8' in l and 'F7_SLUG_CAP=1' in l for l in L)); self.assertEqual(L[1].count('F7_MAX_VIVAS'), 1); self.assertTrue(all('F7_BANDA_EJEC=1' in l for l in L)); self.assertEqual(B.con_paridad(L), L)
 
     def test_conjunta_mismas_familias_y_distintas(self):
         # engineer 2-Dic noche: variante POR MONEDA (runner v5). Familias distintas ya son SIMULABLES; NO_SIMULABLE solo con DUP mixto o PA/G3 mixto.

@@ -17,9 +17,10 @@ la = os.getloadavg()[1]; nc = os.cpu_count()
 mem = int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1]) // 1024
 disco = shutil.disk_usage('/mnt/HC_Volume_106538179').free / 1e9
 if (not viv and not fin) or fallo: alarma = True
-if disco < 11: alarma = True
+raiz = shutil.disk_usage('/').free / 1e9
+if disco < 11 or raiz < 2: alarma = True
 cab = ('🚨' if alarma else '🟢' if viv else '🏁') + f" F7 tanda2 COMPLETA {time.strftime('%d-%b %H:%MZ', time.gmtime())}: lanzador {'VIVO' if viv else ('FALLO: ' + open(os.path.join(Z,'TOTAL','FALLO')).read().strip() + ' (requiere chief)' if fallo else 'FIN' if fin else 'CAÍDO (el vigilante */15 lo relanza)')}"
-txt = '\n'.join([cab] + (L or ['(sin manifiestos aún)']) + [f"load5/nproc {la/nc:.2f} | RAM libre {mem} MB | disco datos {disco:.1f} GB"])
+txt = '\n'.join([cab] + (L or ['(sin manifiestos aún)']) + [f"load5/nproc {la/nc:.2f} | RAM libre {mem} MB | disco datos {disco:.1f} GB | disco sistema {raiz:.1f} GB"])
 print(txt)
 if '--sin-telegram' not in sys.argv:
     sys.path.insert(0, '/root/polymarket-research'); from shadow_digest import enviar_telegram; enviar_telegram(txt)
