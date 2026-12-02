@@ -10,7 +10,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 Z = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7/'
 PREREG = Z + 'PREREG_F7_BTC_2dic.md'
 REGLA = Z + 'REGLA_F7_BTC_2dic.json'
-CODIGO = ('f7_btc_cfg.py', 'f7_btc_motor.py', 'f7_btc_gen.py', 'f7_frec_k6r_v6_btc.py', 'f7_runner_v6_btc.py', 'f7_btc_verifica_datos.py', 'f7_btc_prereq.py', 'f7_btc_sello.py', 'run_f7_btc_dia.sh', 'lanza_f7_btc.sh')
+CODIGO = ('f7_btc_cfg.py', 'f7_btc_motor.py', 'f7_btc_gen.py', 'f7_frec_k6r_v6_btc.py', 'f7_runner_v6_btc.py', 'f7_btc_verifica_datos.py', 'f7_btc_prereq.py', 'f7_btc_sello.py', 'run_f7_btc_dia.sh', 'lanza_f7_btc.sh', 'f7_btc_paso0.py', 'f7_btc_pre_gen.py', 'run_btc_pre_f7.sh', 'lanza_f7_btc_paso0.sh', 'r5b_extrae_btc.sh')
 
 
 def sha(p):

@@ -11,6 +11,7 @@ import numpy as np
 import pytest
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+SCRATCH = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc/pytest_scratch'; os.makedirs(SCRATCH, exist_ok=True)   # nunca /tmp (tmpfs = RAM)
 sys.path.insert(0, AQUI)
 import f7_btc_cfg as C  # noqa: E402
 import f7_btc_motor as M  # noqa: E402
@@ -49,7 +50,7 @@ def test_colas_parsean_y_p0_sin_pcp():
     sys.path.insert(0, AQUI)
     import f7_orq_v2 as O
     for t in ('T0', 'T1', 'T2'):
-        tmp = os.path.join('/tmp/claude-0/x', f'cola_{t}.txt'); open(tmp, 'w').write('\n'.join(C.cola_tier(t)) + '\n')
+        tmp = os.path.join(SCRATCH, f'cola_{t}.txt'); open(tmp, 'w').write('\n'.join(C.cola_tier(t)) + '\n')
         jobs, inval = O.lee_cola(tmp)
         assert not inval and len(jobs) == len(C.cola_tier(t))
     l0 = C.cola_tier('T0')

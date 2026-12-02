@@ -18,6 +18,10 @@ if [ "${F7_BTC_SIN_ESPERA:-0}" != 1 ]; then
   while [ ! -f $W/FIN_BC ]; do parado; vencido && { echo "$(ts) plazo vencido esperando FIN_BC de B: BTC no arranca (PARTIAL)" >> $LOG; exit 0; }; sleep 300; done
   echo "$(ts) FIN_BC de B detectado: arranca BTC" >> $LOG
 fi
+# 1b. PASO 0 encadenado (cinta BTC propia + PRE propio, ver lanza_f7_btc_paso0.sh): si no esta COMPLETE se ejecuta aqui (sincrono) y, si no queda COMPLETE, BTC NO sigue
+[ -f $R/paso0/COMPLETE ] || F7_BTC_SIN_ESPERA=1 bash $F7C/lanza_f7_btc_paso0.sh $PLAZO >> $LOG 2>&1
+[ -f $R/paso0/COMPLETE ] || { echo "BLOCKED: PASO 0 BTC no COMPLETE (ver $R/paso0/{BLOCKED,PARTIAL,FALLO,lanza_paso0.log})" > $T/BLOCKED; fallo "PASO 0 no COMPLETE" 4; }
+python3 -I -B -c "import json,sys; d=json.load(open('$R/paso0/resumen.json')); dev={'2026-11-16','2026-11-17','2026-11-25'}; sys.exit(0 if len(dev & set(d['pre_ok'].split()))>=3 else 1)" || fallo "PASO 0: <3 dias DEV con PRE propio OK (ver $R/paso0/resumen.json): potencia insuficiente, decide el chief" 4
 # 2. disco (esencial)
 a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 8 ] || fallo "disco ${a:-?} GB < 8 GB: no se escribe en un volumen casi lleno (libro5 pausa <10 GB)" 5
 # 3. datos BTC por dia (huecos a resolucion completa, clases, volumen)

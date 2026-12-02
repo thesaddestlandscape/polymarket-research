@@ -8,7 +8,7 @@ import os
 import sys
 
 BP = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/btc_pipe/'
-CIN = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/cierre_29nov/cinta/'
+CIN = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc/cinta_btc/'      # cinta BTC PROPIA (PASO 0; 25..28-N enlazadas de cierre_29nov, 16/17-N reconstruidas)
 SA = '/root/polymarket-research-datalogs/sa_ms2_btc/'
 DIAS = ['2026-11-16', '2026-11-17', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28']
 OUT_DEF = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc/prereq_btc.json'
