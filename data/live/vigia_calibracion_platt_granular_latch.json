@@ -1726,5 +1726,13 @@
   "MOMENTUM_IBS_5M#XRP#5min": {
     "n": 200,
     "confirmado": false
+  },
+  "STREAK_FADE_5M#SOL": {
+    "n": 200,
+    "confirmado": false
+  },
+  "STREAK_FADE_5M#SOL#5min": {
+    "n": 200,
+    "confirmado": false
   }
 }
