@@ -1,4 +1,4 @@
-# Estado del bot — 2026-12-02 12:14 UTC
+# Estado del bot — 2026-12-02 12:20 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -17,7 +17,7 @@
 | P&L sim compuesto | 🟢 +238265.93 $ (ficción Kelly: +936580% s/ operativo) |
 | P&L sim hoy (2026-12-02) | 🟢 +1299.11 $ |
 | Operaciones resueltas | 1685059 (966063 WIN / 718996 LOSS) — 57.3% |
-| Señales abiertas | 218547 |
+| Señales abiertas | 219006 |
 
 ## Estrategias (visión global)
 
@@ -91,22 +91,22 @@
 
 ## Calidad de datos
 
-✅ **OK** — última verificación 2026-12-02T12:14 UTC
+✅ **OK** — última verificación 2026-12-02T12:19 UTC
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
-| ✅ BTC | $59,946.00 | 0.1min |  |
-| ✅ ETH | $1,680.70 | 0.1min |  |
-| ✅ SOL | $72.60 | 0.1min |  |
+| ✅ BTC | $59,993.86 | 0.1min |  |
+| ✅ ETH | $1,682.71 | 0.1min |  |
+| ✅ SOL | $72.69 | 0.1min |  |
 | ✅ XRP | $0.94 | 0.1min |  |
 
 **Cross-source** (binance, coinbase, kraken):
 
 | Asset | Consenso | Fuente | Estado |
 |---|---|---|---|
-| BTC | $59,968.00 | consenso |  |
-| ETH | $1,680.70 | consenso |  |
-| SOL | $72.48 | consenso |  |
+| BTC | $59,993.86 | consenso |  |
+| ETH | $1,682.71 | consenso |  |
+| SOL | $72.56 | consenso |  |
 | XRP | $0.94 | consenso |  |
 
 ---
