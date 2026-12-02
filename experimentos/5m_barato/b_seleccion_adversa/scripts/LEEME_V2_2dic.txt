@@ -1,0 +1,4 @@
+2-Dic (engineer, AUDITORIA_V2): fills_loader.py y r1_fwd_extract.py leen SOLO onchain_fills_DIA.csv.gz (V1, contrato 0xe111...) y filtran el taker-exchange 0xe111...
+Desde 23-Nov SOL/XRP (y desde 1-Dic 19:00Z BTC/ETH 5m) viven en ExchangeV3 (0xe333..., onchain_fills_v3_DIA.csv.gz): para esos dias estos lectores salen CIEGOS (sin filas, no error).
+r1_fwd_extract.py esta congelado por HASH.txt (no se edita) y ninguno esta en cron: toda cifra obtenida con ellos para SOL/XRP >= 23-Nov o BTC/ETH >= 01-Dic es INVALID.
+Para extender a esos dias, partir de experimentos/5m_barato/exp5bis_27nov/cadena_v2v3.rutas_cadena(dia) (V1+V3) y aceptar ambos exchanges como taker (0xe111180000d2663c0091e4f400237545b87b996b, 0xe3333700ca9d93003f00f0f71f8515005f6c00aa).

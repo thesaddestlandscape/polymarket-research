@@ -11,6 +11,8 @@ hb() { printf '{"estado":"%s","t":"%s","epoch":%s}\n' "$1" "$(ts)" "$(date +%s)"
 hb INICIO; echo "$(ts) run_nulo_inc inicio"
 # 2-Dic: fallo desde 28-Nov = _ArrayMemoryError a 2,95 GB RSS por tope VIRTUAL ulimit -v 5 GB (arenas malloc / hilos BLAS); mismas cuentas, determinista: menos arenas y 1 hilo BLAS (no cambia ningun resultado)
 export MALLOC_ARENA_MAX=2 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+# 2-Dic 11:40: MALLOC_ARENA_MAX/BLAS NO bastaron (09:26Z: RSS 3,24 GB, _ArrayMemoryError bajo ulimit -v 5 GB) => tope VIRTUAL 8 GB (RSS real 3,2 GB; cron_pesado ya exige RAM libre); solo este job
+export RF5_ULIM_KB=8000000
 RF5_OUT="$OUT" bash "${HV}lanza_pesado.sh" "${OUT}nulo_inc_lanza.log" "${OUT}pico_nulo_inc_$(date -u +%Y%m%d).txt" python3 -I "${HV}rf5_nulo_inc.py" cola; rc=$?
 cat "${OUT}nulo_inc_lanza.log" 2>/dev/null | tail -5 | while IFS= read -r l; do echo "$(ts) $l"; done
 find "$OUT" -maxdepth 1 \( -name 'run_nulo_inc_*.log' -o -name 'pico_nulo_inc_*.txt' \) -mtime +30 -delete

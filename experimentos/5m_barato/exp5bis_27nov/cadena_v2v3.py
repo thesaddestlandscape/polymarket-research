@@ -10,6 +10,10 @@ V2_DIRS = (BASE, '/mnt/HC_Volume_106538179/datalogs_auto/', '/mnt/HC_Volume_1065
 V3_DIRS = (BASE, '/mnt/HC_Volume_106538179/datalogs_auto/', '/mnt/HC_Volume_106538179/protegido_forward_11nov/', BASE + 'keep_onchain_v3/')
 V3_CKPT = BASE + 'onchain_fills_v3_checkpoint.json'
 V3_DESDE = {c: '2026-11-23' for c in ('sol', 'xrp', 'bnb', 'doge', 'hype')}      # ANEXO §1: primer 5m v2 de SOL 23-Nov 13:20-13:30Z; el resto por confirmar por slug (hasta entonces el criterio de join manda)
+# 2-Dic (AUDITORIA_V2 ambar 1): BTC/ETH 5m pasan a Protocol V2 (ExchangeV3) el 1-Dic 19:00Z => ese dia ya es parcialmente V3; desde esa fecha se exige v3_cubre_dia y fichero v3 para ellos tambien.
+V3_DESDE.update({c: '2026-12-01' for c in ('eth', 'btc')})
+# 2-Dic (AUDITORIA_V2 ambar 1): el indexador V1 (0xe111...) ya no ve BTC/ETH/SOL/XRP 5m; si se apaga, la V1 deja de ser obligatoria desde esta fecha (fail-closed: la V3 SI es obligatoria para toda moneda de V3_DESDE; sin ninguna de las dos => FileNotFoundError).
+V1_OPCIONAL_DESDE = '2026-12-03'
 MIN_FILAS = 200; JOIN_MIN = 0.90; SIN_MAPAR_MAX = 0.10
 TXD = '/mnt/HC_Volume_106538179/libro5_tx/'
 
@@ -22,13 +26,14 @@ def _primero(dirs, nombre):
 
 
 def rutas_cadena(dia, exigir_v3=None):
-    """-> [('v2', ruta), ('v3', ruta)?]. V2 obligatoria. V3 obligatoria si algun dia>=23-Nov (exigir_v3=None => automatico) : FileNotFoundError si falta (fail loud: leer solo V2 daria SOL/XRP vacios)."""
-    r = []; p2 = _primero(V2_DIRS, f'onchain_fills_{dia}.csv.gz')
-    if p2 is None: raise FileNotFoundError(f'sin onchain_fills_{dia}')
-    r.append(('v2', p2)); p3 = _primero(V3_DIRS, f'onchain_fills_v3_{dia}.csv.gz')
+    """-> [('v2', ruta)?, ('v3', ruta)?]  ('v2' = V1 del contrato 0xe111..., nombre historico). V1 obligatoria hasta V1_OPCIONAL_DESDE (FileNotFoundError si falta: fail loud); desde esa fecha puede faltar (indexador apagado) SI existe V3.
+    V3 obligatoria si dia >= min(V3_DESDE) (exigir_v3=None => automatico): FileNotFoundError si falta (leer solo V1 daria SOL/XRP/ETH/BTC vacios). Nunca devuelve lista vacia."""
+    r = []; p2 = _primero(V2_DIRS, f'onchain_fills_{dia}.csv.gz'); p3 = _primero(V3_DIRS, f'onchain_fills_v3_{dia}.csv.gz')
     ex = (dia >= min(V3_DESDE.values())) if exigir_v3 is None else exigir_v3
+    if p2: r.append(('v2', p2))
+    elif dia < V1_OPCIONAL_DESDE: raise FileNotFoundError(f'sin onchain_fills_{dia}')
     if p3: r.append(('v3', p3))
-    elif ex: raise FileNotFoundError(f'sin onchain_fills_v3_{dia} (dia >= {min(V3_DESDE.values())}: la cadena V3 es obligatoria)')
+    elif ex or not r: raise FileNotFoundError(f'sin onchain_fills_v3_{dia} (dia >= {min(V3_DESDE.values())}: la cadena V3 es obligatoria; V1 {"presente" if p2 else "ausente"})')
     return r
 
 

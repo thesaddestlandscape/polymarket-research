@@ -2386,10 +2386,12 @@ def test_v22_selector_fail_closed_cache_y_por_token():
     n = len(llam); sel.por_token('111'); assert len(llam) == n; sel.por_token('111', refrescar=True); assert len(llam) == n + 2                    # `refrescar` fuerza gamma+CLOB aunque la cache este vigente (lo usa `preparar`, fuera del camino caliente)
     GET_CM.update(v='v1', toks=('333', '444'), c='0x' + '12' * 16); i1 = sel.resolver(_gm(version='v1', pos=None, cond='0x' + '12' * 16, toks=('333', '444'))); assert i1.version == 'v1' and i1.exchange == MV.EXCHANGE_V2 and i1.dominio_version == '2' and not i1.usa_position_id
     GET_CM.update(toks=('333', '444')); inr = sel.resolver(_gm(version='v1', pos=None, neg=True, cond='0x' + '12' * 16, toks=('333', '444'))); assert inr.exchange == MV.NEG_RISK_EXCHANGE_V2 and inr.neg_risk
+    # 2-Dic (parche mercado_version_2dic, code-review): en v1 `positionIds` NO es la identidad del token (medido): se IGNORA y el mercado v1 se resuelve (antes ErrVersion 'v1_con_positionIds_distintos')
+    GET_CM.update(v='v1', toks=('333', '444'), c='0x' + '12' * 16); iv1 = sel.resolver(_gm(version='v1', pos='distintos', cond='0x' + '12' * 16, toks=('333', '444'))); assert iv1.version == 'v1' and iv1.usa_position_id is False
     # --- fail-closed: cada caso lanza ErrVersion (y NO deja nada en cache)
     malos = {'sin_version': (_gm(version=None), {}), 'version_rara': (_gm(version='v3'), {}), 'version_no_str': (_gm(version=2), {}), 'sin_conditionId': (_gm(cond=None), {}), 'tokens_no_2': (_gm(toks=('1', '2', '3')), {}),
              'v2_sin_positionIds': (_gm(pos=None), {}), 'positionIds_distintos': (_gm(pos='distintos'), {}), 'v2_neg_risk': (_gm(neg=True), {}), 'negRisk_no_bool': (_gm(negRisk='false'), {}),
-             'v1_con_positionIds_distintos': (_gm(version='v1', pos='distintos'), dict(v='v1')), 'clob_dice_v1_gamma_v2': (_gm(), dict(v='v1')), 'clob_dice_v2_gamma_v1': (_gm(version='v1', pos=None), dict(v='v2')),
+             'clob_dice_v1_gamma_v2': (_gm(), dict(v='v1')), 'clob_dice_v2_gamma_v1': (_gm(version='v1', pos=None), dict(v='v2')),
              'clob_sin_v': (_gm(), dict(v=None)), 'clob_tokens_distintos': (_gm(), dict(toks=('111', '555'))), 'clob_condition_distinto': (_gm(), dict(c='0xdeadbeefdeadbeefdeadbeef'))}
     for k, (m, cm) in malos.items():
         sel2 = MV.Selector(get=lambda url, params, cm=cm: dict(cm_ok(), **{x: y for x, y in cm.items() if x in ('v', 'c')}, **({'t': [dict(t=z) for z in cm['toks']]} if 'toks' in cm else {})), reloj=lambda: 0.0)

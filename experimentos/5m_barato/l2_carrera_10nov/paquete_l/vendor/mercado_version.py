@@ -1,6 +1,8 @@
 """mercado_version.py -- SELECTOR UNICO de version de firma POR MERCADO + carga AISLADA del SDK py_clob_client_v2 1.2.2 + hash local del orderID (26-Nov, OK Javi; Polymarket Protocol V2 por mercado).
 
-COPIA IDENTICA en dos sitios (un test compara su sha256): paquete_l/vendor/mercado_version.py (la carga `pl_core.cargar_vendor`, con hash) y <b-k>/mercado_version.py. NO es codigo de produccion: ningun ejecutor live lo importa.
+COPIA IDENTICA en dos sitios (un test compara su sha256): paquete_l/vendor/mercado_version.py (la carga `pl_core.cargar_vendor`, con hash) y <b-k>/mercado_version.py. 2-Dic: TAMBIEN en PRODUCCION de main (copia en la raiz de main, la importa `clob_firma.py`: SOLO el ejecutor de precierre, fase 1); las copias deben llevar los mismos arreglos (parche 2-Dic: v1 ignora positionIds, selector_global con lock, cargar_sdk limpia si falla).
+DIVERGENCIA TEMPORAL (2-Dic): main = este fichero (parche code-review aplicado) vs B y paquete_l/vendor = 711c4e05 (sin parche). La cierra el chief llevando
+`parches_b/mercado_version_2dic.patch` a B/paquete_l con re-pin en el paso 5 de B (fecha limite 3-Dic); hasta entonces el test sha256 de copias identicas es de B, no de main.
 Hechos medidos 26-Nov (solo lectura): SOL/XRP/BNB/DOGE/HYPE 5m y 15m son `version:"v2"` en gamma (`version`, `positionIds`) y `"v":"v2"` en CLOB `/clob-markets/{conditionId}`; BTC/ETH son `v1` (sin `positionIds`).
   v2 -> se firma contra ExchangeV3 0xe3333700cA9d93003F00f0F71f8515005F6c00Aa, dominio "Polymarket CTF Exchange" version "3", con `position_id` (OrderArgsV2(position_id=...)); el SDK 1.0.1 de produccion NO lo conoce
         (firma contra el exchange v2 y el servidor responde `400 invalid POLY_1271 signature`).
@@ -74,7 +76,8 @@ def info_de_gamma(m, ev=None):
         if _lista_str(pos, 'positionIds') != toks: raise ErrVersion('positionIds_distintos_de_clobTokenIds')
         if nr: raise ErrVersion('v2_con_negRisk_no_soportado')
         return InfoMercado('v2', cond, toks, False, EXCHANGE_V3, DOMINIO_V2, True)
-    if pos not in (None, [], '', '[]') and _lista_str(pos, 'positionIds') != toks: raise ErrVersion('v1_con_positionIds_distintos')
+    # 2-Dic (code-review): en v1 `positionIds` NO es la identidad del token (medido: cs2-bb3-nemi1-2026-12-02 v1 trae positionIds != clobTokenIds); se decide con
+    # `version` de gamma + `v` y tokens del CLOB (verificar_clob) y positionIds se ignora.
     return InfoMercado('v1', cond, toks, nr, NEG_RISK_EXCHANGE_V2 if nr else EXCHANGE_V2, DOMINIO_V1, False)
 
 
@@ -141,11 +144,14 @@ class Selector:
 
 
 _GLOBAL = [None]
+_GLOBAL_LK = threading.Lock()
 
 
 def selector_global(get=None, ttl_s=None):
     """Instancia unica del proceso (la comparten el escaneo de mercados y la firma). `get`/`ttl_s` solo se usan al crearla (tests la sustituyen con `_GLOBAL[0] = Selector(...)`)."""
-    if _GLOBAL[0] is None: _GLOBAL[0] = Selector(get=get, ttl_s=(TTL_S if ttl_s is None else ttl_s))
+    if _GLOBAL[0] is None:                                                     # 2-Dic: doble comprobacion con lock (hilos de calentamiento concurrentes no crean varios Selector)
+        with _GLOBAL_LK:
+            if _GLOBAL[0] is None: _GLOBAL[0] = Selector(get=get, ttl_s=(TTL_S if ttl_s is None else ttl_s))
     return _GLOBAL[0]
 
 
@@ -221,10 +227,19 @@ def cargar_sdk(raiz, hashes):
         if not ok: raise ErrVersion(f'SDK vendorizado alterado o incompleto: {os.path.relpath(p, raiz)}')
     sobran = [os.path.relpath(os.path.join(d, f), raiz) for d, _, fs in os.walk(os.path.join(raiz, SDK)) for f in fs if f.endswith('.py') and os.path.join(d, f) not in h]
     if sobran: raise ErrVersion(f'SDK vendorizado con .py sin hash: {sobran[:3]}')
-    if previo is None: sys.meta_path.insert(0, _Buscador(raiz, h))
-    m = __import__(SDK + '.order_builder.helpers', fromlist=['x']); import py_clob_client_v2 as sdk
-    from py_clob_client_v2.config import get_contract_config
-    if get_contract_config(137).exchange_v3.lower() != EXCHANGE_V3.lower() or not hasattr(m, '_resolve_order_routing'): raise ErrVersion('el SDK cargado no es el 1.2.2 (sin ExchangeV3 / position_id)')
-    from py_clob_client_v2.client import ClobClient
+    bus = None
+    if previo is None: bus = _Buscador(raiz, h); sys.meta_path.insert(0, bus)
+    try:
+        m = __import__(SDK + '.order_builder.helpers', fromlist=['x']); import py_clob_client_v2 as sdk
+        from py_clob_client_v2.config import get_contract_config
+        if get_contract_config(137).exchange_v3.lower() != EXCHANGE_V3.lower() or not hasattr(m, '_resolve_order_routing'): raise ErrVersion('el SDK cargado no es el 1.2.2 (sin ExchangeV3 / position_id)')
+        from py_clob_client_v2.client import ClobClient
+    except BaseException as e:                                                 # 2-Dic (code-review): si la carga falla, NO dejar el buscador ni modulos a medio cargar (romperian imports posteriores)
+        if bus is not None:
+            try: sys.meta_path.remove(bus)
+            except ValueError: pass
+            for k in [k for k in sys.modules if k == SDK or k.startswith(SDK + '.')]: sys.modules.pop(k, None)
+        if isinstance(e, ErrVersion) or not isinstance(e, Exception): raise        # KeyboardInterrupt/SystemExit: limpiar y relanzar tal cual
+        raise ErrVersion(f'carga del SDK vendorizado fallida: {type(e).__name__}: {e}') from e
     ClobClient._resolve_transactions_hashes = lambda self, response: response               # 1.2.2 sondea hasta 30 s `tradeIDs` DENTRO de post_order cuando la orden casa: el 1.0.1 no lo hacia (la latencia del POST no puede depender de eso); las fills se leen por canal de usuario/get_order
     _SDK_INSTALADO[0] = raiz; return sdk
