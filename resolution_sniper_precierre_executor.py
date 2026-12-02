@@ -76,6 +76,8 @@ en ráfaga (MAX_DISPAROS_POR_VENTANA) y sizing (peor día 5min -15,6€ a 1€).
 """
 import csv
 import math
+import os
+import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, wait
@@ -83,6 +85,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import live_trade as lt
+import clob_firma   # 2-Dic (Protocol V2, fase 1): firma V1/V2 por mercado SOLO en este ejecutor (sin efectos al importarse)
 import live_guard
 import live_stake
 import resolution_sniper_precierre_gate as gate
@@ -413,12 +416,15 @@ TWAP_DESDE_PATH_15 = REPO / "data" / "live" / "precierre_twap_desde_15min.txt"
 STAKE_EUR = 1.05             # suelo CLOB, mismo criterio que la prueba controlada del 02-Sep
 MIN_RATIO_PROFUNDIDAD = 5.0  # mismo umbral que el resto del proyecto
 PRECALCULO_ANTES_S = 12      # arrancar precálculo con margen sobre el instante objetivo
-CALENTAR_REINTENTO_S = 0.15  # pausa antes de reintentar los GET de calentamiento que fallaron (02-Oct)
 # /code-review: 5min y 15min fallan a la vez (:14/:29/:44/:59); con la misma pausa sus reintentos
-# volverían a coincidir en la conexión HTTP/2 compartida. Desfase por marco.
+# volverían a coincidir. Desfase por marco (2-Dic: lo usa la 2ª pasada, que sustituye al reintento del 02-Oct).
 CALENTAR_REINTENTO_DESFASE_S = {"5min": 0.0, "15min": 0.2, "60min": 0.4}
 CALENTAR_FIRMA_MAX_S = 1.5   # espera máxima al calentamiento de mercados en preparar() (dura ~77 ms; máx. medido 182 ms)
 CALENTAR_MARGEN_FIN_S = 6.0  # no se lanza ningún GET de calentamiento a menos de esto del instante objetivo
+VERSION_INTENTOS_TARDE = 3   # 2-Dic (V2): tareas de 2ª pasada como máximo por mercado y ventana (gamma 429: sin bucle)
+VERSION_PASO_ESPERA_S = 0.3  # 2-Dic: el intento k de la 2ª pasada no arranca antes de encolado + k·0,3 s + desfase del marco
+# Causas que se reintentan (red/plazo); el resto es determinista (esquema, versión, firma) y no se reintenta en la ventana.
+VERSION_CAUSAS_REINTENTABLES = {"gamma_fallo", "clob_markets_fallo", "fuera_de_plazo"}
 # 23-Sep: DRY_RUN=False con aprobación EXPLÍCITA de Javi ("3 - ok", "vamos, venga") tras
 # checklist pre-live + /code-review medium. Tuplas: 5min+15min x 6 monedas x 2 direcciones.
 DRY_RUN = False
@@ -500,6 +506,11 @@ class _Precalculo:
         self.mercados = {}
         self.client = None
         self._pool_calentar = ThreadPoolExecutor(max_workers=len(ASSETS), thread_name_prefix=f"calentar_{marco}")
+        self._causas_version = {}        # 2-Dic (V2): activo -> causa por la que su mercado no tiene versión de firma
+        self._ventanas_sin_version = 0   # ventanas seguidas con algún mercado sin versión (aviso fail-loud)
+        self._cm_por_activo = {}         # respuesta /clob-markets del calentamiento (la 2ª pasada la reutiliza)
+        self._rechazados = set()         # tokens con firma rechazada (400) en ESTA ventana: no se re-cachean
+        self._stats_tarde = {"intentos": 0, "recuperados": 0}   # 2ª pasada de la ventana (resumen al empezar la siguiente)
 
     def _precalcular_guardas(self) -> None:
         self.guardas = _guardas_precalculadas(self)
@@ -507,11 +518,67 @@ class _Precalculo:
                   if i.get("viable")]
         self.stake_ref = max(stakes) if stakes else STAKE_EUR
 
+    def _preparar_version(self, activo: str, m: dict, cm, limite: float, causas: dict, rechazados: set) -> None:
+        """2-Dic (Protocol V2): versión de firma del mercado (y comprobación de su firma con una orden ficticia) a la caché de
+        clob_firma, FUERA de la ruta caliente y nunca después de `limite`. Lanza ErrVersion con la causa, que queda en `causas`
+        (dicts/sets de SU ventana, pasados por la tarea: una tarea rezagada no escribe en la ventana siguiente)."""
+        tok = m.get("token_yes")
+        try:
+            if tok in rechazados:
+                raise clob_firma.ErrVersion("firma_rechazada:en_esta_ventana")
+            clob_firma.preparar(tok, cm, cliente=self.client, limite=limite)
+            if tok in rechazados:                 # rechazada mientras se preparaba: fuera
+                clob_firma.expulsar(tok)
+                raise clob_firma.ErrVersion("firma_rechazada:en_esta_ventana")
+            causas.pop(activo, None)
+        except Exception as e:
+            causas[activo] = f"{type(e).__name__}: {str(e)[:120]}"
+            raise
+
+    def _preparar_version_tarde(self, activo: str, m: dict, cm, limite: float, causas: dict, rechazados: set) -> None:
+        """2-Dic: segunda pasada, en el pool, sin que nadie la espere. Con el /clob-markets del calentamiento solo pide gamma; sin
+        él (GET CLOB del calentamiento fallido o mercado sin condition_id) lo pide clob_firma con requests y timeout explícito
+        <= limite - ahora (sin el httpx del SDK)."""
+        try:
+            self._preparar_version(activo, m, cm, limite, causas, rechazados)
+            _log(f"[{self.marco}] {activo}: versión de firma lista (2ª pasada)")
+        except Exception as e:
+            _log(f"[{self.marco}] {activo}: sin versión de firma tras la 2ª pasada ({type(e).__name__}: {e}) -- ese mercado NO se opera")
+
+    def _evaluar_cobertura_version(self) -> None:
+        """2-Dic (review fase 1): sin versión no se opera ese mercado, así que un fallo masivo (gamma 429/caída, esquema) dejaría
+        PRECIERRE parado en silencio. Al empezar cada ventana se mira la ANTERIOR (ya con su 2ª pasada): aviso Telegram con latch si
+        faltó la mayoría de sus mercados o si en 3 ventanas seguidas faltó alguno."""
+        if not self.mercados or self.client is None:
+            return
+        if self._stats_tarde.get("intentos"):
+            _log(f"[{self.marco}] ventana anterior: 2ª pasada {self._stats_tarde['intentos']} intentos, "
+                 f"{self._stats_tarde['recuperados']} mercados recuperados")
+        sin = [a for a, m in self.mercados.items() if clob_firma.en_cache(m.get("token_yes")) is None]
+        self._ventanas_sin_version = self._ventanas_sin_version + 1 if sin else 0
+        if sin:
+            causas = sorted({_clase_causa(self._causas_version.get(a)) for a in sin})   # clase de error, sin ids
+            _log(f"[{self.marco}] ventana anterior: {len(sin)}/{len(self.mercados)} mercados sin versión de firma {sin} "
+                 f"causas={[self._causas_version.get(a, '?') for a in sin]}")
+            if len(sin) * 2 > len(self.mercados) or self._ventanas_sin_version >= 3:
+                clob_firma.avisar(f"precierre_sin_version:{self.marco}:{','.join(causas)}",
+                                  f"🚨 PRECIERRE {self.marco}: {len(sin)}/{len(self.mercados)} mercados SIN versión de firma "
+                                  f"({self._ventanas_sin_version} ventanas seguidas) -> no se operan. Causas: "
+                                  f"{[self._causas_version.get(a, '?') for a in sin][:3]}")
+
     def preparar(self, ts_end: int) -> None:
         self.ts_end = ts_end
         ts_start = ts_end - self.dur_s
         self._precalcular_guardas()
+        try:
+            self._evaluar_cobertura_version()
+        except Exception as e:
+            _log(f"aviso: cobertura de versión de firma no evaluada ({e})")
         self.mercados = {}
+        self._causas_version, self._cm_por_activo, self._rechazados = {}, {}, set()   # objetos NUEVOS por ventana
+        self._stats_tarde = {"intentos": 0, "recuperados": 0}
+        causas, cm_por_activo, rechazados = self._causas_version, self._cm_por_activo, self._rechazados
+        mercados, stats_tarde = self.mercados, self._stats_tarde   # las tareas solo leen/escriben SU ventana
         for activo in MONEDAS_POR_MARCO.get(self.marco, ASSETS):
             if self.marco_tag is None:
                 # 60min: descubrimiento por universo (sin slug determinista), mismo mecanismo que
@@ -542,8 +609,9 @@ class _Precalculo:
             }
         if self.client is None:
             try:
-                self.client = lt._get_clob_client()
+                self.client = _crear_cliente_clob()
             except Exception as e:
+                clob_firma.avisar_estructural(e, "precierre")   # 2-Dic: SDK de firma no disponible => Telegram (latch por causa)
                 _log(f"aviso: no se pudo crear cliente CLOB ({e})")
                 self.client = None
         if self.client is not None and self.mercados:
@@ -560,71 +628,134 @@ class _Precalculo:
             # mercados que no terminen en CALENTAR_FIRMA_MAX_S quedan fríos y su disparo paga los 2 GET
             # como hasta hoy cualquier mercado que no fuera el primero. No cambia ninguna decisión.
             # Pool propio por marco: un marco lento (60min dry-run) no deja sin workers a los reales.
-            primero_colgado = False
             try:
                 limite = ts_end + OFFSET_S - CALENTAR_MARGEN_FIN_S
-                cids = [m["condition_id"] for m in self.mercados.values() if m.get("condition_id")]
+                cids = [m["condition_id"] for m in mercados.values() if m.get("condition_id")]
+                act_de_cid = {m["condition_id"]: a for a, m in mercados.items() if m.get("condition_id")}
+                clob_ok, t_version = set(), {}   # 2-Dic: el GET CLOB y el paso de versión se cuentan/cronometran aparte
+                desfase = CALENTAR_REINTENTO_DESFASE_S.get(self.marco, 0.0)
+                # 2-Dic: UNA regla para la 2ª pasada, sin carreras. Cada tarea (calentar o 2ª pasada) RESERVA su mercado
+                # en `en_curso` (por ventana, con lock) antes de lanzarse y lo libera en su `finally`; al liberarlo, si el
+                # mercado sigue sin versión, su causa es de red/plazo (VERSION_CAUSAS_REINTENTABLES) y queda plazo, se
+                # encola a `_preparar_version_tarde` (con el `cm` si se conoce), con espera escalonada y tope de intentos.
+                # El bucle tras la 1ª pasada aplica la misma regla. Sustituye al reintento del 02-Oct (tandas Errno 11 de
+                # la conexión HTTP/2 del SDK): la 2ª pasada va con requests.
+                en_curso, lk_curso, intentos = set(), threading.Lock(), {}
+
+                def _reservar(a: str) -> bool:
+                    with lk_curso:
+                        if a in en_curso:
+                            return False
+                        en_curso.add(a)
+                        return True
+
+                def _reintentable(a: str) -> bool:
+                    c = causas.get(a)
+                    return c is None or _clase_causa(c) in VERSION_CAUSAS_REINTENTABLES
+
+                def _encolar_si_falta(a: str) -> None:
+                    m = mercados[a]
+                    if (time.time() >= limite or clob_firma.en_cache(m.get("token_yes")) is not None
+                            or m.get("token_yes") in rechazados or not _reintentable(a)):
+                        return
+                    with lk_curso:
+                        if a in en_curso or intentos.get(a, 0) >= VERSION_INTENTOS_TARDE:
+                            return
+                        en_curso.add(a)
+                        intentos[a] = k = intentos.get(a, 0) + 1
+                        stats_tarde["intentos"] += 1
+                    try:
+                        self._pool_calentar.submit(_tarde, a, time.time() + k * VERSION_PASO_ESPERA_S + desfase)
+                    except Exception:
+                        _liberar(a, reencolar=False)
+
+                def _liberar(a: str, reencolar: bool = True) -> None:
+                    try:                         # nunca tapa la excepción real de la tarea (se llama en su finally)
+                        with lk_curso:
+                            en_curso.discard(a)
+                        if reencolar:
+                            _encolar_si_falta(a)
+                    except Exception as e:
+                        _log(f"aviso: 2ª pasada de versión de {a} no re-encolada ({type(e).__name__}: {e})")
+
+                def _tarde(a: str, no_antes: float) -> None:
+                    try:
+                        if no_antes >= limite:
+                            return
+                        time.sleep(max(0.0, no_antes - time.time()))
+                        self._preparar_version_tarde(a, mercados[a], cm_por_activo.get(a), limite, causas, rechazados)
+                        if clob_firma.en_cache(mercados[a].get("token_yes")) is not None:
+                            stats_tarde["recuperados"] += 1
+                    finally:
+                        _liberar(a)
 
                 def _calentar(cid: str) -> bool:
+                    try:
+                        return _calentar_get(cid)
+                    finally:
+                        _liberar(act_de_cid[cid])
+
+                def _calentar_get(cid: str) -> bool:
                     if time.time() >= limite:    # nunca arrancar un GET pegado al instante crítico
                         return False
-                    self.client.get_clob_market_info(cid)
+                    cm = self.client.get_clob_market_info(cid)
+                    clob_ok.add(cid)
+                    cm_por_activo[act_de_cid[cid]] = cm
+                    # 2-Dic (Protocol V2 por mercado, fase 1): versión de firma del mercado a la caché EN MEMORIA de
+                    # clob_firma reutilizando esta respuesta de /clob-markets (+1 GET a gamma; en caché: 0) y comprobación
+                    # UNA vez de su firma (orden ficticia, no se envía). La firma de T-45 solo lee la caché: sin versión =>
+                    # ese mercado no se opera (fail-closed, sin red). Mismo presupuesto; la causa se registra.
+                    # Un fallo de versión NO hace fallar el calentamiento CLOB: queda su causa y, si es de red/plazo, lo
+                    # recoge la 2ª pasada desde el finally (reutiliza este `cm`: solo gamma).
+                    a, tv = act_de_cid[cid], time.perf_counter()
+                    try:
+                        self._preparar_version(a, mercados[a], cm, limite, causas, rechazados)
+                    except Exception:
+                        pass
+                    t_version[a] = (time.perf_counter() - tv) * 1000
                     return True
 
                 t0 = time.perf_counter()
-                futs = [self._pool_calentar.submit(_calentar, c) for c in cids]
-                hechos, pend = wait(futs, timeout=max(0.0, min(CALENTAR_FIRMA_MAX_S, limite - time.time())))
+                pares = [(c, self._pool_calentar.submit(_calentar, c)) for c in cids if _reservar(act_de_cid[c])]
+                hechos, pend = wait([f for _, f in pares], timeout=max(0.0, min(CALENTAR_FIRMA_MAX_S, limite - time.time())))
                 errores = [f.exception() for f in hechos if f.exception() is not None]
-                for f in pend:
-                    f.cancel()
-                # 02-Oct (petición Javi): ~13 tandas/día fallaban ENTERAS con "[Errno 11] Resource temporarily
-                # unavailable" en 50-800 ms, casi siempre en :14/:29/:44/:59, cuando calientan a la vez 5min y
-                # 15min (12 GET simultáneos por la conexión HTTP/2 compartida del cliente). La firma de
-                # descarte, unos ms después, salía bien en 11 de 13: el fallo es de la tanda, no del CLOB.
-                # Un reintento de los que fallaron CON ERROR (no de los colgados), tras CALENTAR_REINTENTO_S,
-                # dentro del mismo presupuesto (CALENTAR_FIRMA_MAX_S desde t0 y nunca pasado `limite`).
-                fallidos = [c for f, c in zip(futs, cids) if f in hechos and f.exception() is not None]
-                n_reint, n_recup, futs_r, pend_r = 0, 0, [], set()
-                pausa = CALENTAR_REINTENTO_S + CALENTAR_REINTENTO_DESFASE_S.get(self.marco, 0.0)
-                restante = min(CALENTAR_FIRMA_MAX_S - (time.perf_counter() - t0), limite - time.time())
-                if fallidos and restante > pausa + 0.1:
-                    time.sleep(pausa)
-                    n_reint = len(fallidos)
-                    futs_r = [self._pool_calentar.submit(_calentar, c) for c in fallidos]
-                    hechos_r, pend_r = wait(futs_r, timeout=max(0.0, min(
-                        CALENTAR_FIRMA_MAX_S - (time.perf_counter() - t0), limite - time.time())))
-                    for f in pend_r:
-                        f.cancel()
-                    n_recup = sum(1 for f in hechos_r if f.exception() is None and f.result())
-                    if n_recup:
-                        _log(f"[{self.marco}] calentamiento: reintento recuperó {n_recup}/{n_reint} "
-                             f"({(time.perf_counter() - t0) * 1000:.0f} ms; 1er error {errores[0]!r})")
-                # /code-review 2ª pasada: si el GET del PRIMER mercado sigue colgado, la firma de descarte
-                # de abajo repetiría en frío sus 2 GET sin tope y podría costar la ventana.
-                cid_primero = next(iter(self.mercados.values())).get("condition_id")
-                primero_colgado = (any(f in pend for f, c in zip(futs, cids) if c == cid_primero)
-                                   or any(f in pend_r for f, c in zip(futs_r, fallidos) if c == cid_primero))
-                n_ok = sum(1 for f in hechos if f.exception() is None and f.result()) + n_recup
-                if n_ok < len(self.mercados):
-                    _log(f"[{self.marco}] mercados calentados {n_ok}/{len(self.mercados)} "
+                for c, f in pares:
+                    if f in pend and f.cancel():         # no llegó a correr: no pasa por su finally
+                        _liberar(act_de_cid[c])
+                n_ok = len(clob_ok)
+                # 2-Dic (review fase 1): 2ª pasada ACOTADA para los mercados sin versión (incluidos los sin condition_id):
+                # en el pool, sin esperarla, cada GET (gamma y, si el del calentamiento falló, /clob-markets) con requests y
+                # timeout <= `limite` (T-45 - CALENTAR_MARGEN_FIN_S): nunca en la ruta de T-45. Sin versión al llegar T-45 =>
+                # ese mercado no se opera.
+                for a in list(mercados):             # misma regla que el finally de cada tarea
+                    _encolar_si_falta(a)
+                n_version = sum(1 for m in mercados.values() if clob_firma.en_cache(m.get("token_yes")) is not None)
+                if n_version < len(mercados):
+                    _log(f"[{self.marco}] versión de firma {n_version}/{len(mercados)} (paso de versión máx "
+                         f"{max(t_version.values(), default=0):.0f} ms; causas {causas}) -- 2ª pasada en curso")
+                if n_ok < len(mercados):
+                    _log(f"[{self.marco}] mercados calentados {n_ok}/{len(mercados)} "
                          f"({(time.perf_counter() - t0) * 1000:.0f} ms; sin terminar {len(pend)}, con error "
-                         f"{len(errores)}{': ' + repr(errores[0]) if errores else ''}; reintentados {n_reint}, "
-                         f"recuperados {n_recup}, reintentos sin terminar {len(pend_r)})")
+                         f"{len(errores)}{': ' + repr(errores[0]) if errores else ''}) -- los que falten van a la 2ª pasada")
             except Exception as e:
                 _log(f"aviso: no se pudo calentar los mercados ({e})")
             try:
+                clob_firma.instalar_sdk()   # 2-Dic: reintento idempotente antes del import perezoso (nunca el 1.0.1)
                 from py_clob_client_v2 import MarketOrderArgsV2
-                primer_token = next(iter(self.mercados.values()))["token_yes"]
+                # 2-Dic (V2): el primer mercado que SÍ tiene versión de firma (su info de mercado ya está en el cliente:
+                # sin GET); si ninguno la tiene, se salta sin aviso.
+                primer_token = next((m["token_yes"] for m in self.mercados.values()
+                                     if clob_firma.en_cache(m.get("token_yes")) is not None), None)
                 # firma de descarte a precio absurdo (nunca se envía), igual que antes del 30-Sep: paga
                 # aquí la PRIMERA firma del proceso (versión del CLOB, imports); con el mercado ya en
-                # caché no hace ningún GET. Se salta solo si el CLOB no contestó al calentamiento del
-                # primer mercado (ese disparo iría en frío, como hoy el resto de monedas).
-                if primero_colgado:
-                    _log(f"[{self.marco}] CLOB lento: se omite la firma de descarte en esta ventana")
+                # caché no hace ningún GET.
+                if primer_token is None:
+                    _log(f"[{self.marco}] ningún mercado con versión de firma todavía: se omite la firma de descarte")
                 else:
                     self.client.create_market_order(
                         MarketOrderArgsV2(token_id=primer_token, amount=STAKE_EUR, side="BUY", price=0.01))
             except Exception as e:
+                clob_firma.avisar_estructural(e, "precierre")
                 _log(f"aviso: no se pudo calentar la firma ({e})")
 
 
@@ -1033,6 +1164,13 @@ def _firmar_enviar_registrar(pre: "_Precalculo", m: dict, activo: str, direction
     """23-Sep: tramo firma -> [DRY_RUN corta aquí] -> límite de reloj -> CB -> POST FOK ->
     verificación de fill real -> registro, COMPARTIDO por PRECIERRE (T-2s) y el camino rápido
     NAIVE (T+0s). Extraído sin cambios de lógica de _instante_critico (antes inline)."""
+    try:
+        clob_firma.instalar_sdk()   # 2-Dic: idempotente (ya instalado: comprobación en memoria); nunca cargar el 1.0.1 aquí
+    except Exception as e:
+        clob_firma.avisar_estructural(e, "precierre")
+        resultado["gate_confirmado"] = False
+        resultado["gate_motivo"] = f"error_sdk_firma:{e}"
+        return resultado
     from py_clob_client_v2 import MarketOrderArgsV2, OrderType
     # 23-Sep fix: `ask` ya es el mejor ask del TOKEN comprado (YES o NO) y la
     # convención de trades.csv es entry_price = precio del token comprado; el
@@ -1100,6 +1238,8 @@ def _firmar_enviar_registrar(pre: "_Precalculo", m: dict, activo: str, direction
         signed = pre.client.create_market_order(args)
         t_firma_ms = (time.perf_counter() - t1) * 1000
     except Exception as e:
+        # 2-Dic (Protocol V2): versión no en caché => no se firma (sin red). SDK no disponible => fail-loud (Telegram con latch).
+        clob_firma.avisar_estructural(e, "precierre")
         resultado["gate_confirmado"] = False
         resultado["gate_motivo"] = f"error_firma:{e}"
         return resultado
@@ -1165,6 +1305,8 @@ def _firmar_enviar_registrar(pre: "_Precalculo", m: dict, activo: str, direction
         except Exception as e:
             resp, ok, error = None, False, str(e)
             status = getattr(e, "status_code", None)
+            if status == 400 and ("1271" in str(e) or "signature" in str(e).lower()):
+                _firma_rechazada(pre, activo, m, str(e))   # 2-Dic: expulsar + marcar rechazado + aviso con latch (2º plano)
             if status == 425 and _intento == 0 and time.time() <= limite_envio_ts:
                 _log(f"  ⚠️  status_code=425 (order manager not ready) -- reintentando de inmediato")
                 continue
@@ -1729,7 +1871,54 @@ def _hilo_vigia_chainlink() -> None:
         time.sleep(5)
 
 
+def _clase_causa(causa) -> str:
+    """'ErrVersion: gamma_fallo:HTTPError:429' -> 'gamma_fallo'; 'firma_rechazada:POLY_1271' -> 'firma_rechazada'; sin token en
+    el mensaje ('OSError: [Errno 11] ...') -> el tipo. Para claves de latch, sin ids."""
+    if not causa:
+        return "desconocida"
+    tipo, sep, msg = str(causa).partition(": ")
+    m = re.match(r"[A-Za-z0-9_]+", msg if sep else tipo)
+    return m.group(0) if m else (re.match(r"[A-Za-z0-9_]*", tipo).group(0) or "desconocida")
+
+
+def _firma_rechazada(pre: "_Precalculo", activo: str, m: dict, error: str) -> None:
+    """2-Dic (Protocol V2, review fase 1): el CLOB rechazó la FIRMA (400 invalid POLY_1271 / signature) => el mercado se EXPULSA
+    de la caché y se marca como rechazado en ESTA ventana (no se re-cachea: nada más se firma con esa versión hasta la ventana
+    siguiente) y aviso Telegram con latch por marco+versión+clase de error, en SEGUNDO PLANO (el worker de envío no espera a
+    Telegram). Sin re-preparación. Nunca lanza."""
+    try:
+        info = clob_firma.en_cache(m.get("token_yes"))
+        version = info.version if info else "?"
+        clase = "POLY_1271" if "1271" in error else "signature"
+        pre._rechazados.add(m.get("token_yes"))
+        pre._causas_version[activo] = f"firma_rechazada:{clase}"
+        clob_firma.expulsar(m.get("token_yes"))
+        clob_firma.avisar(f"precierre_firma_rechazada:{pre.marco}:{version}:{clase}",
+                          f"🚨 PRECIERRE {pre.marco} {activo}: el CLOB rechazó la FIRMA (versión {version}): {error[:200]} "
+                          f"-- ese mercado no se opera en esta ventana")
+    except Exception as e2:
+        _log(f"aviso: tratamiento de firma rechazada falló ({type(e2).__name__}: {e2})")
+
+
+def _crear_cliente_clob():
+    """2-Dic (Protocol V2, fase 1): cliente CLOB LOCAL de este ejecutor, mismo flujo y credenciales que
+    `live_trade._get_clob_client` (que NO se toca) pero con el SDK 1.2.2 vendorizado de `clob_firma` (firma V1/V2 por mercado,
+    fail-closed). El parche de redondeo de live_trade se aplica igual (sobre el SDK vendorizado). ErrSDK si el SDK no se puede
+    instalar o ya hay otro cargado."""
+    clob_firma.instalar_sdk()
+    from dotenv import load_dotenv
+    from py_clob_client_v2 import ApiCreds
+    from py_clob_client_v2.constants import POLYGON
+    lt._parchear_redondeo_clob()
+    load_dotenv(lt.DIR_LIVE / ".env")
+    creds = ApiCreds(api_key=os.getenv("POLY_API_KEY"), api_secret=os.getenv("POLY_API_SECRET"),
+                     api_passphrase=os.getenv("POLY_API_PASSPHRASE"))
+    return clob_firma.crear_cliente("https://clob.polymarket.com", os.getenv("POLY_PRIVATE_KEY"), POLYGON, creds,
+                                    3, os.getenv("POLY_DEPOSIT_WALLET"))   # signature_type 3 = POLY_1271 (deposit wallet)
+
+
 def main() -> None:
+    clob_firma.instalar_temprano(_log, "precierre")   # 2-Dic: SDK vendorizado antes de cualquier import perezoso del SDK
     # 30-Sep (OK Javi): este proceso decide con dinero real -> solo ticks Chainlink de verdad.
     # Las filas `polybolt_fallback` de chainlink_*.csv son Pyth; sin ellas, en un silencio de
     # RTDS no hay tick fresco y las guardas de frescura existentes ya bloquean (fail-closed).
