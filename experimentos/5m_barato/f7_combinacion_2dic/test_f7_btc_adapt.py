@@ -77,6 +77,8 @@ def test_parches_redirigen_y_universo_btc():
     import engine_v3 as E3
     assert E3.DayEngV3.__init__.__defaults__[2] == ('BTC',)
     import eng_v5 as EV
+    import relojes as RL
+    assert RL.SA2 == G0.SA_BTC
     assert EV.PB == S.MCINTA and EV.G.load_capt().DL == S.CAPT_ROOT
 
 

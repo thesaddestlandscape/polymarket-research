@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """f7_btc_ordenes_seed.py DIA [prepara|etapa1|etapa2|promueve|todo] (engineer 2-Dic noche; F7-BTC PASO 0-ORDENES, opcion A). 0 ordenes, 0 red de trading. PESADO (etapa1/etapa2): por scripts/cron_pesado.sh + ulimit (lo hace run_btc_ordenes_f7.sh).
 Produce las ordenes 'K6 base' de BTC que necesita el PRE (r1/r5/r6/r7): reutiliza SIN modificar fn5bis_etapa1.main (-> piloto_m1_m4.etapa1 = politica REAL K6 con motor passT_v4/DayEngV4) y fn5bis_etapa2.dia (-> fn5bis_ordenes), REDIRIGIENDO en memoria (no se edita ningun fichero ajeno):
-  capt.DL -> f7btc/capt_root/ (sa_ms/ms_DIA.npz = adaptador v1<-ms2_btc, identidad bit a bit con ETH/SOL/XRP y con btc_ms historico, ver f7_btc_adapt_v1.py);  eng_v5.PB / siml_run.PB_CINTA -> f7btc/motor_cinta/ (tape_DIA.pkl = enlace a la cinta BTC propia + bad_DIA.json);
+  relojes.SA2 (=SA2_OUT) -> sa_ms2_btc (el motor 'causal' de DayEngV3 lee ms2 con ambos relojes via relojes.Day2; NO usa sa_ms v1: el adaptador v1<-ms2_btc se mantiene solo para capt.Day, con identidad bit a bit probada); capt.DL -> f7btc/capt_root/;  eng_v5.PB / siml_run.PB_CINTA -> f7btc/motor_cinta/ (tape_DIA.pkl = enlace a la cinta BTC propia + bad_DIA.json);
   DayEngV3.__init__ universe -> ('BTC',);  tabla de clases -> monedas ('BTC',);  fase_b_run.carga_binance -> BTCUSDT;  rejilla_cruzado (cruce ETH/SOL/XRP) y replay del dry-run CXB60 -> vacios (no aplican a BTC).
 Limite DECLARADO: la politica K6 (hooks RF5, umbrales Binance, clase causal) se aplica a BTC con los parametros de ETH/SOL/XRP (los de BTC no estan calibrados): estas ordenes SOLO fijan el conjunto de niveles L (LSET) y la lista de calldata del PRE, no son resultado de EV.
 Fail-closed por moneda: tape/ordenes/clases/npz validados con f7_btc_paso0.exige_*; cualquier moneda ajena => rc 4. Salidas: f7btc/seed/ (todo), y al final f7btc/pre/ordenes/{ordenes_K6_base,fn5bis_ordenes}_DIA.pkl (contrato del PRE)."""
@@ -18,6 +18,7 @@ sys.path.insert(0, AQUI)
 import f7_btc_paso0 as G0  # noqa: E402
 import f7_btc_adapt_v1 as AD  # noqa: E402
 
+os.environ['SA2_OUT'] = G0.SA_BTC     # relojes.Day2 (la capa de datos del motor v4 'causal', con q_t_ex/q_t_rx) lee ms2 de SA2_OUT: sa_ms2_btc (BTC-only). DEBE fijarse ANTES de importar relojes
 ROOT = G0.ROOT
 SEED = ROOT + 'seed/'
 CAPT_ROOT = ROOT + 'capt_root/'
@@ -88,6 +89,8 @@ def parches():
     import rf5_run as RR
     import eng_v5 as EV
     import engine_v3 as E3
+    import relojes as RL
+    assert RL.SA2 == G0.SA_BTC, f'relojes.SA2={RL.SA2} (el motor leeria ms2 de otra moneda)'
     capt = EV.G.load_capt()
     capt.DL = CAPT_ROOT
     EV.PB = MCINTA
