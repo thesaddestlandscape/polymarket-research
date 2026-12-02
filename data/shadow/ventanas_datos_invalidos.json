@@ -1,0 +1,23 @@
+{
+ "_nota": "Registro unico de ventanas con datos de fuente degradada. Un analisis/gate que lea las salidas de 'consumidores_afectados' debe excluir o declarar la ventana. Anadir entradas, no editar las cerradas.",
+ "ventanas": [
+  {
+   "id": "chainlink_pyth_fallback_2026-11-30_2026-12-02",
+   "fuente": "data/prices/chainlink_*.csv (ticks Chainlink RTDS)",
+   "desde": "2026-11-30T13:48:56Z",
+   "hasta": "2026-12-02T11:07:41Z",
+   "motivo": "RTDS crypto_prices_chainlink retirado (movido a PolyBolt); el failover escribio Pyth como source=polybolt_fallback. Corregido: fuente d68ae4866dd; CSV 30-Nov/01-Dic sustituidos por Chainlink real de PolyBolt (originales en datalogs/chainlink_backfill_polybolt/orig_*); 02-Dic se sustituye por at 119 (03-Dic 00:15Z).",
+   "estado_csv_chainlink": "CORREGIDO (30-Nov, 01-Dic); 02-Dic pendiente at 119",
+   "impacto_medido": "Pyth vs Chainlink 01-Dic, |dif| mediana 0,3-0,8 bps, p99 2,1-2,8 bps. predictions con ref TWAP en ventana: 5.223 con pct_spot_vs_ref; 5,5 % a <0,5 bps y 10,9 % a <1 bps del umbral. Acierto vs desenlace oficial (vigia_twap_fuente_polybolt) 30-Nov/01-Dic: 5min T-45 98,91 % n=2.943 vs base 98,99 %; 15min 99,42 % vs 99,46 %. resolution_sniper_obs T+0: 5min 89,43 % vs 89,34 % previo.",
+   "consumidores_afectados_no_recalculables": [
+    "data/shadow/predictions_2026-11-30..12-02.csv y results.csv: solo filas con features.ref_es_twap=true (GBM_LATE_15M*, UPDOWN_GBM*, GBM_LATE_5M) desde 2026-11-30T13:50Z",
+    "data/shadow/resolution_sniper_obs_2026-11-30..12-02.csv (columnas chainlink_price/ref_open/direccion_implicita; _TAIL compartido incluia fallback). outcome_real (oficial) NO afectado",
+    "resolution_sniper_precierre_depth_fase0 / resolution_sniper_naive_depth_fase0 (leen el mismo _TAIL)"
+   ],
+   "consumidores_con_hueco_no_contaminacion": [
+    "arbitraje_anidado_dryrun_fase0 y resolution_sniper_precierre_executor: excluyen polybolt_fallback (fail-closed): sin eventos/ordenes en la ventana"
+   ],
+   "tratamiento": "Impacto despreciable (< diferencia de acierto de 0,1 pp): no se modifica ningun gate ni codigo de decision. Analisis nuevos que usen ref TWAP de esas filas: excluir la ventana o declararla (sensibilidad: umbrales < 1 bps)."
+  }
+ ]
+}
