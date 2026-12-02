@@ -67,10 +67,10 @@
    "ultimo_aviso": 0
   },
   "archivo": {
-   "ok": false,
-   "detalle": "RuntimeError: {'code': -32603, 'message': 'internal error'}",
-   "desde": 1796178254.2267785,
-   "ultimo_aviso": 1796178254.2267785
+   "ok": true,
+   "detalle": "",
+   "desde": 1796181786.5299993,
+   "ultimo_aviso": 1796181786.5299993
   },
   "latest": {
    "ok": true,
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-02T02:24:14+00:00"
+ "_actualizado_utc": "2026-12-02T03:23:06+00:00"
 }
