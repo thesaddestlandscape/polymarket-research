@@ -1,0 +1,11 @@
+timestamp_utc,tipo,accionable,event,end_date,n_brackets,suma_yes,suma_ask,suma_bid,gap_pct,profit_pct,roi_no_pct,liq_min,liq_total,rango_min,rango_max
+2026-12-02T00:07:30+00:00,OVERROUND,False,Solana price on December 7?,2026-12-07,9,1.077,1.277,0.877,-27.7,-29.7,-3.48,889.0,13643.0,110,120
+2026-12-02T00:07:30+00:00,OVERROUND,False,Solana price on December 6?,2026-12-06,9,1.0895,1.267,0.912,-26.7,-28.7,-3.07,292.0,19409.0,110,120
+2026-12-02T00:07:30+00:00,OVERROUND,False,Solana price on December 5?,2026-12-05,9,1.104,1.265,0.942,-26.5,-28.5,-2.71,1631.0,35337.0,110,120
+2026-12-02T00:07:30+00:00,OVERROUND,False,Ethereum price on December 6?,2026-12-06,9,1.0745,1.239,0.942,-23.9,-25.9,-2.71,1583.0,28725.0,1200,2100
+2026-12-02T00:07:30+00:00,OVERROUND,False,Ethereum price on December 7?,2026-12-07,9,1.0435,1.204,0.883,-20.4,-22.4,-3.41,1051.0,42689.0,1200,2100
+2026-12-02T00:07:30+00:00,OVERROUND,False,Ethereum price on December 4?,2026-12-04,9,1.0605,1.181,0.94,-18.1,-20.1,-2.73,445.0,39266.0,1200,2100
+2026-12-02T00:07:30+00:00,OVERROUND,False,Solana price on December 3?,2026-12-03,9,1.0595,1.17,0.949,-17.0,-19.0,-2.62,1322.0,19023.0,110,120
+2026-12-02T00:07:30+00:00,OVERROUND,False,Ethereum price on December 5?,2026-12-05,9,1.038,1.139,0.937,-13.9,-15.9,-2.77,2915.0,57432.0,1200,2100
+2026-12-02T00:07:30+00:00,OVERROUND,False,Bitcoin price on December 5?,2026-12-05,9,1.03,1.132,0.929,-13.2,-15.2,-2.86,672.0,35037.0,50000,68000
+2026-12-02T00:07:30+00:00,OVERROUND,False,Ethereum price on December 3?,2026-12-03,9,1.0405,1.097,0.984,-9.7,-11.7,-2.2,1201.0,65862.0,1200,2100
