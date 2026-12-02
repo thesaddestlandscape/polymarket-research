@@ -99,22 +99,27 @@ def _cargar_dia(dia: str):
         ts[a].sort()
         px[a] = [p for _, p in ts[a]]
         ts[a] = [t for t, _ in ts[a]]
-    out = {}
+    out, todos = {}, set()
     with _abrir(p_obs) as f:
         for r in csv.DictReader(f):
+            if r.get("marco") in MARCOS and r.get("ts_end"):
+                try:
+                    todos.add((r["activo"], r["marco"], int(r["ts_end"])))
+                except (ValueError, KeyError):
+                    pass
             if r.get("outcome_real") in ("Up", "Down") and r.get("marco") in MARCOS:
                 try:
                     out[(r["activo"], r["marco"], int(r["ts_end"]))] = r["outcome_real"]
                 except (ValueError, KeyError):
                     continue
-    return tw, py, s30, ts, px, out
+    return tw, py, s30, ts, px, out, len(todos)
 
 
 def _evaluar_dia(dia: str):
     datos = _cargar_dia(dia)
     if datos is None:
         return None
-    tw, py, s30, ts, px, out = datos
+    tw, py, s30, ts, px, out, n_todos = datos
 
     def media_cl(a, t0, t1):
         v = ts.get(a)
@@ -214,7 +219,7 @@ def _evaluar_dia(dia: str):
                     c[0] += 1
                     c[1] += int(pares["hoy"][1] and not pares[nombre][1])
                     c[2] += int(pares[nombre][1] and not pares["hoy"][1])
-    return {"n_mercados": len(out), "celdas": res}
+    return {"n_mercados": len(out), "n_mercados_obs": n_todos, "celdas": res}
 
 
 def _dias_disponibles():
@@ -253,6 +258,46 @@ def _ic90_dif_por_dias(por_dia: dict, inst: str, marco: str, u: int = 2, metodo:
     return round(difs[int(0.05 * len(difs))], 2), round(difs[int(0.95 * len(difs))], 2)
 
 
+RECALC_DIAS = set()
+for _i, _a in enumerate(sys.argv):
+    if _a == "--recalcular-dias" and _i + 1 < len(sys.argv):    # p. ej. 2026-11-30,2026-12-01 (tras sustituir chainlink_D.csv)
+        RECALC_DIAS = set(sys.argv[_i + 1].split(","))
+
+# 02-Dic (incidente RTDS->PolyBolt): referencia INDEPENDIENTE = desenlace oficial (resolution_sniper_obs.outcome_real,
+# gamma closed). Acierto del método `hoy` (proyección TWAP60 con ticks Chainlink de chainlink_*.csv, ahora de PolyBolt)
+# por moneda x marco x instante (margen >=2 bps): reciente (días >= DESDE_NUEVA_FUENTE) frente a la base anterior.
+DESDE_NUEVA_FUENTE = "2026-11-30"
+UMBRAL_AVISO_PP = 3.0        # caída mínima (pp); además debe superar 2 errores estándar del tramo reciente
+N_MIN_RECIENTE = 30
+N_RECIENTE_DIAS = 3
+
+
+def _chequeo_desenlace(por_dia: dict):
+    """(resumen, avisos). Base = días < DESDE_NUEVA_FUENTE; reciente = últimos N_RECIENTE_DIAS desde esa fecha."""
+    dias = sorted(por_dia)
+    base = {d: por_dia[d] for d in dias if d < DESDE_NUEVA_FUENTE}
+    rec = {d: por_dia[d] for d in sorted(d for d in dias if d >= DESDE_NUEVA_FUENTE)[-N_RECIENTE_DIAS:]}
+    resumen, avisos = {}, []
+    if not base or not rec:
+        return resumen, avisos
+    tb, tr = _agregar(base), _agregar(rec)
+    for k, c in tr.items():
+        partes = k.split("|")
+        if len(partes) != 5 or partes[3] != "hoy" or partes[4] != "2":
+            continue
+        b = tb.get(k)
+        if not b or not b[0] or c[0] < N_MIN_RECIENTE:
+            continue
+        pb, pr = b[1] / b[0], c[1] / c[0]
+        se = (pr * (1 - pr) / c[0]) ** 0.5
+        resumen[f"{partes[0]}|{partes[1]}|{partes[2]}"] = {
+            "base_pct": round(pb * 100, 2), "n_base": b[0], "reciente_pct": round(pr * 100, 2), "n_reciente": c[0]}
+        if (pb - pr) * 100 >= UMBRAL_AVISO_PP and (pb - pr) >= 2 * se:
+            avisos.append(f"🚨 {partes[0]} {partes[1]} {partes[2]}: acierto vs desenlace oficial {pr*100:.1f}% (n={c[0]}) "
+                          f"< base {pb*100:.1f}% (n={b[0]}) — revisar ticks Chainlink de PolyBolt")
+    return resumen, avisos
+
+
 def main() -> int:
     hoy_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     try:
@@ -263,7 +308,7 @@ def main() -> int:
     for dia in _dias_disponibles():
         if dia == hoy_utc:
             continue                      # día en curso: incompleto, no se evalúa
-        if dia in previo and "--recalcular" not in sys.argv:
+        if dia in previo and "--recalcular" not in sys.argv and dia not in RECALC_DIAS:
             por_dia[dia] = previo[dia]    # día cerrado ya calculado
             continue
         r = _evaluar_dia(dia)
@@ -312,7 +357,20 @@ def main() -> int:
     listo = len(por_dia) >= 10
     lineas.append("Gate para proponer el cambio de fuente: ≥10 días e IC90 de la diferencia ≥ −0,5 pp. "
                   + ("YA hay ≥10 días: revisar." if listo else f"Faltan {10 - len(por_dia)} días."))
+    res_des, avisos = _chequeo_desenlace(por_dia)
+    cob = {d: round(v["n_mercados"] / v["n_mercados_obs"], 3) for d, v in por_dia.items() if v.get("n_mercados_obs")}
+    rec_d = [d for d in sorted(por_dia) if d >= DESDE_NUEVA_FUENTE][-N_RECIENTE_DIAS:]
+    for m in MARCOS:
+        v = res_des.get(f"precierre_T-45|{m}|TODOS")
+        if v:
+            lineas.append(f"Ticks Chainlink PolyBolt vs desenlace oficial {m} T-45 (≥2bps) {rec_d[0]}..{rec_d[-1]}: "
+                          f"{v['reciente_pct']}% n={v['n_reciente']} | base {v['base_pct']}% n={v['n_base']}")
+    if rec_d:
+        lineas.append("Cobertura desenlace oficial (resueltos/observados): "
+                      + ", ".join(f"{d[5:]}={cob[d]}" for d in rec_d if d in cob))
+    lineas += avisos
     OUT.write_text(json.dumps({
+        "desenlace_oficial_hoy_ge2bps": res_des, "avisos_desenlace": avisos, "cobertura_desenlace_por_dia": cob,
         "generado_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "dias": sorted(por_dia), "resumen": resumen, "por_activo_margen>=2bps": por_activo,
         "por_dia": por_dia,
