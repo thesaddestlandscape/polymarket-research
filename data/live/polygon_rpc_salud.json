@@ -47,16 +47,16 @@
    "ultimo_aviso": 1796041383.5367994
   },
   "archivo": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796192588.3018262,
-   "ultimo_aviso": 1796192588.3018262
+   "ok": false,
+   "detalle": "RechazoPolitica: HTTP 403",
+   "desde": 1796228627.3909152,
+   "ultimo_aviso": 1796228627.3909152
   },
   "latest": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796210585.1260362,
-   "ultimo_aviso": 1796210585.1260362
+   "ok": false,
+   "detalle": "RechazoPolitica: HTTP 403",
+   "desde": 1796228627.3909152,
+   "ultimo_aviso": 1796228627.3909152
   }
  },
  "https://gateway.tenderly.co/public/polygon": {
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-02T15:24:13+00:00"
+ "_actualizado_utc": "2026-12-02T16:23:47+00:00"
 }
