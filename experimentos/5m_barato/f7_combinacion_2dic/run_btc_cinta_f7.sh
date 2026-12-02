@@ -10,8 +10,12 @@ for D in "$@"; do
   if [ ! -s $CIN/tape_btc_$D.pkl ] && [ -s $AJ/tape_btc_$D.pkl ] && [ -s $AJ/cinta_manifest_$D.json ]; then for f in tape_btc_$D.pkl cinta_manifest_$D.json bad_$D.json; do [ -e $CIN/$f ] || ln -s $AJ/$f $CIN/$f; done; fi
   if [ -s $CIN/tape_btc_$D.pkl ] && [ -s $CIN/cinta_manifest_$D.json ]; then echo "$(ts) cinta $D ya disponible" >> $LOG
   else
-    noche; echo "$(ts) cinta BTC $D INICIO" >> $LOG
-    $CP bash -c "ulimit -v 5000000; cd $EXP; exec nice -n 19 ionice -c3 python3 -I -B -u cinta_v2v3_29nov.py $D --out $CIN/" >> $LOG 2>&1
+    for i in $(seq 1 24); do
+      noche; echo "$(ts) cinta BTC $D INICIO (intento $i)" >> $LOG
+      $CP bash -c "ulimit -v 5000000; cd $EXP; exec nice -n 19 ionice -c3 python3 -I -B -u cinta_v2v3_29nov.py $D --out $CIN/" >> $LOG 2>&1
+      [ -s $CIN/tape_btc_$D.pkl ] && [ -s $CIN/cinta_manifest_$D.json ] && break
+      echo "$(ts) cinta BTC $D sin salida (cola omitida por cron_pesado o fallo): reintento en 2 min" >> $LOG; sleep 120    # cron_pesado devuelve 0 si omite por cola >55 min
+    done
     if [ -s $CIN/tape_btc_$D.pkl ] && [ -s $CIN/cinta_manifest_$D.json ]; then echo "$(ts) cinta BTC $D OK" >> $LOG; else echo "$(ts) cinta BTC $D FALLO (sin salida; rc no fiable)" >> $LOG; fi
     rm -f $CIN/tape_$D.pkl      # tape ETH/SOL/XRP generada de paso: no es de BTC y no se lee
   fi

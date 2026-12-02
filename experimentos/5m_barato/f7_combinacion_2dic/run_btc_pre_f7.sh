@@ -17,9 +17,15 @@ python3 -I -B $F7C/f7_btc_pre_gen.py >> $LOG 2>&1 || bloq "generador PRE BTC fal
 SHA(){ sha256sum "$1" | cut -c1-12; }
 st(){ local n=$1 sc=$2 out=$3; shift 3; local stamp=$PRE/sellos/.ok_${n}_${DIA}_$(SHA $sc)
   if [ -f $stamp ] && [ -s $out ]; then echo "$(ts) $n ya hecho" >> $LOG; return 0; fi
-  echo "$(ts) $n INICIO" >> $LOG
-  $CP bash -c "ulimit -v ${F7_BTC_ULIM:-8000000}; cd $BP; exec nice -n 19 ionice -c3 \"\$@\"" _ "$@" >> $LOG 2>&1; local rc=$?
-  if [ $rc -eq 0 ] && [ -s $out ]; then touch $stamp; echo "$(ts) $n OK" >> $LOG; else echo "$(ts) $n FALLO rc=$rc (o salida vacia $out)" >> $LOG; bloq "etapa $n fallo (rc=$rc); ver $LOG"; fi; }
+  local rc i
+  for i in $(seq 1 24); do
+    echo "$(ts) $n INICIO (intento $i)" >> $LOG
+    $CP bash -c "ulimit -v ${F7_BTC_ULIM:-8000000}; cd $BP; exec nice -n 19 ionice -c3 \"\$@\"" _ "$@" >> $LOG 2>&1; rc=$?
+    if [ $rc -eq 0 ] && [ -s $out ]; then touch $stamp; echo "$(ts) $n OK" >> $LOG; return 0; fi
+    if [ $rc -eq 0 ]; then echo "$(ts) $n rc=0 sin salida (cron_pesado omitido por cola): reintento en 2 min" >> $LOG; sleep 120; continue; fi
+    echo "$(ts) $n FALLO rc=$rc" >> $LOG; bloq "etapa $n fallo (rc=$rc); ver $LOG"
+  done
+  bloq "etapa $n sin salida tras 24 intentos (cola cron_pesado saturada)"; }
 st B2_r5b $F7C/r5b_extrae_btc.sh $BP/l2/s_$DIA.csv env DIA=$DIA $F7C/r5b_extrae_btc.sh $DIA      # r5b PROPIO: dedup por pid, incluye keep_libro5_ms_prot_permanente, bloquea si un gz esta truncado
 [ -s $BP/l2/g_$DIA.csv ] || [ -f $PRE/sellos/.g_vacio_ok_$DIA ] || echo "$(ts) AVISO l2/g_$DIA.csv vacio (sin huecos G en libro5_ms: confirmar)" >> $LOG
 st B3_r1 $CODE/r1_ref_ms2_btc.py $BP/r1_ord_$DIA.pkl python3 -I -B $CODE/r1_ref_ms2_btc.py $DIA

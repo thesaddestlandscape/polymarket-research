@@ -10,6 +10,8 @@ for fase in prepara etapa1 etapa2 promueve; do
   for intento in $(seq 1 72); do
     echo "$(ts) $fase INICIO (intento $intento)" >> $LOG
     $CP bash -c "ulimit -v ${F7_BTC_ULIM:-10000000}; cd $F7C; exec nice -n 19 ionice -c3 python3 -B f7_btc_ordenes_seed.py $DIA $fase" >> $LOG 2>&1; rc=$?
+    case $fase in prepara) OUTF=$R/motor_cinta/tape_$DIA.pkl;; etapa1) OUTF=$R/seed/ordenes_K6_base_$DIA.pkl;; etapa2) OUTF=$R/seed/fn5bis_ordenes_$DIA.pkl;; promueve) OUTF=$R/pre/ordenes/fn5bis_ordenes_$DIA.pkl;; esac
+    if [ $rc -eq 0 ] && [ ! -s $OUTF ]; then echo "$(ts) $fase rc=0 pero sin salida $OUTF (cron_pesado OMITIDO por cola >55 min): reintento en 2 min" >> $LOG; sleep 120; continue; fi   # cron_pesado devuelve 0 si se omite
     if [ $rc -eq 0 ]; then touch $st; echo "$(ts) $fase OK" >> $LOG; break; fi
     if tail -5 $LOG | grep -q "BLOCKED: hora\|BLOCKED: MemAvailable\|PARADA: MemAvailable"; then echo "$(ts) $fase espera (ventana/RAM), reintento en 5 min" >> $LOG; sleep 300; continue; fi
     echo "$(ts) $fase FALLO rc=$rc" >> $LOG; echo "BLOCKED: ordenes BTC $DIA fase $fase rc=$rc (ver $LOG)"; exit 4
