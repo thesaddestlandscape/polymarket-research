@@ -29,6 +29,8 @@ CINTA_AJENA = DL + 'exp5bis_27nov/paso3/cierre_29nov/cinta/'
 UMBRAL_TX_WS = 0.995          # cobertura de tx con timestamp WS (cadena) exigida por el chief (2-Dic)
 UMBRAL_MERC_TAPE = 0.90       # regla de dias_complete de la cinta (cierre_motor_29nov): mercados con fila de tape / esperados
 RAZON_HORA_MIN = 0.25         # hora con < 25 % de la mediana horaria => hueco
+UMBRAL_TX_WS_MASCARA = 0.99   # ENMIENDA A: tx_ws del tape SIN las horas malas (medido 2-Dic: 16-N 0,9944; 17-N 0,9940; 25-N 0,9969). Umbral fijado ANTES de ver resultados de EV; relaja el 0,995 del dia completo y lo declara el ingeniero (ratificar por el chief)
+MASCARA_MAX_HORAS = 4         # ENMIENDA A (Javi 2-Dic, regla 13-Nov: excluir el HUECO, no el dia): max. horas enmascaradas por dia; mas => FUERA
 TAPE_COLS = ('token_id', 'price', 'sh', 'side', 't_ws_ms', 'src', 'tx', 'log_index', 'maker', 'ts_est')
 
 
@@ -197,7 +199,58 @@ def cobertura(dia, cinta=CINTA_BTC):
     if horas_flojas:
         amb.append(f'horas flojas {len(horas_flojas)}')
     r['veredicto'] = 'FUERA' if mot else ('AMBAR' if amb else 'COMPLETE'); r['motivo'] = '; '.join(mot + amb)
+    # ---- ENMIENDA A: dia con horas malas => se enmascara SOLO el hueco (fail-closed: las horas flojas del tape deben coincidir en numero con las horas malas de la cadena)
+    if r['veredicto'] == 'FUERA' and horas_flojas and r.get('horas_malas_cadena') == len(horas_flojas) and len(horas_flojas) <= MASCARA_MAX_HORAS:
+        bad = mascara_de(horas_flojas)
+        tx_ws_tape = float((T.src == 'tx_ws').mean()) if len(T) else 0.0
+        esp = {m for m in mk_npz if not _mercado_en_mascara(fin_de_mid(mk, tm, m), bad)}
+        r['mascara'] = dict(horas=bad, n_horas=len(bad), cob_tx_ws_tape_sin_horas_malas=round(tx_ws_tape, 4), mercados_esperados_sin_mascara=len(esp), mercados_con_fila_tape_sin_mascara=len(mk_tape & esp), frac_mercados_tape_sin_mascara=round(len(mk_tape & esp) / max(len(esp), 1), 4), cob_tx_ws_original=r.get('cob_tx_ws'))
+        if tx_ws_tape >= UMBRAL_TX_WS_MASCARA and r['mascara']['frac_mercados_tape_sin_mascara'] >= UMBRAL_MERC_TAPE:
+            r['veredicto'] = 'COMPLETE_MASCARA'; r['motivo'] = f"ENMIENDA A: {len(bad)} hora(s) enmascaradas {bad}; tx_ws del tape {tx_ws_tape:.4f}; mercados {r['mascara']['frac_mercados_tape_sin_mascara']}"
     return r
+
+
+def mascara_de(horas_flojas):
+    """['2026-11-16 00:00:00+00:00', ...] -> [['2026-11-16', 0], ...] (formato `bad` del motor: (fecha UTC, hora))."""
+    return sorted([x[:10], int(x[11:13])] for x in horas_flojas)
+
+
+def fin_de_mid(mk, tm, mid):
+    import pandas as pd
+    return int(pd.Timestamp(tm.fin.values[list(tm.mid.astype(str).values).index(str(mid))]).timestamp())
+
+
+def _mercado_en_mascara(fin_s, bad):
+    """Misma regla que engine.sane: hora de t0=fin-300 y de fin dentro del conjunto malo."""
+    import time
+    b = {tuple(x) for x in bad}
+    for t in (fin_s - 300, fin_s):
+        g = time.gmtime(t)
+        if (time.strftime('%Y-%m-%d', g), g.tm_hour) in b:
+            return True
+    return False
+
+
+def bad_motor(dia, cinta=CINTA_BTC):
+    """`bad` que consume el motor para BTC = bad original de la cinta U mascara de la Enmienda A (si la hay). Fail-closed: bad original ilegible => CoinError."""
+    base = []
+    p = cinta + f'bad_{dia}.json'
+    if not os.path.exists(p):
+        raise CoinError(f'falta {p}')
+    base = [list(x) for x in json.load(open(p)).get('bad', [])]
+    mp = cinta + f'mascara_horas_{dia}.json'
+    mas = json.load(open(mp))['bad'] if os.path.exists(mp) else []
+    return sorted({tuple(x) for x in base + mas})
+
+
+def instala_bad_motor(dia, dst, cinta=CINTA_BTC):
+    """Escribe (fichero REAL, no symlink) el bad_DIA.json del motor BTC con la mascara."""
+    b = [list(x) for x in bad_motor(dia, cinta)]
+    if os.path.lexists(dst):
+        os.remove(dst)
+    open(dst + '.tmp', 'w').write(json.dumps(dict(bad=b, origen='bad cinta U mascara Enmienda A', dia=dia)))
+    os.replace(dst + '.tmp', dst)
+    return b
 
 
 def main(argv=None):
@@ -215,6 +268,9 @@ def main(argv=None):
     if a.out:
         os.makedirs(os.path.dirname(a.out), exist_ok=True)
         open(a.out + '.tmp', 'w').write(s); os.replace(a.out + '.tmp', a.out)
+    if r['veredicto'] == 'COMPLETE_MASCARA' and a.cinta:
+        mp = a.cinta + f"mascara_horas_{r['dia']}.json"
+        open(mp + '.tmp', 'w').write(json.dumps(dict(dia=r['dia'], bad=r['mascara']['horas'], origen='ENMIENDA A (horas flojas del tape == horas malas de la cadena)'), indent=1)); os.replace(mp + '.tmp', mp)
     return 4 if r['veredicto'] == 'FUERA' else 0
 
 

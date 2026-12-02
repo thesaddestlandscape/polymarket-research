@@ -1,12 +1,12 @@
 {
  "job": "f7_btc_gen",
- "generado_utc": "2026-12-02T22:36:22Z",
- "gen_sha256": "f05ea2cf2cff189cecc85617faacfca136d58c0d42632dd56157e0d7793d010f",
+ "generado_utc": "2026-12-02T22:56:31Z",
+ "gen_sha256": "e24236a39a654272b22010af403088486ac1731a153aad9fedf2139f526d7b93",
  "ficheros": {
   "f7_frec_k6r_v6_btc.py": {
    "origen": "f7_frec_k6r_v6.py",
    "sha_origen": "1bd12ed96418c3ffbefa78a698fecde16e91f631aa2a19df26d3b933a54472a6",
-   "sha_destino": "5dc5939b82aadda5b817993555f4e63e6c0036e27874d9d382bbb79648afdbbc"
+   "sha_destino": "4b9c0a34c16a9138ebe97ce8c6847a3cd3d768bd12bbf1bc3aa48a1e73912503"
   },
   "f7_runner_v6_btc.py": {
    "origen": "f7_runner_v6.py",

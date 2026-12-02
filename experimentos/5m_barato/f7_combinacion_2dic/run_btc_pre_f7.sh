@@ -12,7 +12,12 @@ python3 -I -B $F7C/f7_btc_paso0.py cobertura $DIA --cinta $R/cinta_btc/ --out $P
 # 1. ordenes BTC propias (contrato del PASO 0-ORDENES): sin ellas NO se sigue
 for f in ordenes_K6_base_$DIA.pkl fn5bis_ordenes_$DIA.pkl; do [ -s $PRE/ordenes/$f ] || bloq "falta $PRE/ordenes/$f (PASO 0-ORDENES no ejecutado; NO se usan las de ETH/SOL/XRP)"; done
 # 0b. cinta del MOTOR de BTC (el simulador f7_frec_k6r_v6_btc exige $R/motor_cinta/tape_DIA.pkl -> tape_btc_DIA.pkl): enlaces propios, idempotentes
-mkdir -p $R/motor_cinta && ln -sfn $R/cinta_btc/tape_btc_$DIA.pkl $R/motor_cinta/tape_$DIA.pkl && ln -sfn $R/cinta_btc/bad_$DIA.json $R/motor_cinta/bad_$DIA.json || bloq "no se pudo enlazar motor_cinta $DIA"
+mkdir -p $R/motor_cinta $R/motor_cinta_sinmasc && ln -sfn $R/cinta_btc/tape_btc_$DIA.pkl $R/motor_cinta/tape_$DIA.pkl && ln -sfn $R/cinta_btc/tape_btc_$DIA.pkl $R/motor_cinta_sinmasc/tape_$DIA.pkl || bloq "no se pudo enlazar motor_cinta $DIA"
+# ENMIENDA A (Javi 2-Dic): bad del motor = bad de la cinta U mascara de horas malas (fichero real); la sensibilidad "horas incluidas" (F7_BTC_MASCARA=off) usa motor_cinta_sinmasc con el bad original
+python3 -I -B -c "
+import sys; sys.path.insert(0, '$F7C'); import f7_btc_paso0 as G
+G.instala_bad_motor('$DIA', '$R/motor_cinta/bad_$DIA.json'); import shutil, os, json
+d = '$R/motor_cinta_sinmasc/bad_$DIA.json'; os.path.lexists(d) and os.remove(d); json.dump(dict(bad=[list(x) for x in json.load(open('$R/cinta_btc/bad_$DIA.json')).get('bad', [])], origen='bad cinta SIN mascara (sensibilidad)'), open(d, 'w'))" >> $LOG 2>&1 || bloq "no se pudo escribir bad del motor $DIA"
 [ -s $BP/clases_btc_v34_$DIA.pkl ] || bloq "falta btc_pipe/clases_btc_v34_$DIA.pkl"
 # 2. codigo generado (sustitucion exacta, verificable)
 python3 -I -B $F7C/f7_btc_pre_gen.py >> $LOG 2>&1 || bloq "generador PRE BTC fallo (btc_pipe cambio)"

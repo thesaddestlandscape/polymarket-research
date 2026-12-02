@@ -118,3 +118,44 @@ def test_r5b_dedup_por_pid_y_keep():
     s = open(os.path.join(AQUI, 'r5b_extrae_btc.sh')).read()
     assert 'keep_libro5_ms_prot_permanente' in s and "sub(/\\.csv\\.(gz|zst)$/" in s and "/\\.zst$/)?0:1" in s and 'PIPESTATUS' in s and 'exit 5' in s     # dedup por pid, dir keep, rc del descompresor
     assert 'ms2ref/btc_pipe' in s and "ms2ref\n" not in s
+
+
+# ---------------------------------------------------------------- ENMIENDA A: mascara de horas malas (fail-closed)
+def test_mascara_formato_y_regla_del_motor():
+    assert G0.mascara_de(['2026-11-16 08:00:00+00:00', '2026-11-16 00:00:00+00:00']) == [['2026-11-16', 0], ['2026-11-16', 8]]
+    bad = [['2026-11-16', 8]]
+    import calendar
+    fin = calendar.timegm((2026, 11, 16, 8, 2, 0))                         # t0 = 07:57 (hora 7), fin = 08:02 (hora 8) => cae en la mascara por la hora de fin
+    assert G0._mercado_en_mascara(fin, bad)
+    assert G0._mercado_en_mascara(calendar.timegm((2026, 11, 16, 8, 30, 0)), bad)
+    assert not G0._mercado_en_mascara(calendar.timegm((2026, 11, 16, 9, 10, 0)), bad)       # t0 09:05 y fin 09:10: fuera
+    assert G0._mercado_en_mascara(calendar.timegm((2026, 11, 16, 9, 2, 0)), bad)             # t0 = 08:57 (hora 8): dentro por la hora de apertura
+    assert not G0._mercado_en_mascara(fin, [])
+
+
+def test_bad_motor_une_cinta_y_mascara_y_es_fichero_real(tmp_path):
+    c = str(tmp_path) + '/'
+    open(c + 'bad_2026-11-16.json', 'w').write('{"bad": [["2026-11-16", 3]]}')
+    open(c + 'mascara_horas_2026-11-16.json', 'w').write('{"bad": [["2026-11-16", 0], ["2026-11-16", 8]]}')
+    assert G0.bad_motor('2026-11-16', c) == [('2026-11-16', 0), ('2026-11-16', 3), ('2026-11-16', 8)]
+    dst = str(tmp_path / 'm' / 'bad_2026-11-16.json'); os.makedirs(os.path.dirname(dst)); os.symlink('/dev/null', dst)
+    G0.instala_bad_motor('2026-11-16', dst, c)
+    assert not os.path.islink(dst)
+    import json
+    assert {tuple(x) for x in json.load(open(dst))['bad']} == {('2026-11-16', 0), ('2026-11-16', 3), ('2026-11-16', 8)}    # lo que lee engine.sane: {tuple(x) for x in bad}
+
+
+def test_bad_motor_sin_mascara_y_sin_bad_falla(tmp_path):
+    c = str(tmp_path) + '/'
+    with pytest.raises(SystemExit):
+        G0.bad_motor('2026-11-25', c)                                                    # sin bad_DIA.json de la cinta: CoinError (rc 4), nunca lista vacia silenciosa
+    open(c + 'bad_2026-11-25.json', 'w').write('{"bad": []}')
+    assert G0.bad_motor('2026-11-25', c) == []
+
+
+def test_enmienda_a_umbrales_y_sello_incluye_enmienda():
+    assert G0.UMBRAL_TX_WS_MASCARA == 0.99 and G0.UMBRAL_TX_WS == 0.995 and G0.MASCARA_MAX_HORAS == 4
+    import f7_btc_sello as SE
+    assert SE.verifica()[0], SE.verifica()
+    import json
+    assert json.load(open(SE.REGLA))['enmienda_a']['sha256'] == SE.sha(SE.ENMIENDA_A)

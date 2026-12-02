@@ -3,10 +3,10 @@
 # Orden: espera TOTAL/FIN_BC de B (salvo F7_BTC_SIN_ESPERA=1) -> sello BTC -> disco -> datos -> artefactos aguas arriba (BLOCKED informado si faltan) -> T0 (barato, 6 dia-sims) -> T1 (nucleo, 48) -> [PARADA: stop rule de T0/T1 la evalua una persona] ->
 # T2/T3/T4 solo si el chief crea tanda/GO_T2 | GO_T3 | GO_T4 (ampliaciones; con confirmacion ciega >=29-N despues del FREEZE). Nunca 06:00-09:15Z ni puertas P1b (f7_ventana via f7_orq_v2 / run_f7_dia_v2). A2 de B sigue compitiendo por la cola serial (cron_pesado).
 set -u
-PLAZO=${1:-2026-12-04T10:00:00Z}
+PLAZO=${1:-2026-12-09T00:00:00Z}     # ENMIENDA A4: plazo ampliado (todas las combinaciones, barato primero); lo no hecho = PARTIAL declarado
 Z=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7; R=${F7_BTC_ROOT:-/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc}; W=$Z/tanda2/TOTAL; T=$R/tanda
 F7C=$(cd "$(dirname "$0")" && pwd); LOG=$T/lanza_f7_btc.log; CP=${F7_CP:-/root/polymarket-research/scripts/cron_pesado.sh}   # F7_CP solo para pruebas
-mkdir -p $T; echo $$ > $T/lanza.pid; ts(){ date -u +%FT%TZ; }; rm -f $T/FIN $T/FALLO
+mkdir -p $T; echo $$ > $T/lanza.pid; echo $PLAZO > $T/plazo.txt; ts(){ date -u +%FT%TZ; }; rm -f $T/FIN $T/FALLO
 cd $F7C || exit 3
 fallo(){ echo "$(ts) FALLO: $1" >> $LOG; echo "$1" > $T/FALLO; exit ${2:-2}; }
 vencido(){ [ "$(date -u +%Y%m%d%H%M)" -ge "$(echo $PLAZO | tr -d ':TZ-' | cut -c1-12)" ]; }
@@ -23,7 +23,7 @@ fi
 [ -f $R/paso0/COMPLETE ] || { echo "BLOCKED: PASO 0 BTC no COMPLETE (ver $R/paso0/{BLOCKED,PARTIAL,FALLO,lanza_paso0.log})" > $T/BLOCKED; fallo "PASO 0 no COMPLETE" 4; }
 python3 -I -B -c "import json,sys; d=json.load(open('$R/paso0/resumen.json')); dev={'2026-11-16','2026-11-17','2026-11-25'}; sys.exit(0 if len(dev & set(d['pre_ok'].split()))>=3 else 1)" || fallo "PASO 0: <3 dias DEV con PRE propio OK (ver $R/paso0/resumen.json): potencia insuficiente, decide el chief" 4
 # 2. disco (esencial)
-a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 8 ] || fallo "disco ${a:-?} GB < 8 GB: no se escribe en un volumen casi lleno (libro5 pausa <10 GB)" 5
+a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 12 ] || fallo "disco ${a:-?} GB < 12 GB: no se escribe en un volumen casi lleno (libro5 pausa <10 GB)" 5
 # 3. datos BTC por dia (huecos a resolucion completa, clases, volumen)
 $CP bash -c "ulimit -v 3500000; cd $F7C; exec nice -n 19 ionice -c3 python3 -I -B f7_btc_verifica_datos.py --out $R/datos_verificacion.json" >> $LOG 2>&1
 python3 -I -B -c "import json,sys; d=json.load(open('$R/datos_verificacion.json')); sys.exit(0 if len(d['validos_dev'])>=3 else 1)" || fallo "datos BTC: <3 dias DEV validos (ver $R/datos_verificacion.json)" 4
@@ -33,17 +33,21 @@ orq(){ python3 -I -B f7_orq_v2.py --cola $1 --estado $2 --plazo $PLAZO --rondas 
   [ -s $2/fallidas.txt ] && cp $2/fallidas.txt $T/FALLIDAS_$3.txt
   [ $rc -le 1 ] || fallo "$3 rc=$rc (FAILED/BLOCKED del orquestador)" $rc
   parado; return $rc; }
-for TI in T0 T1; do
+for TI in T0 TS T1; do                                   # ENMIENDA A4: barato primero; TS = sensibilidad (horas malas incluidas en 16/17-N; 28-N)
   python3 -I -B f7_btc_cfg.py cola $TI > $T/cola_$TI.txt || fallo "cola $TI" 3
   orq $T/cola_$TI.txt $T/estado_$TI F7BTC-$TI
   vencido && { echo "$(ts) plazo vencido tras $TI" >> $LOG; touch $T/FIN; exit 0; }
   touch $T/FIN_$TI
 done
-echo "$(ts) T0/T1 hechos: PARADA para stop rule (carreras BTC con mezcla, EV_inc de P0B/P1B/T1 en 3 cotas). T2..T4 solo con tanda/GO_<tier>" >> $LOG
+# ENMIENDA A4: SR1 evaluada AUTOMATICAMENTE (f7_btc_stoprule.py, lado conservador: lo no evaluable = STOP_PCP); sin GO manual
+$CP bash -c "ulimit -v 3500000; cd $F7C; exec nice -n 19 ionice -c3 python3 -I -B f7_btc_stoprule.py" >> $LOG 2>&1
+[ -s $T/STOPRULE.json ] || python3 -I -B -c "import json; json.dump(dict(decision='STOP_PCP', motivos=['stoprule sin salida (cola omitida o fallo): lado conservador']), open('$T/STOPRULE.json','w'))"
+echo "$(ts) SR1 automatica: $(python3 -I -B -c "import json;d=json.load(open('$T/STOPRULE.json'));print(d['decision'],d.get('motivos'))")" >> $LOG
 for TI in T2 T3 T4; do
-  [ -f $T/GO_$TI ] || { echo "$(ts) $TI sin GO: omitido (ampliacion)" >> $LOG; continue; }
-  python3 -I -B f7_btc_cfg.py cola $TI > $T/cola_$TI.txt || fallo "cola $TI" 3
-  a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 10 ] || { echo "$(ts) $TI omitido por disco" >> $T/OMITIDO_$TI.txt; continue; }
+  python3 -I -B f7_btc_cfg.py cola $TI | python3 -I -B f7_btc_stoprule.py --filtra > $T/cola_$TI.txt || fallo "cola $TI" 3
+  [ -s $T/cola_$TI.txt ] || { echo "$(ts) $TI vacio tras filtro SR1" >> $LOG; continue; }
+  a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 12 ] || { echo "$(ts) $TI omitido por disco" >> $T/OMITIDO_$TI.txt; continue; }
   orq $T/cola_$TI.txt $T/estado_$TI F7BTC-$TI; vencido && break
+  touch $T/FIN_$TI
 done
-echo "$(ts) FIN tanda BTC (T2..T4 segun GO/plazo)" >> $LOG; touch $T/FIN; exit 0
+echo "$(ts) FIN tanda BTC (T0, TS, T1, T2..T4 segun SR1/plazo)" >> $LOG; touch $T/FIN; exit 0

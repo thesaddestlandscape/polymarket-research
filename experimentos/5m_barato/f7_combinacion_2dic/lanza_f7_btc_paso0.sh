@@ -4,7 +4,7 @@
 # 4) cobertura/anclas por dia (>=0,995 tx_ws, 0 horas malas): los dias FUERA quedan fuera, se declara; 5) ordenes BTC propias (se generan: adaptador v1<-ms2_btc + motor K6 redirigido; si fallan => BLOCKED_ORDENES, NO se usan las de ETH/SOL/XRP);
 # 6) PRE propio por dia valido (run_btc_pre_f7.sh); 7) paso0/COMPLETE (o PARTIAL/BLOCKED) con dias y cobertura. Nunca 06:00-09:30Z. Todo pesado por cron_pesado + ulimit; salidas en datalogs.
 set -u
-PLAZO=${1:-2026-12-04T10:00:00Z}; DIAS_DEV="2026-11-16 2026-11-17 2026-11-25"; DIAS_EVAL="2026-11-26 2026-11-27 2026-11-28"
+PLAZO=${1:-2026-12-04T10:00:00Z}; DIAS_DEV="2026-11-16 2026-11-17 2026-11-25"; DIAS_EVAL="2026-11-28"      # ENMIENDA A: EVAL 26/27-N INTACTO (ni cinta ni PRE se preparan); 28-N solo como sensibilidad S2
 Z=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7; R=${F7_BTC_ROOT:-/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc}; W=$Z/tanda2/TOTAL; P=$R/paso0; CIN=$R/cinta_btc
 F7C=$(cd "$(dirname "$0")" && pwd); EXP=/root/polymarket-research/experimentos/5m_barato/exp5bis_27nov; CP=${F7_CP:-/root/polymarket-research/scripts/cron_pesado.sh}; AJ=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/cierre_29nov/cinta
 mkdir -p $P $CIN; LOG=$P/lanza_paso0.log; echo $$ > $P/lanza.pid; ts(){ date -u +%FT%TZ; }; rm -f $P/COMPLETE $P/PARTIAL $P/BLOCKED $P/FALLO
@@ -37,6 +37,7 @@ for D in $VALIDOS; do noche; bash $F7C/run_btc_pre_f7.sh $D >> $LOG 2>&1 && OK="
 echo "$(ts) PRE ok[$OK ] mal[$MAL ]" >> $LOG
 printf '{"validos_cinta":"%s","fuera_cinta":"%s","pre_ok":"%s","pre_mal":"%s"}\n' "$VALIDOS" "$FUERA" "$OK" "$MAL" > $P/resumen.json
 DEVOK=0; for D in $DIAS_DEV; do case " $OK " in *" $D "*) DEVOK=$((DEVOK+1));; esac; done
+MAL=$(echo $MAL | sed 's/2026-11-28//'); MAL=${MAL# }; FUERA=$(echo $FUERA | sed 's/2026-11-28//'); FUERA=${FUERA# }     # ENMIENDA A: 28-N es solo sensibilidad S2: su fallo/ausencia NO tumba el PASO 0 (queda declarado en resumen.json)
 if [ -z "$MAL" ] && [ -z "$FUERA" ]; then touch $P/COMPLETE; echo "$(ts) PASO 0 COMPLETE (6 dias)" >> $LOG
 elif [ $DEVOK -ge 1 ] && [ -z "$MAL" ]; then touch $P/COMPLETE; echo "$(ts) PASO 0 COMPLETE con dias FUERA declarados:$FUERA (DEV validos=$DEVOK)" >> $LOG   # f7_btc_verifica_datos exige >=3 DEV: si no, lanza_f7_btc.sh para por falta de potencia
 else touch $P/PARTIAL; echo "$(ts) PASO 0 PARTIAL" >> $LOG; fi

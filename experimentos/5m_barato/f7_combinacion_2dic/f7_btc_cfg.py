@@ -170,10 +170,28 @@ def cuenta():
                 dia_sims_dev={t: len(v) * len(DEV) for t, v in T.items()})
 
 
+SENS_DIAS_AMBAR = ('2026-11-28',)                      # ENMIENDA A S2: 28-N (AMBAR_VOLUMEN) como dia extra de sensibilidad (EVAL 26/27-N INTACTO)
+SENS_SIN_MASCARA = ('2026-11-16', '2026-11-17')        # ENMIENDA A S1: 16/17-N con las horas malas INCLUIDAS (F7_BTC_MASCARA=off)
+
+
+def cola_ts():
+    """TS (sensibilidad, barato): P0B y P1B con (S1) horas malas incluidas en 16/17-N y (S2) 28-N. Celdas con sufijo para no pisar T0."""
+    out = []
+    for d in SENS_SIN_MASCARA:
+        out.append(linea_p0(d).replace(P0_NOMBRE, P0_NOMBRE + '_SINMASC', 1) + ' F7_BTC_MASCARA=off')
+        out.append(linea(P1B, d, '_SINMASC', ('F7_BTC_MASCARA=off',)))
+    for d in SENS_DIAS_AMBAR:
+        out.append(linea_p0(d) + ' F7_BTC_ACEPTA_AMBAR=1')
+        out.append(linea(P1B, d, '', ('F7_BTC_ACEPTA_AMBAR=1',)))
+    return out
+
+
 def cola_tier(t, dias=DEV):
     """Cola de un tier ('CELDA DIA W ENV...'); T0 lleva P0B SIN PCP (linea_p0) y P1B. T1 incluye P1B/P0B-con-PCP pero NO la P0B sin PCP."""
     if t == 'T0':
         return cola_t0(dias)
+    if t == 'TS':
+        return cola_ts()
     return cola(tiers()[t], dias)
 
 

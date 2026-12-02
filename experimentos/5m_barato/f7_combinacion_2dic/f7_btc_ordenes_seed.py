@@ -39,7 +39,8 @@ def prepara(dia):
     tb = G0.toks_btc_5m(dia)
     T = pd.read_pickle(G0.CINTA_BTC + f'tape_btc_{dia}.pkl'); g = G0.exige_tape_btc(T, tb, G0.toks_ajenos_5m(dia)); del T
     AD.convierte(dia, out=CAPT_ROOT + 'sa_ms/')
-    for src, dst in ((G0.CINTA_BTC + f'tape_btc_{dia}.pkl', MCINTA + f'tape_{dia}.pkl'), (G0.CINTA_BTC + f'bad_{dia}.json', MCINTA + f'bad_{dia}.json')):
+    G0.instala_bad_motor(dia, MCINTA + f'bad_{dia}.json')      # ENMIENDA A: bad de la cinta U mascara de horas malas (fichero real)
+    for src, dst in ((G0.CINTA_BTC + f'tape_btc_{dia}.pkl', MCINTA + f'tape_{dia}.pkl'),):
         if not os.path.exists(src):
             raise G0.CoinError(f'falta {src} (cinta BTC propia sin bad_DIA.json)')
         if os.path.lexists(dst):

@@ -50,7 +50,7 @@ BLOQUE_EV = '''# ===== universo BTC del motor =====
 _i0 = EV.E4.DayEngV4.__init__
 def _i1(self, d, tape_mode, chain=None, bad_hours=None, universe=('BTC',), **kw): _i0(self, d, tape_mode, chain, bad_hours, universe, **kw)
 EV.E4.DayEngV4.__init__ = _i1
-MCINTA = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc/motor_cinta/'   # CINTA DE BTC: CM.prepara_motor() apunta EV.PB a la cinta de ETH/SOL/XRP (sin prints BTC => 0 rellenos en silencio): fail-closed
+MCINTA = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc/' + ('motor_cinta_sinmasc/' if os.environ.get('F7_BTC_MASCARA') == 'off' else 'motor_cinta/')   # CINTA DE BTC: CM.prepara_motor() apunta EV.PB a la cinta de ETH/SOL/XRP (sin prints BTC => 0 rellenos en silencio): fail-closed
 EV.PB = MCINTA; SR.PB_CINTA = MCINTA
 _tp = os.path.realpath(MCINTA + f'tape_{dia}.pkl'); assert os.path.basename(_tp) == f'tape_btc_{dia}.pkl' and os.path.isfile(_tp), f'F7-BTC: la cinta del motor no es la de BTC ({_tp}): fail-closed'
 # =====

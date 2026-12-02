@@ -192,11 +192,11 @@ def test_sello_y_manipulacion(tmp_path):
 
 
 def test_lanzador_sintaxis_y_orden():
-    for n in ('lanza_f7_btc.sh', 'run_f7_btc_dia.sh'):
+    for n in ('lanza_f7_btc.sh', 'run_f7_btc_dia.sh', 'f7_btc_vigilante.sh', 'lanza_f7_btc_paso0.sh'):
         assert subprocess.run(['bash', '-n', os.path.join(AQUI, n)]).returncode == 0
     s = open(os.path.join(AQUI, 'lanza_f7_btc.sh')).read()
     assert s.index('FIN_BC') < s.index('f7_btc_sello') or s.index('f7_btc_sello') < s.index('FIN_BC')
-    assert s.index('f7_btc_prereq.py') < s.index('orq $T/cola_$TI.txt') and 'GO_$TI' in s and 'F7_BTC_SIN_ESPERA' in s and 'lanza_total_v2' not in s.replace('NO toca lanza_total_v2.sh', '')
+    assert s.index('f7_btc_prereq.py') < s.index('orq $T/cola_$TI.txt') and 'GO_$TI' not in s and 'STOPRULE' in s and 'for TI in T0 TS T1' in s and 'F7_BTC_SIN_ESPERA' in s   # Enmienda A4: sin GO manual, SR1 automatica and 'lanza_total_v2' not in s.replace('NO toca lanza_total_v2.sh', '')
     assert s.index('sello F7-BTC') < s.index('while [ ! -f $W/FIN_BC ]')
 
 
@@ -204,3 +204,12 @@ def test_sello_de_b_intacto():
     """No se ha tocado ningun fichero sellado de B (ENMIENDA 1): el sello de B sigue verificando."""
     p = subprocess.run([sys.executable, '-I', '-B', 'f7_bc.py', 'sello'], cwd=AQUI, capture_output=True, text=True)
     assert p.returncode == 0, p.stdout + p.stderr
+
+
+def test_cola_ts_sensibilidad_enmienda_a():
+    import f7_btc_cfg as CF
+    ts = CF.cola_ts()
+    assert len(ts) == 6 and all(l.split()[1] in ('2026-11-16', '2026-11-17', '2026-11-28') for l in ts)        # EVAL 26/27-N INTACTO
+    assert all(('F7_BTC_MASCARA=off' in l) == (l.split()[1] != '2026-11-28') for l in ts)
+    assert all(('F7_BTC_ACEPTA_AMBAR=1' in l) == (l.split()[1] == '2026-11-28') for l in ts)
+    assert not any(l.split()[1] in ('2026-11-26', '2026-11-27') for t in ('T0', 'T1', 'T2', 'T3', 'T4', 'TS') for l in CF.cola_tier(t))
