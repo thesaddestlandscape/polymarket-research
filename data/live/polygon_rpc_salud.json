@@ -47,10 +47,10 @@
    "ultimo_aviso": 1796041383.5367994
   },
   "archivo": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796041383.5367994,
-   "ultimo_aviso": 1796041383.5367994
+   "ok": false,
+   "detalle": "RechazoPolitica: HTTP 403",
+   "desde": 1796174601.090054,
+   "ultimo_aviso": 1796174601.090054
   },
   "latest": {
    "ok": true,
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-02T00:23:49+00:00"
+ "_actualizado_utc": "2026-12-02T01:23:21+00:00"
 }
