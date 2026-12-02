@@ -19,6 +19,11 @@
    "ts": "2026-12-01T22:42:16+00:00",
    "rss_mb": 1690,
    "cmd": "python3 s6_fills_feat.py"
+  },
+  "1130083:358099012": {
+   "ts": "2026-12-02T20:41:49+00:00",
+   "rss_mb": 1520,
+   "cmd": "python3 -I -B f7_btc_verifica_datos.py"
   }
  }
 }
