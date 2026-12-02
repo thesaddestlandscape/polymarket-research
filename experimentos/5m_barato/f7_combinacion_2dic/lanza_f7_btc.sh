@@ -1,0 +1,45 @@
+#!/bin/bash
+# lanza_f7_btc.sh [PLAZO_ISO] -- (engineer 2-Dic noche; F7-BTC) tanda BTC DETRAS de B/C, idempotente (relanzar retoma por el ledger de f7_orq_v2). 0 ordenes, 0 endpoints. NO toca lanza_total_v2.sh, f7_orq_v2.py, f7_bc.py ni ningun fichero sellado de B.
+# Orden: espera TOTAL/FIN_BC de B (salvo F7_BTC_SIN_ESPERA=1) -> sello BTC -> disco -> datos -> artefactos aguas arriba (BLOCKED informado si faltan) -> T0 (barato, 6 dia-sims) -> T1 (nucleo, 48) -> [PARADA: stop rule de T0/T1 la evalua una persona] ->
+# T2/T3/T4 solo si el chief crea tanda/GO_T2 | GO_T3 | GO_T4 (ampliaciones; con confirmacion ciega >=29-N despues del FREEZE). Nunca 06:00-09:15Z ni puertas P1b (f7_ventana via f7_orq_v2 / run_f7_dia_v2). A2 de B sigue compitiendo por la cola serial (cron_pesado).
+set -u
+PLAZO=${1:-2026-12-04T10:00:00Z}
+Z=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7; R=${F7_BTC_ROOT:-/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc}; W=$Z/tanda2/TOTAL; T=$R/tanda
+F7C=$(cd "$(dirname "$0")" && pwd); LOG=$T/lanza_f7_btc.log; CP=${F7_CP:-/root/polymarket-research/scripts/cron_pesado.sh}   # F7_CP solo para pruebas
+mkdir -p $T; echo $$ > $T/lanza.pid; ts(){ date -u +%FT%TZ; }; rm -f $T/FIN $T/FALLO
+cd $F7C || exit 3
+fallo(){ echo "$(ts) FALLO: $1" >> $LOG; echo "$1" > $T/FALLO; exit ${2:-2}; }
+vencido(){ [ "$(date -u +%Y%m%d%H%M)" -ge "$(echo $PLAZO | tr -d ':TZ-' | cut -c1-12)" ]; }
+parado(){ [ -f $T/STOP ] && { echo "$(ts) PARTIAL por STOP" >> $LOG; exit 0; }; }
+echo "$(ts) lanza_f7_btc: plazo $PLAZO" >> $LOG
+python3 -I -B f7_btc_sello.py >> $LOG 2>&1 || fallo "sello F7-BTC (prereg/codigo BTC) no coincide" 3
+# 1. detras de B/C (nunca delante)
+if [ "${F7_BTC_SIN_ESPERA:-0}" != 1 ]; then
+  while [ ! -f $W/FIN_BC ]; do parado; vencido && { echo "$(ts) plazo vencido esperando FIN_BC de B: BTC no arranca (PARTIAL)" >> $LOG; exit 0; }; sleep 300; done
+  echo "$(ts) FIN_BC de B detectado: arranca BTC" >> $LOG
+fi
+# 2. disco (esencial)
+a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 8 ] || fallo "disco ${a:-?} GB < 8 GB: no se escribe en un volumen casi lleno (libro5 pausa <10 GB)" 5
+# 3. datos BTC por dia (huecos a resolucion completa, clases, volumen)
+$CP bash -c "ulimit -v 3500000; cd $F7C; exec nice -n 19 ionice -c3 python3 -I -B f7_btc_verifica_datos.py --out $R/datos_verificacion.json" >> $LOG 2>&1
+python3 -I -B -c "import json,sys; d=json.load(open('$R/datos_verificacion.json')); sys.exit(0 if len(d['validos_dev'])>=3 else 1)" || fallo "datos BTC: <3 dias DEV validos (ver $R/datos_verificacion.json)" 4
+# 4. artefactos aguas arriba BTC (r1/r5/r6/r7, cinta BTC): sin ellos NO se simula (BLOCKED informado, no se rellena ni se sustituye por ETH)
+python3 -I -B f7_btc_prereq.py --dias 2026-11-16,2026-11-17,2026-11-25 --out $R/prereq_btc.json >> $LOG 2>&1 || { echo "BLOCKED: faltan artefactos aguas arriba BTC (PASO 0 BTC-PRE, ver $R/prereq_btc.json y ENGINEER_F7_BTC_2dic.md)" > $T/BLOCKED; fallo "BLOCKED aguas arriba BTC: $(python3 -I -B -c "import json; print(json.load(open('$R/prereq_btc.json'))['faltan'])" | cut -c1-300)" 4; }
+orq(){ python3 -I -B f7_orq_v2.py --cola $1 --estado $2 --plazo $PLAZO --rondas 3 --max-intentos 3 --est-min 4 --runner $F7C/run_f7_btc_dia.sh --job-id $3 >> $LOG 2>&1; local rc=$?; echo "$(ts) $3 rc=$rc" >> $LOG
+  [ -s $2/fallidas.txt ] && cp $2/fallidas.txt $T/FALLIDAS_$3.txt
+  [ $rc -le 1 ] || fallo "$3 rc=$rc (FAILED/BLOCKED del orquestador)" $rc
+  parado; return $rc; }
+for TI in T0 T1; do
+  python3 -I -B f7_btc_cfg.py cola $TI > $T/cola_$TI.txt || fallo "cola $TI" 3
+  orq $T/cola_$TI.txt $T/estado_$TI F7BTC-$TI
+  vencido && { echo "$(ts) plazo vencido tras $TI" >> $LOG; touch $T/FIN; exit 0; }
+  touch $T/FIN_$TI
+done
+echo "$(ts) T0/T1 hechos: PARADA para stop rule (carreras BTC con mezcla, EV_inc de P0B/P1B/T1 en 3 cotas). T2..T4 solo con tanda/GO_<tier>" >> $LOG
+for TI in T2 T3 T4; do
+  [ -f $T/GO_$TI ] || { echo "$(ts) $TI sin GO: omitido (ampliacion)" >> $LOG; continue; }
+  python3 -I -B f7_btc_cfg.py cola $TI > $T/cola_$TI.txt || fallo "cola $TI" 3
+  a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 10 ] || { echo "$(ts) $TI omitido por disco" >> $T/OMITIDO_$TI.txt; continue; }
+  orq $T/cola_$TI.txt $T/estado_$TI F7BTC-$TI; vencido && break
+done
+echo "$(ts) FIN tanda BTC (T2..T4 segun GO/plazo)" >> $LOG; touch $T/FIN; exit 0
