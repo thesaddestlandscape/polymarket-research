@@ -94,6 +94,7 @@ def parches():
     capt = EV.G.load_capt()
     capt.DL = CAPT_ROOT
     EV.PB = MCINTA
+    EV.G.capt_outcome = lambda E, k: float('nan')     # gmap (sa_r1) no trae mercados BTC: sin esto b_policy_sim salta TODO ('sin_desenlace'). Las ordenes solo fijan niveles/calldata: el desenlace de BTC no interviene (igual que f7_frec_k6r_v6_btc)
     SR.PB_CINTA = MCINTA
     d = E3.DayEngV3.__init__.__defaults__
     assert d is not None and len(d) == 5 and d[2] == ('ETH', 'SOL', 'XRP'), f'DayEngV3.__init__ cambio: {d}'
