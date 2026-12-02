@@ -215,6 +215,7 @@ Cada línea es un error real del proyecto. Antes de concluir, promocionar, refut
 - **Motor/sello VIGENTE en TODO lo que se evalúa (Javi 17-Nov, «jamás»)**: hoy passT_v4; lo de sello viejo se retira o migra; combinar solo con el MISMO motor. `feedback_motor_sello_vigente_todo_17nov`.
 
 **Estadística**
+- **Successive halving sesga** (Javi 2-Dic): mismos días DEV para toda combinación. **Criba aprox. + exacta solo top-3 esconde combinaciones**: re-sim exacta de todo lo que caiga en el margen de error de la criba. [[project_checkpoint_2dic_noche]]
 - n pequeño que parece señal y se evapora: wallets nuevas (+0,034 con n=369 → nada con n=1.910); `SNIPER#BTC#15min[0.10,0.15)` (gate n=49 bueno, verificación independiente n=13 con g negativo).
 - Buscar entre muchas celdas/ventanas y testear la mejor con shuffle simple infla falsos positivos (p=0,0073 → 0,262 con max-statistic; sports H2 p=0,010 con 27 celdas miradas). Corregir por multiplicidad (max-statistic, BH-FDR, Bonferroni).
 - Un gate por FILAS no mide días independientes, ni mercados distintos, ni concentración de wallet: un "edge" puede ser un bot (DOGE 5min), una wallet (0x1b41, 0x4f29) o un día. Exigir días, mercados y wallet top ≤30 %.
@@ -258,6 +259,7 @@ Cada línea es un error real del proyecto. Antes de concluir, promocionar, refut
 - Un régimen cambia y borra un edge de latencia (fade del sniper tras el fix TWAP: 12-47 % → 89-90 % de acierto naive).
 
 **Lógica de decisión y código**
+- **Monedas de B no independientes** (cupo/hilo compartidos, también en real): cartera por moneda se re-simula JUNTA (2-Dic).
 - Clave de feature que no existe → estrategia muerta en silencio (`GBM_LATE_15M_MULTIHORIZONTE`, con docstring que afirmaba lo contrario).
 - Estados absorbentes: 38/43 estrategias desactivadas sin poder acumular; `suelo_disparado` que nunca se resetea.
 - Filtros causales que pasan a cubrir el 85-100 % de los casos reales (17/104).
@@ -287,7 +289,7 @@ Cada línea es un error real del proyecto. Antes de concluir, promocionar, refut
 - Racha que mezcla MÉTODOS: el 08-Oct el vigía quirúrgico B anunció WALLET_MIRROR#BTC#5min#g0 [0,10-0,11) con "3 días CONSECUTIVOS" sumando el 06-Oct evaluado con el método viejo (cada copia una observación, n_forward 106-123) y 07/08 con el nuevo (mercado-lado-bucket, fee real, n 25-30). Toda racha/persistencia cuenta solo lecturas del método vigente (campo `metodo` en `edge_quirurgico_historial.jsonl`).
 - Racha de "N días consecutivos" que salta los días en que la zona no aparece: el vigía quirúrgico B anunció SNIPER#BTC#5min [0,16-0,17) con 3 días seguidos (28, 30 y 01) cuando el 29-Sep no era operable (01-Oct). Ausente un día en que el generador corrió = día malo.
 - Familia de logger con PID o versión en el nombre (`maker_ms_<fecha>_<pid>`, `_v<epoch>`): cada reinicio de `observadores` dejaba una familia huérfana que `vigia_loggers_silenciosos` daba por callada ~48 h después (08-Oct, 6 avisos falsos). La clave de familia quita ese sufijo; los loggers por EVENTOS (`arbitraje_anidado_dryrun`, huecos naturales de hasta 8,7 h) se dan por sanos si su latido horario dice 0 eventos desde la última escritura. PID corto (maker_ms_<fecha>_2928, 12-Oct): en maker_ms se quita con cualquier nº de dígitos.
-- Vigías: no "olvidar" por MUESTRA sino por tiempo (`vigia_loggers_silenciosos` ×0,98/hora = −40 %/día → aviso falso de stink_bids, 07-Oct); un logger que solo escribe con posiciones OPEN no está roto sin ellas (condicionar al estado, no al reloj); un fichero escrito UNA vez (m15_maestro_06oct) no es un logger: solo se vigila lo que se ha visto escribir tras empezar a seguirlo (09-Oct).
+- Vigías: olvidar por TIEMPO, no por muestra (×0,98/h dio aviso falso, 07-Oct); un logger que solo escribe con posiciones OPEN no está roto sin ellas; un fichero escrito una vez no es un logger (09-Oct).
 - **Retención que borra la ENTRADA de una etapa idempotente** (23-Nov, E1b): borrar el npz de días COMPLETE hacía re-extraer ~20 días cada día (OOM) y, con fuentes rotadas, degradar COMPLETE→BLOCKED. Un día cerrado se congela por sus SALIDAS + hash de código. Rezagados de Data API v1 (410): `grep data-api.polymarket.com` fuera de `data_api.py`. `project_e1b_oom_congelado_dedup_23nov`.
 - Cargar todo el histórico para consultar pocos puntos: `vigia_saltos_ask_real` (2,7 GB) murió por OOM el 11 y 12-Oct; cargar solo las claves que se consultan.
 - CSV con columna de desenlace sin resolvedor: `ballenas_btc15m_adelantado_dry` 0/1.316 del 28-Jul al 12-Oct. Todo logger así nace con su resolvedor en cron.
@@ -297,7 +299,7 @@ Cada línea es un error real del proyecto. Antes de concluir, promocionar, refut
 - Avisos de Telegram enviados una vez y nunca atendidos (tuplas en payout inverso sangrando semanas). Loggers acumulando 23 días sin que nadie mirase su criterio ya cumplido.
 - Screens sin registrar en watchdog/`verify_deploy` no se reinician si caen.
 - Ejecutores con dinero real sin `choom -n -500`: `precierre` y `walletmirror` corrían con oom_score_adj 0 (06-Oct) mientras solo `ejeclive` estaba protegido. Toda screen con envío real arranca con `choom -n -500 --` en `SCREEN_RESTART`. RAM: `guard_ram_fase0.py` (cron */5) reinicia observadores si MemAvailable < 900 MB; restart_ram a las 03:20, 10:20 y 22:20 UTC (nunca en horario USA).
-- Análisis manuales pesados en el racimo de crons (06-09Z), aunque vayan con nice 10: el 07-Oct el postmortem tardó 540 s (normal 230-290) y el vigía de Platt murió por timeout fijo (300 s). Pesados con nice 19/ionice -c3, fuera de 06-09Z; timeouts adaptativos (3x). RAM: el 08-Oct un simulador con caché ms >1 GB + vigía A3 + shadow_resolve bajaron MemAvailable a 448 MB y `guard_ram` reinició `observadores` (histórico ms perdido): caché ms con `ulimit -v` ≤3 GB y nunca en 06-09Z.
+- Análisis manuales pesados en el racimo 06-09Z: timeouts y `guard_ram` reinició `observadores` (07/08-Oct). Pesados con nice 19/ionice -c3 fuera de 06-09Z, timeouts adaptativos (3x), caché ms con `ulimit -v` ≤3 GB.
 - CPU: load 9,6-15 en 2 cores rompió el push 4 h en silencio (~1.650 commits sin backup). Cada proceso nuevo consume presupuesto.
 - OOM: cargar `results.csv` entero, `list(DictReader)` en resolvers, `.tmp` dentro de `data/`. Postmortem atascado >10 min por un fit que se volvió O(n²): 3 trades reales sin cerrar.
 - Disco: loggers sin rotación llevaron el disco al 100 %. `results.csv` fuera de git por el límite de 100 MB. Cachés por fichero que copian filas repetidas de snapshots: la de `ballenas_observer.py` ("un JSON pequeño por día") guardaba 765k entradas con 3k distintas, 1,8 GB (05-Oct, deduplicada a 15 MB). Al auditar disco, mirar `n` filas vs distintas en cada caché.

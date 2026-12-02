@@ -40,7 +40,8 @@ def memdisp():
 
 def puerta(ram_min, esperar=1800):
     h = ahora_hhmm()
-    for a, b in HORAS_PROHIBIDAS + PUERTAS_P1B:
+    _noche_f7 = os.path.exists('/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7/tanda2/NOCHE_ABIERTA')  # 2-Dic OK Javi: solo F7 tanda2 crea la bandera
+    for a, b in tuple(w for w in HORAS_PROHIBIDAS if not (_noche_f7 and w in ((2200, 2400), (0, 230)))) + PUERTAS_P1B:
         if a <= h < b: raise SystemExit(f'BLOCKED: hora {h} dentro de ventana prohibida {a}-{b}')
     t = 0
     while memdisp() < ram_min:

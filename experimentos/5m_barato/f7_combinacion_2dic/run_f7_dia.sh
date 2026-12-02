@@ -13,7 +13,7 @@ mkdir -p $F4/motor/$C $F4/f7/logs
 S=$F4/f7/logs/.sello_${C}_$D
 hecho(){ for f in $F4/motor/$C/*_inf/frec_$D.json; do [ -s "$f" ] && [ "$f" -nt "$1" ] && return 0; done; return 1; }
 hecho $F7C/f7_runner.py && hecho $F7C/f7_frec_k6r.py && { echo "$(date -u +%FT%TZ) ya hecho $C $D"; exit 0; }
-espera(){ while :; do h=$((10#$(date -u +%H%M))); if { [ $h -ge 600 ] && [ $h -lt 915 ]; } || [ $h -ge 2150 ] || [ $h -lt 230 ]; then sleep 120; continue; fi; break; done; }
+espera(){ while :; do h=$((10#$(date -u +%H%M))); if { [ $h -ge 600 ] && [ $h -lt 915 ]; } || { [ $h -ge 1058 ] && [ $h -lt 1131 ]; } || { [ $h -ge 1458 ] && [ $h -lt 1531 ]; } || [ $h -ge 2150 ] || [ $h -lt 230 ]; then sleep 120; continue; fi; break; done; }
 ok=0
 for i in 1 2 3 4 5 6; do
   espera; touch $S
