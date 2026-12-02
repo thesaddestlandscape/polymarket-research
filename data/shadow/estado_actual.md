@@ -1,4 +1,4 @@
-# Estado del bot — 2026-12-02 12:36 UTC
+# Estado del bot — 2026-12-02 12:42 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -13,22 +13,22 @@
 ## Shadow — MODELO SIMULADO (no cobrable)
 | | |
 |---|---|
-| P&L fiel (stake fijo 1$) | +84691.46 $ |
-| P&L sim compuesto | 🟢 +238321.16 $ (ficción Kelly: +936797% s/ operativo) |
-| P&L sim hoy (2026-12-02) | 🟢 +1354.34 $ |
-| Operaciones resueltas | 1685239 (966154 WIN / 719085 LOSS) — 57.3% |
-| Señales abiertas | 220386 |
+| P&L fiel (stake fijo 1$) | +84705.62 $ |
+| P&L sim compuesto | 🟢 +238337.43 $ (ficción Kelly: +936861% s/ operativo) |
+| P&L sim hoy (2026-12-02) | 🟢 +1370.61 $ |
+| Operaciones resueltas | 1685260 (966175 WIN / 719085 LOSS) — 57.3% |
+| Señales abiertas | 220870 |
 
 ## Estrategias (visión global)
 
 | Estrategia | n | Win% | IC_efectivo | Tendencia | PNL | Apuesta | Estado |
 |---|---|---|---|---|---|---|---|
-| GBM_LATE_15M_TARDIO | 81828 | 67.7% | +0.177 | ➡️ estable (últ. 1000) | +63686.30$ | 1.90$ | ✅ activa |
-| GBM_LATE_15M_ESPACIO_ATR | 86200 | 59.3% | +0.093 | ➡️ estable (últ. 1000) | +49879.00$ | 0.88$ | ✅ activa |
+| GBM_LATE_15M_TARDIO | 81829 | 67.7% | +0.177 | ➡️ estable (últ. 1000) | +63688.26$ | 1.90$ | ✅ activa |
+| GBM_LATE_15M_ESPACIO_ATR | 86201 | 59.3% | +0.093 | ➡️ estable (últ. 1000) | +49880.47$ | 0.88$ | ✅ activa |
 | GBM_LATE_15M_MULTIHORIZONTE | 56797 | 67.9% | +0.179 | ➡️ estable (últ. 1000) | +47261.21$ | 1.79$ | ✅ activa |
-| GBM_LATE_15M | 84166 | 60.2% | +0.102 | ➡️ estable (últ. 1000) | +44515.99$ | 1.02$ | ✅ activa |
+| GBM_LATE_15M | 84167 | 60.2% | +0.102 | ➡️ estable (últ. 1000) | +44517.95$ | 1.02$ | ✅ activa |
 | GBM_LATE_5M | 20022 | 70.0% | +0.200 | 📉 agota (-0.03) (últ. 1000) | +15441.64$ | 2.00$ | ✅ activa |
-| UPDOWN_GBM | 140243 | 56.0% | +0.060 | ➡️ estable (últ. 1000) | +13560.12$ | 0.60$ | ✅ activa |
+| UPDOWN_GBM | 140246 | 56.0% | +0.060 | ➡️ estable (últ. 1000) | +13562.02$ | 0.60$ | ✅ activa |
 | UPDOWN_GBM_15M_TARDIO | 35535 | 50.1% | +0.001 | ➡️ estable (últ. 1000) | +9891.17$ | 0.50$ | ✅ activa |
 | GBM_LATE_15M_PYCONFIRMADO | 15935 | 62.3% | +0.123 | ➡️ estable (últ. 1000) | +8023.36$ | 1.25$ | ✅ activa |
 | MOMENTUM_IBS_15M_BALLENA | 79580 | 49.9% | -0.001 | 📈 madura (+0.05) (últ. 1000) | +4133.54$ | 0.50$ | ⚠️ IC negativo |
@@ -37,7 +37,7 @@
 | CANDIDATA10_CONFIRMACION_CRUZADA | 61694 | 48.9% | -0.011 | ➡️ estable (últ. 1000) | +2340.33$ | 0.50$ | ⚠️ IC negativo |
 | MOMENTUM_IBS_5M_BALLENA | 194453 | 42.2% | -0.078 | 📈 madura (+0.07) (últ. 1000) | +2073.06$ | 0.50$ | ⚠️ IC negativo |
 | UPDOWN_GBM_IBS_ALTO | 2229 | 78.3% | +0.283 | ➡️ estable (últ. 1000) | +1872.99$ | 2.00$ | ✅ activa |
-| LEADLAG_BTC_XRP_15M | 5822 | 59.1% | +0.091 | ➡️ estable (últ. 1000) | +1185.17$ | 0.96$ | ✅ activa |
+| LEADLAG_BTC_XRP_15M | 5822 | 59.1% | +0.091 | ➡️ estable (últ. 1000) | +1185.17$ | 0.95$ | ✅ activa |
 | ORDER_FLOW_5M | 4153 | 57.7% | +0.077 | 📉 agota (-0.05) (últ. 1000) | +1014.16$ | 1.18$ | ✅ activa |
 | GBM_LATE_60M_PYCONFIRMADO | 2896 | 59.8% | +0.098 | ➡️ estable (últ. 1000) | +825.69$ | 0.97$ | ✅ activa |
 | LATE_WINDOW_5MIN | 874 | 64.2% | +0.142 | 📈 madura (+0.35) | +568.79$ | 2.00$ | ✅ activa |
@@ -59,7 +59,7 @@
 | FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION | 2717 | 79.4% | +0.294 | ➡️ estable (últ. 1000) | -7.95$ | 2.00$ | ✅ activa |
 | LIQUIDACIONES_60M | 3128 | 46.5% | -0.035 | 📉 agota (-0.03) (últ. 1000) | -9.21$ | 0.50$ | ⚠️ IC negativo |
 | SMART_FLOW_1H | 29 | 20.7% | -0.274 | — | -13.82$ | 0.00$ | 🚫 desactivada |
-| MOMENTUM_IBS_5M | 4473 | 49.9% | -0.001 | ➡️ estable (últ. 1000) | -23.70$ | 0.50$ | ⚠️ IC negativo |
+| MOMENTUM_IBS_5M | 4474 | 50.0% | -0.000 | ➡️ estable (últ. 1000) | -23.21$ | 0.50$ | ⚠️ IC negativo |
 | GBM_LATE_60M_FADE | 852 | 25.7% | -0.242 | ➡️ estable | -30.60$ | 0.00$ | 🚫 desactivada |
 | ORDER_FLOW_5M_REACTIVO | 2755 | 47.9% | -0.021 | ➡️ estable (últ. 1000) | -47.06$ | 0.50$ | ⚠️ IC negativo |
 | PRICE_TARGET_GBM_FADE | 1881 | 31.1% | -0.189 | ➡️ estable (últ. 1000) | -50.48$ | 0.50$ | ⚠️ IC negativo |
@@ -73,40 +73,40 @@
 | MOMENTUM_IBS_5M_FADE | 9665 | 46.4% | -0.036 | ➡️ estable (últ. 1000) | -190.61$ | 0.50$ | ⚠️ IC negativo |
 | MOMENTUM_IBS_15M | 14666 | 48.8% | -0.012 | ➡️ estable (últ. 1000) | -217.20$ | 0.50$ | ⚠️ IC negativo |
 | LIQUIDACIONES_DEPTH_FASE0 | 24188 | 46.8% | -0.032 | ➡️ estable (últ. 1000) | -217.83$ | 0.50$ | ⚠️ IC negativo |
-| FAVORITO_CONFIRMADO_DEPTH_FASE0 | 105515 | 60.1% | +0.101 | ➡️ estable (últ. 1000) | -2159.83$ | 1.01$ | ✅ activa |
+| FAVORITO_CONFIRMADO_DEPTH_FASE0 | 105517 | 60.1% | +0.101 | ➡️ estable (últ. 1000) | -2158.22$ | 1.01$ | ✅ activa |
 | FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION | 39155 | 68.7% | +0.187 | ➡️ estable (últ. 1000) | -3075.69$ | 1.87$ | ✅ activa |
 | BALLENAS_TARDIAS | 58011 | 41.9% | -0.081 | ➡️ estable (últ. 1000) | -7596.50$ | 0.50$ | ⚠️ IC negativo |
-| FAVORITO_CONFIRMADO | 260258 | 61.1% | +0.111 | 📈 madura (+0.07) (últ. 1000) | -10551.28$ | 1.12$ | ✅ activa |
-| FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 149570 | 69.9% | +0.199 | ➡️ estable (últ. 1000) | -11054.83$ | 1.99$ | ✅ activa |
+| FAVORITO_CONFIRMADO | 260264 | 61.1% | +0.111 | 📈 madura (+0.07) (últ. 1000) | -10546.82$ | 1.12$ | ✅ activa |
+| FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 149576 | 69.9% | +0.199 | ➡️ estable (últ. 1000) | -11052.41$ | 1.99$ | ✅ activa |
 
 ## Últimas 5 resoluciones
 
 | Timestamp | Estrategia | Mercado | Resultado | PNL |
 |---|---|---|---|---|
-| 2026-12-02T12:36 | FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | … | ✅ WIN | +0.80$ |
-| 2026-12-02T12:35 | GBM_LATE_15M_ESPACIO_ATR#BNB#15min | … | ❌ LOSS | -1.07$ |
-| 2026-12-02T12:35 | GBM_LATE_15M_TARDIO#DOGE#15min | Dogecoin Up or Down - December 2, 7:15AM-7:30AM ET… | ❌ LOSS | -2.04$ |
-| 2026-12-02T12:35 | GBM_LATE_15M_TARDIO#BNB#15min | BNB Up or Down - December 2, 7:15AM-7:30AM ET… | ❌ LOSS | -2.04$ |
-| 2026-12-02T12:35 | GBM_LATE_15M_ESPACIO_ATR#DOGE#15min | Dogecoin Up or Down - December 2, 7:15AM-7:30AM ET… | ❌ LOSS | -2.04$ |
+| 2026-12-02T12:41 | FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min | … | ✅ WIN | +0.43$ |
+| 2026-12-02T12:41 | FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min | … | ✅ WIN | +0.33$ |
+| 2026-12-02T12:41 | FAVORITO_CONFIRMADO#DOGE#5min | … | ✅ WIN | +0.80$ |
+| 2026-12-02T12:41 | FAVORITO_CONFIRMADO#BNB#5min | … | ✅ WIN | +0.54$ |
+| 2026-12-02T12:41 | UPDOWN_GBM#DOGE#5min | Dogecoin Up or Down - December 2, 7:30AM-7:35AM ET… | ✅ WIN | +0.54$ |
 
 ## Calidad de datos
 
-✅ **OK** — última verificación 2026-12-02T12:36 UTC
+✅ **OK** — última verificación 2026-12-02T12:41 UTC
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
-| ✅ BTC | $59,921.39 | 0.1min |  |
-| ✅ ETH | $1,680.68 | 0.1min |  |
-| ✅ SOL | $72.44 | 0.1min |  |
-| ✅ XRP | $0.94 | 0.1min |  |
+| ✅ BTC | $59,921.39 | 0.2min |  |
+| ✅ ETH | $1,680.68 | 0.2min |  |
+| ✅ SOL | $72.42 | 0.2min |  |
+| ✅ XRP | $0.94 | 0.2min |  |
 
-**Cross-source** (binance, coinbase, kraken):
+**Cross-source** (coinbase, kraken):
 
 | Asset | Consenso | Fuente | Estado |
 |---|---|---|---|
-| BTC | $59,945.30 | consenso |  |
-| ETH | $1,680.79 | consenso |  |
-| SOL | $72.44 | consenso |  |
+| BTC | $59,919.18 | consenso |  |
+| ETH | $1,680.66 | consenso |  |
+| SOL | $72.34 | consenso |  |
 | XRP | $0.94 | consenso |  |
 
 ---
