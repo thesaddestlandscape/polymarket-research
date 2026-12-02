@@ -172,7 +172,7 @@ def test_verifica_datos_ambar_volumen():
 
 def test_prereq_bloqueado_sin_aguas_arriba(tmp_path):
     r = PR.comprueba(['2026-11-16'])
-    assert r['estado'] == 'BLOCKED' and 'r1_ord' in r['faltan']['2026-11-16'] and 'calldata_json' in r['faltan']['_global']                      # estado real 2-Dic: no hay r1/r5/r6/r7 BTC
+    assert r['estado'] == 'BLOCKED' and 'r1_ord' in r['faltan']['2026-11-16']                      # 16-N sin r1/r5 BTC (cinta fuera de cobertura); calldata global ya generado por r7 de 25-N
     rc = subprocess.run([sys.executable, '-I', '-B', os.path.join(AQUI, 'f7_btc_prereq.py'), '--dias', '2026-11-16', '--out', str(tmp_path / 'p.json')], capture_output=True).returncode
     assert rc == 4
 

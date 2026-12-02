@@ -11,6 +11,8 @@ bloq(){ echo "$(ts) BLOCKED: $1" | tee -a $LOG; echo "$1" > $PRE/BLOCKED_$DIA; e
 python3 -I -B $F7C/f7_btc_paso0.py cobertura $DIA --cinta $R/cinta_btc/ --out $PRE/cobertura_cinta_$DIA.json >> $LOG 2>&1 || bloq "cinta BTC $DIA FUERA (ver $PRE/cobertura_cinta_$DIA.json)"
 # 1. ordenes BTC propias (contrato del PASO 0-ORDENES): sin ellas NO se sigue
 for f in ordenes_K6_base_$DIA.pkl fn5bis_ordenes_$DIA.pkl; do [ -s $PRE/ordenes/$f ] || bloq "falta $PRE/ordenes/$f (PASO 0-ORDENES no ejecutado; NO se usan las de ETH/SOL/XRP)"; done
+# 0b. cinta del MOTOR de BTC (el simulador f7_frec_k6r_v6_btc exige $R/motor_cinta/tape_DIA.pkl -> tape_btc_DIA.pkl): enlaces propios, idempotentes
+mkdir -p $R/motor_cinta && ln -sfn $R/cinta_btc/tape_btc_$DIA.pkl $R/motor_cinta/tape_$DIA.pkl && ln -sfn $R/cinta_btc/bad_$DIA.json $R/motor_cinta/bad_$DIA.json || bloq "no se pudo enlazar motor_cinta $DIA"
 [ -s $BP/clases_btc_v34_$DIA.pkl ] || bloq "falta btc_pipe/clases_btc_v34_$DIA.pkl"
 # 2. codigo generado (sustitucion exacta, verificable)
 python3 -I -B $F7C/f7_btc_pre_gen.py >> $LOG 2>&1 || bloq "generador PRE BTC fallo (btc_pipe cambio)"

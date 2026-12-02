@@ -96,9 +96,15 @@ EV = CM.prepara_motor()
 _i0 = EV.E4.DayEngV4.__init__
 def _i1(self, d, tape_mode, chain=None, bad_hours=None, universe=('BTC',), **kw): _i0(self, d, tape_mode, chain, bad_hours, universe, **kw)
 EV.E4.DayEngV4.__init__ = _i1
+MCINTA = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc/motor_cinta/'   # CINTA DE BTC: CM.prepara_motor() apunta EV.PB a la cinta de ETH/SOL/XRP (sin prints BTC => 0 rellenos en silencio): fail-closed
+EV.PB = MCINTA; SR.PB_CINTA = MCINTA
+_tp = os.path.realpath(MCINTA + f'tape_{dia}.pkl'); assert os.path.basename(_tp) == f'tape_btc_{dia}.pkl' and os.path.isfile(_tp), f'F7-BTC: la cinta del motor no es la de BTC ({_tp}): fail-closed'
 # =====
 if os.environ.get('K6R_SIN_DESENLACE') == '1':                                  # PRECINTO (>=29-N): ninguna orden ni pnl lleva desenlace (gana = NaN); el desenlace solo lo une el evaluador de confirmacion en la mirada UNICA
     EV.G.capt_outcome = lambda E, k: float('nan')
+else:                                                                           # DEV: gmap (sa_r1) NO trae mercados BTC -> desenlace OFICIAL de maker_ms_desenlaces_cache.json (clave mid; coincide con gmap en 25-N y 16-N: 0 discrepancias); sin dato = NaN (missing != 0)
+    _GMO = json.load(open('/root/polymarket-research-datalogs/maker_ms_desenlaces_cache.json'))
+    EV.G.capt_outcome = lambda E, k: (float('nan') if _GMO.get(str(E.D.mid[k])) is None else float(_GMO[str(E.D.mid[k])] == E.D.lado[k]))
 EV.G.Tape = V5.TapeTx; orig = EV.build; _E = {}
 _PH = {}
 def build_v2(d):

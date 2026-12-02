@@ -50,12 +50,17 @@ BLOQUE_EV = '''# ===== universo BTC del motor =====
 _i0 = EV.E4.DayEngV4.__init__
 def _i1(self, d, tape_mode, chain=None, bad_hours=None, universe=('BTC',), **kw): _i0(self, d, tape_mode, chain, bad_hours, universe, **kw)
 EV.E4.DayEngV4.__init__ = _i1
+MCINTA = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7btc/motor_cinta/'   # CINTA DE BTC: CM.prepara_motor() apunta EV.PB a la cinta de ETH/SOL/XRP (sin prints BTC => 0 rellenos en silencio): fail-closed
+EV.PB = MCINTA; SR.PB_CINTA = MCINTA
+_tp = os.path.realpath(MCINTA + f'tape_{dia}.pkl'); assert os.path.basename(_tp) == f'tape_btc_{dia}.pkl' and os.path.isfile(_tp), f'F7-BTC: la cinta del motor no es la de BTC ({_tp}): fail-closed'
 # =====
 '''
 FREC_REGLAS = [
     ("H = BASE + 'ms2ref/'", "H = BASE + 'ms2ref/btc_pipe/'", 1),
     ("os.symlink('/root/polymarket-research-datalogs/exp5bis_27nov/paso3/cierre_29nov/motor/' + f'clases_causales_v34_{dia}.pkl', cls)",
      "(os.path.exists(H + f'clases_btc_v34_{dia}.pkl') or sys.exit(f'F7-BTC: falta {H}clases_btc_v34_{dia}.pkl (genera_clases_btc.py): fail-closed')); os.symlink(H + f'clases_btc_v34_{dia}.pkl', cls)", 1),
+    ("    EV.G.capt_outcome = lambda E, k: float('nan')\nEV.G.Tape = V5.TapeTx",
+     "    EV.G.capt_outcome = lambda E, k: float('nan')\nelse:                                                                           # DEV: gmap (sa_r1) NO trae mercados BTC -> desenlace OFICIAL de maker_ms_desenlaces_cache.json (clave mid; coincide con gmap en 25-N y 16-N: 0 discrepancias); sin dato = NaN (missing != 0)\n    _GMO = json.load(open('/root/polymarket-research-datalogs/maker_ms_desenlaces_cache.json'))\n    EV.G.capt_outcome = lambda E, k: (float('nan') if _GMO.get(str(E.D.mid[k])) is None else float(_GMO[str(E.D.mid[k])] == E.D.lado[k]))\nEV.G.Tape = V5.TapeTx", 1),
     ("CD = json.load(open(H + 'calldata.json')) if os.path.exists(H + 'calldata.json') else {}", "CD = json.load(open(H + 'calldata.json'))          # BTC: calldata PROPIO obligatorio (r7); ausente => error, nunca {} silencioso", 1),
 ]
 RUN_REGLAS = [
