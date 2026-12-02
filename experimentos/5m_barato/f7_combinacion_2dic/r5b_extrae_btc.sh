@@ -12,10 +12,18 @@ for f in $LISTA; do
   i=$((i+1))
   case $f in *.zst) dec="zstd -dc";; *) dec="zcat";; esac
   $dec $f 2>/dev/null | mawk -F, -v fi=$i -v D=l2/d_$d.csv -v S=l2/s_$d.csv -v Gf=l2/g_$d.csv 'BEGIN{while((getline l < ("l2/tok_" ENVIRON["DIA"] ".txt"))>0){split(l,a," ");m[a[1]]=a[2]}}
+    { t_=$2+0; if (t_ > mx) mx = t_ }
+    END{ print mx > ("l2/last_" fi "_" ENVIRON["DIA"] ".txt") }
     $1=="d" && $4=="B" && ($3 in m){print fi","m[$3]","$2","$NF","$5","$6 >> D; next}
     $1=="B" && ($3 in m){print fi","m[$3]","$2","$NF","$4 >> S; next}
     $1=="G"{print fi","$2","$3","$4 >> Gf}'
-  rc=${PIPESTATUS[0]}; echo "$i $f RC=$rc" >> l2/files_$d.txt; [ "$rc" -eq 0 ] || MAL=$((MAL+1))
+  rc=${PIPESTATUS[0]}
+  if [ "$rc" -ne 0 ] && [ "$rc" -eq 1 ] && [ "${f##*.}" = gz ]; then      # ENMIENDA A (2-Dic): .gz sin trailer al rotar (el escritor murio al final): se acepta SOLO si lo decodificado llega al final de la escritura (ultimo t_ms >= mtime-120 s); cualquier otra descompresion mala => bloqueo
+    last=$(cat l2/last_${i}_$d.txt 2>/dev/null || echo 0); mt=$(( $(stat -c %Y $f) * 1000 ))
+    if [ "${last:-0}" -ge $((mt - 120000)) ]; then echo "$i $f RC=$rc ACEPTADO_GZ_SIN_TRAILER last_ms=$last mtime_ms=$mt" >> l2/files_$d.txt; continue; fi
+    echo "$i $f RC=$rc last_ms=$last mtime_ms=$mt (tramo final perdido > 120 s)" >> l2/files_$d.txt; MAL=$((MAL+1)); continue
+  fi
+  echo "$i $f RC=$rc" >> l2/files_$d.txt; [ "$rc" -eq 0 ] || MAL=$((MAL+1))
 done
 echo "FIN $d ficheros=$i descompresion_mal=$MAL d=$(wc -l < l2/d_$d.csv) s=$(wc -l < l2/s_$d.csv)"
 [ "$MAL" -eq 0 ] || exit 5

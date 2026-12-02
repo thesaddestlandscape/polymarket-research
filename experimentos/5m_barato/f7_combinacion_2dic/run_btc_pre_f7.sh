@@ -33,10 +33,11 @@ st(){ local n=$1 sc=$2 out=$3; shift 3; local stamp=$PRE/sellos/.ok_${n}_${DIA}_
     echo "$(ts) $n FALLO rc=$rc" >> $LOG; bloq "etapa $n fallo (rc=$rc); ver $LOG"
   done
   bloq "etapa $n sin salida tras 24 intentos (cola cron_pesado saturada)"; }
-st B2_r5b $F7C/r5b_extrae_btc.sh $BP/l2/s_$DIA.csv env DIA=$DIA $F7C/r5b_extrae_btc.sh $DIA      # r5b PROPIO: dedup por pid, incluye keep_libro5_ms_prot_permanente, bloquea si un gz esta truncado
+st B2_r5b $F7C/r5b_extrae_btc.sh $BP/l2/g_$DIA.csv env DIA=$DIA $F7C/r5b_extrae_btc.sh $DIA      # r5b PROPIO: dedup por pid, incluye keep_libro5_ms_prot_permanente, bloquea si un gz esta truncado
 [ -s $BP/l2/g_$DIA.csv ] || [ -f $PRE/sellos/.g_vacio_ok_$DIA ] || echo "$(ts) AVISO l2/g_$DIA.csv vacio (sin huecos G en libro5_ms: confirmar)" >> $LOG
 st B3_r1 $CODE/r1_ref_ms2_btc.py $BP/r1_ord_$DIA.pkl python3 -I -B $CODE/r1_ref_ms2_btc.py $DIA
 st B4_r5 $CODE/r5_l2_v2_btc.py $BP/r5_l2_$DIA.pkl python3 -I -B $CODE/r5_l2_v2_btc.py $DIA
+rm -f $BP/l2/d_$DIA.csv $BP/l2/s_$DIA.csv     # disco (sdb): extractos intermedios de r5 (2,6-3,1 GB + 0,5 GB por dia), reproducibles desde el raw (keep_libro5_ms_prot_permanente); r5_l2/r5_snap/g/tok se conservan. B2 se juzga por g_DIA.csv
 st B5_r6 $BP/r6_v2.py $BP/r6_need_v2_$DIA.json python3 -I -B $BP/r6_v2.py $DIA
 st B6_r7 $BP/r7_calldata.py $BP/calldata.json python3 -I -B $BP/r7_calldata.py
 echo "$(ts) BTC_PRE_PROPIO $DIA OK" | tee -a $LOG; touch $PRE/OK_$DIA; exit 0
