@@ -47,10 +47,10 @@
    "ultimo_aviso": 1796041383.5367994
   },
   "archivo": {
-   "ok": false,
-   "detalle": "RechazoPolitica: HTTP 403",
-   "desde": 1796174601.090054,
-   "ultimo_aviso": 1796174601.090054
+   "ok": true,
+   "detalle": "",
+   "desde": 1796178254.2267785,
+   "ultimo_aviso": 1796178254.2267785
   },
   "latest": {
    "ok": true,
@@ -67,10 +67,10 @@
    "ultimo_aviso": 0
   },
   "archivo": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1791813561.3136537,
-   "ultimo_aviso": 0
+   "ok": false,
+   "detalle": "RuntimeError: {'code': -32603, 'message': 'internal error'}",
+   "desde": 1796178254.2267785,
+   "ultimo_aviso": 1796178254.2267785
   },
   "latest": {
    "ok": true,
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-02T01:23:21+00:00"
+ "_actualizado_utc": "2026-12-02T02:24:14+00:00"
 }
