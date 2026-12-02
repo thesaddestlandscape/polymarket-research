@@ -1,0 +1,33 @@
+{
+ "measurement_id": "B-DEC-K6V2-30NOV-v3",
+ "tipo": "FIRMA_LAT_BTC",
+ "generado_utc": "2026-12-01T22:49:05Z",
+ "fuente": "/root/polymarket-research/experimentos/5m_barato/exp5bis_27nov/latencias_vigentes.json",
+ "fuente_sha256": "2e0ade9b91bdd57d9608aaeb7ef7b696b8d215013098a6047ac8dd3d54d3642f",
+ "version_fuente": "latencias_vigentes_29nov_v4",
+ "valores_btc": {
+  "L_alta_central": {
+   "rx_ms": 130.745,
+   "ex_ms": 93.077,
+   "n": 117
+  },
+  "L_cancel_central": {
+   "rx_ms": 106.028,
+   "ex_ms": 82.939,
+   "n": 117
+  },
+  "ack_http_km_post_p50": 145.043,
+  "ack_http_km_delete_p50": 125.61
+ },
+ "n_min_anclas": 100,
+ "estado": "COMPLETE",
+ "set_btc": "/root/polymarket-research/experimentos/5m_barato/exp5bis_27nov/latencias_versiones/latencias_btc_2e0ade9b91bdd57d.json",
+ "tabla_simL_btc": {
+  "l1": 131,
+  "LA": 203,
+  "LC": 109,
+  "PB": 217,
+  "CB": 126
+ },
+ "set_btc_sha256": "2e0ade9b91bdd57d9608aaeb7ef7b696b8d215013098a6047ac8dd3d54d3642f"
+}

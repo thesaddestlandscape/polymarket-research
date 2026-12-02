@@ -60,7 +60,7 @@ def build(dia, out=OUTD, con_estado=True, con_btc=True):
     v2 = sorted(glob.glob(DL + f'keep_onchain_re_as_b/onchain_fills_{dia}*.csv.gz'))                      # IGUAL que prep_day.py
     v3 = [p for v, p in CV.rutas_cadena(dia, exigir_v3=False) if v == 'v3']
     ent = dict(v2=[(os.path.basename(p), os.path.getsize(p), sha16f(p)) for p in v2], v3=[(os.path.basename(p), os.path.getsize(p), sha16f(p)) for p in v3],
-               sa_ms=sha16f(DL + f'sa_ms/ms_{dia}.npz'), gamma_cache=sha16f(SM.CACHE), codigo=sha16f(__file__), reconstructor=sha16f(CP + '/reconstructor_relleno.py'))
+               sa_ms=sha16f(CV.ruta_mapa(dia)), sa_ms_fichero=os.path.basename(CV.ruta_mapa(dia)), gamma_cache=sha16f(SM.CACHE), codigo=sha16f(__file__), reconstructor=sha16f(CP + '/reconstructor_relleno.py'))
     ch2 = lee_cadena(v2, tok5 | tok_btc); ch3 = lee_cadena(v3, tok5 | tok_btc) if v3 else pd.DataFrame(columns=COLS)
     anom = dict(v2_filas_token_gamma_v2=int(ch2.token_id.map(lambda t: tv.get(t, ('', ''))[1] == 'v2').sum()) if len(ch2) else 0,
                 v3_filas_token_gamma_v1=int(ch3.token_id.map(lambda t: tv.get(t, ('', ''))[1] == 'v1').sum()) if len(ch3) else 0,

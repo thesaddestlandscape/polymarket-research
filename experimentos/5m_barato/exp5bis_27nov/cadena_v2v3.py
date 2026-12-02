@@ -41,8 +41,16 @@ def v3_cubre_dia(dia):
     return bool(_primero(V3_DIRS, f'onchain_fills_v3_{sig}.csv.gz') or ck.get('cubre_hasta_dia', '') >= dia)
 
 
+def ruta_mapa(dia):
+    """Fichero del que sale el mapa token->moneda de `dia`: ms2 del precinto -> sa_ms2 -> v1 (sa_ms). FileNotFoundError si no hay ninguno."""
+    for rel in (f'precinto_29nov/sa_ms2/ms2_{dia}.npz', f'sa_ms2/ms2_{dia}.npz', f'sa_ms/ms_{dia}.npz'):
+        if os.path.exists(BASE + rel): return BASE + rel
+    raise FileNotFoundError(f'sin mapa token->moneda para {dia} (ni ms2 ni ms v1)')
+
+
 def mapa_token_moneda(dia, extra=None, marco='5min'):
-    z = np.load(BASE + f'sa_ms/ms_{dia}.npz', allow_pickle=True)
+    # 2-Dic: la v1 (sa_ms/ms_DIA.npz) la crea un cron ~10:44Z del DIA+1; la ms2 (sa_ms2_diario 01:40Z) existe de madrugada y tiene tokens/tmap IDENTICOS (verificado 29/30-Nov: 4760/4770 tokens, tmap igual). Orden: ver ruta_mapa.
+    z = np.load(ruta_mapa(dia), allow_pickle=True)
     toks = [str(t) for t in z['tokens']]; acts = [str(a).lower() for a in z['tmap'][:, 0]]
     mcs = [str(x) for x in z['tmap'][:, 1]]
     m = {t: a for t, a, mc in zip(toks, acts, mcs) if marco is None or mc == marco}   # por defecto SOLO 5min (libro5_tx y B son 5m; con 15m el join cadena->prints cae por construccion)

@@ -1,52 +1,53 @@
 {
- "C1": 4.717426776885986,
- "F2_p20": {
-  "eth": 2.936143028880315,
-  "sol": 2.3978952727983707,
-  "xrp": 2.302585092994046
- },
- "F3_p80": {
-  "eth": 4.7427379882081135,
-  "sol": 4.110873864173311,
-  "xrp": 3.384729196710925
- },
- "K_perm": 2000,
- "L_cancel_primaria": 74,
- "L_cancel_sens": [
-  111,
-  147
- ],
- "btc": {
-  "F2b_p20": null,
-  "F3b_p80": null,
-  "nota": "sin adenda firmada con cortes BTC => DATA_BLOCKED_BTC (solo F1 correria si hubiera BTC)"
- },
- "measurement_id": "RF5E-COMB-23NOV-v1",
- "min_dias_mirada1": 10,
- "mirada2": 20,
- "nota_tabla": "(iii) del prereg: la tabla sucesora (ruta+sha, firmada por el chief) se verifica al cargar; un dia sin filas en ninguna tabla => suelo_pendiente (no VALIDO). Extensiones diarias: suelo_sucesora/suelo_diario.sh genera la propuesta (cron 04:40Z) y el chief firma la ruta+sha nuevos ANTES de abrir el dia (se anade a esta lista).",
- "origen": "prereg sec.1; reproducidos 23-Nov desde out_p0/p0_ordenes_2026-11-03..14.pkl (bloq0, 1.a orden por dia/mid/lado, f5t): n=7337 lados, p20/p80 por moneda coinciden a 1e-15 con el prereg. Este fichero se LEE, nunca se recalcula.",
- "prereg": "PREREG_RF5_ENTRADA_23nov.md sha 16be06b6194f8bbaf9225ba17fda56fe44a6faf5d4a0a790dfcd5340f82fac5e",
- "reglas": {
-  "F1": "veto si F5_0 >= C1",
-  "F2": "entrar SOLO si F5_0 < p20[moneda]",
-  "F3": "veto si F5_0 >= p80[moneda]",
-  "U13": "F1 o F3",
-  "invalido": "F5_0 invalido (None/NaN/antiguedad>30 s) => NO entrar (todas las reglas F5)"
- },
- "semilla": 20261124,
- "tabla_suelo_sucesora": {
-  "ruta": "suelo_sucesora/tabla_suelo_sucesora_18_23nov.csv",
-  "sha256": "742ccfea90f29c1e541f7e336a323372a7a30dbf8c0e8ad7ffdd9839f5795a3a",
-  "dias": "2026-11-18..2026-11-23",
-  "firma": "chief 24-Nov 2026 (FIRMAS_CHIEF_23nov.txt, seccion 24-Nov); auditoria agente datos GREEN",
-  "salvedades": [
-   "2026-11-23 INCOMPLETE por pausa libro5/libro5_tx (horas 00-13 malas); la tabla de suelo NO sustituye bad_D",
-   "clase hi sin datos en dias ciegos (1728/1728 ventanas lo por dia): sensibilidad hi declarada sin datos"
+  "C1": 4.717426776885986,
+  "F2_p20": {
+    "eth": 2.936143028880315,
+    "sol": 2.3978952727983707,
+    "xrp": 2.302585092994046
+  },
+  "F3_p80": {
+    "eth": 4.7427379882081135,
+    "sol": 4.110873864173311,
+    "xrp": 3.384729196710925
+  },
+  "K_perm": 2000,
+  "L_cancel_primaria": 74,
+  "L_cancel_sens": [
+    111,
+    147
   ],
-  "anterior": {
-   "ruta": "suelo_sucesora/tabla_suelo_sucesora_18_22nov.csv",
-   "sha256": "b72d49faa846f270460bc8a4eb9fe82850ec58f1c335fc00c3ae1b9090300919"
+  "btc": {
+    "F2b_p20": null,
+    "F3b_p80": null,
+    "nota": "sin adenda firmada con cortes BTC => DATA_BLOCKED_BTC (solo F1 correria si hubiera BTC)"
+  },
+  "measurement_id": "RF5E-COMB-23NOV-v1",
+  "min_dias_mirada1": 10,
+  "mirada2": 20,
+  "nota_tabla": "(iii) del prereg: la tabla sucesora (ruta+sha, firmada por el chief) se verifica al cargar; un dia sin filas en ninguna tabla => suelo_pendiente (no VALIDO). Extensiones diarias: suelo_sucesora/suelo_diario.sh genera la propuesta (cron 04:40Z) y el chief firma la ruta+sha nuevos ANTES de abrir el dia (se anade a esta lista).",
+  "origen": "prereg sec.1; reproducidos 23-Nov desde out_p0/p0_ordenes_2026-11-03..14.pkl (bloq0, 1.a orden por dia/mid/lado, f5t): n=7337 lados, p20/p80 por moneda coinciden a 1e-15 con el prereg. Este fichero se LEE, nunca se recalcula.",
+  "prereg": "PREREG_RF5_ENTRADA_23nov.md sha 16be06b6194f8bbaf9225ba17fda56fe44a6faf5d4a0a790dfcd5340f82fac5e",
+  "reglas": {
+    "F1": "veto si F5_0 >= C1",
+    "F2": "entrar SOLO si F5_0 < p20[moneda]",
+    "F3": "veto si F5_0 >= p80[moneda]",
+    "U13": "F1 o F3",
+    "invalido": "F5_0 invalido (None/NaN/antiguedad>30 s) => NO entrar (todas las reglas F5)"
+  },
+  "semilla": 20261124,
+  "tabla_suelo_sucesora": {
+    "ruta": "suelo_sucesora/tabla_suelo_sucesora_18_01nov.csv",
+    "sha256": "61fd46caa98842ac610411c6ce2a1d00be46dd519f984b1e991f3b64465be31e",
+    "dias": "2026-11-18..2026-12-01",
+    "firma": "chief 2-Dic 2026 (Javi 2-Dic OK; FIRMAS_CHIEF_23nov.txt seccion 2-Dic); comprobaciones PROPUESTA_TABLA_SUELO_2026-12-01.json todas OK; 24192 filas (14 dias x 1728), las 15552 filas de 18-26 son identicas bit a bit a la firmada 18_26nov. Nombre: el sufijo '01nov' es el dia del mes (1-Dic); la semantica de dias va en 'dias'",
+    "salvedades": [
+      "2026-11-23 INCOMPLETE por pausa libro5/libro5_tx (horas 00-13 malas); la tabla de suelo NO sustituye bad_D",
+      "clase hi sin datos en dias ciegos (24192/24192 ventanas clase lo o sin_datos, 0 hi): sensibilidad hi declarada sin datos",
+      "2026-11-24..12-01: 100 % clase lo salvo ventanas sin_datos: 11-26 2, 11-27 14, 11-30 1 (de 1728 por dia); 11-19 2 sin_datos ya en la firmada"
+    ],
+    "anterior": {
+      "ruta": "suelo_sucesora/tabla_suelo_sucesora_18_26nov.csv",
+      "sha256": "3339fae29fb5162893f8caf195e75c9da4363d2560acf0023473fc62067b0468"
+    }
   }
- }
 }

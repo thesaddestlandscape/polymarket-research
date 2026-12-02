@@ -1,0 +1,4 @@
+FIRMA_LAT_BTC.json sha256 d7ea23d5cab4dbe596e7e71f03c7f04ff6829ab7d577b65884aed3cbff18b608 registrado el 2-Dic-2026 (OK Javi, via engineer; FIRMA_PREREG_B_K6V2_30nov.md nota 2-Dic).
+ETIQUETA OBLIGATORIA: central inestable: simular BTC con mezcla empirica por run; nada confirmatorio con BTC hasta >=8 runs.
+Motivo (CONTRATO_DATOS_2dic 4b): n=117 anclas (3 censuradas) >= 100 pero 4 runs; a las 15:12Z la misma senal salio DATA_BLOCKED_BTC con n=87 y alta rx 168,6 / cancel 213 (un run mas cambio el central 38-100 ms); ratio_post BTC/ETH por run 1,09/2,09/6,24/1,03 (IC90 [-0,29;5,5]); ack BTC p90 986 ms (p50 125); clase de suelo solo 'lo'.
+Registrar el sha NO es validar BTC: solo levanta el bloqueo de datos para SIMULAR (nunca ordenes reales). La utilidad de mezcla por run: ver f4/mezcla_empirica_lat_btc.py (ENGINEER_F4_2dic.md seccion 2-Dic).
