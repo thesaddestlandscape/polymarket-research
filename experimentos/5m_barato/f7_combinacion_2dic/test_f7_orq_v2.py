@@ -18,7 +18,8 @@ D = '2026-11-16'
 
 
 # ------------------------------------------------------------ ventana
-def test_ventana_puertas_y_duracion():
+def test_ventana_puertas_y_duracion(monkeypatch):
+    monkeypatch.setattr(V, 'FLAG_NOCHE', '/nonexistent/NOCHE_ABIERTA')   # 2-Dic: la bandera real NOCHE_ABIERTA abre la noche; el test fija el caso cerrado
     assert not V.libre(1503, 0) and V.espera_s(1503, 6) == 28 * 60            # 15:03 -> espera a 15:31
     assert V.libre(1445, 6) and not V.libre(1453, 6)                           # un job de 6 min a las 14:53 pisaria la puerta 14:58
     assert not V.libre(1100, 0) and not V.libre(1058, 0) and V.libre(1131, 0) and V.libre(1050, 6) and not V.libre(1053, 6)
@@ -218,3 +219,9 @@ def test_checkpoint_atomico_no_deja_tmp(tmp_path):
     for k in ('job_id', 'codigo_sha16', 'parametros', 'entradas', 'fechas_previstas', 'inicio', 'fin', 'estado', 'cobertura', 'reproduccion'):
         assert k in m
     assert m['cobertura']['por_dia'][D]['esperados'] == 2 and os.path.exists(tmp_path / 'est/informe_final.md')
+
+
+def test_ventana_noche_abierta_con_bandera(monkeypatch, tmp_path):
+    f = tmp_path / 'NOCHE_ABIERTA'; f.write_text('')
+    monkeypatch.setattr(V, 'FLAG_NOCHE', str(f))
+    assert V.libre(2300, 6) and V.libre(100, 6) and not V.libre(700, 0) and not V.libre(1503, 0)
