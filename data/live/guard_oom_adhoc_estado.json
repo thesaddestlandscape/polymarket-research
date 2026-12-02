@@ -34,6 +34,11 @@
    "ts": "2026-12-02T20:50:10+00:00",
    "rss_mb": 1520,
    "cmd": "python3 -I -B f7_btc_verifica_datos.py --out /tmp/claude-0/x/btcroot/datos_verificacion.json"
+  },
+  "1151061:358236862": {
+   "ts": "2026-12-02T21:04:49+00:00",
+   "rss_mb": 1544,
+   "cmd": "python3 -I -B -"
   }
  }
 }
