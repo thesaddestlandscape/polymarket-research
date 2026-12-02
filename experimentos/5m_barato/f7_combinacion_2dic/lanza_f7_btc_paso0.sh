@@ -1,7 +1,7 @@
 #!/bin/bash
 # lanza_f7_btc_paso0.sh [PLAZO_ISO] -- PASO 0 BTC (engineer 2-Dic noche): DETRAS de B/C, encadenado ANTES de lanza_f7_btc.sh. 0 ordenes, 0 endpoints de trading (r7 = RPC de lectura).
 # 1) espera TOTAL/FIN_BC (F7_BTC_SIN_ESPERA=1 solo para pruebas); 2) disco >=8 GB; 3) cinta BTC propia: reconstruye 16/17-N (cinta_v2v3_29nov con --out propio) y enlaza (symlink, solo lectura) 25..28-N ya construidas;
-# 4) cobertura/anclas por dia (>=0,995 tx_ws, 0 horas malas): los dias FUERA quedan fuera, se declara; 5) ordenes BTC propias (contrato; si faltan => BLOCKED_ORDENES, NO se usan las de ETH/SOL/XRP);
+# 4) cobertura/anclas por dia (>=0,995 tx_ws, 0 horas malas): los dias FUERA quedan fuera, se declara; 5) ordenes BTC propias (se generan: adaptador v1<-ms2_btc + motor K6 redirigido; si fallan => BLOCKED_ORDENES, NO se usan las de ETH/SOL/XRP);
 # 6) PRE propio por dia valido (run_btc_pre_f7.sh); 7) paso0/COMPLETE (o PARTIAL/BLOCKED) con dias y cobertura. Nunca 06:00-09:30Z. Todo pesado por cron_pesado + ulimit; salidas en datalogs.
 set -u
 PLAZO=${1:-2026-12-04T10:00:00Z}; DIAS_DEV="2026-11-16 2026-11-17 2026-11-25"; DIAS_EVAL="2026-11-26 2026-11-27 2026-11-28"
@@ -18,24 +18,19 @@ if [ "${F7_BTC_SIN_ESPERA:-0}" != 1 ]; then
   echo "$(ts) FIN_BC detectado: arranca PASO 0" >> $LOG
 fi
 a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 8 ] || fallo "disco ${a:-?} GB < 8 GB" 5
-# 3. cinta BTC propia
-for D in 2026-11-25 2026-11-26 2026-11-27 2026-11-28; do for f in tape_btc_$D.pkl cinta_manifest_$D.json; do [ -e $CIN/$f ] || ln -s $AJ/$f $CIN/$f; done; done      # ya construidas (BTC con estado); enlace de solo lectura
-for D in 2026-11-16 2026-11-17; do
-  [ -s $CIN/tape_btc_$D.pkl ] && [ -s $CIN/cinta_manifest_$D.json ] && { echo "$(ts) cinta $D ya construida" >> $LOG; continue; }
-  noche; echo "$(ts) cinta BTC $D INICIO" >> $LOG
-  $CP bash -c "ulimit -v 5000000; cd $EXP; exec nice -n 19 ionice -c3 python3 -I -B -u cinta_v2v3_29nov.py $D --out $CIN/" >> $LOG 2>&1
-  [ -s $CIN/tape_btc_$D.pkl ] && [ -s $CIN/cinta_manifest_$D.json ] && echo "$(ts) cinta BTC $D OK" >> $LOG || echo "$(ts) cinta BTC $D FALLO (sin salida; rc no fiable)" >> $LOG
-  rm -f $CIN/tape_$D.pkl      # tape ETH/SOL/XRP generada de paso: no es de BTC y no se lee
-done
+# 3. cinta BTC propia (run_btc_cinta_f7.sh: enlaza 25..28-N de cierre_29nov y reconstruye 16/17-N por cron_pesado)
+bash $F7C/run_btc_cinta_f7.sh $DIAS_DEV $DIAS_EVAL >> $LOG 2>&1
 # 4. cobertura por dia
 VALIDOS=""; FUERA=""
 for D in $DIAS_DEV $DIAS_EVAL; do
   python3 -I -B $F7C/f7_btc_paso0.py cobertura $D --cinta $CIN/ --out $P/cobertura_$D.json >> $LOG 2>&1 && VALIDOS="$VALIDOS $D" || FUERA="$FUERA $D"
 done
 echo "$(ts) cobertura: validos[$VALIDOS ] fuera[$FUERA ]" >> $LOG
-# 5. ordenes BTC propias (contrato)
-HAY=0; for D in $VALIDOS; do [ -s $R/pre/ordenes/ordenes_K6_base_$D.pkl ] && [ -s $R/pre/ordenes/fn5bis_ordenes_$D.pkl ] && HAY=$((HAY+1)); done
-if [ $HAY -lt $(echo $VALIDOS | wc -w) ]; then echo "BLOCKED_ORDENES: faltan ordenes BTC propias en $R/pre/ordenes/ para algun dia valido (ver ENGINEER_F7_BTC_2dic.md paso0-ordenes). Cinta lista: $VALIDOS. Fuera: $FUERA" > $P/BLOCKED; fallo "BLOCKED_ORDENES" 4; fi
+# 5. ordenes BTC propias (run_btc_ordenes_f7.sh: adaptador v1<-ms2_btc + motor K6 redirigido, por cron_pesado). Si fallan => BLOCKED_ORDENES (NO se usan las de ETH/SOL/XRP)
+for D in $VALIDOS; do
+  [ -s $R/pre/ordenes/ordenes_K6_base_$D.pkl ] && [ -s $R/pre/ordenes/fn5bis_ordenes_$D.pkl ] && continue
+  bash $F7C/run_btc_ordenes_f7.sh $D >> $LOG 2>&1 || { echo "BLOCKED_ORDENES: fallo generando ordenes BTC de $D (ver $R/seed/logs/seed_$D.log). Cinta lista: $VALIDOS. Fuera: $FUERA" > $P/BLOCKED; fallo "BLOCKED_ORDENES $D" 4; }
+done
 # 6. PRE propio
 OK=""; MAL=""
 for D in $VALIDOS; do noche; bash $F7C/run_btc_pre_f7.sh $D >> $LOG 2>&1 && OK="$OK $D" || MAL="$MAL $D"; vencido && break; done

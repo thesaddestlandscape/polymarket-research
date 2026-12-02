@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""f7_btc_ordenes_seed.py DIA [prepara|etapa1|etapa2|promueve|todo] (engineer 2-Dic noche; F7-BTC PASO 0-ORDENES, opcion A). 0 ordenes, 0 red de trading. PESADO (etapa1/etapa2): por scripts/cron_pesado.sh + ulimit (lo hace run_btc_ordenes_f7.sh).
+Produce las ordenes 'K6 base' de BTC que necesita el PRE (r1/r5/r6/r7): reutiliza SIN modificar fn5bis_etapa1.main (-> piloto_m1_m4.etapa1 = politica REAL K6 con motor passT_v4/DayEngV4) y fn5bis_etapa2.dia (-> fn5bis_ordenes), REDIRIGIENDO en memoria (no se edita ningun fichero ajeno):
+  capt.DL -> f7btc/capt_root/ (sa_ms/ms_DIA.npz = adaptador v1<-ms2_btc, identidad bit a bit con ETH/SOL/XRP y con btc_ms historico, ver f7_btc_adapt_v1.py);  eng_v5.PB / siml_run.PB_CINTA -> f7btc/motor_cinta/ (tape_DIA.pkl = enlace a la cinta BTC propia + bad_DIA.json);
+  DayEngV3.__init__ universe -> ('BTC',);  tabla de clases -> monedas ('BTC',);  fase_b_run.carga_binance -> BTCUSDT;  rejilla_cruzado (cruce ETH/SOL/XRP) y replay del dry-run CXB60 -> vacios (no aplican a BTC).
+Limite DECLARADO: la politica K6 (hooks RF5, umbrales Binance, clase causal) se aplica a BTC con los parametros de ETH/SOL/XRP (los de BTC no estan calibrados): estas ordenes SOLO fijan el conjunto de niveles L (LSET) y la lista de calldata del PRE, no son resultado de EV.
+Fail-closed por moneda: tape/ordenes/clases/npz validados con f7_btc_paso0.exige_*; cualquier moneda ajena => rc 4. Salidas: f7btc/seed/ (todo), y al final f7btc/pre/ordenes/{ordenes_K6_base,fn5bis_ordenes}_DIA.pkl (contrato del PRE)."""
+import functools
+import json
+import os
+import pickle
+import shutil
+import sys
+
+sys.dont_write_bytecode = True
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import f7_btc_paso0 as G0  # noqa: E402
+import f7_btc_adapt_v1 as AD  # noqa: E402
+
+ROOT = G0.ROOT
+SEED = ROOT + 'seed/'
+CAPT_ROOT = ROOT + 'capt_root/'
+MCINTA = ROOT + 'motor_cinta/'
+ORD = ROOT + 'pre/ordenes/'
+EXP = '/root/polymarket-research/experimentos/5m_barato/exp5bis_27nov'
+CAPB = '/root/polymarket-research/experimentos/5m_barato/capacidad_b_27nov'
+BK = '/root/polymarket-research-dev-bk'
+BKE = BK + '/experimentos/5m_barato/b_k_ejecutor'
+M5 = '/mnt/HC_Volume_106538179/m5_registro/m5_registro_%s.csv.gz'
+
+
+def prepara(dia):
+    import numpy as np  # noqa: F401
+    import pandas as pd
+    for d in (SEED, CAPT_ROOT + 'sa_ms/', MCINTA, ORD):
+        os.makedirs(d, exist_ok=True)
+    tb = G0.toks_btc_5m(dia)
+    T = pd.read_pickle(G0.CINTA_BTC + f'tape_btc_{dia}.pkl'); g = G0.exige_tape_btc(T, tb, G0.toks_ajenos_5m(dia)); del T
+    AD.convierte(dia, out=CAPT_ROOT + 'sa_ms/')
+    for src, dst in ((G0.CINTA_BTC + f'tape_btc_{dia}.pkl', MCINTA + f'tape_{dia}.pkl'), (G0.CINTA_BTC + f'bad_{dia}.json', MCINTA + f'bad_{dia}.json')):
+        if not os.path.exists(src):
+            raise G0.CoinError(f'falta {src} (cinta BTC propia sin bad_DIA.json)')
+        if os.path.lexists(dst):
+            os.remove(dst)
+        os.symlink(os.path.realpath(src), dst)
+    cl = pickle.load(open(G0.BP + f'clases_btc_v34_{dia}.pkl', 'rb')); G0.exige_clases_btc(cl)
+    return dict(dia=dia, tape=g, clases=len(cl))
+
+
+def _carga_binance_btc(d):
+    """igual que fase_b_run.carga_binance pero SOLO BTCUSDT (devuelve {'btc': (recv_ordenado, px)})."""
+    import calendar
+    import subprocess
+    import time
+    import numpy as np
+    import pandas as pd
+    import variantes_b as VB
+    d0 = calendar.timegm(time.strptime(d, '%Y-%m-%d')) * 1000; prev = time.strftime('%Y-%m-%d', time.gmtime(d0 / 1000 - 86400)); acc = {}
+    for dia in (prev, d):
+        p = M5 % dia
+        if not os.path.exists(p):
+            continue
+        cmd = f"set -o pipefail; zcat '{p}' | awk -F, -v a={d0 - 3 * 3600_000} -v b={d0 + 86400_000} '$1==\"x\" && $8>=a && $8<b && $3==\"BTCUSDT\" {{print $3\",\"$4\",\"$8}}'"
+        pr = subprocess.Popen(['bash', '-c', cmd], stdout=subprocess.PIPE, text=True, bufsize=1 << 20)
+        try:
+            for ch in pd.read_csv(pr.stdout, header=None, names=['s', 'px', 'r'], dtype={'s': str, 'px': float, 'r': 'int64'}, chunksize=500_000):
+                for s_, g in ch.groupby('s'):
+                    acc.setdefault(s_[:3].lower(), []).append((g.r.values, g.px.values))
+        except pd.errors.EmptyDataError:
+            pass
+        if pr.wait() != 0:
+            raise RuntimeError(f'm5_registro ilegible/truncado: {p}')
+    if set(acc) != {'btc'}:
+        raise G0.CoinError(f'serie Binance con monedas {sorted(acc)} (solo btc)')
+    return {c: VB.ordena_rx(np.concatenate([a for a, _ in v]), np.concatenate([b for _, b in v])) for c, v in acc.items()}
+
+
+def parches():
+    """Redirecciones EN MEMORIA (nada de ficheros ajenos se edita). Devuelve los modulos usados."""
+    import pandas as pd
+    sys.path.insert(0, CAPB); sys.path.insert(0, EXP); sys.path.insert(0, BK); sys.path.insert(0, BKE)
+    import piloto_m1_m4 as P
+    import siml as SL
+    import siml_run as SR
+    import experimento_maker_bk as BKm
+    sys.path.insert(0, str(BKm.D_RF5)); sys.path.insert(0, '/root/polymarket-research/misiones/5m_barato/alpha_miner_B_F5_15nov/f5_v4_17nov/b_real_sim')
+    import rf5_run as RR
+    import eng_v5 as EV
+    import engine_v3 as E3
+    capt = EV.G.load_capt()
+    capt.DL = CAPT_ROOT
+    EV.PB = MCINTA
+    SR.PB_CINTA = MCINTA
+    d = E3.DayEngV3.__init__.__defaults__
+    assert d is not None and len(d) == 5 and d[2] == ('ETH', 'SOL', 'XRP'), f'DayEngV3.__init__ cambio: {d}'
+    E3.DayEngV3.__init__.__defaults__ = (d[0], d[1], ('BTC',), d[3], d[4])
+    SL.tabla_clases_dia = functools.partial(SL.tabla_clases_dia, monedas=('BTC',))
+    RR.FB.carga_binance = _carga_binance_btc
+    P.rejilla_cruzado = lambda *a, **k: pd.DataFrame()
+    return P, SL, SR, RR, EV
+
+
+def etapa1(dia):
+    P, SL, SR, RR, EV = parches()
+    import fn5bis_etapa1 as F
+    F.OUT5 = SEED
+    F.replay_dryrun = lambda dia_, E, info: ({}, [], 0)        # el dry-run CXB60 es de ETH/SOL/XRP
+    if not (os.path.exists(MCINTA + f'tape_{dia}.pkl') and os.path.exists(CAPT_ROOT + f'sa_ms/ms_{dia}.npz')):
+        raise G0.CoinError('falta prepara (cinta/capt_root)')
+    F.main(dia)
+    R = __import__('pandas').read_pickle(SEED + f'ordenes_K6_base_{dia}.pkl')
+    G0.exige_ordenes_btc(R, G0.toks_btc_5m(dia))
+    return len(R)
+
+
+def etapa2(dia):
+    sys.path.insert(0, EXP); sys.path.insert(0, CAPB)
+    import fn5bis_etapa2 as F2
+    F2.OUT5 = SEED
+    F2.dia(dia)
+    return True
+
+
+def promueve(dia):
+    import pandas as pd
+    tb = G0.toks_btc_5m(dia)
+    R = pd.read_pickle(SEED + f'ordenes_K6_base_{dia}.pkl'); O = pd.read_pickle(SEED + f'fn5bis_ordenes_{dia}.pkl')
+    G0.exige_ordenes_btc(R, tb); G0.exige_ordenes_btc(O, tb)
+    cl = pickle.load(open(SEED + f'clases_causales_v34_{dia}.pkl', 'rb')); G0.exige_clases_btc(cl)
+    if len(O) != len(R):
+        raise G0.CoinError(f'fn5bis_ordenes ({len(O)}) != ordenes_K6_base ({len(R)}): fn5bis_etapa2 excluyo la moneda (sin cadena)')
+    for n in (f'ordenes_K6_base_{dia}.pkl', f'fn5bis_ordenes_{dia}.pkl'):
+        shutil.copy2(SEED + n, ORD + n + '.tmp'); os.replace(ORD + n + '.tmp', ORD + n)
+    return dict(dia=dia, ordenes=int(len(R)), rellenos=int((R.q > 1e-3).sum()), mercados=int(R.mid.nunique()))
+
+
+if __name__ == '__main__':
+    dia = sys.argv[1]; fase = sys.argv[2] if len(sys.argv) > 2 else 'todo'
+    out = {}
+    if fase in ('prepara', 'todo'):
+        out['prepara'] = prepara(dia)
+    if fase in ('etapa1', 'todo'):
+        out['etapa1_ordenes'] = etapa1(dia)
+    if fase in ('etapa2', 'todo'):
+        out['etapa2'] = etapa2(dia)
+    if fase in ('promueve', 'todo'):
+        out['promueve'] = promueve(dia)
+    print(json.dumps(out, default=str))
