@@ -1,5 +1,5 @@
-# Hipótesis automáticas — 2026-12-02 05:44 UTC
-_Generado por shadow_postmortem.py sobre 1573581 resoluciones (PNL=+226105.96€)_
+# Hipótesis automáticas — 2026-12-02 05:55 UTC
+_Generado por shadow_postmortem.py sobre 1573679 resoluciones (PNL=+226130.63€)_
 
 ## Patrones causales activos
 
@@ -70,48 +70,48 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ CANDIDATA9_BOT_CONSENSO#SOL#5min | 119 | -0.045 | -14.09€ | 0 | 0 |
 | ✅ CANDIDATA9_BOT_CONSENSO#XRP | 66 | -0.191 | -10.49€ | 0 | 0 |
 | ✅ CANDIDATA9_BOT_CONSENSO#XRP#5min | 66 | -0.191 | -10.49€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO | 227590 | +0.112 | -9342.52€ | 0 | 6 |
+| ✅ FAVORITO_CONFIRMADO | 227607 | +0.112 | -9347.45€ | 0 | 6 |
 | ✅ FAVORITO_CONFIRMADO#15min | 24503 | +0.176 | -862.12€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#240min | 1068 | +0.028 | -78.65€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#5min | 189138 | +0.105 | -7941.02€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#5min | 189155 | +0.105 | -7945.96€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#60min | 12881 | +0.094 | -460.73€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BNB | 31346 | +0.101 | -2265.69€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BNB | 31349 | +0.101 | -2267.18€ | 0 | 0 |
 | 🚫 FAVORITO_CONFIRMADO#BNB#15min | 92 | -0.202 | +7.23€ | 0 | 0 |
 | 🚫 FAVORITO_CONFIRMADO#BNB#240min | 15 | -0.243 | -11.78€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BNB#5min | 31216 | +0.102 | -2281.61€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BNB#5min | 31219 | +0.102 | -2283.10€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#BNB#60min | 23 | +0.140 | +20.47€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BTC | 42408 | +0.121 | -748.85€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BTC | 42411 | +0.121 | -750.36€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#BTC#15min | 5841 | +0.172 | -268.72€ | 0 | 9 |
 | ✅ FAVORITO_CONFIRMADO#BTC#240min | 42 | -0.114 | -22.23€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BTC#5min | 31304 | +0.118 | -271.24€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BTC#5min | 31307 | +0.118 | -272.76€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#BTC#60min | 5221 | +0.081 | -186.65€ | 1 | 2 |
-| ✅ FAVORITO_CONFIRMADO#DOGE | 31421 | +0.099 | -2134.92€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#DOGE | 31424 | +0.099 | -2134.71€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#DOGE#15min | 123 | -0.108 | +19.39€ | 0 | 0 |
 | 🚫 FAVORITO_CONFIRMADO#DOGE#240min | 15 | -0.243 | -11.19€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#DOGE#5min | 31256 | +0.100 | -2158.47€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#DOGE#5min | 31259 | +0.100 | -2158.26€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#DOGE#60min | 27 | -0.017 | +15.34€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#ETH | 48787 | +0.122 | -1091.42€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#ETH | 48790 | +0.122 | -1092.94€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#ETH#15min | 12121 | +0.176 | -370.85€ | 1 | 6 |
 | ✅ FAVORITO_CONFIRMADO#ETH#240min | 12 | -0.129 | -8.57€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#ETH#5min | 31828 | +0.105 | -600.72€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#ETH#5min | 31831 | +0.105 | -602.24€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#ETH#60min | 4826 | +0.100 | -111.27€ | 0 | 5 |
-| ✅ FAVORITO_CONFIRMADO#SOL | 42272 | +0.110 | -1739.29€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#SOL | 42275 | +0.110 | -1739.45€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#SOL#15min | 6225 | +0.196 | -266.69€ | 0 | 7 |
 | ✅ FAVORITO_CONFIRMADO#SOL#240min | 971 | +0.051 | -24.69€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#SOL#5min | 32295 | +0.096 | -1246.48€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#SOL#5min | 32298 | +0.096 | -1246.65€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#SOL#60min | 2781 | +0.109 | -201.43€ | 1 | 4 |
-| ✅ FAVORITO_CONFIRMADO#XRP | 31356 | +0.106 | -1362.35€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#XRP | 31358 | +0.106 | -1362.80€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#XRP#15min | 101 | -0.131 | +17.52€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#XRP#240min | 13 | -0.022 | -0.19€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#XRP#5min | 31239 | +0.107 | -1382.50€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION | 37305 | +0.187 | -2933.19€ | 2 | 5 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#15min | 37305 | +0.187 | -2933.19€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB | 8463 | +0.154 | -1109.34€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min | 8463 | +0.154 | -1109.34€ | 0 | 2 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC | 5731 | +0.193 | -256.51€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min | 5731 | +0.193 | -256.51€ | 3 | 3 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE | 8210 | +0.172 | -763.54€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE#15min | 8210 | +0.172 | -763.54€ | 0 | 4 |
+| ✅ FAVORITO_CONFIRMADO#XRP#5min | 31241 | +0.107 | -1382.95€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION | 37308 | +0.187 | -2936.40€ | 2 | 5 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#15min | 37308 | +0.187 | -2936.40€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB | 8464 | +0.154 | -1110.42€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min | 8464 | +0.154 | -1110.42€ | 0 | 2 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC | 5732 | +0.193 | -257.58€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min | 5732 | +0.193 | -257.58€ | 3 | 3 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE | 8211 | +0.172 | -764.61€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE#15min | 8211 | +0.172 | -764.61€ | 0 | 4 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH | 6777 | +0.251 | -237.08€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min | 6777 | +0.251 | -237.08€ | 0 | 4 |
 | 🚫 FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#SOL | 79 | -0.204 | +13.76€ | 0 | 0 |
@@ -130,26 +130,26 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ FAVORITO_CONFIRMADO_15MIN_EXTREMO#SOL#15min | 268 | +0.404 | -20.14€ | 0 | 3 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_EXTREMO#XRP | 5 | +0.018 | -2.82€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_EXTREMO#XRP#15min | 5 | +0.018 | -2.82€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 131565 | +0.199 | -9620.14€ | 3 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#5min | 131565 | +0.199 | -9620.14€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB | 22839 | +0.174 | -2729.58€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min | 22839 | +0.174 | -2729.58€ | 0 | 3 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC | 21201 | +0.223 | -695.35€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min | 21201 | +0.223 | -695.35€ | 0 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE | 22541 | +0.180 | -2369.92€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min | 22541 | +0.180 | -2369.92€ | 0 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH | 21386 | +0.218 | -821.07€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min | 21386 | +0.218 | -821.07€ | 1 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 131573 | +0.199 | -9623.28€ | 3 | 2 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#5min | 131573 | +0.199 | -9623.28€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB | 22841 | +0.174 | -2730.31€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min | 22841 | +0.174 | -2730.31€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC | 21202 | +0.223 | -694.96€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min | 21202 | +0.223 | -694.96€ | 0 | 2 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE | 22543 | +0.180 | -2372.06€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min | 22543 | +0.180 | -2372.06€ | 0 | 2 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH | 21387 | +0.218 | -821.05€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min | 21387 | +0.218 | -821.05€ | 1 | 3 |
 | ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL | 21695 | +0.205 | -1266.27€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min | 21695 | +0.205 | -1266.27€ | 2 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP | 21903 | +0.196 | -1737.95€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min | 21903 | +0.196 | -1737.95€ | 0 | 3 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA | 51180 | +0.117 | +471.70€ | 0 | 3 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#5min | 51180 | +0.117 | +471.70€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE | 25479 | +0.118 | +325.95€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min | 25479 | +0.118 | +325.95€ | 0 | 4 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP | 25701 | +0.116 | +145.75€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min | 25701 | +0.116 | +145.75€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP | 21905 | +0.196 | -1738.63€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min | 21905 | +0.196 | -1738.63€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA | 51185 | +0.117 | +473.05€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#5min | 51185 | +0.117 | +473.05€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE | 25482 | +0.118 | +327.75€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min | 25482 | +0.118 | +327.75€ | 0 | 4 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP | 25703 | +0.116 | +145.30€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min | 25703 | +0.116 | +145.30€ | 0 | 3 |
 | ✅ FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION | 2717 | +0.294 | -7.95€ | 0 | 3 |
 | ✅ FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#60min | 2717 | +0.294 | -7.95€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#BTC | 1243 | +0.283 | -25.31€ | 0 | 0 |
@@ -176,62 +176,62 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#ETH#60min | 1396 | +0.071 | -48.25€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#SOL | 352 | +0.025 | -48.82€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#SOL#240min | 352 | +0.025 | -48.82€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0 | 105191 | +0.101 | -2180.82€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#15min | 8549 | +0.095 | +168.21€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#5min | 96642 | +0.101 | -2349.03€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC | 57361 | +0.105 | -481.07€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#15min | 8549 | +0.095 | +168.21€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | 48812 | +0.106 | -649.28€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH | 22730 | +0.109 | -99.48€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH#5min | 22730 | +0.109 | -99.48€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL | 25100 | +0.083 | -1600.27€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL#5min | 25100 | +0.083 | -1600.27€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0 | 105201 | +0.101 | -2182.73€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#15min | 8550 | +0.095 | +169.01€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#5min | 96651 | +0.101 | -2351.75€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC | 57366 | +0.105 | -481.01€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#15min | 8550 | +0.095 | +169.01€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | 48816 | +0.106 | -650.02€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH | 22733 | +0.109 | -99.31€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH#5min | 22733 | +0.109 | -99.31€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL | 25102 | +0.083 | -1602.41€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL#5min | 25102 | +0.083 | -1602.41€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION | 996 | +0.155 | -107.33€ | 2 | 3 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#15min | 996 | +0.155 | -107.33€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL | 996 | +0.155 | -107.33€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL#15min | 996 | +0.155 | -107.33€ | 2 | 3 |
-| ✅ GBM_LATE_15M | 71689 | +0.102 | +40308.31€ | 0 | 19 |
-| ✅ GBM_LATE_15M#15min | 71689 | +0.102 | +40308.31€ | 0 | 0 |
-| ✅ GBM_LATE_15M#BNB | 11956 | +0.222 | +10156.56€ | 0 | 0 |
-| ✅ GBM_LATE_15M#BNB#15min | 11956 | +0.222 | +10156.56€ | 0 | 20 |
-| ✅ GBM_LATE_15M#BTC | 11235 | +0.176 | +9065.42€ | 0 | 0 |
-| ✅ GBM_LATE_15M#BTC#15min | 11235 | +0.176 | +9065.42€ | 0 | 24 |
-| ✅ GBM_LATE_15M#DOGE | 12827 | +0.206 | +10088.14€ | 0 | 0 |
-| ✅ GBM_LATE_15M#DOGE#15min | 12827 | +0.206 | +10088.14€ | 0 | 19 |
-| ✅ GBM_LATE_15M#ETH | 9510 | +0.064 | +3308.90€ | 0 | 0 |
-| ✅ GBM_LATE_15M#ETH#15min | 9510 | +0.064 | +3308.90€ | 1 | 19 |
+| ✅ GBM_LATE_15M | 71695 | +0.102 | +40315.34€ | 0 | 19 |
+| ✅ GBM_LATE_15M#15min | 71695 | +0.102 | +40315.34€ | 0 | 0 |
+| ✅ GBM_LATE_15M#BNB | 11957 | +0.222 | +10158.48€ | 0 | 0 |
+| ✅ GBM_LATE_15M#BNB#15min | 11957 | +0.222 | +10158.48€ | 0 | 20 |
+| ✅ GBM_LATE_15M#BTC | 11236 | +0.176 | +9065.71€ | 0 | 0 |
+| ✅ GBM_LATE_15M#BTC#15min | 11236 | +0.176 | +9065.71€ | 0 | 24 |
+| ✅ GBM_LATE_15M#DOGE | 12828 | +0.206 | +10090.10€ | 0 | 0 |
+| ✅ GBM_LATE_15M#DOGE#15min | 12828 | +0.206 | +10090.10€ | 0 | 19 |
+| ✅ GBM_LATE_15M#ETH | 9511 | +0.065 | +3311.28€ | 0 | 0 |
+| ✅ GBM_LATE_15M#ETH#15min | 9511 | +0.065 | +3311.28€ | 1 | 19 |
 | ✅ GBM_LATE_15M#SOL | 9910 | -0.024 | +2589.37€ | 0 | 0 |
 | ✅ GBM_LATE_15M#SOL#15min | 9910 | -0.024 | +2589.37€ | 3 | 13 |
-| ✅ GBM_LATE_15M#XRP | 16251 | -0.020 | +5099.94€ | 0 | 0 |
-| ✅ GBM_LATE_15M#XRP#15min | 16251 | -0.020 | +5099.94€ | 2 | 10 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR | 76337 | +0.088 | +44861.95€ | 0 | 17 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#15min | 76337 | +0.088 | +44861.95€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB | 14849 | -0.002 | +7797.64€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB#15min | 14849 | -0.002 | +7797.64€ | 3 | 8 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC | 16368 | +0.008 | +4573.34€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC#15min | 16368 | +0.008 | +4573.34€ | 0 | 15 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#DOGE | 10154 | +0.295 | +11628.55€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#DOGE#15min | 10154 | +0.295 | +11628.55€ | 0 | 21 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH | 14662 | +0.022 | +4799.91€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH#15min | 14662 | +0.022 | +4799.91€ | 0 | 17 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL | 11577 | +0.053 | +5495.53€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL#15min | 11577 | +0.053 | +5495.53€ | 3 | 12 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP | 8727 | +0.312 | +10566.99€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP#15min | 8727 | +0.312 | +10566.99€ | 0 | 21 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE | 56367 | +0.179 | +46872.16€ | 0 | 21 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#15min | 56367 | +0.179 | +46872.16€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB | 8571 | +0.237 | +7889.33€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB#15min | 8571 | +0.237 | +7889.33€ | 0 | 21 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC | 9025 | +0.141 | +6806.62€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC#15min | 9025 | +0.141 | +6806.62€ | 0 | 22 |
+| ✅ GBM_LATE_15M#XRP | 16253 | -0.020 | +5100.40€ | 0 | 0 |
+| ✅ GBM_LATE_15M#XRP#15min | 16253 | -0.020 | +5100.40€ | 2 | 10 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR | 76346 | +0.088 | +44865.58€ | 0 | 17 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#15min | 76346 | +0.088 | +44865.58€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB | 14851 | -0.002 | +7798.01€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB#15min | 14851 | -0.002 | +7798.01€ | 3 | 8 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC | 16370 | +0.008 | +4572.52€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC#15min | 16370 | +0.008 | +4572.52€ | 0 | 15 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#DOGE | 10155 | +0.295 | +11630.51€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#DOGE#15min | 10155 | +0.295 | +11630.51€ | 0 | 21 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH | 14664 | +0.022 | +4801.05€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH#15min | 14664 | +0.022 | +4801.05€ | 0 | 17 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL | 11578 | +0.053 | +5494.45€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL#15min | 11578 | +0.053 | +5494.45€ | 3 | 12 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP | 8728 | +0.312 | +10569.03€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP#15min | 8728 | +0.312 | +10569.03€ | 0 | 21 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE | 56373 | +0.179 | +46882.96€ | 0 | 21 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#15min | 56373 | +0.179 | +46882.96€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB | 8572 | +0.237 | +7891.25€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB#15min | 8572 | +0.237 | +7891.25€ | 0 | 21 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC | 9026 | +0.141 | +6809.52€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC#15min | 9026 | +0.141 | +6809.52€ | 0 | 22 |
 | ✅ GBM_LATE_15M_MULTIHORIZONTE#DOGE | 9060 | +0.223 | +7824.34€ | 0 | 0 |
 | ✅ GBM_LATE_15M_MULTIHORIZONTE#DOGE#15min | 9060 | +0.223 | +7824.34€ | 0 | 19 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH | 9640 | +0.131 | +7617.46€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH#15min | 9640 | +0.131 | +7617.46€ | 0 | 23 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL | 10615 | +0.124 | +8302.67€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL#15min | 10615 | +0.124 | +8302.67€ | 0 | 21 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP | 9456 | +0.229 | +8431.73€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP#15min | 9456 | +0.229 | +8431.73€ | 0 | 26 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH | 9642 | +0.131 | +7618.38€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH#15min | 9642 | +0.131 | +7618.38€ | 0 | 23 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL | 10616 | +0.124 | +8305.69€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL#15min | 10616 | +0.124 | +8305.69€ | 0 | 21 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP | 9457 | +0.230 | +8433.78€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP#15min | 9457 | +0.230 | +8433.78€ | 0 | 26 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO | 15449 | +0.125 | +7882.43€ | 0 | 15 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#15min | 15449 | +0.125 | +7882.43€ | 0 | 0 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#BNB | 681 | +0.160 | +441.77€ | 0 | 0 |
@@ -246,20 +246,20 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ GBM_LATE_15M_PYCONFIRMADO#SOL#15min | 4183 | +0.101 | +1760.63€ | 0 | 15 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#XRP | 1415 | +0.168 | +902.11€ | 0 | 0 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#XRP#15min | 1415 | +0.168 | +902.11€ | 0 | 24 |
-| ✅ GBM_LATE_15M_TARDIO | 72135 | +0.190 | +60267.02€ | 0 | 21 |
-| ✅ GBM_LATE_15M_TARDIO#15min | 72135 | +0.190 | +60267.02€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#BNB | 11420 | +0.247 | +10905.88€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#BNB#15min | 11420 | +0.247 | +10905.88€ | 0 | 19 |
-| ✅ GBM_LATE_15M_TARDIO#BTC | 11579 | +0.143 | +8493.76€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#BTC#15min | 11579 | +0.143 | +8493.76€ | 0 | 24 |
-| ✅ GBM_LATE_15M_TARDIO#DOGE | 12213 | +0.233 | +10945.15€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#DOGE#15min | 12213 | +0.233 | +10945.15€ | 0 | 19 |
-| ✅ GBM_LATE_15M_TARDIO#ETH | 11985 | +0.146 | +9147.08€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#ETH#15min | 11985 | +0.146 | +9147.08€ | 0 | 25 |
+| ✅ GBM_LATE_15M_TARDIO | 72141 | +0.190 | +60274.16€ | 0 | 21 |
+| ✅ GBM_LATE_15M_TARDIO#15min | 72141 | +0.190 | +60274.16€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#BNB | 11421 | +0.247 | +10907.80€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#BNB#15min | 11421 | +0.247 | +10907.80€ | 0 | 19 |
+| ✅ GBM_LATE_15M_TARDIO#BTC | 11580 | +0.143 | +8494.06€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#BTC#15min | 11580 | +0.143 | +8494.06€ | 0 | 24 |
+| ✅ GBM_LATE_15M_TARDIO#DOGE | 12214 | +0.233 | +10947.11€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#DOGE#15min | 12214 | +0.233 | +10947.11€ | 0 | 19 |
+| ✅ GBM_LATE_15M_TARDIO#ETH | 11987 | +0.146 | +9148.00€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#ETH#15min | 11987 | +0.146 | +9148.00€ | 0 | 25 |
 | ✅ GBM_LATE_15M_TARDIO#SOL | 12713 | +0.131 | +9468.88€ | 0 | 0 |
 | ✅ GBM_LATE_15M_TARDIO#SOL#15min | 12713 | +0.131 | +9468.88€ | 0 | 21 |
-| ✅ GBM_LATE_15M_TARDIO#XRP | 12225 | +0.240 | +11306.26€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#XRP#15min | 12225 | +0.240 | +11306.26€ | 0 | 22 |
+| ✅ GBM_LATE_15M_TARDIO#XRP | 12226 | +0.240 | +11308.30€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#XRP#15min | 12226 | +0.240 | +11308.30€ | 0 | 22 |
 | ✅ GBM_LATE_5M | 18080 | +0.221 | +15324.34€ | 0 | 26 |
 | ✅ GBM_LATE_5M#5min | 18080 | +0.221 | +15324.34€ | 0 | 0 |
 | ✅ GBM_LATE_5M#BNB | 1960 | +0.255 | +1922.19€ | 0 | 0 |
@@ -316,30 +316,30 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ LATE_WINDOW_5MIN#5min | 474 | +0.309 | +572.69€ | 0 | 0 |
 | ✅ LATE_WINDOW_5MIN#BTC | 474 | +0.309 | +572.69€ | 0 | 0 |
 | ✅ LATE_WINDOW_5MIN#BTC#5min | 474 | +0.309 | +572.69€ | 1 | 12 |
-| ✅ LEADLAG_BTC_XRP_15M | 5474 | +0.096 | +1180.06€ | 0 | 0 |
-| ✅ LEADLAG_BTC_XRP_15M#15min | 5474 | +0.096 | +1180.06€ | 0 | 0 |
-| ✅ LEADLAG_BTC_XRP_15M#XRP | 5474 | +0.096 | +1180.06€ | 0 | 0 |
-| ✅ LEADLAG_BTC_XRP_15M#XRP#15min | 5474 | +0.096 | +1180.06€ | 0 | 0 |
-| ✅ LIQUIDACIONES_15M | 2392 | +0.018 | +105.66€ | 3 | 0 |
-| ✅ LIQUIDACIONES_15M#15min | 2392 | +0.018 | +105.66€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M | 5475 | +0.096 | +1179.00€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M#15min | 5475 | +0.096 | +1179.00€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M#XRP | 5475 | +0.096 | +1179.00€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M#XRP#15min | 5475 | +0.096 | +1179.00€ | 0 | 0 |
+| ✅ LIQUIDACIONES_15M | 2394 | +0.018 | +106.59€ | 3 | 0 |
+| ✅ LIQUIDACIONES_15M#15min | 2394 | +0.018 | +106.59€ | 0 | 0 |
 | ✅ LIQUIDACIONES_15M#BNB | 310 | +0.077 | +46.31€ | 0 | 0 |
 | ✅ LIQUIDACIONES_15M#BNB#15min | 310 | +0.077 | +46.31€ | 0 | 1 |
 | ✅ LIQUIDACIONES_15M#BTC | 424 | -0.016 | +8.53€ | 0 | 0 |
 | ✅ LIQUIDACIONES_15M#BTC#15min | 424 | -0.016 | +8.53€ | 0 | 0 |
-| ✅ LIQUIDACIONES_15M#DOGE | 257 | +0.033 | +18.90€ | 0 | 0 |
-| ✅ LIQUIDACIONES_15M#DOGE#15min | 257 | +0.033 | +18.90€ | 1 | 0 |
-| ✅ LIQUIDACIONES_15M#ETH | 497 | +0.025 | +24.00€ | 0 | 0 |
-| ✅ LIQUIDACIONES_15M#ETH#15min | 497 | +0.025 | +24.00€ | 2 | 0 |
+| ✅ LIQUIDACIONES_15M#DOGE | 258 | +0.035 | +19.39€ | 0 | 0 |
+| ✅ LIQUIDACIONES_15M#DOGE#15min | 258 | +0.035 | +19.39€ | 1 | 0 |
+| ✅ LIQUIDACIONES_15M#ETH | 498 | +0.026 | +24.44€ | 0 | 0 |
+| ✅ LIQUIDACIONES_15M#ETH#15min | 498 | +0.026 | +24.44€ | 2 | 0 |
 | ✅ LIQUIDACIONES_15M#SOL | 372 | -0.019 | +2.18€ | 0 | 0 |
 | ✅ LIQUIDACIONES_15M#SOL#15min | 372 | -0.019 | +2.18€ | 2 | 0 |
 | ✅ LIQUIDACIONES_15M#XRP | 532 | +0.021 | +5.74€ | 0 | 0 |
 | ✅ LIQUIDACIONES_15M#XRP#15min | 532 | +0.021 | +5.74€ | 3 | 0 |
-| ✅ LIQUIDACIONES_5M | 4954 | +0.022 | +240.00€ | 4 | 0 |
-| ✅ LIQUIDACIONES_5M#5min | 4954 | +0.022 | +240.00€ | 0 | 0 |
+| ✅ LIQUIDACIONES_5M | 4955 | +0.022 | +240.50€ | 4 | 0 |
+| ✅ LIQUIDACIONES_5M#5min | 4955 | +0.022 | +240.50€ | 0 | 0 |
 | ✅ LIQUIDACIONES_5M#BNB | 241 | +0.002 | -6.16€ | 0 | 0 |
 | ✅ LIQUIDACIONES_5M#BNB#5min | 241 | +0.002 | -6.16€ | 0 | 0 |
-| ✅ LIQUIDACIONES_5M#BTC | 978 | +0.032 | +79.04€ | 0 | 0 |
-| ✅ LIQUIDACIONES_5M#BTC#5min | 978 | +0.032 | +79.04€ | 4 | 1 |
+| ✅ LIQUIDACIONES_5M#BTC | 979 | +0.032 | +79.54€ | 0 | 0 |
+| ✅ LIQUIDACIONES_5M#BTC#5min | 979 | +0.032 | +79.54€ | 4 | 1 |
 | ✅ LIQUIDACIONES_5M#DOGE | 410 | +0.056 | +85.24€ | 0 | 0 |
 | ✅ LIQUIDACIONES_5M#DOGE#5min | 410 | +0.056 | +85.24€ | 0 | 5 |
 | ✅ LIQUIDACIONES_5M#ETH | 1859 | +0.025 | +44.90€ | 0 | 0 |
@@ -358,20 +358,20 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ LIQUIDACIONES_60M#SOL#60min | 1020 | -0.052 | -7.19€ | 3 | 0 |
 | ✅ LIQUIDACIONES_60M#XRP | 33 | +0.014 | -0.15€ | 0 | 0 |
 | ✅ LIQUIDACIONES_60M#XRP#60min | 33 | +0.014 | -0.15€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0 | 24088 | -0.032 | -236.36€ | 1 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#15min | 11759 | -0.029 | -21.09€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#5min | 12329 | -0.035 | -215.27€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0 | 24091 | -0.032 | -231.56€ | 1 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#15min | 11761 | -0.029 | -17.78€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#5min | 12330 | -0.035 | -213.78€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#BNB | 822 | -0.052 | -41.36€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#BNB#15min | 424 | -0.038 | -4.55€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#BNB#5min | 398 | -0.068 | -36.80€ | 3 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC | 6628 | -0.025 | -18.30€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC | 6629 | -0.025 | -16.81€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#BTC#15min | 3169 | -0.020 | +27.93€ | 1 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC#5min | 3459 | -0.030 | -46.23€ | 1 | 1 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE | 2148 | -0.030 | +0.53€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE#15min | 1118 | -0.029 | +1.52€ | 1 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC#5min | 3460 | -0.030 | -44.74€ | 1 | 1 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE | 2149 | -0.030 | +2.22€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE#15min | 1119 | -0.028 | +3.21€ | 1 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE#5min | 1030 | -0.032 | -0.98€ | 1 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH | 5560 | -0.031 | -54.85€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH#15min | 2702 | -0.025 | +5.17€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH | 5561 | -0.031 | -53.23€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH#15min | 2703 | -0.025 | +6.79€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#ETH#5min | 2858 | -0.036 | -60.02€ | 0 | 1 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#SOL | 4552 | -0.028 | +15.89€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#SOL#15min | 2243 | -0.028 | +10.64€ | 1 | 0 |
@@ -421,8 +421,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ MOMENTUM_IBS_15M_FADE#SOL#15min | 2396 | -0.063 | -7.62€ | 4 | 0 |
 | ✅ MOMENTUM_IBS_15M_FADE#XRP | 877 | -0.021 | -30.36€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_15M_FADE#XRP#15min | 877 | -0.021 | -30.36€ | 1 | 0 |
-| ✅ MOMENTUM_IBS_5M | 4390 | -0.001 | -24.33€ | 0 | 0 |
-| ✅ MOMENTUM_IBS_5M#5min | 4390 | -0.001 | -24.33€ | 0 | 0 |
+| ✅ MOMENTUM_IBS_5M | 4392 | -0.001 | -24.35€ | 0 | 0 |
+| ✅ MOMENTUM_IBS_5M#5min | 4392 | -0.001 | -24.35€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M#BNB | 133 | -0.033 | -0.70€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M#BNB#5min | 133 | -0.033 | -0.70€ | 2 | 1 |
 | ✅ MOMENTUM_IBS_5M#BTC | 1015 | -0.011 | -22.92€ | 0 | 0 |
@@ -433,8 +433,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ MOMENTUM_IBS_5M#ETH#5min | 1328 | +0.007 | +7.39€ | 1 | 0 |
 | ✅ MOMENTUM_IBS_5M#SOL | 1392 | +0.006 | -0.70€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M#SOL#5min | 1392 | +0.006 | -0.70€ | 0 | 0 |
-| ✅ MOMENTUM_IBS_5M#XRP | 383 | -0.014 | -5.07€ | 0 | 0 |
-| ✅ MOMENTUM_IBS_5M#XRP#5min | 383 | -0.014 | -5.07€ | 0 | 0 |
+| ✅ MOMENTUM_IBS_5M#XRP | 385 | -0.014 | -5.09€ | 0 | 0 |
+| ✅ MOMENTUM_IBS_5M#XRP#5min | 385 | -0.014 | -5.09€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M_BALLENA | 194371 | -0.078 | +2071.32€ | 5 | 0 |
 | ✅ MOMENTUM_IBS_5M_BALLENA#5min | 194371 | -0.078 | +2071.32€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M_BALLENA#BNB | 33490 | -0.076 | +1909.17€ | 0 | 0 |
@@ -475,16 +475,16 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ ORDER_FLOW_5M#SOL#5min | 411 | +0.137 | +206.52€ | 0 | 4 |
 | ✅ ORDER_FLOW_5M#XRP | 505 | +0.088 | +130.71€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M#XRP#5min | 505 | +0.088 | +130.71€ | 0 | 1 |
-| ✅ ORDER_FLOW_5M_REACTIVO | 2748 | -0.021 | -50.14€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M_REACTIVO#5min | 2748 | -0.021 | -50.14€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO | 2749 | -0.021 | -48.88€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO#5min | 2749 | -0.021 | -48.88€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#BNB | 464 | +0.000 | +14.11€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#BNB#5min | 464 | +0.000 | +14.11€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#DOGE | 491 | -0.052 | -38.21€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#DOGE#5min | 491 | -0.052 | -38.21€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#ETH | 661 | -0.040 | -41.32€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#ETH#5min | 661 | -0.040 | -41.32€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M_REACTIVO#SOL | 576 | -0.012 | -10.83€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M_REACTIVO#SOL#5min | 576 | -0.012 | -10.83€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO#SOL | 577 | -0.011 | -9.57€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO#SOL#5min | 577 | -0.011 | -9.57€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#XRP | 556 | +0.000 | +26.12€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#XRP#5min | 556 | +0.000 | +26.12€ | 0 | 0 |
 | ✅ PRICE_TARGET_GBM | 1496 | -0.043 | +133.49€ | 2 | 1 |
@@ -563,49 +563,49 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ STREAK_MOM_5M#SOL#5min | 3046 | +0.010 | +4.22€ | 1 | 0 |
 | ✅ STREAK_MOM_5M#XRP | 2628 | +0.014 | +19.94€ | 0 | 0 |
 | ✅ STREAK_MOM_5M#XRP#5min | 2628 | +0.014 | +19.94€ | 2 | 0 |
-| ✅ STRUCT_NO_15M | 15086 | +0.018 | -0.04€ | 4 | 0 |
-| ✅ STRUCT_NO_15M#15min | 15086 | +0.018 | -0.04€ | 0 | 0 |
+| ✅ STRUCT_NO_15M | 15088 | +0.018 | +0.92€ | 4 | 0 |
+| ✅ STRUCT_NO_15M#15min | 15088 | +0.018 | +0.92€ | 0 | 0 |
 | ✅ STRUCT_NO_15M#BTC | 6007 | +0.020 | -1.34€ | 0 | 0 |
 | ✅ STRUCT_NO_15M#BTC#15min | 6007 | +0.020 | -1.34€ | 1 | 0 |
-| ✅ STRUCT_NO_15M#ETH | 5450 | +0.020 | +8.02€ | 0 | 0 |
-| ✅ STRUCT_NO_15M#ETH#15min | 5450 | +0.020 | +8.02€ | 4 | 0 |
-| ✅ STRUCT_NO_15M#SOL | 3629 | +0.013 | -6.73€ | 0 | 0 |
-| ✅ STRUCT_NO_15M#SOL#15min | 3629 | +0.013 | -6.73€ | 1 | 0 |
-| ✅ UPDOWN_GBM | 135858 | +0.060 | +12973.36€ | 0 | 0 |
-| ✅ UPDOWN_GBM#15min | 33795 | +0.077 | +6532.78€ | 0 | 10 |
+| ✅ STRUCT_NO_15M#ETH | 5451 | +0.020 | +8.50€ | 0 | 0 |
+| ✅ STRUCT_NO_15M#ETH#15min | 5451 | +0.020 | +8.50€ | 4 | 0 |
+| ✅ STRUCT_NO_15M#SOL | 3630 | +0.013 | -6.25€ | 0 | 0 |
+| ✅ STRUCT_NO_15M#SOL#15min | 3630 | +0.013 | -6.25€ | 1 | 0 |
+| ✅ UPDOWN_GBM | 135870 | +0.060 | +12972.83€ | 0 | 0 |
+| ✅ UPDOWN_GBM#15min | 33800 | +0.077 | +6530.82€ | 0 | 10 |
 | ✅ UPDOWN_GBM#240min | 3851 | -0.001 | +44.39€ | 0 | 0 |
-| ✅ UPDOWN_GBM#5min | 89480 | +0.062 | +6256.77€ | 0 | 0 |
+| ✅ UPDOWN_GBM#5min | 89487 | +0.062 | +6258.21€ | 0 | 0 |
 | ✅ UPDOWN_GBM#60min | 8263 | -0.002 | +145.94€ | 1 | 0 |
 | ✅ UPDOWN_GBM#BNB | 11953 | +0.104 | +2267.12€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BNB#15min | 2344 | +0.164 | +1094.39€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BNB#240min | 90 | -0.011 | -2.00€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BNB#5min | 9519 | +0.091 | +1174.73€ | 0 | 0 |
-| ✅ UPDOWN_GBM#BTC | 31153 | +0.055 | +2726.55€ | 0 | 0 |
+| ✅ UPDOWN_GBM#BTC | 31155 | +0.055 | +2726.57€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BTC#15min | 4654 | +0.078 | +1030.20€ | 0 | 10 |
 | ✅ UPDOWN_GBM#BTC#240min | 1147 | +0.000 | +24.62€ | 0 | 0 |
-| ✅ UPDOWN_GBM#BTC#5min | 21455 | +0.065 | +1574.35€ | 0 | 0 |
+| ✅ UPDOWN_GBM#BTC#5min | 21457 | +0.065 | +1574.37€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BTC#60min | 3728 | -0.003 | +93.29€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BTC#daily | 169 | -0.061 | +4.09€ | 0 | 0 |
-| ✅ UPDOWN_GBM#DOGE | 14935 | +0.073 | +1620.35€ | 0 | 0 |
+| ✅ UPDOWN_GBM#DOGE | 14936 | +0.073 | +1621.01€ | 0 | 0 |
 | ✅ UPDOWN_GBM#DOGE#15min | 2104 | +0.155 | +901.34€ | 0 | 0 |
 | ✅ UPDOWN_GBM#DOGE#240min | 86 | +0.023 | -0.87€ | 0 | 0 |
-| ✅ UPDOWN_GBM#DOGE#5min | 12745 | +0.060 | +719.88€ | 0 | 0 |
-| ✅ UPDOWN_GBM#ETH | 32064 | +0.048 | +2274.29€ | 0 | 0 |
-| ✅ UPDOWN_GBM#ETH#15min | 7931 | +0.068 | +1214.91€ | 0 | 9 |
+| ✅ UPDOWN_GBM#DOGE#5min | 12746 | +0.060 | +720.54€ | 0 | 0 |
+| ✅ UPDOWN_GBM#ETH | 32066 | +0.048 | +2275.25€ | 0 | 0 |
+| ✅ UPDOWN_GBM#ETH#15min | 7932 | +0.068 | +1215.37€ | 0 | 9 |
 | ✅ UPDOWN_GBM#ETH#240min | 1110 | +0.005 | +16.34€ | 0 | 0 |
-| ✅ UPDOWN_GBM#ETH#5min | 19831 | +0.052 | +998.03€ | 0 | 0 |
+| ✅ UPDOWN_GBM#ETH#5min | 19832 | +0.052 | +998.53€ | 0 | 0 |
 | ✅ UPDOWN_GBM#ETH#60min | 3035 | -0.003 | +43.86€ | 0 | 0 |
 | ✅ UPDOWN_GBM#ETH#daily | 157 | -0.098 | +1.14€ | 0 | 0 |
-| ✅ UPDOWN_GBM#SOL | 27741 | +0.042 | +1646.21€ | 0 | 0 |
-| ✅ UPDOWN_GBM#SOL#15min | 9067 | +0.034 | +521.69€ | 0 | 1 |
+| ✅ UPDOWN_GBM#SOL | 27745 | +0.042 | +1646.15€ | 0 | 0 |
+| ✅ UPDOWN_GBM#SOL#15min | 9069 | +0.034 | +520.65€ | 0 | 1 |
 | ✅ UPDOWN_GBM#SOL#240min | 1021 | -0.012 | +7.91€ | 0 | 0 |
-| ✅ UPDOWN_GBM#SOL#5min | 16061 | +0.055 | +1119.10€ | 0 | 0 |
+| ✅ UPDOWN_GBM#SOL#5min | 16063 | +0.055 | +1120.07€ | 0 | 0 |
 | ✅ UPDOWN_GBM#SOL#60min | 1451 | +0.003 | +7.43€ | 0 | 0 |
 | ✅ UPDOWN_GBM#SOL#daily | 141 | -0.143 | -9.92€ | 0 | 0 |
-| ✅ UPDOWN_GBM#XRP | 18010 | +0.073 | +2440.66€ | 0 | 0 |
-| ✅ UPDOWN_GBM#XRP#15min | 7695 | +0.087 | +1770.25€ | 0 | 11 |
+| ✅ UPDOWN_GBM#XRP | 18013 | +0.072 | +2438.56€ | 0 | 0 |
+| ✅ UPDOWN_GBM#XRP#15min | 7697 | +0.087 | +1768.86€ | 0 | 11 |
 | ✅ UPDOWN_GBM#XRP#240min | 397 | +0.006 | -1.62€ | 0 | 0 |
-| ✅ UPDOWN_GBM#XRP#5min | 9869 | +0.064 | +670.68€ | 0 | 0 |
+| ✅ UPDOWN_GBM#XRP#5min | 9870 | +0.064 | +669.97€ | 0 | 0 |
 | ✅ UPDOWN_GBM#XRP#60min | 49 | +0.010 | +1.35€ | 0 | 0 |
 | ✅ UPDOWN_GBM#daily | 467 | -0.099 | -4.69€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD | 1170 | +0.360 | +442.81€ | 0 | 10 |
@@ -614,8 +614,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#BTC#15min | 566 | +0.357 | +200.53€ | 0 | 12 |
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH | 604 | +0.361 | +242.28€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH#15min | 604 | +0.361 | +242.28€ | 0 | 14 |
-| ✅ UPDOWN_GBM_15M_TARDIO | 32022 | -0.017 | +8075.81€ | 3 | 7 |
-| ✅ UPDOWN_GBM_15M_TARDIO#15min | 32022 | -0.017 | +8075.81€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO | 32026 | -0.017 | +8076.88€ | 3 | 7 |
+| ✅ UPDOWN_GBM_15M_TARDIO#15min | 32026 | -0.017 | +8076.88€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_TARDIO#BNB | 2655 | -0.042 | +721.78€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_TARDIO#BNB#15min | 2655 | -0.042 | +721.78€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_TARDIO#BTC | 5967 | -0.115 | +383.56€ | 0 | 0 |
@@ -624,10 +624,10 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ UPDOWN_GBM_15M_TARDIO#DOGE#15min | 1310 | +0.217 | +1073.79€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_TARDIO#ETH | 4382 | +0.216 | +2740.43€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_TARDIO#ETH#15min | 4382 | +0.216 | +2740.43€ | 1 | 21 |
-| ✅ UPDOWN_GBM_15M_TARDIO#SOL | 8958 | -0.057 | +1379.47€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#SOL#15min | 8958 | -0.057 | +1379.47€ | 5 | 6 |
-| ✅ UPDOWN_GBM_15M_TARDIO#XRP | 8750 | -0.052 | +1776.79€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#XRP#15min | 8750 | -0.052 | +1776.79€ | 5 | 6 |
+| ✅ UPDOWN_GBM_15M_TARDIO#SOL | 8960 | -0.057 | +1380.32€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#SOL#15min | 8960 | -0.057 | +1380.32€ | 5 | 6 |
+| ✅ UPDOWN_GBM_15M_TARDIO#XRP | 8752 | -0.052 | +1777.01€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#XRP#15min | 8752 | -0.052 | +1777.01€ | 5 | 6 |
 | ✅ UPDOWN_GBM_ETH_15M_HORA7 | 410 | +0.063 | +48.55€ | 0 | 10 |
 | ✅ UPDOWN_GBM_ETH_15M_HORA7#15min | 410 | +0.063 | +48.55€ | 0 | 0 |
 | ✅ UPDOWN_GBM_ETH_15M_HORA7#ETH | 410 | +0.063 | +48.55€ | 0 | 0 |
@@ -670,13 +670,13 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 **🟡 H-KELLY-HORA** — Kelly boost ×1.2 por celda (estrategia#subtype#dirección#hora)
   - _Umbral_: n≥40 por celda + gate riguroso completo (Wilson+shuffle+PnL bootstrap)
   - _Acción_: Añadir claves 'ESTRATEGIA#SUBTYPE#DIRECCION#HORA':1.2 a meta.hora_boost_factor, solo por celda confirmada
-  - _Estado_: 872 celda(s) pasan gate riguroso completo de 3145 evaluadas (n>=40) y 4273 trackeadas (n>=15). Detalle: kelly_hora_segmentado.json
+  - _Estado_: 870 celda(s) pasan gate riguroso completo de 3145 evaluadas (n>=40) y 4273 trackeadas (n>=15). Detalle: kelly_hora_segmentado.json
 
 **⚠️ H-SOL-15MIN** — SOL#15min → umbral live (IC≥0.08 n≥40)
   - _Umbral_: IC≥0.08 y n≥40
   - _Acción_: Activar live cuando haya credenciales Polymarket API
   - _Estado_: SOL#15min: n≥40 pero IC=+0.034 < 0.08 — monitorear
-  - _Datos_: n=9063 IC=+0.034 PNL=+523.76€
+  - _Datos_: n=9069 IC=+0.034 PNL=+520.65€
 
 **🟡 H-WEEKLY** — Predicciones semanales de precio por par
   - _Umbral_: n≥15 por par con IC≥+0.05
@@ -705,7 +705,7 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 **⏳ H-WINDOW-MOMENTUM** — Momentum de outcome entre ventanas 15min contiguas
   - _Umbral_: n≥60 alineadas y gap IC≥0.08 vs contrarias — y descartar que sea proxy de drift_15min/60min
   - _Acción_: Si confirma e independiente de drift → capturar prev_window_outcome como feature en shadow_predict y boost ×1.1-1.2 en señales alineadas
-  - _Estado_: alineada_con_outcome_prev IC=+0.140 n=1277/60 | contraria IC=+0.182 n=1347 | gap=-0.042 (umbral 0.08) — verificar independencia de drift_15min/60min antes de actuar
+  - _Estado_: alineada_con_outcome_prev IC=+0.140 n=1277/60 | contraria IC=+0.182 n=1348 | gap=-0.042 (umbral 0.08) — verificar independencia de drift_15min/60min antes de actuar
 
 **⏳ H-CROSS-ASSET** — Cross-asset confirmation GBM+OF BUY_NO
   - _Umbral_: n_overlaps≥20 y IC_overlap > IC_base + 0.05
@@ -720,12 +720,12 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 **⏳ H-60MIN-LIVE** — Estrategias 60min → umbral live (IC≥0.08 n≥40)
   - _Umbral_: IC≥0.08 y n≥40 en cualquier subtipo 60min
   - _Acción_: Activar live cuando haya credenciales Polymarket API
-  - _Estado_: ETH#60min: n=3033/40 IC=-0.003 PNL=+43.90€ | BTC#60min: n=3726/40 IC=-0.003 PNL=+93.29€ | SOL#60min: n=1450/40 IC=+0.003 PNL=+6.94€ | XRP#60min: n=49/40 IC=+0.010 PNL=+1.35€
+  - _Estado_: ETH#60min: n=3035/40 IC=-0.003 PNL=+43.86€ | BTC#60min: n=3728/40 IC=-0.003 PNL=+93.29€ | SOL#60min: n=1451/40 IC=+0.003 PNL=+7.43€ | XRP#60min: n=49/40 IC=+0.010 PNL=+1.35€
 
 **⏳ H-STREAK-COOLDOWN** — Cooldown tras 2 derrotas consecutivas (mismo subtype)
   - _Umbral_: n≥40 tras 2 losses y gap(IC_tras_win - IC_tras_2loss)≥0.05
   - _Acción_: Reducir stake (no desactivar) 1-2h tras 2 derrotas consecutivas en el mismo subtype
-  - _Estado_: tras_win IC=+0.045 n=897566 | tras_1loss IC=+0.105 n=675310 | tras_2loss IC=+0.076 n=266836/40 | gap=-0.031 (umbral 0.05)
+  - _Estado_: tras_win IC=+0.045 n=897822 | tras_1loss IC=+0.105 n=675528 | tras_2loss IC=+0.076 n=266909/40 | gap=-0.031 (umbral 0.05)
 
 **⏳ H-BTC-LEADS-ETH** — ETH/SOL GBM contrario al drift_15min de BTC del mismo ciclo
   - _Umbral_: n≥40 en contrario_BTC y gap≥0.08 — y descartar confound con drift propio antes de actuar
@@ -766,8 +766,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Patrón detectado 2026-06-30: GBM BUY_YES funciona en horas 05-07h UTC (7-9h Madrid). IC=+0.087 n=14 a las 06h, +0.063 n=11 a las 05h, +0.067 n=17 a las 07h. Hipótesis: apertura europea genera momentum alcista que el GBM captura. La dirección dominante cambia de BUY_NO (madrugada americana 13h) a BUY_YES (apertura europea). Objetivo: cubrir franja horaria 05-07h UTC en el camino hacia operación 24h.
   - _Umbral_: n≥40 en franja 05-07h y IC>+0.08
   - _Acción_: Si IC>+0.08 con n≥40 → añadir GBM BUY_YES a subtypes_permitidos_live para horas 05-07h UTC
-  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.145 > 0.08 con n=1388 PNL=+771.17€
-  - _Datos_: n=1388 IC=+0.145 PNL=+771.17€
+  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.143 > 0.08 con n=1393 PNL=+766.60€
+  - _Datos_: n=1393 IC=+0.143 PNL=+766.60€
 
 **🟡 H-24H-GBM-BUYYES-TARDE** — GBM BUY_YES en tarde europea (15-19h UTC) — señal alcista sostenida
   - _Hipótesis_: Patrón detectado 2026-06-30: GBM BUY_YES funciona consistentemente en 15-19h UTC (17-21h Madrid). IC=+0.136 n=7 a las 17h, +0.097 n=7 a las 19h, +0.080 n=8 a las 15h. Franja de sesión americana donde el mercado tiende a subir. Complementa BUY_NO de las 13-14h. Objetivo: cubrir tarde completa 15-19h UTC.
@@ -829,15 +829,15 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Análisis actual muestra BUY_YES 60min: 22/36 (61%) IC=+0.105 vs BUY_NO 60min: 8/14 (57%) IC=+0.044. En 60min parece que BUY_YES es la dirección dominante, al contrario que en 15min.
   - _Umbral_: n≥30 y IC>+0.08
   - _Acción_: Si BUY_YES 60min confirma IC≥0.10 n≥40 → prioridad live por encima de BUY_NO
-  - _Estado_: n=5413 IC=-0.010 PNL=-75.62€ — sin señal clara aún (umbral IC: min=0.08 max=None)
-  - _Datos_: n=5413 IC=-0.010 PNL=-75.62€
+  - _Estado_: n=5416 IC=-0.010 PNL=-74.15€ — sin señal clara aún (umbral IC: min=0.08 max=None)
+  - _Datos_: n=5416 IC=-0.010 PNL=-74.15€
 
 **〰️ H-CUSTOM-GBM-60MIN-BUYNO** — GBM 60min BUY_NO — tracking por separado
   - _Hipótesis_: En 15min BUY_NO tiene IC=+0.119. ¿Se repite en 60min? Datos actuales: 8/14 (57%) IC=+0.044 — positivo pero débil. Puede ser que 60min requiera dirección alcista (BUY_YES) y no bajista.
   - _Umbral_: n≥30 para confirmar dirección
   - _Acción_: Si IC<0.05 con n≥30 → en 60min priorizar solo BUY_YES; si IC>0.08 → igualar al BUY_YES
-  - _Estado_: n=2845 IC=+0.014 PNL=+221.10€ — sin señal clara aún (umbral IC: min=0.05 max=None)
-  - _Datos_: n=2845 IC=+0.014 PNL=+221.10€
+  - _Estado_: n=2847 IC=+0.013 PNL=+220.08€ — sin señal clara aún (umbral IC: min=0.05 max=None)
+  - _Datos_: n=2847 IC=+0.013 PNL=+220.08€
 
 **〰️ H-CUSTOM-GBM-18H** — GBM a las 18h UTC — ¿blacklist necesario?
   - _Hipótesis_: IC=-0.148 con n=11 en GBM a las 18h UTC. P5 del roadmap: bloquear cuando n≥15. Esta hipótesis hace el tracking automático.
@@ -850,8 +850,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: El filtro drift_60min ∈ [0,+0.5%) se implementó el 2026-06-26. Datos forward desde 2026-06-27: 8/18 (44%) IC=-0.045. Aún n pequeño. Monitorear si el IC sube a +0.10 con n≥40. ACTUALIZADO 2026-07-05: el filtro NO funciona en forward (27jun-05jul): [0,0.25) IC=-0.018 n=195, [0.25,0.5) IC=-0.071 n=82. Se estrecha DRIFT_60_BUY_YES_15M_HI de 0.5 a 0.25 (quita el tramo peor). Ninguna zona drift es positiva — si el IC forward de [0,0.25) no mejora con n≥250, considerar cerrar BUY_YES #15min por completo (coherente con H-CUSTOM-GBM-BUYYES-GLOBAL-MALO).
   - _Umbral_: n≥40 y IC>+0.10 para confirmar el filtro funciona en forward
   - _Acción_: Filtro estrechado a [0,0.25) el 2026-07-05. Si IC forward sigue <0 con n≥250 en la zona restante → proponer cierre total de BUY_YES #15min en shadow_predict.
-  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.129 > 0.1 con n=9388 PNL=+4349.66€
-  - _Datos_: n=9388 IC=+0.129 PNL=+4349.66€
+  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.129 > 0.1 con n=9393 PNL=+4345.09€
+  - _Datos_: n=9393 IC=+0.129 PNL=+4345.09€
 
 **⏳ H-CUSTOM-GBM-SIGMA-BAJO** — GBM con sigma_h muy bajo (<0.0018/h, p1 real) — ¿mercado dormido = más predecible?
   - _Hipótesis_: Hipótesis opuesta a sigma_alto: cuando el mercado está muy quieto, ¿el GBM captura mejor la señal porque hay menos ruido? RECALIBRADO 06-Ago (checkpoint 05-Ago, 'sin verificar todavía'): el umbral original (<0.0008) no era imposible (mínimo real 0.000046) pero SÍ prácticamente congelado -- solo 2/7438 filas de UPDOWN_GBM lo cruzan (p0.1 real ya es 0.001068), a ese ritmo n≥30 tardaría ~100+ días. Recalibrado a p1 real (0.0018, n=68 ya disponibles, >>umbral_n=30) -- mismo espíritu 'sigma muy bajo' pero anclado a un percentil real en vez de un número arbitrario.
@@ -863,8 +863,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Análisis split: primeras 20 ops IC=+0.136 (65%); últimas 20 ops IC=-0.091 (40%). El edge era real pero puede estar desapareciendo. n=43 actual con IC=+0.056 ya bajo umbral. Tracking continuo. ACTUALIZADO 2026-07-02: el agregado IC=-0.022 n=159 mezcla historia pre-filtros. Supervivientes a filtros causales actuales: IC=+0.008 n=131 (break-even). Tercio reciente (30jun-2jul): IC=+0.057. NO desactivar por el agregado — ver H-CUSTOM-BTC15-TARDE para el bolsillo rentable (hora>=16).
   - _Umbral_: n≥50 — si IC<0.04 con n≥50 considerar desactivar BTC#15min
   - _Acción_: NO desactivar por el agregado (confundido por historia pre-filtros). Evaluar sobre supervivientes post-filtro: si IC post-filtro <0 con n>=60 forward → desactivar; si H-CUSTOM-BTC15-TARDE confirma → acotar a tarde en vez de matar.
-  - _Estado_: n=4653 IC=+0.078 PNL=+1029.79€ — sin señal clara aún (umbral IC: min=None max=0.02)
-  - _Datos_: n=4653 IC=+0.078 PNL=+1029.79€
+  - _Estado_: n=4654 IC=+0.078 PNL=+1030.20€ — sin señal clara aún (umbral IC: min=None max=0.02)
+  - _Datos_: n=4654 IC=+0.078 PNL=+1030.20€
 
 **⏳ H-CUSTOM-DRIFT15-ZONA-MUERTA** — GBM#15min drift_15min ∈ [-0.3,+0.3] — zona muerta de señal
   - _Hipótesis_: Análisis n=127 GBM#15min: cuando drift_15min está entre -0.3 y +0.3 (mercado sin dirección clara) el IC es negativo (-0.043). Cuando drift>0.3 IC=+0.100 (n=28). Cuando drift<-1 IC=+0.048 (reversión). La señal requiere mercado con dirección clara.
@@ -976,8 +976,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Analizado 2026-07-01 sobre 794 resoluciones de ORDER_FLOW_5M: edge_neto en [0.025,0.198) -> IC=-0.009 (n=397, PNL=-10.49€) vs edge_neto en [0.198,0.385] -> IC=+0.029 (n=397, PNL=+16.43€). Comprobado que NO es un efecto general: en UPDOWN_GBM el patrón se invierte (edge bajo IC=-0.002 vs edge alto IC=-0.033), así que este filtro debe quedar scoped solo a ORDER_FLOW_5M, no aplicarse a otras estrategias. CORREGIDO 2026-07-01 (mismo día, encontrado por auditoría): el filtro original usaba 'edge_neto' con solo feature_lo, pero edge_neto está firmado por dirección (negativo en BUY_NO, positivo en BUY_YES) y ORDER_FLOW_5M solo genera BUY_NO desde 2026-06-25 — el filtro nunca podía matchear ningún BUY_NO real, solo el remanente BUY_YES histórico de antes del 25-jun (n=151, datos muertos, no crecen hacia adelante). Cambiado a 'edge_direccional' (siempre positivo, = abs(edge_neto)) + decision=BUY_NO explícito. Con el fix: n=227, IC=+0.0502, PNL=+19.15€ — señal real y viva.
   - _Umbral_: n≥80 en cada mitad (bajo/alto) para confirmar con más margen que el análisis inicial
   - _Acción_: Si se confirma con n≥80 y el gap se mantiene ≥0.03 → subir EDGE_MINIMO solo para ORDER_FLOW_5M a ~0.20 (o escalar Kelly con la magnitud del edge)
-  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.114 > 0.02 con n=1489 PNL=+590.95€
-  - _Datos_: n=1489 IC=+0.114 PNL=+590.95€
+  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.115 > 0.02 con n=1490 PNL=+592.42€
+  - _Datos_: n=1490 IC=+0.115 PNL=+592.42€
 
 **〰️ H-CUSTOM-PRICETARGET-BUYYES-MALO** — PRICE_TARGET_GBM BUY_YES estructuralmente roto (BUY_NO no)
   - _Hipótesis_: Analizado 2026-07-01: BTC#atexpiry BUY_YES 2/16 (12%) IC=-0.267 PNL=-8.83€; ETH#atexpiry BUY_YES 2/8 (25%) IC=-0.080 PNL=-3.70€. Mientras BUY_NO en ambos activos está en break-even (IC≈0 a +0.02). Prácticamente toda la sangría de la estrategia completa (-13€ de -13.08€ totales) es BUY_YES. Podría rescatar una estrategia que hoy está en la lista de revisar-desactivación.
@@ -1002,8 +1002,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Analizado 2026-07-01: patrón cross-estrategia consistente en las 4 estrategias activas — BUY_NO gana a BUY_YES sin excepción (UPDOWN_GBM IC=+0.058 n=154 vs -0.046 n=412; ORDER_FLOW_5M +0.053 n=439 vs -0.043 n=355; PRICE_TARGET_GBM +0.011 n=45 vs -0.267 n=28; WEEKLY_PRICE +0.115 n=50 vs -0.315 n=25). Mecanismo propuesto: sesgo retail comprando 'Up'/'YES' en cripto infla el precio de YES por encima de su valor justo en Polymarket — consistente con la sobreconfianza del modelo en probabilidades altas de YES detectada en la calibración Platt (ver idea_calibracion_platt). ORDER_FLOW_5M (solo genera BUY_NO desde 2026-06-25) y WEEKLY_PRICE (H-WEEKLY-BUYNO) ya actúan sobre este mismo patrón; UPDOWN_GBM y PRICE_TARGET_GBM (ver H-CUSTOM-PRICETARGET-BUYYES-MALO) todavía no tienen un tratamiento sistemático equivalente, solo filtros puntuales por hora/subtipo.
   - _Umbral_: n≥50 y IC<-0.05 para confirmar bloqueo global (a día de hoy ya está en n=412, IC=-0.046 — muy cerca)
   - _Acción_: Si se confirma con n≥50 → exigir evidencia direccional más fuerte por subtipo antes de permitir BUY_YES en live (barra asimétrica frente a BUY_NO), en vez de auto-desactivar de golpe todo BUY_YES de GBM
-  - _Estado_: n=56285 IC=+0.068 PNL=+7467.31€ — sin señal clara aún (umbral IC: min=None max=-0.05)
-  - _Datos_: n=56285 IC=+0.068 PNL=+7467.31€
+  - _Estado_: n=56313 IC=+0.068 PNL=+7459.37€ — sin señal clara aún (umbral IC: min=None max=-0.05)
+  - _Datos_: n=56313 IC=+0.068 PNL=+7459.37€
 
 **⏳ H-CUSTOM-LATE-ENTRY-15MIN** — Entrada tardía en ventanas 15min (T_h<0.2) — el edge vive al final de la ventana
   - _Hipótesis_: Detectado 2026-07-02 sobre results.csv: GBM#15min con T_h<0.2 (≤12min restantes al predecir) IC=+0.279 n=61 PNL=+6.38€, vs entrada temprana (T_h≥0.2) IC=-0.024 n=123. Por buckets: T_h 0.15-0.2 (9-12min) IC=+0.353 n=34; T_h 0.08-0.15 (5-9min) IC=+0.217 n=23. Sin confound aparente: las 61 ops tardías están repartidas entre 5 pares, 19 horas distintas y 8 fechas. Mecanismo: con menos tiempo restante la varianza residual cae y el drift observado pesa más en el outcome, pero Polymarket sigue cotizando cerca de 50/50 — mismo mecanismo que el bot VyvanseWithMarijuana explota en ventanas de 5min (H-LATE-WINDOW-5MIN), aplicado a 15min donde hay menos competencia. Hoy las entradas tardías solo ocurren por accidente (mercado descubierto tarde); si confirma, hacerlas deliberadas.
@@ -1022,8 +1022,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Detectado 2026-07-02: XRP#15min BUY_NO IC=+0.257 n=35 PNL=+8.53€ (vs BUY_YES IC=-0.143 n=21 — mismo patrón direccional que ETH). Además el postmortem ya le descubrió patrón ganador propio: sigma_h<0.0125 → IC=+0.200 n=18. XRP es el único par además de ETH con IC positivo sostenido en 15min. Objetivo: segundo subtype live para diversificar — ETH#15min es hoy la única señal con dinero real y un solo subtype es fragilidad estructural (si su edge decae como pasó con BTC#15min, live se queda a cero).
   - _Umbral_: n≥50 y IC>+0.10 (barra live es n≥40 IC≥0.08; se exige margen porque el n=35 del descubrimiento está incluido)
   - _Acción_: Si confirma con n≥50 → proponer añadir XRP#15min a la operativa live (ya cumple estrategias_permitidas_live=UPDOWN_GBM; revisar liquidez del libro XRP antes)
-  - _Estado_: n=5356 IC=+0.067 PNL=+627.18€ — sin señal clara aún (umbral IC: min=0.1 max=None)
-  - _Datos_: n=5356 IC=+0.067 PNL=+627.18€
+  - _Estado_: n=5360 IC=+0.067 PNL=+627.14€ — sin señal clara aún (umbral IC: min=0.1 max=None)
+  - _Datos_: n=5360 IC=+0.067 PNL=+627.14€
 
 **〰️ H-CUSTOM-DAILY-BUYNO** — UPDOWN_GBM#daily BUY_NO — el sesgo anti-YES amplificado en ventanas diarias
   - _Hipótesis_: Detectado 2026-07-02: BUY_NO en ventanas daily va 7/8 (BTC 3/3, ETH 2/2, SOL 2/3), IC=+0.750 n=8 PNL=+11.64€ — el agregado daily completo (IC=+0.110 n=15, único subtipo-ventana de GBM en verde) lo sostiene íntegramente la pata BUY_NO. Mecanismo: extensión de H-CUSTOM-GBM-BUYYES-GLOBAL-MALO — el sesgo retail 'Up' debería ser MÁS fuerte en daily que en 15min (la apuesta optimista direccional de largo plazo es la apuesta retail típica), y en daily el drift damping del GBM importa menos. n mínimo, pero el prior direccional viene de n=507 del patrón global confirmado.
@@ -1051,8 +1051,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Detectado 2026-07-03 en benchmark de calibración del mercado (7d, estrategias GBM): en el bucket precio_yes_mercado [0.3-0.4) la frecuencia real de YES fue 0.45 vs 0.35 implícito (+0.10, n=38). Posible sesgo favorito-longshot suave en binarios de 15min (complemento del LONGSHOT ya activo para BUY_NO con py<0.20). Si se confirma, BUY_YES comprado en esa banda lleva viento de cola estructural del propio mercado, independiente del modelo.
   - _Umbral_: n≥40 y IC>+0.08
   - _Acción_: Si IC>+0.08 con n≥40 → kelly_boost ×1.1 para BUY_YES con precio_yes_mercado en [0.30,0.40), simétrico al longshot BUY_NO existente
-  - _Estado_: n=53112 IC=-0.136 PNL=+3641.84€ — sin señal clara aún (umbral IC: min=0.08 max=None)
-  - _Datos_: n=53112 IC=-0.136 PNL=+3641.84€
+  - _Estado_: n=53123 IC=-0.136 PNL=+3644.97€ — sin señal clara aún (umbral IC: min=0.08 max=None)
+  - _Datos_: n=53123 IC=-0.136 PNL=+3644.97€
 
 **⏳ H-CUSTOM-LATE15-PHOTO-FINISH** — GBM_LATE_15M photo finish — entrar pegado al strike es moneda al aire cobrada como favorito
   - _Hipótesis_: Detectado 2026-07-05 validando contra nuestros datos la única idea aprovechable de un artículo-anuncio de copy-bot: GBM_LATE_15M con |drift_ventana_pct|<0.02 tenía IC=-0.145 n=181 (win 35%, -9.70€), estable en ambas mitades temporales (-0.163/-0.127), monótono con la distancia (0.02-0.05: IC=+0.061; ≥0.05: IC=+0.14..0.19) y consistente en crudo y normalizado por sigma (|d_gbm|<0.1 IC=-0.081 n=244). BTC (IC=-0.163 n=90) y ETH (-0.130 n=79) concentraban el daño; SOL/XRP apenas entran en esa zona. Mecanismo: sin distancia real al strike el resultado es ~50/50 pero py_entrada ya cobra favorito. Filtro GBM_LATE_DRIFT_VENT_MIN_PCT=0.02 aplicado en shadow_predict el 2026-07-05. Esta hipótesis trackea la zona filtrada: si vuelven a aparecer ops aquí, el filtro se ha roto.
@@ -1072,8 +1072,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Detectado 2026-07-06 desglosando la estrategia que carga el bankroll shadow (GBM_LATE_15M, +364€): por par×dirección, BTC#BUY_NO es la única tupla sin edge — 90/182 (49.5%) PNL=+8.92€, prácticamente coinflip, arrastrando a la baja el IC medio del subtipo. Contraste con las estrellas del mismo motor: SOL#BUY_NO 66.1% (+86.70€), XRP#BUY_YES 67.4% (+80.35€), SOL#BUY_YES 64.4% (+77.08€). ETH#BUY_NO (53.6%) es débil pero positivo; BTC#BUY_YES (57.8%) sí funciona. Hipótesis: el edge de entrada tardía en 15min es fuerte en SOL/XRP, medio en ETH/BTC alcista, y NULO en BTC bajista (BTC es el par más eficiente/arbitrado). Quitar BTC#BUY_NO sube el IC del subtipo sin perder PNL real. NO afecta live (la whitelist live es SOL/XRP BUY_NO + ETH BUY_YES, BTC no está).
   - _Umbral_: n≥150 y IC<+0.03 (n=182 ya disponible al crearla)
   - _Acción_: Si IC<+0.03 con n≥150 → filtro causal skip GBM_LATE_15M BTC#BUY_NO en shadow_predict (deja de diluir el subtipo). Si IC sube >+0.08 → mantener.
-  - _Estado_: n=5849 IC=+0.137 PNL=+4152.85€ — sin señal clara aún (umbral IC: min=None max=0.03)
-  - _Datos_: n=5849 IC=+0.137 PNL=+4152.85€
+  - _Estado_: n=5853 IC=+0.137 PNL=+4154.62€ — sin señal clara aún (umbral IC: min=None max=0.03)
+  - _Datos_: n=5853 IC=+0.137 PNL=+4154.62€
 
 **⏳ H-CUSTOM-BUYYES15-SOLO-TARDIO** — UPDOWN_GBM BUY_YES #15min solo tardío (T_h<0.2) — gate forward hacia live
   - _Hipótesis_: Implementado 2026-07-06 (BUY_YES_15M_TH_MAX=0.2 en shadow_predict): BUY_YES #15min solo se permite en zona tardía. Motivo medido: temprana IC=-0.062 n=404 PNL=-46.2€ vs tardía IC=+0.123 n=51 — el sesgo retail 'Up' infla el YES al inicio de la ventana y se disuelve cerca del cierre (mismo mecanismo que GBM_LATE_15M BUY_YES +0.119 n=672, y coherente con H-CUSTOM-GBM-BUYYES-GLOBAL-MALO y H-CUSTOM-LATE-ENTRY-15MIN). El skip temprano deja el mercado sin predecir y el loop lo re-evalúa → la entrada tardía es deliberada, no accidental. CAVEAT: el n=51 tardío es retrospectivo y multi-par; esta hipótesis mide el FORWARD post-implementación con la barra live (n≥40 IC≥0.08). No proponer live sin además comprobar solapamiento con GBM_LATE_15M (misma ventana/mercados → correlación, techo 2 posiciones misma dirección).
@@ -1085,15 +1085,15 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Detectado 2026-07-06 al evaluar si la apertura china (01:30 UTC) merece ventana: la apertura en sí es NEGATIVA (01h IC=0.000, 02h IC=-0.066 — mismo mecanismo que los opens US 9/10/18h: flujo informado rompe el GBM), pero la media sesión asiática 04h-05h UTC es la mejor franja nocturna sin ventana: UPDOWN_GBM+GBM_LATE 04h IC=+0.112 n=96, 05h IC=+0.067 n=125, +63€. Mecanismo: mercado tranquilo, sigma baja — coherente con el patrón causal sigma_h<0.0084→IC=+0.125 confirmado el mismo día. CAVEATS: (1) mejor-de-9-horas mirado a posteriori — sesgo de selección, por eso barra n≥40 forward; (2) el shadow no mide fill-ability y a las 04h UTC los libros pueden estar vacíos — medir profundidad con libro_snapshots (motivo fuera_ventana, 24/7) antes de proponer ventana live 06:00-07:00 Madrid. Ver gemela H-CUSTOM-LATE-04H-ASIA. BASELINE 2026-07-06: n=62 IC=-0.016 — en UPDOWN_GBM la franja es PLANA (el edge agregado que motivó la hipótesis era de GBM_LATE); umbral_n=102 para que la evaluación sea forward (+40 sobre baseline).
   - _Umbral_: n≥102 (baseline 62 + 40 forward) y IC>+0.08
   - _Acción_: Si confirma IC≥0.08 n≥40 forward Y la profundidad de libro a 04-05h es viable → proponer a Javi ventana live 06:00-07:00 Madrid (decisión suya, dinero real). Si IC<0 con n≥40 → archivar y no volver a mirar horas sueltas sin mecanismo.
-  - _Estado_: n=14208 IC=+0.057 PNL=+1265.41€ — sin señal clara aún (umbral IC: min=0.08 max=None)
-  - _Datos_: n=14208 IC=+0.057 PNL=+1265.41€
+  - _Estado_: n=14272 IC=+0.057 PNL=+1260.47€ — sin señal clara aún (umbral IC: min=0.08 max=None)
+  - _Datos_: n=14272 IC=+0.057 PNL=+1260.47€
 
 **🟡 H-CUSTOM-LATE-04H-ASIA** — GBM_LATE_15M 04h-05h UTC — media sesión asiática (gemela de GBM-04H-ASIA)
   - _Hipótesis_: Gemela de H-CUSTOM-GBM-04H-ASIA para la estrategia live principal (GBM_LATE_15M). El tracker no soporta dos strategy_prefix en un filtro — mismas horas, misma barra, misma acción. Se evalúan por separado y solo se propone ventana si AMBAS confirman o la que confirme tiene n≥40 propio. BASELINE 2026-07-06: n=112 IC=+0.123 PNL=+40.09€ — retrospectivo ya positivo, pero es el mismo dato que generó la hipótesis (sesgo de selección). umbral_n=152 exige 40 resoluciones forward antes de confirmar. El edge 04-05h es de GBM_LATE, no de UPDOWN_GBM (ver gemela: plana).
   - _Umbral_: n≥152 (baseline 112 + 40 forward) y IC>+0.08
   - _Acción_: Ver H-CUSTOM-GBM-04H-ASIA — misma decisión conjunta.
-  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.104 > 0.08 con n=5936 PNL=+3421.34€
-  - _Datos_: n=5936 IC=+0.104 PNL=+3421.34€
+  - _Estado_: SEÑAL POSITIVA confirmada: IC=+0.104 > 0.08 con n=5963 PNL=+3439.45€
+  - _Datos_: n=5963 IC=+0.104 PNL=+3439.45€
 
 **⏳ H-CUSTOM-UPDOWNGBM-BTC15-TARDIO** — UPDOWN_GBM BTC#15min BUY_YES tardío (T_h<0.2) — lane nueva, no cubierta por GBM_LATE_15M
   - _Hipótesis_: Detectado 2026-07-09 al recalcular el checklist del item 13 (el análisis previo de esa misma sesión, n=510 IC=-0.0195, estaba mal filtrado — mezclaba entrada temprana+tardía; el filtro T_h<0.2 real da n=120 IC=+0.164 agregado, coincidiendo con H-CUSTOM-BUYYES15-SOLO-TARDIO). Aislando BTC: n=49 IC=+0.225 hit 73.5% PNL=+16.68€. BTC no está en pares_permitidos_live en ninguna tupla hoy (GBM_LATE_15M live es solo SOL/XRP/ETH BUY_YES), así que no hay riesgo de duplicar posición real. Comprobado solapamiento con GBM_LATE_15M (misma ventana/mercado): de los 49, 23 son mercados donde GBM_LATE_15M no dispara nada (IC=+0.260 ahí, el edge no depende de colarse en mercados ya cubiertos) y 26 solapan con un BTC BUY_YES de GBM_LATE_15M que existe en shadow pero no está whitelisted (IC=+0.179 en ese subconjunto). CAVEAT: n=49 es un recorte por-par posterior al hallazgo agregado (multiple comparisons) — por eso el umbral aquí es más exigente que el estándar (n≥80, no 40). CAVEAT 2: cero datos de fill-ability — libro_snapshots solo captura tuplas ya en pares_permitidos_live, y esta nunca lo estuvo (12 filas UPDOWN_GBM en todo el histórico, ninguna BTC#15min#BUY_YES). No proponer whitelist sin eso, ver tarea de instrumentación en dev.
@@ -1105,8 +1105,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: Detectado 2026-07-09 buscando por qué correlacionan las pérdidas en la misma ventana (no se encontró causa cruzada limpia — ver H-CUSTOM-GBMLATE-ANCHURA-MERCADO — pero apareció esto por otra vía). Deciles de prob_yes_modelo en GBM_LATE_15M BUY_YES (n=1257, 4 pares): relación MONÓTONA fuerte (decil1 hit 28.8% IC=-0.209 → decil10 hit 81.0% IC=+0.305), el modelo SÍ está bien calibrado en general. Pero por debajo de ≈0.53 el signo es negativo y consistente en los 4 pares (BTC IC=-0.185, ETH -0.171, SOL -0.153, XRP -0.015), n=249, PNL=-32.89€, y EMPEORANDO con el tiempo (1ª mitad IC=-0.095, 2ª mitad IC=-0.209) — no es un efecto que se esté corrigiendo solo. Comprobado el mecanismo: precio_yes_mercado medio en esta zona es 0.35 (min 0.105), el 76% por debajo de 0.45 — es comprar un YES que el propio mercado ya trata de longshot, y GBM_LATE dispara solo porque su estimación (aun siendo <0.53) queda por encima del precio aún más barato del mercado (edge técnico +0.10 de media). Es el MISMO sesgo favorito-longshot que el sistema ya filtra en otros sitios (H-CUSTOM-BUYNO-LONGSHOT-15MIN, PY_MKT_MAX_BUY_NO_ETH15). CAVEAT histórico (ya resuelto, ver ACTUALIZACIÓN 21-Jul): en LIVE (dinero real) la misma zona daba +14.03€ en n=27 — no confirmaba el signo negativo. Cruzado con H-CUSTOM-GBMLATE-ANCHURA-MERCADO (n=802, 05-09jul): esta señal (prob_yes_modelo) es la DOMINANTE — con conviccion sana (>=0.53) la anchura baja no hunde el resultado (sigue en +41.81€); con conviccion baja Y anchura baja juntas es la peor celda (n=86, hit 24.4%, IC=-0.250, PNL=-29.63€); con solo conviccion baja (anchura ok) ya es negativo por sí solo (n=37, IC=-0.090). Tratar como filtro PRIMARIO, la anchura como agravante secundario. ACTUALIZACIÓN 21-Jul (gate cruzado 11-Jul por vigia_pybajo.py, n=290 IC=-0.154; refrescado hoy n=520 IC=-0.190 PNL=-82.41€, reforzado no diluido): filtro IMPLEMENTADO en shadow_predict.py::main() (GBM_LATE_PYBAJO_LONGSHOT_MIN=0.53, aprobado Javi), tras /code-review que exigió el test de permutación que faltaba. Test corrido (analisis_shuffle_pybajo_longshot_21jul.py, reusa sp._shuffle_pvalue): zona baja n=524 hit=30.7% IC=-0.1920 PNL=-87.63€, shuffle p=0.0000/20000 (cola baja) — sobrevive holgadamente, NO es ruido de partición. Split temporal 1ª/2ª mitad ambas negativas y empeorando (-0.159→-0.223), consistente. El caveat live QUEDA RESUELTO: recalculado con metodología del shuffle sobre n=21 trades reales en la zona (join trades.csv↔predictions por market_id), IC=-0.0217, shuffle p=0.4944 — el antiguo +14.03€/n=27 era ruido de muestra pequeña, no una señal real contraria; no hay contradicción entre shadow y live, solo falta de potencia estadística en live. Vigilar forward n del bucket filtrado (ahora congelado, no seguirá creciendo salvo que se reactive) por si el mecanismo cambia.
   - _Umbral_: n≥289 (baseline 249 + 40 forward) e IC<-0.10 en las 4 monedas conjuntas para confirmar — CUMPLIDO, ver ACTUALIZACIÓN 21-Jul
   - _Acción_: IMPLEMENTADO 21-Jul: filtro causal decision==BUY_YES + prob_yes_modelo<0.53 → skip en GBM_LATE_15M, activo en shadow_predict.py (afecta a GBM_LATE_15M#ETH#15min#BUY_YES, live hoy). Validado con shuffle test (p=0.0000, n=524) tras el gap de rigor detectado en /code-review — ya no queda ninguna condición pendiente para archivar.
-  - _Estado_: SEÑAL NEGATIVA confirmada: IC=-0.215 < -0.1 con n=5973 PNL=-421.90€
-  - _Datos_: n=5973 IC=-0.215 PNL=-421.90€
+  - _Estado_: SEÑAL NEGATIVA confirmada: IC=-0.215 < -0.1 con n=5976 PNL=-420.74€
+  - _Datos_: n=5976 IC=-0.215 PNL=-420.74€
 
 **⏳ H-CUSTOM-GBMLATE-ANCHURA-MERCADO** — GBM_LATE_15M BUY_YES — anchura de mercado (retorno concurrente de los otros 3 majors) como modificador secundario
   - _Hipótesis_: Detectado 2026-07-09 buscando explicar por qué varias pérdidas de la racha=4 comparten ventana de 15min. Con precios reales (05-09jul, ~20k muestras BTC) se calculó el retorno concurrente de los OTROS 3 majors desde el inicio de la ventana hasta el momento exacto de la decisión (sin fuga de datos, nunca el precio de cierre) y se cruzó con resultados reales de GBM_LATE_15M BUY_YES: n=802, magnitud media de los otros 3 en deciles limpios y monótonos (decil1 IC=-0.146 hit 35% → decil6-9 IC≈+0.20/+0.29 hit 70-80%). NO es redundante con drift_ventana_pct propio del par (correlación solo 0.26); controlando por el drift propio, la anchura sigue añadiendo información (dentro de drift propio>=0, que es el 90% de los casos: IC=0.127 si anchura baja vs IC=0.211 si anchura alta). Funciona en espejo para BUY_NO (shadow, n=685, anchura negativa 0/3→3/3: hit 47.4%→70.3%). CAVEAT importante: NO explica los clusters concretos de racha=4 en vivo — 6 de los 8 eventos históricos tienen anchura ALTA en al menos 2 de las 4 pérdidas (ver notas de sesión 09-Jul), y el backtest directo sobre trades.csv real (n=105-116) es inconcluso/contradictorio (gate anchura>=3 empeora el PnL real, -2.11€ vs +32.32€ sin filtro — probablemente confusión por mezcla de pares en una muestra pequeña, SOL domina ese bucket y SOL es el par MENOS sensible a esta señal: IC 0.132→0.143 apenas cambia, vs ETH 0.038→0.192). Tratar como MODIFICADOR del filtro primario H-CUSTOM-GBMLATE-PYBAJO-LONGSHOT, no como filtro independiente — ver esa hipótesis para la tabla cruzada. Feature `mercado_anchura_pct` añadida 2026-07-09 en shadow_predict.py (_s_gbm_late), puro logging, no cambia ninguna decisión — empieza a acumular desde cero en predicciones nuevas. ACTUALIZACIÓN 12-Jul (desagregación por activo, n fresco): BTC n=35 ic=+0.392 z=+4.90, ETH n=32 ic=+0.353 z=+4.24, XRP n=31 ic=+0.288 z=+3.41 -- los 3 MUY fuertes y consistentes. SOL sigue siendo el único débil (n=30 ic=+0.094 z=+1.10), confirma el caveat ya escrito arriba (SOL insensible). Con XRP incluido, el patrón deja de ser '3 activos + SOL raro' para ser una regla casi universal salvo SOL -- candidato fuerte para boost Kelly restringido a BTC/ETH/XRP (excluir SOL explícitamente) en vez de aplicar a las 4 monedas por igual.
@@ -1161,8 +1161,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: 12-Jul: revisando dead/tracking ideas por petición Javi. El tracker agregado (activa=True, ic_bayes=+0.1154 n=63) ya cruza el umbral histórico de gate n>=40 IC>=0.08, pero mezclaba direcciones. Desagregado: BUY_NO hit=71.9% n=32 z=+2.47 (fuerte); BUY_YES hit=51.6% n=31 z=+0.18 (plano, sin señal). Coherente con el hallazgo offline previo (idea_leadlag_btc_xrp_revive_parcial: BTC-momentum-fills predice BTC->XRP estable en split-half, mecanismo distinto del spot-drift ya refutado). No confirmado a nivel BH-FDR (K=223, z individual no llega a 2.677), pero es la única sub-hipotesis de LEADLAG con dirección consistente con el hallazgo offline. Shadow puro, LEADLAG no esta en pares_permitidos_live ni candidatos_evaluacion_live -- cero riesgo, cero dato de fill-ability todavia.
   - _Umbral_: n>=40 y IC>0.08 (en BUY_NO especificamente, no agregado)
   - _Acción_: Si BUY_NO confirma n>=40 IC>=0.08 sostenido -> considerar instrumentar fill-ability (candidatos_evaluacion_live) antes de cualquier propuesta de whitelist, dado el patron ya conocido de selección adversa en BUY_NO
-  - _Estado_: SEÑAL POSITIVA en XRP (IC=+0.097 n=2798) pero sin cruzar ≥2 pares más — sin otros pares con datos
-  - _Datos_: n=2798 IC=+0.097 PNL=+550.67€
+  - _Estado_: SEÑAL POSITIVA en XRP (IC=+0.097 n=2800) pero sin cruzar ≥2 pares más — sin otros pares con datos
+  - _Datos_: n=2800 IC=+0.097 PNL=+550.56€
 
 **⏳ H-CUSTOM-ETH15-BUYNO-TARDIO** — UPDOWN_GBM ETH#15min BUY_NO tardío (T_h<0.2) -- edge fuerte no capturado por el aprendizaje causal automático
   - _Hipótesis_: 12-Jul: desagregando por (activo, dirección) la hipótesis agregada H-CUSTOM-LATE-ENTRY-15MIN (T_h<0.2, sin filtro de dirección, n=261 ic+0.173 agregado). Split por dirección: BTC BUY_YES n=81 ic=+0.235 z=+4.33 (fuerte, coincide con el mecanismo ya conocido/implementado en GBM_LATE_15M#BTC BUY_YES); BTC BUY_NO n=12 z=+0.58 (débil, n insuficiente). ETH BUY_YES n=102 ic=+0.144 z=+2.97 (fuerte); **ETH BUY_NO n=38 ic=+0.250 z=+3.24 -- tan fuerte como el BUY_YES, y NUNCA se había mirado por separado**. Verificado contra strategy_params.json: UPDOWN_GBM#ETH#15min tiene ic_BUY_NO agregado=+0.038 (n=249, sin filtro T_h) -- el aprendizaje causal automático (FEATURE_RULES) no ha encontrado todavía este corte T_h<0.2 específico pese a tener la feature T_h en su base. UPDOWN_GBM no está en pares_permitidos_live en ninguna tupla BUY_NO -- shadow puro, cero riesgo. Casi cruza el gate estándar (n=38 de 40).
@@ -1181,8 +1181,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
   - _Hipótesis_: 06-Ago: hallazgo al barrer gate_bucket_propio.json completo tras la extension de hoy. strategy_params.json muestra ic_bayes=+0.158 (n=1448, activa=True) -- a primera vista parece una candidata razonable. Desagregado por precio (gate_bucket_propio.json): pnl/trade NEGATIVO en 5 de 6 buckets (0.70:-0.071 bueno_confirmado[relativo, sigue siendo negativo]/0.75:-0.212 malo_confirmado/0.80:-0.263/0.85:-0.506 malo_confirmado/0.90:-0.090), solo 0.95 (n=6, ruido) da +0.025. pnl/trade ponderado por n en TODO el rango = -0.132EUR/trade sobre n=1447. Mismo patron payout-asimetrico ya conocido en el proyecto (hit-rate alto, breakeven=precio de entrada, entra caro 0.70-0.95 -> paga poco cuando gana, pierde el stake completo cuando falla). IC positivo mide correlacion/direccion, NO mide si el payout deja margen -- exactamente el gap que motivo kelly_precio_gate.py en su dia. Esta hipotesis es una ALERTA, no una oportunidad: documentar para que nadie proponga esta tupla a whitelist guiandose solo por el ic_bayes agregado.
   - _Umbral_: NO promocionar sin resolver el payout asimetrico -- ningun n adicional lo arregla si el mecanismo de precio de entrada no cambia
   - _Acción_: Bloqueo informativo -- si alguna sesion futura propone FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min#BUY_YES para pares_permitidos_live, releer esta nota antes de aprobar. No requiere accion de codigo, es memoria del hallazgo.
-  - _Estado_: n=22832 IC=+0.174 PNL=-2724.12€ — sin señal clara aún (umbral IC: min=999 max=None)
-  - _Datos_: n=22832 IC=+0.174 PNL=-2724.12€
+  - _Estado_: n=22840 IC=+0.174 PNL=-2728.45€ — sin señal clara aún (umbral IC: min=999 max=None)
+  - _Datos_: n=22840 IC=+0.174 PNL=-2728.45€
 
 **🟡 H-CUSTOM-GBMLATE15M-SOL-RESCATE-PRECIO** — GBM_LATE_15M#SOL#15min#BUY_YES (pausada 05-Ago) -- posible rescate con filtro py en [0.45,0.55)
   - _Hipótesis_: 06-Ago: hallazgo al barrer gate_bucket_propio.json. GBM_LATE_15M#SOL#15min#BUY_YES fue PAUSADA el 05-Ago por veto sigma_ewma_delta_pct (ver project_veto_sigma_ewma_gbmlate_05ago). Desagregando por precio: bucket [0.50,0.55) tiene n=411, pnl/trade +0.498, gate riguroso COMPLETO (bueno_confirmado, split-half consistente ambas mitades [0.305,0.273]). El bucket vecino [0.45,0.50) (n=356, sin_concluir todavia) tambien da pnl positivo +0.323. Juntos (0.45-0.55) suman n=767, la mayoria del volumen de la tupla. En cambio [0.20,0.25) (n=20) da pnl=-0.866, malo_confirmado -- el problema parece concentrado en precio bajo, no en toda la tupla. HIPOTESIS: restringir la reactivacion a un filtro de precio py en [0.45,0.55) en vez de mantener la pausa total podria rescatar la mayor parte del edge sin el drenaje que motivo la pausa -- pero el veto sigma_ewma que causo la pausa es una dimension DISTINTA (volatilidad reciente, no precio), asi que ambos filtros podrian ser complementarios, no sustitutos. NO proponer reactivacion sin cruzar este hallazgo con el analisis original de sigma_ewma que motivo la pausa. ACTUALIZADO 06-Ago mismo dia, cruce con sigma_ewma pedido por Javi: filtros COMPLEMENTARIOS confirmado, no redundantes. 4 grupos (n con sigma_ewma disponible, n=1169 total, 767 filtrado a py[0.45,0.55)): solo_precio n=348 hit=59.8% pnl=+0.266; solo_sigma n=41 hit=63.4% pnl=+0.322; AMBOS n=92 hit=75.0% pnl=+0.755 (shuffle p=0.0014, split-half CONSISTENTE ambas mitades +0.511/+0.632); ninguno n=226 hit=42.5% pnl=+0.033 (casi breakeven). El filtro combinado casi TRIPLICA el pnl/trade del filtro de precio solo y confirma con rigor completo -- el edge real de esta tupla esta concentrado en la interseccion de ambos filtros, no en cualquiera de los dos por separado. Sigue pendiente medir fill-ability real antes de proponer reactivacion (mismo caveat que siempre).
