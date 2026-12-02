@@ -19,6 +19,7 @@ if [ "${F7_BTC_SIN_ESPERA:-0}" != 1 ]; then
   echo "$(ts) FIN_BC de B detectado: arranca BTC" >> $LOG
 fi
 # 1b. PASO 0 encadenado (cinta BTC propia + PRE propio, ver lanza_f7_btc_paso0.sh): si no esta COMPLETE se ejecuta aqui (sincrono) y, si no queda COMPLETE, BTC NO sigue
+while kill -0 $(cat $R/paso0/lanza.pid 2>/dev/null) 2>/dev/null; do vencido && break; sleep 120; done      # PASO 0 ya en marcha (lanzado aparte): se espera, nunca dos a la vez
 [ -f $R/paso0/COMPLETE ] || F7_BTC_SIN_ESPERA=1 bash $F7C/lanza_f7_btc_paso0.sh $PLAZO >> $LOG 2>&1
 [ -f $R/paso0/COMPLETE ] || { echo "BLOCKED: PASO 0 BTC no COMPLETE (ver $R/paso0/{BLOCKED,PARTIAL,FALLO,lanza_paso0.log})" > $T/BLOCKED; fallo "PASO 0 no COMPLETE" 4; }
 python3 -I -B -c "import json,sys; d=json.load(open('$R/paso0/resumen.json')); dev={'2026-11-16','2026-11-17','2026-11-25'}; sys.exit(0 if len(dev & set(d['pre_ok'].split()))>=3 else 1)" || fallo "PASO 0: <3 dias DEV con PRE propio OK (ver $R/paso0/resumen.json): potencia insuficiente, decide el chief" 4
