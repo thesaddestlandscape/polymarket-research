@@ -1,5 +1,5 @@
 {
- "actualizado_utc": "2026-12-01T09:40:15+00:00",
+ "actualizado_utc": "2026-12-02T09:40:16+00:00",
  "fok_reales": {
   "enviadas": 66,
   "muertas": 13,
@@ -75,19 +75,19 @@
    ]
   },
   "15m#-45": {
-   "n": 40,
+   "n": 41,
    "pendientes": 0,
-   "dias": 29,
-   "acierto": 0.725,
-   "ask_medio": 0.729,
-   "ev_eur": -0.024,
+   "dias": 30,
+   "acierto": 0.732,
+   "ask_medio": 0.731,
+   "ev_eur": -0.017,
    "ic90_cierre": [
-    -0.188,
+    -0.176,
     0.142
    ]
   },
   "15m#emparejado": {
-   "senales_T45": 40,
+   "senales_T45": 41,
    "tambien_a_T47": 11,
    "solo_a_T47": 31,
    "comunes_resueltos": 11,
