@@ -1,4 +1,4 @@
-# Estado del bot — 2026-12-02 21:40 UTC
+# Estado del bot — 2026-12-02 21:46 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -13,11 +13,11 @@
 ## Shadow — MODELO SIMULADO (no cobrable)
 | | |
 |---|---|
-| P&L fiel (stake fijo 1$) | +85088.09 $ |
-| P&L sim compuesto | 🟢 +239332.48 $ (ficción Kelly: +940772% s/ operativo) |
-| P&L sim hoy (2026-12-02) | 🟢 +2365.66 $ |
-| Operaciones resueltas | 1689279 (968643 WIN / 720636 LOSS) — 57.3% |
-| Señales abiertas | 263565 |
+| P&L fiel (stake fijo 1$) | +85089.50 $ |
+| P&L sim compuesto | 🟢 +239334.91 $ (ficción Kelly: +940782% s/ operativo) |
+| P&L sim hoy (2026-12-02) | 🟢 +2368.09 $ |
+| Operaciones resueltas | 1689306 (968660 WIN / 720646 LOSS) — 57.3% |
+| Señales abiertas | 263977 |
 
 ## Estrategias (visión global)
 
@@ -27,7 +27,7 @@
 | GBM_LATE_15M_ESPACIO_ATR | 86472 | 59.3% | +0.093 | ➡️ estable (últ. 1000) | +50046.14$ | 0.88$ | ✅ activa |
 | GBM_LATE_15M_MULTIHORIZONTE | 56984 | 67.9% | +0.179 | ➡️ estable (últ. 1000) | +47479.41$ | 1.79$ | ✅ activa |
 | GBM_LATE_15M | 84415 | 60.2% | +0.102 | ➡️ estable (últ. 1000) | +44707.88$ | 1.02$ | ✅ activa |
-| GBM_LATE_5M | 20060 | 70.1% | +0.201 | 📉 agota (-0.03) (últ. 1000) | +15468.98$ | 2.00$ | ✅ activa |
+| GBM_LATE_5M | 20061 | 70.1% | +0.201 | 📉 agota (-0.03) (últ. 1000) | +15471.20$ | 2.00$ | ✅ activa |
 | UPDOWN_GBM | 140683 | 56.0% | +0.060 | 📈 madura (+0.06) (últ. 1000) | +13640.38$ | 0.60$ | ✅ activa |
 | UPDOWN_GBM_15M_TARDIO | 35676 | 50.1% | +0.001 | 📈 madura (+0.04) (últ. 1000) | +9908.85$ | 0.50$ | ✅ activa |
 | GBM_LATE_15M_PYCONFIRMADO | 16026 | 62.4% | +0.124 | 📈 madura (+0.03) (últ. 1000) | +8087.78$ | 1.25$ | ✅ activa |
@@ -42,7 +42,7 @@
 | GBM_LATE_60M_PYCONFIRMADO | 2919 | 59.7% | +0.097 | 📈 madura (+0.03) (últ. 1000) | +824.90$ | 0.97$ | ✅ activa |
 | LATE_WINDOW_5MIN | 879 | 64.4% | +0.144 | 📈 madura (+0.35) | +578.49$ | 2.00$ | ✅ activa |
 | RESOLUTION_SNIPER | 644 | 87.4% | +0.373 | 📉 agota (-0.07) | +560.20$ | 2.00$ | ✅ activa |
-| FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA | 54551 | 61.7% | +0.117 | 📈 madura (+0.04) (últ. 1000) | +533.57$ | 1.17$ | ✅ activa |
+| FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA | 54552 | 61.7% | +0.117 | 📈 madura (+0.04) (últ. 1000) | +532.49$ | 1.17$ | ✅ activa |
 | UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD | 1460 | 85.1% | +0.351 | 📈 madura (+0.05) (últ. 1000) | +506.54$ | 2.00$ | ✅ activa |
 | BALLENAS_CONFIRMADAS_15M | 4120 | 56.9% | +0.069 | ➡️ estable (últ. 1000) | +224.23$ | 0.84$ | ✅ activa |
 | LIQUIDACIONES_5M | 5122 | 51.8% | +0.018 | 📈 madura (+0.07) (últ. 1000) | +214.27$ | 0.50$ | ✅ activa |
@@ -59,7 +59,7 @@
 | FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION | 2717 | 79.4% | +0.294 | ➡️ estable (últ. 1000) | -7.95$ | 2.00$ | ✅ activa |
 | LIQUIDACIONES_60M | 3142 | 46.5% | -0.035 | 📉 agota (-0.03) (últ. 1000) | -9.80$ | 0.50$ | ⚠️ IC negativo |
 | SMART_FLOW_1H | 29 | 20.7% | -0.274 | — | -13.82$ | 0.00$ | 🚫 desactivada |
-| MOMENTUM_IBS_5M | 4581 | 50.0% | +0.000 | ➡️ estable (últ. 1000) | -21.78$ | 0.50$ | ✅ activa |
+| MOMENTUM_IBS_5M | 4582 | 50.0% | +0.000 | ➡️ estable (últ. 1000) | -21.29$ | 0.50$ | ✅ activa |
 | GBM_LATE_60M_FADE | 853 | 25.7% | -0.243 | ➡️ estable | -31.11$ | 0.00$ | 🚫 desactivada |
 | ORDER_FLOW_5M_REACTIVO | 2766 | 47.9% | -0.021 | ➡️ estable (últ. 1000) | -41.83$ | 0.50$ | ⚠️ IC negativo |
 | PRICE_TARGET_GBM_FADE | 1894 | 31.0% | -0.189 | ➡️ estable (últ. 1000) | -53.20$ | 0.50$ | ⚠️ IC negativo |
@@ -70,43 +70,43 @@
 | STREAK_FADE_5M | 4210 | 48.0% | -0.020 | ➡️ estable (últ. 1000) | -152.51$ | 0.50$ | ⚠️ IC negativo |
 | UPDOWN_OU_5M | 1329 | 36.0% | -0.140 | ➡️ estable (últ. 1000) | -166.29$ | 0.50$ | ⚠️ IC negativo |
 | CANDIDATA9_BOT_CONSENSO | 1488 | 39.8% | -0.102 | ➡️ estable (últ. 1000) | -189.14$ | 0.50$ | ⚠️ IC negativo |
-| MOMENTUM_IBS_5M_FADE | 9687 | 46.3% | -0.037 | ➡️ estable (últ. 1000) | -194.34$ | 0.50$ | ⚠️ IC negativo |
+| MOMENTUM_IBS_5M_FADE | 9689 | 46.3% | -0.037 | ➡️ estable (últ. 1000) | -194.30$ | 0.50$ | ⚠️ IC negativo |
 | MOMENTUM_IBS_15M | 14666 | 48.8% | -0.012 | ➡️ estable (últ. 1000) | -217.20$ | 0.50$ | ⚠️ IC negativo |
-| LIQUIDACIONES_DEPTH_FASE0 | 24312 | 46.8% | -0.032 | ➡️ estable (últ. 1000) | -230.79$ | 0.50$ | ⚠️ IC negativo |
-| FAVORITO_CONFIRMADO_DEPTH_FASE0 | 105895 | 60.1% | +0.101 | ➡️ estable (últ. 1000) | -2168.19$ | 1.01$ | ✅ activa |
+| LIQUIDACIONES_DEPTH_FASE0 | 24318 | 46.8% | -0.032 | ➡️ estable (últ. 1000) | -232.08$ | 0.50$ | ⚠️ IC negativo |
+| FAVORITO_CONFIRMADO_DEPTH_FASE0 | 105899 | 60.1% | +0.101 | ➡️ estable (últ. 1000) | -2166.89$ | 1.01$ | ✅ activa |
 | FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION | 39253 | 68.8% | +0.188 | ➡️ estable (últ. 1000) | -3078.28$ | 1.87$ | ✅ activa |
 | BALLENAS_TARDIAS | 58011 | 41.9% | -0.081 | ➡️ estable (últ. 1000) | -7596.50$ | 0.50$ | ⚠️ IC negativo |
-| FAVORITO_CONFIRMADO | 260947 | 61.1% | +0.111 | 📉 agota (-0.05) (últ. 1000) | -10603.86$ | 1.12$ | ✅ activa |
-| FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 149990 | 69.9% | +0.199 | ➡️ estable (últ. 1000) | -11093.17$ | 1.99$ | ✅ activa |
+| FAVORITO_CONFIRMADO | 260953 | 61.1% | +0.111 | 📉 agota (-0.05) (últ. 1000) | -10600.98$ | 1.12$ | ✅ activa |
+| FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 149996 | 69.9% | +0.199 | ➡️ estable (últ. 1000) | -11095.32$ | 1.99$ | ✅ activa |
 
 ## Últimas 5 resoluciones
 
 | Timestamp | Estrategia | Mercado | Resultado | PNL |
 |---|---|---|---|---|
-| 2026-12-02T21:39 | FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | … | ✅ WIN | +0.71$ |
-| 2026-12-02T21:39 | FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min | … | ✅ WIN | +0.39$ |
-| 2026-12-02T21:39 | UPDOWN_GBM#SOL#5min | Solana Up or Down - December 2, 4:30PM-4:35PM ET… | ❌ LOSS | -1.00$ |
-| 2026-12-02T21:39 | GBM_LATE_5M#BNB#5min | BNB Up or Down - December 2, 4:30PM-4:35PM ET… | ❌ LOSS | -2.04$ |
-| 2026-12-02T21:39 | UPDOWN_GBM#BNB#5min | BNB Up or Down - December 2, 4:30PM-4:35PM ET… | ❌ LOSS | -1.04$ |
+| 2026-12-02T21:44 | LIQUIDACIONES_DEPTH_FASE0#XRP#5min | … | ✅ WIN | +0.65$ |
+| 2026-12-02T21:44 | FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min | … | ✅ WIN | +0.33$ |
+| 2026-12-02T21:44 | FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | … | ❌ LOSS | -1.07$ |
+| 2026-12-02T21:44 | FAVORITO_CONFIRMADO#XRP#5min | … | ✅ WIN | +0.80$ |
+| 2026-12-02T21:44 | MOMENTUM_IBS_5M#XRP#5min | XRP Up or Down - December 2, 4:35PM-4:40PM ET… | ✅ WIN | +0.49$ |
 
 ## Calidad de datos
 
-✅ **OK** — última verificación 2026-12-02T21:40 UTC
+✅ **OK** — última verificación 2026-12-02T21:46 UTC
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
-| ✅ BTC | $59,135.78 | 0.2min |  |
-| ✅ ETH | $1,657.91 | 0.2min |  |
-| ✅ SOL | $71.72 | 0.2min |  |
+| ✅ BTC | $58,945.50 | 0.2min |  |
+| ✅ ETH | $1,649.74 | 0.2min |  |
+| ✅ SOL | $71.35 | 0.2min |  |
 | ✅ XRP | $0.93 | 0.2min |  |
 
 **Cross-source** (binance, coinbase, kraken):
 
 | Asset | Consenso | Fuente | Estado |
 |---|---|---|---|
-| BTC | $59,136.70 | consenso |  |
-| ETH | $1,657.91 | consenso |  |
-| SOL | $71.72 | consenso |  |
+| BTC | $58,957.80 | consenso |  |
+| ETH | $1,649.74 | consenso |  |
+| SOL | $71.35 | consenso |  |
 | XRP | $0.93 | consenso |  |
 
 ---
