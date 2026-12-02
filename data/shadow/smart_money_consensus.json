@@ -1,45 +1,45 @@
 {
-  "ETH": {
-    "smart_money_consensus": 0.1692,
-    "n_trades_smart": 65,
-    "n_wallets_smart": 4,
-    "smart_money_consensus_ponderado": 0.115,
-    "n_wallets_smart_ponderado": 4
-  },
   "BTC": {
-    "smart_money_consensus": 0.0897,
-    "n_trades_smart": 881,
+    "smart_money_consensus": 0.0857,
+    "n_trades_smart": 840,
     "n_wallets_smart": 5,
-    "smart_money_consensus_ponderado": 0.0207,
+    "smart_money_consensus_ponderado": 0.0911,
     "n_wallets_smart_ponderado": 5
   },
+  "ETH": {
+    "smart_money_consensus": -0.2453,
+    "n_trades_smart": 106,
+    "n_wallets_smart": 3,
+    "smart_money_consensus_ponderado": -0.209,
+    "n_wallets_smart_ponderado": 3
+  },
   "SOL": {
-    "smart_money_consensus": 0.0,
-    "n_trades_smart": 16,
+    "smart_money_consensus": -0.5758,
+    "n_trades_smart": 33,
     "n_wallets_smart": 2,
-    "smart_money_consensus_ponderado": 0.1696,
+    "smart_money_consensus_ponderado": -0.2113,
+    "n_wallets_smart_ponderado": 2
+  },
+  "XRP": {
+    "smart_money_consensus": 0.5,
+    "n_trades_smart": 8,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": 0.8344,
     "n_wallets_smart_ponderado": 2
   },
   "DOGE": {
     "smart_money_consensus": 0.3333,
-    "n_trades_smart": 12,
+    "n_trades_smart": 6,
     "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": 0.7674,
+    "smart_money_consensus_ponderado": 0.0892,
     "n_wallets_smart_ponderado": 1
   },
   "BNB": {
-    "smart_money_consensus": 0.7333,
-    "n_trades_smart": 15,
+    "smart_money_consensus": 1.0,
+    "n_trades_smart": 14,
     "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": 0.9767,
+    "smart_money_consensus_ponderado": 1.0,
     "n_wallets_smart_ponderado": 1
   },
-  "XRP": {
-    "smart_money_consensus": -0.7778,
-    "n_trades_smart": 9,
-    "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": -0.9564,
-    "n_wallets_smart_ponderado": 1
-  },
-  "_actualizado": "2026-12-02T02:34:35+00:00"
+  "_actualizado": "2026-12-02T03:13:13+00:00"
 }
