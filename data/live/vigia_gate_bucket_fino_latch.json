@@ -15,11 +15,11 @@
   "hi": 0.05,
   "n": 105,
   "pnl_medio": -1.02,
-  "diff_vs_resto": -0.9404,
+  "diff_vs_resto": -0.9405,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.9404,
-   -0.9404
+   -0.9405,
+   -0.9405
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -166,11 +166,11 @@
   "hi": 0.82,
   "n": 63,
   "pnl_medio": -0.6983,
-  "diff_vs_resto": -0.6711,
+  "diff_vs_resto": -0.6706,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.6629,
-   -0.6791
+   -0.6624,
+   -0.6786
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.7767,
@@ -195,11 +195,11 @@
   "hi": 0.98,
   "n": 47,
   "pnl_medio": -0.4923,
-  "diff_vs_resto": -0.3538,
-  "p_valor": 0.002,
+  "diff_vs_resto": -0.354,
+  "p_valor": 0.001,
   "split_half_diff": [
-   -0.2987,
-   -0.4065
+   -0.2989,
+   -0.4068
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.5038,
@@ -224,11 +224,11 @@
   "hi": 0.14,
   "n": 45,
   "pnl_medio": -0.5174,
-  "diff_vs_resto": -0.4328,
+  "diff_vs_resto": -0.4326,
   "p_valor": 0.001,
   "split_half_diff": [
-   -0.5927,
-   -0.2799
+   -0.5925,
+   -0.2796
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.6774,
@@ -246,10 +246,33 @@
   "veredicto": "malo_confirmado"
  },
  "FAVORITO_CONFIRMADO#XRP#5min#BUY_YES": {
-  "veredicto": "sin_concluir",
+  "n_dias": 29,
+  "pnl_sin_mejores_dias": -0.4153,
+  "robusto_dias": false,
+  "lo": 0.91,
+  "hi": 0.96,
+  "n": 95,
+  "pnl_medio": -0.3949,
+  "diff_vs_resto": -0.2944,
+  "p_valor": 0.0195,
+  "split_half_diff": [
+   -0.2995,
+   -0.2895
+  ],
+  "split_half_ok": true,
+  "pnl_medio_loo": -0.3883,
+  "robusto_loo": true,
+  "ci90_bootstrap": [
+   -0.486,
+   -0.3034
+  ],
+  "robusto_bootstrap": true,
+  "n_posiciones_buscadas": 44,
+  "veredicto_crudo_hoy": "malo_confirmado",
   "historial_crudo": [
    "malo_confirmado"
-  ]
+  ],
+  "veredicto": "malo_confirmado"
  },
  "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min#BUY_YES": {
   "n_dias": 34,
@@ -259,11 +282,11 @@
   "hi": 0.98,
   "n": 65,
   "pnl_medio": -0.4444,
-  "diff_vs_resto": -0.3051,
-  "p_valor": 0.001,
+  "diff_vs_resto": -0.3045,
+  "p_valor": 0.0015,
   "split_half_diff": [
-   -0.4901,
-   -0.1256
+   -0.4896,
+   -0.1251
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.4354,
@@ -288,11 +311,11 @@
   "hi": 0.95,
   "n": 52,
   "pnl_medio": -0.4772,
-  "diff_vs_resto": -0.3731,
+  "diff_vs_resto": -0.373,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.4593,
-   -0.287
+   -0.4591,
+   -0.2868
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.4882,
@@ -310,25 +333,25 @@
   "veredicto": "malo_confirmado"
  },
  "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#XRP#15min#BUY_YES": {
-  "n_dias": 43,
-  "pnl_sin_mejores_dias": -0.4232,
+  "n_dias": 44,
+  "pnl_sin_mejores_dias": -0.431,
   "robusto_dias": false,
   "lo": 0.86,
   "hi": 0.91,
-  "n": 79,
-  "pnl_medio": -0.3957,
-  "diff_vs_resto": -0.3116,
-  "p_valor": 0.001,
+  "n": 80,
+  "pnl_medio": -0.4035,
+  "diff_vs_resto": -0.3193,
+  "p_valor": 0.0,
   "split_half_diff": [
-   -0.2176,
-   -0.4032
+   -0.207,
+   -0.4316
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.3877,
+  "pnl_medio_loo": -0.3957,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.4954,
-   -0.2949
+   -0.5018,
+   -0.3048
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 25,
@@ -339,25 +362,25 @@
   "veredicto": "malo_confirmado"
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min#BUY_YES": {
-  "n_dias": 108,
-  "pnl_sin_mejores_dias": -0.2966,
+  "n_dias": 109,
+  "pnl_sin_mejores_dias": -0.3005,
   "robusto_dias": false,
   "lo": 0.87,
   "hi": 0.92,
-  "n": 837,
-  "pnl_medio": -0.2899,
-  "diff_vs_resto": -0.167,
-  "p_valor": 0.0,
+  "n": 857,
+  "pnl_medio": -0.2938,
+  "diff_vs_resto": -0.1704,
+  "p_valor": 0.0005,
   "split_half_diff": [
-   -0.1253,
-   -0.2086
+   -0.1298,
+   -0.2109
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.289,
+  "pnl_medio_loo": -0.293,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.32,
-   -0.2595
+   -0.3235,
+   -0.2629
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 31,
@@ -368,25 +391,25 @@
   "veredicto": "malo_confirmado"
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min#BUY_YES": {
-  "n_dias": 106,
-  "pnl_sin_mejores_dias": -0.2668,
+  "n_dias": 108,
+  "pnl_sin_mejores_dias": -0.2656,
   "robusto_dias": false,
   "lo": 0.87,
   "hi": 0.92,
-  "n": 542,
-  "pnl_medio": -0.2592,
-  "diff_vs_resto": -0.1463,
-  "p_valor": 0.0095,
+  "n": 547,
+  "pnl_medio": -0.2581,
+  "diff_vs_resto": -0.1452,
+  "p_valor": 0.0065,
   "split_half_diff": [
-   -0.1569,
-   -0.1356
+   -0.1543,
+   -0.136
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.2578,
+  "pnl_medio_loo": -0.2567,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.2945,
-   -0.222
+   -0.2942,
+   -0.2205
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 31,
@@ -403,28 +426,28 @@
   ]
  },
  "GBM_LATE_15M#BTC#15min#BUY_YES": {
-  "n_dias": 39,
-  "pnl_sin_mejores_dias": 2.0969,
+  "n_dias": 33,
+  "pnl_sin_mejores_dias": 2.3891,
   "robusto_dias": true,
-  "lo": 0.2,
-  "hi": 0.25,
-  "n": 54,
-  "pnl_medio": 2.1605,
-  "diff_vs_resto": 1.7727,
+  "lo": 0.19,
+  "hi": 0.24,
+  "n": 40,
+  "pnl_medio": 2.4636,
+  "diff_vs_resto": 2.0741,
   "p_valor": 0.0,
   "split_half_diff": [
-   1.5145,
-   2.031
+   1.7013,
+   2.4468
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 2.2205,
+  "pnl_medio_loo": 2.5529,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   1.7426,
-   2.5551
+   1.9956,
+   2.9083
   ],
   "robusto_bootstrap": true,
-  "n_posiciones_buscadas": 58,
+  "n_posiciones_buscadas": 60,
   "veredicto_crudo_hoy": "bueno_confirmado",
   "historial_crudo": [
    "bueno_confirmado",
@@ -441,11 +464,11 @@
   "hi": 0.1,
   "n": 60,
   "pnl_medio": -1.02,
-  "diff_vs_resto": -1.234,
+  "diff_vs_resto": -1.2324,
   "p_valor": 0.0,
   "split_half_diff": [
-   -1.234,
-   -1.234
+   -1.2324,
+   -1.2324
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -470,11 +493,11 @@
   "hi": 1.0,
   "n": 100,
   "pnl_medio": 5.6577,
-  "diff_vs_resto": 5.5658,
+  "diff_vs_resto": 5.5653,
   "p_valor": 0.0,
   "split_half_diff": [
-   6.5664,
-   4.5652
+   6.5659,
+   4.5647
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 4.7805,
@@ -484,7 +507,7 @@
    9.0252
   ],
   "robusto_bootstrap": true,
-  "n_posiciones_buscadas": 86,
+  "n_posiciones_buscadas": 88,
   "veredicto_crudo_hoy": "bueno_confirmado",
   "historial_crudo": [
    "bueno_confirmado",
@@ -507,11 +530,11 @@
   "hi": 1.0,
   "n": 112,
   "pnl_medio": 5.5408,
-  "diff_vs_resto": 5.3593,
+  "diff_vs_resto": 5.3601,
   "p_valor": 0.0,
   "split_half_diff": [
-   5.2336,
-   5.4851
+   5.2344,
+   5.4859
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 4.7574,
@@ -531,56 +554,33 @@
   "veredicto": "bueno_confirmado"
  },
  "GBM_LATE_15M#XRP#15min#BUY_YES": {
-  "n_dias": 116,
-  "pnl_sin_mejores_dias": 0.4638,
-  "robusto_dias": true,
-  "lo": 0.47,
-  "hi": 0.52,
-  "n": 1911,
-  "pnl_medio": 0.4726,
-  "diff_vs_resto": 0.5732,
-  "p_valor": 0.015,
-  "split_half_diff": [
-   0.55,
-   0.5964
-  ],
-  "split_half_ok": true,
-  "pnl_medio_loo": 0.4734,
-  "robusto_loo": true,
-  "ci90_bootstrap": [
-   0.4427,
-   0.5033
-  ],
-  "robusto_bootstrap": true,
-  "n_posiciones_buscadas": 57,
-  "veredicto_crudo_hoy": "bueno_confirmado",
+  "veredicto": "sin_concluir",
   "historial_crudo": [
    "bueno_confirmado",
    "bueno_confirmado",
    "bueno_confirmado"
-  ],
-  "veredicto": "bueno_confirmado"
+  ]
  },
  "GBM_LATE_15M_ESPACIO_ATR#BNB#15min#BUY_NO": {
   "n_dias": 85,
-  "pnl_sin_mejores_dias": 2.5421,
+  "pnl_sin_mejores_dias": 2.568,
   "robusto_dias": true,
   "lo": 0.95,
   "hi": 1.0,
-  "n": 469,
-  "pnl_medio": 4.5684,
-  "diff_vs_resto": 4.3181,
-  "p_valor": 0.0045,
+  "n": 471,
+  "pnl_medio": 4.5845,
+  "diff_vs_resto": 4.3306,
+  "p_valor": 0.0025,
   "split_half_diff": [
-   7.6443,
-   1.0061
+   7.6028,
+   1.0723
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 4.3805,
+  "pnl_medio_loo": 4.3974,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   3.0628,
-   6.1433
+   3.1244,
+   6.2193
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 85,
@@ -606,11 +606,11 @@
   "hi": 0.08,
   "n": 62,
   "pnl_medio": -0.7678,
-  "diff_vs_resto": -0.9038,
-  "p_valor": 0.0,
+  "diff_vs_resto": -0.9025,
+  "p_valor": 0.0005,
   "split_half_diff": [
-   -1.156,
-   -0.6516
+   -1.1547,
+   -0.6502
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -649,11 +649,11 @@
   "hi": 1.0,
   "n": 101,
   "pnl_medio": 2.9638,
-  "diff_vs_resto": 2.8186,
-  "p_valor": 0.0005,
+  "diff_vs_resto": 2.8172,
+  "p_valor": 0.0,
   "split_half_diff": [
-   0.8958,
-   4.7036
+   0.8944,
+   4.7023
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 2.0684,
@@ -680,11 +680,11 @@
   "hi": 0.1,
   "n": 101,
   "pnl_medio": -0.8652,
-  "diff_vs_resto": -1.0396,
+  "diff_vs_resto": -1.038,
   "p_valor": 0.001,
   "split_half_diff": [
-   -1.1945,
-   -0.8878
+   -1.1929,
+   -0.8863
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -709,11 +709,11 @@
   "hi": 1.0,
   "n": 80,
   "pnl_medio": 4.1286,
-  "diff_vs_resto": 3.8954,
+  "diff_vs_resto": 3.8945,
   "p_valor": 0.0,
   "split_half_diff": [
-   5.5347,
-   2.256
+   5.5338,
+   2.2551
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 3.01,
@@ -741,10 +741,10 @@
   "n": 96,
   "pnl_medio": -0.8803,
   "diff_vs_resto": -1.136,
-  "p_valor": 0.0065,
+  "p_valor": 0.003,
   "split_half_diff": [
    -1.2757,
-   -0.9962
+   -0.9963
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -770,25 +770,25 @@
   ]
  },
  "GBM_LATE_15M_MULTIHORIZONTE#BNB#15min#BUY_NO": {
-  "n_dias": 112,
-  "pnl_sin_mejores_dias": 0.4358,
+  "n_dias": 113,
+  "pnl_sin_mejores_dias": 0.4353,
   "robusto_dias": true,
   "lo": 0.48,
   "hi": 0.53,
-  "n": 3825,
-  "pnl_medio": 0.4385,
-  "diff_vs_resto": 0.2871,
-  "p_valor": 0.007,
+  "n": 3866,
+  "pnl_medio": 0.438,
+  "diff_vs_resto": 0.3025,
+  "p_valor": 0.0045,
   "split_half_diff": [
-   0.2745,
-   0.2996
+   0.2919,
+   0.3131
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.4389,
+  "pnl_medio_loo": 0.4383,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.4165,
-   0.4598
+   0.4153,
+   0.4602
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 9,
@@ -808,11 +808,11 @@
   "hi": 0.12,
   "n": 77,
   "pnl_medio": -0.4581,
-  "diff_vs_resto": -0.7667,
+  "diff_vs_resto": -0.7669,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.6414,
-   -0.8888
+   -0.6416,
+   -0.889
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.5687,
@@ -838,25 +838,25 @@
   ]
  },
  "GBM_LATE_15M_MULTIHORIZONTE#XRP#15min#BUY_NO": {
-  "n_dias": 68,
-  "pnl_sin_mejores_dias": 0.6612,
+  "n_dias": 69,
+  "pnl_sin_mejores_dias": 0.6627,
   "robusto_dias": true,
   "lo": 0.44,
   "hi": 0.49,
-  "n": 144,
-  "pnl_medio": 0.6788,
-  "diff_vs_resto": 0.2803,
-  "p_valor": 0.0025,
+  "n": 145,
+  "pnl_medio": 0.6801,
+  "diff_vs_resto": 0.2823,
+  "p_valor": 0.001,
   "split_half_diff": [
-   0.2721,
-   0.2884
+   0.2729,
+   0.2916
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.6907,
+  "pnl_medio_loo": 0.6919,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.602,
-   0.7455
+   0.6029,
+   0.7454
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 9,
@@ -882,11 +882,11 @@
   "hi": 0.18,
   "n": 54,
   "pnl_medio": -0.6809,
-  "diff_vs_resto": -0.9079,
+  "diff_vs_resto": -0.9096,
   "p_valor": 0.0,
   "split_half_diff": [
-   -1.247,
-   -0.5688
+   -1.2487,
+   -0.5705
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.7932,
@@ -912,25 +912,25 @@
   ]
  },
  "GBM_LATE_15M_PYCONFIRMADO#XRP#15min#BUY_YES": {
-  "n_dias": 42,
-  "pnl_sin_mejores_dias": 0.2543,
+  "n_dias": 43,
+  "pnl_sin_mejores_dias": 0.2494,
   "robusto_dias": true,
   "lo": 0.48,
   "hi": 0.53,
-  "n": 632,
-  "pnl_medio": 0.2797,
-  "diff_vs_resto": -0.7092,
-  "p_valor": 0.0065,
+  "n": 656,
+  "pnl_medio": 0.2743,
+  "diff_vs_resto": -0.7146,
+  "p_valor": 0.006,
   "split_half_diff": [
-   -0.7454,
-   -0.6731
+   -0.7381,
+   -0.6912
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.2818,
+  "pnl_medio_loo": 0.2763,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.22,
-   0.3371
+   0.2142,
+   0.3341
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 7,
@@ -956,11 +956,11 @@
   "hi": 0.12,
   "n": 98,
   "pnl_medio": -0.4792,
-  "diff_vs_resto": -0.7995,
-  "p_valor": 0.0,
+  "diff_vs_resto": -0.7999,
+  "p_valor": 0.0005,
   "split_half_diff": [
-   -0.9746,
-   -0.6245
+   -0.9749,
+   -0.6249
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.566,
@@ -986,33 +986,56 @@
   ]
  },
  "MOMENTUM_IBS_5M_FADE#BTC#5min#BUY_NO": {
-  "veredicto": "sin_concluir",
+  "n_dias": 34,
+  "pnl_sin_mejores_dias": 0.1626,
+  "robusto_dias": true,
+  "lo": 0.55,
+  "hi": 0.6,
+  "n": 64,
+  "pnl_medio": 0.2421,
+  "diff_vs_resto": 0.3414,
+  "p_valor": 0.047,
+  "split_half_diff": [
+   0.5547,
+   0.1281
+  ],
+  "split_half_ok": true,
+  "pnl_medio_loo": 0.2621,
+  "robusto_loo": true,
+  "ci90_bootstrap": [
+   0.0239,
+   0.4646
+  ],
+  "robusto_bootstrap": true,
+  "n_posiciones_buscadas": 12,
+  "veredicto_crudo_hoy": "bueno_confirmado",
   "historial_crudo": [
    "bueno_confirmado",
    "bueno_confirmado",
    "bueno_confirmado"
-  ]
+  ],
+  "veredicto": "bueno_confirmado"
  },
  "MOMENTUM_IBS_5M_FADE#XRP#5min#BUY_YES": {
-  "n_dias": 35,
-  "pnl_sin_mejores_dias": -0.1463,
+  "n_dias": 36,
+  "pnl_sin_mejores_dias": -0.1481,
   "robusto_dias": false,
   "lo": 0.46,
   "hi": 0.51,
-  "n": 551,
-  "pnl_medio": -0.1092,
-  "diff_vs_resto": -0.8621,
-  "p_valor": 0.001,
+  "n": 552,
+  "pnl_medio": -0.1108,
+  "diff_vs_resto": -0.8637,
+  "p_valor": 0.0,
   "split_half_diff": [
-   -0.8628,
+   -0.8661,
    -0.8614
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.1113,
+  "pnl_medio_loo": -0.113,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.1775,
-   -0.04
+   -0.1814,
+   -0.0374
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 8,
@@ -1036,11 +1059,11 @@
   "hi": 0.77,
   "n": 43,
   "pnl_medio": -0.5786,
-  "diff_vs_resto": -0.5722,
+  "diff_vs_resto": -0.5757,
   "p_valor": 0.014,
   "split_half_diff": [
-   -0.8488,
-   -0.3081
+   -0.8523,
+   -0.3116
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.6643,
@@ -1064,10 +1087,33 @@
   ]
  },
  "MOMENTUM_IBS_15M_FADE#SOL#15min#BUY_NO": {
-  "veredicto": "sin_concluir",
+  "n_dias": 24,
+  "pnl_sin_mejores_dias": -0.7473,
+  "robusto_dias": false,
+  "lo": 0.81,
+  "hi": 0.86,
+  "n": 46,
+  "pnl_medio": -0.5062,
+  "diff_vs_resto": -0.5073,
+  "p_valor": 0.044,
+  "split_half_diff": [
+   -0.5073,
+   -0.5073
+  ],
+  "split_half_ok": true,
+  "pnl_medio_loo": -0.6302,
+  "robusto_loo": true,
+  "ci90_bootstrap": [
+   -0.8955,
+   -0.1089
+  ],
+  "robusto_bootstrap": true,
+  "n_posiciones_buscadas": 38,
+  "veredicto_crudo_hoy": "malo_confirmado",
   "historial_crudo": [
    "malo_confirmado"
-  ]
+  ],
+  "veredicto": "malo_confirmado"
  },
  "MOMENTUM_IBS_15M_FADE#XRP#15min#BUY_NO": {
   "n_dias": 25,
@@ -1134,18 +1180,18 @@
   ]
  },
  "MOMENTUM_IBS_5M_BALLENA#BTC#5min#BUY_YES": {
-  "n_dias": 88,
+  "n_dias": 89,
   "pnl_sin_mejores_dias": -1.02,
   "robusto_dias": false,
   "lo": 0.0,
   "hi": 0.05,
-  "n": 196,
+  "n": 197,
   "pnl_medio": -1.02,
-  "diff_vs_resto": -0.925,
+  "diff_vs_resto": -0.9246,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.925,
-   -0.925
+   -0.9246,
+   -0.9246
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -1168,20 +1214,20 @@
   "robusto_dias": false,
   "lo": 0.01,
   "hi": 0.06,
-  "n": 252,
-  "pnl_medio": -0.8217,
-  "diff_vs_resto": -0.7351,
-  "p_valor": 0.001,
+  "n": 253,
+  "pnl_medio": -0.8225,
+  "diff_vs_resto": -0.7364,
+  "p_valor": 0.003,
   "split_half_diff": [
-   -0.6857,
-   -0.7846
+   -0.6862,
+   -0.7863
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.9453,
+  "pnl_medio_loo": -0.9456,
   "robusto_loo": true,
   "ci90_bootstrap": [
    -1.02,
-   -0.574
+   -0.5509
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 61,
@@ -1379,11 +1425,11 @@
   "hi": 0.87,
   "n": 81,
   "pnl_medio": -0.5859,
-  "diff_vs_resto": -0.5708,
-  "p_valor": 0.001,
+  "diff_vs_resto": -0.5698,
+  "p_valor": 0.0,
   "split_half_diff": [
-   -0.7087,
-   -0.4364
+   -0.7077,
+   -0.4353
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.6591,
@@ -1420,11 +1466,11 @@
   "hi": 0.13,
   "n": 48,
   "pnl_medio": -0.5294,
-  "diff_vs_resto": -0.4497,
-  "p_valor": 0.0195,
+  "diff_vs_resto": -0.4486,
+  "p_valor": 0.0175,
   "split_half_diff": [
-   -0.6133,
-   -0.2862
+   -0.6121,
+   -0.285
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.686,
@@ -1596,11 +1642,11 @@
   "hi": 0.5,
   "n": 93,
   "pnl_medio": 0.7577,
-  "diff_vs_resto": 0.3689,
-  "p_valor": 0.0045,
+  "diff_vs_resto": 0.3694,
+  "p_valor": 0.0085,
   "split_half_diff": [
-   0.3087,
-   0.4279
+   0.3091,
+   0.4283
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 0.777,
@@ -1629,24 +1675,24 @@
  },
  "GBM_LATE_5M#SOL#5min#BUY_NO": {
   "n_dias": 71,
-  "pnl_sin_mejores_dias": 0.4435,
+  "pnl_sin_mejores_dias": 0.4429,
   "robusto_dias": true,
   "lo": 0.47,
   "hi": 0.52,
-  "n": 1208,
-  "pnl_medio": 0.4548,
-  "diff_vs_resto": 0.2817,
-  "p_valor": 0.028,
+  "n": 1211,
+  "pnl_medio": 0.4542,
+  "diff_vs_resto": 0.2902,
+  "p_valor": 0.0305,
   "split_half_diff": [
-   0.2331,
-   0.3302
+   0.2431,
+   0.3373
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.456,
+  "pnl_medio_loo": 0.4554,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.4151,
-   0.4937
+   0.4146,
+   0.492
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 8,
@@ -1695,12 +1741,6 @@
   ],
   "veredicto": "malo_confirmado"
  },
- "GBM_LATE_60M#ETH#60min#BUY_NO": {
-  "veredicto": "sin_concluir",
-  "historial_crudo": [
-   "malo_confirmado"
-  ]
- },
  "GBM_LATE_60M#SOL#60min#BUY_NO": {
   "veredicto": "sin_concluir",
   "historial_crudo": [
@@ -1708,25 +1748,25 @@
   ]
  },
  "LATE_WINDOW_5MIN#BTC#5min#BUY_NO": {
-  "n_dias": 70,
-  "pnl_sin_mejores_dias": 0.589,
+  "n_dias": 71,
+  "pnl_sin_mejores_dias": 0.5926,
   "robusto_dias": true,
   "lo": 0.48,
   "hi": 0.53,
-  "n": 214,
-  "pnl_medio": 0.5995,
-  "diff_vs_resto": 0.6727,
+  "n": 216,
+  "pnl_medio": 0.6026,
+  "diff_vs_resto": 0.6758,
   "p_valor": 0.0,
   "split_half_diff": [
-   0.7101,
-   0.6353
+   0.7128,
+   0.6388
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.6071,
+  "pnl_medio_loo": 0.6102,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.5192,
-   0.6816
+   0.5209,
+   0.6843
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 6,
@@ -1746,11 +1786,11 @@
   "hi": 0.51,
   "n": 181,
   "pnl_medio": 0.7016,
-  "diff_vs_resto": 0.4077,
-  "p_valor": 0.0205,
+  "diff_vs_resto": 0.3923,
+  "p_valor": 0.0195,
   "split_half_diff": [
-   0.3832,
-   0.4318
+   0.3678,
+   0.4165
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 0.7112,
@@ -1770,25 +1810,25 @@
   "veredicto": "bueno_confirmado"
  },
  "LEADLAG_BTC_XRP_15M#XRP#15min#BUY_YES": {
-  "n_dias": 110,
-  "pnl_sin_mejores_dias": 0.1422,
+  "n_dias": 111,
+  "pnl_sin_mejores_dias": 0.1412,
   "robusto_dias": true,
   "lo": 0.48,
   "hi": 0.53,
-  "n": 2513,
-  "pnl_medio": 0.1512,
-  "diff_vs_resto": 0.2705,
-  "p_valor": 0.0225,
+  "n": 2542,
+  "pnl_medio": 0.1501,
+  "diff_vs_resto": 0.2479,
+  "p_valor": 0.0375,
   "split_half_diff": [
-   0.289,
-   0.252
+   0.2657,
+   0.2301
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.1517,
+  "pnl_medio_loo": 0.1505,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.1198,
-   0.1817
+   0.1196,
+   0.1814
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 9,
@@ -1801,25 +1841,25 @@
   "veredicto": "bueno_confirmado"
  },
  "LIQUIDACIONES_5M#BTC#5min#BUY_YES": {
-  "n_dias": 71,
-  "pnl_sin_mejores_dias": 0.4417,
+  "n_dias": 72,
+  "pnl_sin_mejores_dias": 0.4431,
   "robusto_dias": true,
   "lo": 0.44,
   "hi": 0.49,
-  "n": 150,
-  "pnl_medio": 0.4751,
-  "diff_vs_resto": 0.5292,
+  "n": 154,
+  "pnl_medio": 0.4755,
+  "diff_vs_resto": 0.5346,
   "p_valor": 0.0,
   "split_half_diff": [
-   0.3792,
-   0.6792
+   0.4042,
+   0.665
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.4851,
+  "pnl_medio_loo": 0.4853,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.3543,
-   0.5943
+   0.355,
+   0.5919
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 9,
@@ -1832,10 +1872,34 @@
   "veredicto": "bueno_confirmado"
  },
  "LIQUIDACIONES_5M#DOGE#5min#BUY_NO": {
-  "veredicto": "sin_concluir",
+  "n_dias": 42,
+  "pnl_sin_mejores_dias": 0.1423,
+  "robusto_dias": true,
+  "lo": 0.49,
+  "hi": 0.54,
+  "n": 212,
+  "pnl_medio": 0.2017,
+  "diff_vs_resto": 1.2217,
+  "p_valor": 0.0365,
+  "split_half_diff": [
+   1.3321,
+   1.1112
+  ],
+  "split_half_ok": true,
+  "pnl_medio_loo": 0.2074,
+  "robusto_loo": true,
+  "ci90_bootstrap": [
+   0.1003,
+   0.3025
+  ],
+  "robusto_bootstrap": true,
+  "n_posiciones_buscadas": 5,
+  "veredicto_crudo_hoy": "bueno_confirmado",
   "historial_crudo": [
+   "bueno_confirmado",
    "bueno_confirmado"
-  ]
+  ],
+  "veredicto": "bueno_confirmado"
  },
  "LIQUIDACIONES_5M#DOGE#5min#BUY_YES": {
   "n_dias": 28,
@@ -1874,11 +1938,11 @@
   "hi": 0.56,
   "n": 59,
   "pnl_medio": -0.3596,
-  "diff_vs_resto": -0.3889,
-  "p_valor": 0.0205,
+  "diff_vs_resto": -0.389,
+  "p_valor": 0.0105,
   "split_half_diff": [
-   -0.1561,
-   -0.6139
+   -0.1562,
+   -0.614
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.3809,
@@ -1896,25 +1960,25 @@
   "veredicto": "malo_confirmado"
  },
  "ORDER_FLOW_5M#SOL#5min#BUY_NO": {
-  "n_dias": 104,
-  "pnl_sin_mejores_dias": 0.2324,
+  "n_dias": 106,
+  "pnl_sin_mejores_dias": 0.2418,
   "robusto_dias": true,
   "lo": 0.48,
   "hi": 0.53,
-  "n": 376,
-  "pnl_medio": 0.2511,
-  "diff_vs_resto": 0.5563,
-  "p_valor": 0.0035,
+  "n": 381,
+  "pnl_medio": 0.2598,
+  "diff_vs_resto": 0.565,
+  "p_valor": 0.0,
   "split_half_diff": [
-   0.5399,
-   0.5727
+   0.5369,
+   0.5929
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.2545,
+  "pnl_medio_loo": 0.2632,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.175,
-   0.3303
+   0.188,
+   0.3363
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 6,
@@ -1935,28 +1999,28 @@
   ]
  },
  "PRICE_TARGET_GBM#BTC#atexpiry#BUY_NO": {
-  "n_dias": 47,
-  "pnl_sin_mejores_dias": -0.8045,
+  "n_dias": 48,
+  "pnl_sin_mejores_dias": -0.8081,
   "robusto_dias": false,
   "lo": 0.83,
   "hi": 0.88,
-  "n": 62,
-  "pnl_medio": -0.6041,
-  "diff_vs_resto": -0.8877,
-  "p_valor": 0.0385,
+  "n": 63,
+  "pnl_medio": -0.6107,
+  "diff_vs_resto": -0.8854,
+  "p_valor": 0.041,
   "split_half_diff": [
-   -1.1131,
-   -0.6622
+   -1.1043,
+   -0.6734
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.7148,
+  "pnl_medio_loo": -0.7198,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.9102,
-   -0.2573
+   -0.9263,
+   -0.2694
   ],
   "robusto_bootstrap": true,
-  "n_posiciones_buscadas": 26,
+  "n_posiciones_buscadas": 29,
   "veredicto_crudo_hoy": "malo_confirmado",
   "historial_crudo": [
    "malo_confirmado"
@@ -1971,11 +2035,11 @@
   "hi": 0.87,
   "n": 41,
   "pnl_medio": -0.5311,
-  "diff_vs_resto": -0.7664,
-  "p_valor": 0.0115,
+  "diff_vs_resto": -0.7605,
+  "p_valor": 0.0095,
   "split_half_diff": [
-   -1.2553,
-   -0.3009
+   -1.2493,
+   -0.2949
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.6935,
@@ -2024,25 +2088,25 @@
   "veredicto": "bueno_confirmado"
  },
  "UPDOWN_GBM#BTC#15min#BUY_NO": {
-  "n_dias": 62,
-  "pnl_sin_mejores_dias": 0.5398,
+  "n_dias": 63,
+  "pnl_sin_mejores_dias": 0.5775,
   "robusto_dias": true,
   "lo": 0.82,
   "hi": 0.87,
-  "n": 108,
-  "pnl_medio": 0.7269,
-  "diff_vs_resto": 0.6297,
-  "p_valor": 0.0005,
+  "n": 109,
+  "pnl_medio": 0.7604,
+  "diff_vs_resto": 0.661,
+  "p_valor": 0.0,
   "split_half_diff": [
-   0.8134,
-   0.4459
+   0.8112,
+   0.5136
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.678,
+  "pnl_medio_loo": 0.7123,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.2693,
-   1.1906
+   0.299,
+   1.2038
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 48,
@@ -2084,6 +2148,35 @@
    "malo_confirmado"
   ]
  },
+ "UPDOWN_GBM#ETH#5min#BUY_YES": {
+  "n_dias": 33,
+  "pnl_sin_mejores_dias": 0.4706,
+  "robusto_dias": true,
+  "lo": 0.24,
+  "hi": 0.29,
+  "n": 40,
+  "pnl_medio": 0.5899,
+  "diff_vs_resto": 0.5338,
+  "p_valor": 0.0015,
+  "split_half_diff": [
+   0.1771,
+   0.8905
+  ],
+  "split_half_ok": true,
+  "pnl_medio_loo": 0.5318,
+  "robusto_loo": true,
+  "ci90_bootstrap": [
+   0.1301,
+   1.0631
+  ],
+  "robusto_bootstrap": true,
+  "n_posiciones_buscadas": 30,
+  "veredicto_crudo_hoy": "bueno_confirmado",
+  "historial_crudo": [
+   "bueno_confirmado"
+  ],
+  "veredicto": "sin_concluir"
+ },
  "UPDOWN_GBM#ETH#60min#BUY_NO": {
   "veredicto": "sin_concluir",
   "historial_crudo": [
@@ -2100,11 +2193,11 @@
   "hi": 0.63,
   "n": 45,
   "pnl_medio": 0.5909,
-  "diff_vs_resto": 0.58,
-  "p_valor": 0.001,
+  "diff_vs_resto": 0.5784,
+  "p_valor": 0.0,
   "split_half_diff": [
-   0.7277,
-   0.4387
+   0.7261,
+   0.4371
   ],
   "split_half_ok": true,
   "pnl_medio_loo": 0.6275,
@@ -2133,24 +2226,24 @@
  },
  "UPDOWN_GBM#SOL#5min#BUY_NO": {
   "n_dias": 53,
-  "pnl_sin_mejores_dias": 0.3598,
+  "pnl_sin_mejores_dias": 0.3736,
   "robusto_dias": true,
   "lo": 0.55,
   "hi": 0.6,
-  "n": 77,
-  "pnl_medio": 0.4241,
-  "diff_vs_resto": 0.3933,
-  "p_valor": 0.0195,
+  "n": 78,
+  "pnl_medio": 0.4356,
+  "diff_vs_resto": 0.4038,
+  "p_valor": 0.0185,
   "split_half_diff": [
-   0.2563,
-   0.5267
+   0.2819,
+   0.5257
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.4431,
+  "pnl_medio_loo": 0.4545,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.219,
-   0.6242
+   0.2331,
+   0.6382
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 24,
@@ -2195,11 +2288,11 @@
   "hi": 0.15,
   "n": 42,
   "pnl_medio": -0.6091,
-  "diff_vs_resto": -0.7075,
+  "diff_vs_resto": -0.7082,
   "p_valor": 0.0005,
   "split_half_diff": [
-   -1.1184,
-   -0.2966
+   -1.1191,
+   -0.2973
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.8285,
@@ -2232,11 +2325,11 @@
   "hi": 0.05,
   "n": 135,
   "pnl_medio": -1.02,
-  "diff_vs_resto": -0.9268,
-  "p_valor": 0.0025,
+  "diff_vs_resto": -0.9207,
+  "p_valor": 0.0015,
   "split_half_diff": [
-   -0.9268,
-   -0.9268
+   -0.9207,
+   -0.9207
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -2259,13 +2352,13 @@
   "robusto_dias": false,
   "lo": 0.0,
   "hi": 0.05,
-  "n": 103,
+  "n": 105,
   "pnl_medio": -1.02,
-  "diff_vs_resto": -0.9299,
+  "diff_vs_resto": -0.9302,
   "p_valor": 0.002,
   "split_half_diff": [
-   -0.9299,
-   -0.9299
+   -0.9302,
+   -0.9302
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -1.02,
@@ -2283,31 +2376,55 @@
   "veredicto": "malo_confirmado"
  },
  "UPDOWN_GBM_ETH_15M_HORA7#ETH#15min#BUY_NO": {
-  "veredicto": "sin_concluir",
+  "n_dias": 69,
+  "pnl_sin_mejores_dias": 0.2569,
+  "robusto_dias": true,
+  "lo": 0.45,
+  "hi": 0.5,
+  "n": 127,
+  "pnl_medio": 0.2869,
+  "diff_vs_resto": 0.429,
+  "p_valor": 0.008,
+  "split_half_diff": [
+   0.353,
+   0.5038
+  ],
+  "split_half_ok": true,
+  "pnl_medio_loo": 0.2973,
+  "robusto_loo": true,
+  "ci90_bootstrap": [
+   0.1522,
+   0.418
+  ],
+  "robusto_bootstrap": true,
+  "n_posiciones_buscadas": 8,
+  "veredicto_crudo_hoy": "bueno_confirmado",
   "historial_crudo": [
+   "bueno_confirmado",
    "bueno_confirmado"
-  ]
+  ],
+  "veredicto": "bueno_confirmado"
  },
  "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min#BUY_YES": {
   "n_dias": 64,
-  "pnl_sin_mejores_dias": 1.0402,
+  "pnl_sin_mejores_dias": 1.0202,
   "robusto_dias": true,
   "lo": 0.08,
   "hi": 0.13,
-  "n": 109,
-  "pnl_medio": 1.2076,
-  "diff_vs_resto": 0.8865,
+  "n": 110,
+  "pnl_medio": 1.1874,
+  "diff_vs_resto": 0.8678,
   "p_valor": 0.0,
   "split_half_diff": [
-   0.7436,
-   1.0269
+   0.7072,
+   1.0285
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 1.1412,
+  "pnl_medio_loo": 1.1213,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.6291,
-   1.7696
+   0.6026,
+   1.7481
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 80,
@@ -2320,25 +2437,25 @@
   "veredicto": "bueno_confirmado"
  },
  "PRICE_TARGET_GBM_FADE#ETH#atexpiry#BUY_NO": {
-  "n_dias": 34,
-  "pnl_sin_mejores_dias": 0.4986,
+  "n_dias": 35,
+  "pnl_sin_mejores_dias": 0.4633,
   "robusto_dias": true,
   "lo": 0.59,
   "hi": 0.64,
-  "n": 49,
-  "pnl_medio": 0.6405,
-  "diff_vs_resto": 0.6839,
-  "p_valor": 0.0275,
+  "n": 50,
+  "pnl_medio": 0.6073,
+  "diff_vs_resto": 0.6518,
+  "p_valor": 0.026,
   "split_half_diff": [
-   0.5569,
-   0.8059
+   0.5903,
+   0.7132
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.6751,
+  "pnl_medio_loo": 0.6405,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.3743,
-   0.9289
+   0.3313,
+   0.862
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 9,
@@ -2351,25 +2468,25 @@
   "veredicto": "bueno_confirmado"
  },
  "CANDIDATA10_CONFIRMACION_CRUZADA#BTC#5min#BUY_YES": {
-  "n_dias": 91,
-  "pnl_sin_mejores_dias": -0.538,
+  "n_dias": 92,
+  "pnl_sin_mejores_dias": -0.5194,
   "robusto_dias": false,
   "lo": 0.07,
   "hi": 0.12,
-  "n": 407,
-  "pnl_medio": -0.4771,
-  "diff_vs_resto": -0.4048,
-  "p_valor": 0.0255,
+  "n": 411,
+  "pnl_medio": -0.4595,
+  "diff_vs_resto": -0.3865,
+  "p_valor": 0.03,
   "split_half_diff": [
-   -0.2256,
-   -0.583
+   -0.232,
+   -0.5402
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.5088,
+  "pnl_medio_loo": -0.4909,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.6538,
-   -0.2911
+   -0.638,
+   -0.2733
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 96,
@@ -2380,25 +2497,25 @@
   "veredicto": "malo_confirmado"
  },
  "CANDIDATA10_CONFIRMACION_CRUZADA#BTC#5min#BUY_NO": {
-  "n_dias": 72,
-  "pnl_sin_mejores_dias": -0.7908,
+  "n_dias": 73,
+  "pnl_sin_mejores_dias": -0.7918,
   "robusto_dias": false,
   "lo": 0.93,
   "hi": 0.98,
-  "n": 234,
-  "pnl_medio": -0.6155,
-  "diff_vs_resto": -0.5523,
-  "p_valor": 0.015,
+  "n": 235,
+  "pnl_medio": -0.6172,
+  "diff_vs_resto": -0.5546,
+  "p_valor": 0.012,
   "split_half_diff": [
-   -0.4627,
-   -0.642
+   -0.4632,
+   -0.6452
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": -0.7143,
+  "pnl_medio_loo": -0.7156,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   -0.8863,
-   -0.275
+   -0.8964,
+   -0.3037
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 96,
@@ -2416,11 +2533,11 @@
   "hi": 0.87,
   "n": 52,
   "pnl_medio": -0.6825,
-  "diff_vs_resto": -0.6438,
-  "p_valor": 0.005,
+  "diff_vs_resto": -0.6425,
+  "p_valor": 0.0065,
   "split_half_diff": [
-   -0.5201,
-   -0.7675
+   -0.5188,
+   -0.7662
   ],
   "split_half_ok": true,
   "pnl_medio_loo": -0.808,
@@ -2444,25 +2561,25 @@
   ]
  },
  "ORDER_FLOW_5M_REACTIVO#BNB#5min#BUY_NO": {
-  "n_dias": 38,
-  "pnl_sin_mejores_dias": 0.3308,
+  "n_dias": 39,
+  "pnl_sin_mejores_dias": 0.2986,
   "robusto_dias": true,
   "lo": 0.62,
   "hi": 0.67,
-  "n": 45,
-  "pnl_medio": 0.4478,
-  "diff_vs_resto": 0.5054,
-  "p_valor": 0.007,
+  "n": 46,
+  "pnl_medio": 0.4158,
+  "diff_vs_resto": 0.4706,
+  "p_valor": 0.0135,
   "split_half_diff": [
-   0.5889,
-   0.4255
+   0.5185,
+   0.4226
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.4811,
+  "pnl_medio_loo": 0.4478,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.1401,
-   0.7662
+   0.1136,
+   0.7233
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 28,
@@ -2475,25 +2592,25 @@
   "veredicto": "bueno_confirmado"
  },
  "WEEKLY_PRICE#ETH#BUY_NO": {
-  "n_dias": 75,
-  "pnl_sin_mejores_dias": 0.6606,
+  "n_dias": 76,
+  "pnl_sin_mejores_dias": 0.661,
   "robusto_dias": true,
   "lo": 0.45,
   "hi": 0.5,
-  "n": 277,
-  "pnl_medio": 0.6615,
-  "diff_vs_resto": 0.5271,
+  "n": 278,
+  "pnl_medio": 0.6619,
+  "diff_vs_resto": 0.529,
   "p_valor": 0.0005,
   "split_half_diff": [
-   0.4705,
-   0.5833
+   0.4738,
+   0.5843
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.6676,
+  "pnl_medio_loo": 0.6679,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.6061,
-   0.7127
+   0.6076,
+   0.7173
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 48,
@@ -2537,25 +2654,25 @@
   "veredicto": "bueno_confirmado"
  },
  "WEEKLY_PRICE#BTC#BUY_NO": {
-  "n_dias": 28,
-  "pnl_sin_mejores_dias": 0.4672,
+  "n_dias": 29,
+  "pnl_sin_mejores_dias": 0.4406,
   "robusto_dias": true,
   "lo": 0.51,
   "hi": 0.56,
-  "n": 71,
-  "pnl_medio": 0.5366,
-  "diff_vs_resto": 0.4394,
-  "p_valor": 0.0,
+  "n": 72,
+  "pnl_medio": 0.515,
+  "diff_vs_resto": 0.42,
+  "p_valor": 0.0015,
   "split_half_diff": [
-   0.2166,
-   0.6561
+   0.2387,
+   0.6013
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.5589,
+  "pnl_medio_loo": 0.5366,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.3619,
-   0.7107
+   0.3243,
+   0.6882
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 47,
@@ -2575,10 +2692,10 @@
   "hi": 0.99,
   "n": 107,
   "pnl_medio": -0.4439,
-  "diff_vs_resto": -0.299,
+  "diff_vs_resto": -0.2991,
   "p_valor": 0.0,
   "split_half_diff": [
-   -0.3603,
+   -0.3604,
    -0.2389
   ],
   "split_half_ok": true,
@@ -2597,25 +2714,25 @@
   "veredicto": "malo_confirmado"
  },
  "UPDOWN_GBM#BNB#5min#BUY_NO": {
-  "n_dias": 82,
-  "pnl_sin_mejores_dias": 0.1105,
+  "n_dias": 83,
+  "pnl_sin_mejores_dias": 0.112,
   "robusto_dias": true,
   "lo": 0.48,
   "hi": 0.53,
-  "n": 4863,
-  "pnl_medio": 0.121,
-  "diff_vs_resto": 1.141,
+  "n": 4896,
+  "pnl_medio": 0.1223,
+  "diff_vs_resto": 1.1423,
   "p_valor": 0.0,
   "split_half_diff": [
-   1.0828,
-   1.1991
+   1.0832,
+   1.2015
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.1212,
+  "pnl_medio_loo": 0.1226,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.099,
-   0.1441
+   0.0993,
+   0.1453
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 8,
@@ -2628,25 +2745,25 @@
   "veredicto": "bueno_confirmado"
  },
  "UPDOWN_GBM#BNB#5min#BUY_YES": {
-  "n_dias": 78,
-  "pnl_sin_mejores_dias": 0.1122,
+  "n_dias": 79,
+  "pnl_sin_mejores_dias": 0.1133,
   "robusto_dias": true,
   "lo": 0.48,
   "hi": 0.53,
-  "n": 4591,
-  "pnl_medio": 0.1235,
-  "diff_vs_resto": 1.1435,
+  "n": 4621,
+  "pnl_medio": 0.1245,
+  "diff_vs_resto": 1.1445,
   "p_valor": 0.0,
   "split_half_diff": [
-   1.0972,
+   1.0991,
    1.1898
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.1238,
+  "pnl_medio_loo": 0.1247,
   "robusto_loo": true,
   "ci90_bootstrap": [
-   0.1011,
-   0.1462
+   0.102,
+   0.1471
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 7,
@@ -2657,6 +2774,35 @@
    "bueno_confirmado"
   ],
   "veredicto": "bueno_confirmado"
+ },
+ "MOMENTUM_IBS_5M#XRP#5min#BUY_YES": {
+  "n_dias": 6,
+  "pnl_sin_mejores_dias": null,
+  "robusto_dias": false,
+  "lo": 0.46,
+  "hi": 0.51,
+  "n": 176,
+  "pnl_medio": -0.1204,
+  "diff_vs_resto": -1.2898,
+  "p_valor": 0.002,
+  "split_half_diff": [
+   -1.3127,
+   -1.2669
+  ],
+  "split_half_ok": true,
+  "pnl_medio_loo": -0.1272,
+  "robusto_loo": true,
+  "ci90_bootstrap": [
+   -0.2411,
+   -0.0001
+  ],
+  "robusto_bootstrap": true,
+  "n_posiciones_buscadas": 5,
+  "veredicto_crudo_hoy": "malo_confirmado",
+  "historial_crudo": [
+   "malo_confirmado"
+  ],
+  "veredicto": "malo_confirmado"
  },
  "MOMENTUM_IBS_15M#XRP#15min#BUY_YES": {
   "n_dias": 20,
@@ -2688,25 +2834,25 @@
   "veredicto": "malo_confirmado"
  },
  "GBM_LATE_15M_PYCONFIRMADO#DOGE#15min#BUY_YES": {
-  "n_dias": 25,
-  "pnl_sin_mejores_dias": 0.2611,
+  "n_dias": 27,
+  "pnl_sin_mejores_dias": 0.2538,
   "robusto_dias": true,
   "lo": 0.47,
   "hi": 0.52,
-  "n": 251,
-  "pnl_medio": 0.2772,
-  "diff_vs_resto": 0.943,
+  "n": 269,
+  "pnl_medio": 0.2703,
+  "diff_vs_resto": 0.9361,
   "p_valor": 0.001,
   "split_half_diff": [
-   0.9086,
-   0.9771
+   0.9103,
+   0.9618
   ],
   "split_half_ok": true,
-  "pnl_medio_loo": 0.2824,
+  "pnl_medio_loo": 0.2751,
   "robusto_loo": true,
   "ci90_bootstrap": [
    0.1772,
-   0.3711
+   0.3578
   ],
   "robusto_bootstrap": true,
   "n_posiciones_buscadas": 6,
@@ -2722,12 +2868,6 @@
   "veredicto": "sin_concluir",
   "historial_crudo": [
    "malo_confirmado"
-  ]
- },
- "FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL#15min#BUY_NO": {
-  "veredicto": "sin_concluir",
-  "historial_crudo": [
-   "bueno_confirmado"
   ]
  },
  "LIQUIDACIONES_DEPTH_FASE0#ETH#5min#BUY_NO": {
@@ -2788,6 +2928,18 @@
    "bueno_confirmado"
   ],
   "veredicto": "bueno_confirmado"
+ },
+ "GBM_LATE_60M#ETH#60min#BUY_NO": {
+  "veredicto": "sin_concluir",
+  "historial_crudo": [
+   "malo_confirmado"
+  ]
+ },
+ "FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL#15min#BUY_NO": {
+  "veredicto": "sin_concluir",
+  "historial_crudo": [
+   "bueno_confirmado"
+  ]
  },
  "GBM_LATE_15M_PYCONFIRMADO#ETH#15min#BUY_NO": {
   "veredicto": "sin_concluir",
