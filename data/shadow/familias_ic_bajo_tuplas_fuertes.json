@@ -1,23 +1,23 @@
 {
  "PRICE_TARGET_GBM": {
-  "ic_bayes_familia": -0.0434,
+  "ic_bayes_familia": -0.0427,
   "n_tuplas_fuertes": 2,
-  "pnl_fiel_combinado_eur": 50.94,
+  "pnl_fiel_combinado_eur": 51.15,
   "tuplas": [
    {
     "k": "PRICE_TARGET_GBM#ETH#atexpiry#BUY_NO",
-    "pnl_fiel_eur_sin_suelo": 30.5786,
-    "n_ejecutado": 132
+    "pnl_fiel_eur_sin_suelo": 30.6994,
+    "n_ejecutado": 133
    },
    {
     "k": "PRICE_TARGET_GBM#BTC#atexpiry#BUY_NO",
-    "pnl_fiel_eur_sin_suelo": 20.3654,
+    "pnl_fiel_eur_sin_suelo": 20.4504,
     "n_ejecutado": 43
    }
   ]
  },
  "LIQUIDACIONES_5M": {
-  "ic_bayes_familia": 0.0221,
+  "ic_bayes_familia": 0.0222,
   "n_tuplas_fuertes": 2,
   "pnl_fiel_combinado_eur": 39.64,
   "tuplas": [
@@ -46,7 +46,7 @@
   ]
  },
  "LIQUIDACIONES_60M": {
-  "ic_bayes_familia": -0.0353,
+  "ic_bayes_familia": -0.0351,
   "n_tuplas_fuertes": 1,
   "pnl_fiel_combinado_eur": 20.3,
   "tuplas": [
