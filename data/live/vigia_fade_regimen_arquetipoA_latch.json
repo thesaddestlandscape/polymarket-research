@@ -1,22 +1,22 @@
 {
  "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min#BUY_YES": {
   "original": {
-   "n": 6419,
-   "hit": 0.6154,
-   "pnl_medio": -0.1928,
+   "n": 6473,
+   "hit": 0.6149,
+   "pnl_medio": -0.1934,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 64,
-   "hit": 0.1719,
-   "pnl_medio": -0.4138,
-   "ask_medio": 0.2823,
-   "breakeven": 0.2823,
-   "wilson90lo": 0.108,
-   "p_binomial": 0.9859,
+   "n": 67,
+   "hit": 0.1791,
+   "pnl_medio": -0.3871,
+   "ask_medio": 0.2827,
+   "breakeven": 0.2827,
+   "wilson90lo": 0.115,
+   "p_binomial": 0.982,
    "split_half": [
-    -0.5754,
-    -0.2522
+    -0.5898,
+    -0.1904
    ],
    "pasa_rigor": false
   },
@@ -30,15 +30,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 22,
-    "hit": 0.1818,
-    "pnl_medio": -0.3746,
-    "wilson90lo": 0.0844,
-    "breakeven": 0.2809,
-    "p_binomial": 0.9034,
+    "n": 23,
+    "hit": 0.1739,
+    "pnl_medio": -0.404,
+    "wilson90lo": 0.0806,
+    "breakeven": 0.2813,
+    "p_binomial": 0.9222,
     "split_half": [
      -0.3597,
-     -0.3895
+     -0.4445
     ],
     "pasa_rigor": false
    }
@@ -47,22 +47,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min#BUY_YES": {
   "original": {
-   "n": 14257,
-   "hit": 0.6056,
-   "pnl_medio": -0.2099,
+   "n": 14364,
+   "hit": 0.6054,
+   "pnl_medio": -0.2101,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 302,
-   "hit": 0.1358,
-   "pnl_medio": -0.4903,
-   "ask_medio": 0.2645,
-   "breakeven": 0.2645,
-   "wilson90lo": 0.1066,
+   "n": 307,
+   "hit": 0.1368,
+   "pnl_medio": -0.4869,
+   "ask_medio": 0.2648,
+   "breakeven": 0.2648,
+   "wilson90lo": 0.1077,
    "p_binomial": 1.0,
    "split_half": [
-    -0.4285,
-    -0.552
+    -0.4366,
+    -0.5368
    ],
    "pasa_rigor": false
   },
@@ -76,15 +76,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 94,
-    "hit": 0.1383,
-    "pnl_medio": -0.4301,
-    "wilson90lo": 0.0898,
-    "breakeven": 0.2662,
-    "p_binomial": 0.9991,
+    "n": 96,
+    "hit": 0.1354,
+    "pnl_medio": -0.4431,
+    "wilson90lo": 0.0879,
+    "breakeven": 0.2666,
+    "p_binomial": 0.9994,
     "split_half": [
-     -0.219,
-     -0.6413
+     -0.2363,
+     -0.6498
     ],
     "pasa_rigor": false
    }
@@ -93,22 +93,22 @@
  },
  "MOMENTUM_IBS_5M_BALLENA#ETH#5min#BUY_NO": {
   "original": {
-   "n": 8301,
-   "hit": 0.312,
-   "pnl_medio": -0.2901,
+   "n": 8337,
+   "hit": 0.3123,
+   "pnl_medio": -0.289,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 339,
-   "hit": 0.5162,
-   "pnl_medio": -0.1919,
-   "ask_medio": 0.6128,
-   "breakeven": 0.6128,
-   "wilson90lo": 0.4716,
-   "p_binomial": 0.9999,
+   "n": 340,
+   "hit": 0.5176,
+   "pnl_medio": -0.1888,
+   "ask_medio": 0.6126,
+   "breakeven": 0.6126,
+   "wilson90lo": 0.4731,
+   "p_binomial": 0.9998,
    "split_half": [
-    -0.1894,
-    -0.1944
+    -0.1945,
+    -0.1832
    ],
    "pasa_rigor": false
   },
@@ -139,22 +139,22 @@
  },
  "MOMENTUM_IBS_5M_BALLENA#BTC#5min#BUY_NO": {
   "original": {
-   "n": 9032,
+   "n": 9073,
    "hit": 0.3232,
-   "pnl_medio": -0.2666,
+   "pnl_medio": -0.2662,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 362,
+   "n": 366,
    "hit": 0.5055,
-   "pnl_medio": -0.1974,
-   "ask_medio": 0.6057,
-   "breakeven": 0.6057,
-   "wilson90lo": 0.4624,
+   "pnl_medio": -0.2008,
+   "ask_medio": 0.6071,
+   "breakeven": 0.6071,
+   "wilson90lo": 0.4626,
    "p_binomial": 1.0,
    "split_half": [
-    -0.2132,
-    -0.1816
+    -0.2027,
+    -0.1988
    ],
    "pasa_rigor": false
   },
@@ -168,15 +168,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 99,
-    "hit": 0.6162,
-    "pnl_medio": -0.0372,
-    "wilson90lo": 0.5337,
-    "breakeven": 0.608,
-    "p_binomial": 0.4779,
+    "n": 102,
+    "hit": 0.6176,
+    "pnl_medio": -0.0455,
+    "wilson90lo": 0.5364,
+    "breakeven": 0.6132,
+    "p_binomial": 0.5067,
     "split_half": [
-     -0.1665,
-     0.0895
+     -0.1406,
+     0.0497
     ],
     "pasa_rigor": false
    }
@@ -185,22 +185,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min#BUY_YES": {
   "original": {
-   "n": 13551,
-   "hit": 0.6355,
-   "pnl_medio": -0.1572,
+   "n": 13640,
+   "hit": 0.6351,
+   "pnl_medio": -0.1577,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 531,
-   "hit": 0.1431,
-   "pnl_medio": -0.5155,
-   "ask_medio": 0.2711,
-   "breakeven": 0.2711,
-   "wilson90lo": 0.1199,
+   "n": 542,
+   "hit": 0.1439,
+   "pnl_medio": -0.513,
+   "ask_medio": 0.271,
+   "breakeven": 0.271,
+   "wilson90lo": 0.1209,
    "p_binomial": 1.0,
    "split_half": [
-    -0.5754,
-    -0.4559
+    -0.5693,
+    -0.4566
    ],
    "pasa_rigor": false
   },
@@ -214,15 +214,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 185,
-    "hit": 0.1514,
-    "pnl_medio": -0.4842,
-    "wilson90lo": 0.1131,
-    "breakeven": 0.2738,
-    "p_binomial": 1.0,
+    "n": 188,
+    "hit": 0.1596,
+    "pnl_medio": -0.4545,
+    "wilson90lo": 0.1205,
+    "breakeven": 0.2736,
+    "p_binomial": 0.9999,
     "split_half": [
-     -0.5573,
-     -0.4119
+     -0.5678,
+     -0.3412
     ],
     "pasa_rigor": false
    }
@@ -295,22 +295,22 @@
  },
  "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE#15min#BUY_YES": {
   "original": {
-   "n": 5964,
-   "hit": 0.6365,
-   "pnl_medio": -0.1472,
+   "n": 6024,
+   "hit": 0.6361,
+   "pnl_medio": -0.1476,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 88,
-   "hit": 0.2614,
-   "pnl_medio": -0.115,
-   "ask_medio": 0.2855,
-   "breakeven": 0.2855,
-   "wilson90lo": 0.1923,
-   "p_binomial": 0.7282,
+   "n": 92,
+   "hit": 0.25,
+   "pnl_medio": -0.1556,
+   "ask_medio": 0.2859,
+   "breakeven": 0.2859,
+   "wilson90lo": 0.1836,
+   "p_binomial": 0.8087,
    "split_half": [
-    -0.0716,
-    -0.1584
+    -0.1141,
+    -0.1972
    ],
    "pasa_rigor": false
   },
@@ -324,15 +324,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 33,
-    "hit": 0.303,
-    "pnl_medio": 0.027,
-    "wilson90lo": 0.1906,
-    "breakeven": 0.2873,
-    "p_binomial": 0.4859,
+    "n": 35,
+    "hit": 0.2857,
+    "pnl_medio": -0.0345,
+    "wilson90lo": 0.1791,
+    "breakeven": 0.2874,
+    "p_binomial": 0.5725,
     "split_half": [
-     -0.4034,
-     0.4321
+     -0.2386,
+     0.1582
     ],
     "pasa_rigor": false
    }
@@ -341,9 +341,9 @@
  },
  "FAVORITO_CONFIRMADO#BTC#15min#BUY_YES": {
   "original": {
-   "n": 1953,
-   "hit": 0.5627,
-   "pnl_medio": -0.4025,
+   "n": 1956,
+   "hit": 0.5619,
+   "pnl_medio": -0.4049,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -376,22 +376,22 @@
  },
  "STRUCT_NO_15M#SOL#15min#BUY_NO": {
   "original": {
-   "n": 3131,
-   "hit": 0.497,
-   "pnl_medio": -0.0181,
+   "n": 3184,
+   "hit": 0.4969,
+   "pnl_medio": -0.0182,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 470,
-   "hit": 0.4532,
-   "pnl_medio": -0.1055,
+   "n": 473,
+   "hit": 0.4567,
+   "pnl_medio": -0.0983,
    "ask_medio": 0.495,
    "breakeven": 0.495,
-   "wilson90lo": 0.4158,
-   "p_binomial": 0.9685,
+   "wilson90lo": 0.4193,
+   "p_binomial": 0.9568,
    "split_half": [
-    -0.0035,
-    -0.2075
+    0.0009,
+    -0.197
    ],
    "pasa_rigor": false
   },
@@ -410,28 +410,28 @@
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 185,
-    "hit": 0.4757,
-    "pnl_medio": -0.0586,
-    "wilson90lo": 0.4161,
+    "n": 187,
+    "hit": 0.4813,
+    "pnl_medio": -0.047,
+    "wilson90lo": 0.4219,
     "breakeven": 0.495,
-    "p_binomial": 0.7254,
+    "p_binomial": 0.6729,
     "split_half": [
-     -0.008,
-     -0.1088
+     0.0033,
+     -0.0966
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 148,
-    "hit": 0.4595,
-    "pnl_medio": -0.0924,
-    "wilson90lo": 0.3934,
+    "n": 151,
+    "hit": 0.4702,
+    "pnl_medio": -0.0701,
+    "wilson90lo": 0.4045,
     "breakeven": 0.495,
-    "p_binomial": 0.8282,
+    "p_binomial": 0.7551,
     "split_half": [
-     0.1047,
-     -0.2896
+     0.0893,
+     -0.2273
     ],
     "pasa_rigor": false
    }
@@ -440,62 +440,62 @@
  },
  "UPDOWN_GBM#SOL#15min#BUY_NO": {
   "original": {
-   "n": 4575,
-   "hit": 0.4802,
-   "pnl_medio": -0.0259,
+   "n": 4599,
+   "hit": 0.4799,
+   "pnl_medio": -0.0262,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 1372,
-   "hit": 0.4964,
-   "pnl_medio": -0.0299,
-   "ask_medio": 0.502,
-   "breakeven": 0.502,
-   "wilson90lo": 0.4742,
-   "p_binomial": 0.6722,
+   "n": 1380,
+   "hit": 0.4971,
+   "pnl_medio": -0.0285,
+   "ask_medio": 0.5021,
+   "breakeven": 0.5021,
+   "wilson90lo": 0.475,
+   "p_binomial": 0.6535,
    "split_half": [
-    -0.0493,
-    -0.0106
+    -0.0491,
+    -0.008
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 813,
-    "hit": 0.5043,
-    "pnl_medio": -0.0117,
-    "wilson90lo": 0.4755,
-    "breakeven": 0.5013,
-    "p_binomial": 0.4466,
+    "n": 820,
+    "hit": 0.5061,
+    "pnl_medio": -0.0083,
+    "wilson90lo": 0.4774,
+    "breakeven": 0.5014,
+    "p_binomial": 0.4079,
     "split_half": [
-     -0.0465,
-     0.0229
+     -0.0361,
+     0.0195
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 544,
-    "hit": 0.4963,
-    "pnl_medio": -0.0291,
-    "wilson90lo": 0.4612,
+    "n": 547,
+    "hit": 0.4936,
+    "pnl_medio": -0.0347,
+    "wilson90lo": 0.4586,
     "breakeven": 0.5022,
-    "p_binomial": 0.6235,
+    "p_binomial": 0.6714,
     "split_half": [
-     -0.0228,
-     -0.0355
+     -0.019,
+     -0.0504
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 377,
+    "n": 379,
     "hit": 0.4987,
-    "pnl_medio": -0.0251,
-    "wilson90lo": 0.4565,
-    "breakeven": 0.5016,
-    "p_binomial": 0.5657,
+    "pnl_medio": -0.0253,
+    "wilson90lo": 0.4566,
+    "breakeven": 0.5017,
+    "p_binomial": 0.5671,
     "split_half": [
-     -0.0534,
-     0.003
+     -0.0479,
+     -0.0027
     ],
     "pasa_rigor": false
    }
@@ -541,22 +541,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min#BUY_NO": {
   "original": {
-   "n": 12486,
-   "hit": 0.5081,
-   "pnl_medio": -0.1886,
+   "n": 12596,
+   "hit": 0.5084,
+   "pnl_medio": -0.1882,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 308,
-   "hit": 0.2792,
-   "pnl_medio": -0.3238,
-   "ask_medio": 0.3858,
-   "breakeven": 0.3858,
-   "wilson90lo": 0.2392,
+   "n": 317,
+   "hit": 0.2713,
+   "pnl_medio": -0.3445,
+   "ask_medio": 0.3852,
+   "breakeven": 0.3852,
+   "wilson90lo": 0.2323,
    "p_binomial": 1.0,
    "split_half": [
-    -0.3874,
-    -0.2602
+    -0.3879,
+    -0.3013
    ],
    "pasa_rigor": false
   },
@@ -570,15 +570,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 82,
-    "hit": 0.2439,
-    "pnl_medio": -0.4386,
-    "wilson90lo": 0.1749,
-    "breakeven": 0.3839,
-    "p_binomial": 0.9975,
+    "n": 83,
+    "hit": 0.241,
+    "pnl_medio": -0.446,
+    "wilson90lo": 0.1727,
+    "breakeven": 0.3822,
+    "p_binomial": 0.9978,
     "split_half": [
      -0.6064,
-     -0.2708
+     -0.2893
     ],
     "pasa_rigor": false
    }
@@ -587,22 +587,22 @@
  },
  "MOMENTUM_IBS_15M_BALLENA#BTC#15min#BUY_YES": {
   "original": {
-   "n": 4232,
-   "hit": 0.4256,
+   "n": 4257,
+   "hit": 0.4257,
    "pnl_medio": -0.0988,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 419,
-   "hit": 0.5322,
-   "pnl_medio": -0.0779,
-   "ask_medio": 0.5636,
-   "breakeven": 0.5636,
-   "wilson90lo": 0.492,
-   "p_binomial": 0.9103,
+   "n": 424,
+   "hit": 0.5283,
+   "pnl_medio": -0.0833,
+   "ask_medio": 0.563,
+   "breakeven": 0.563,
+   "wilson90lo": 0.4884,
+   "p_binomial": 0.9318,
    "split_half": [
-    -0.0827,
-    -0.0731
+    -0.0711,
+    -0.0955
    ],
    "pasa_rigor": false
   },
@@ -621,28 +621,28 @@
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 74,
-    "hit": 0.5135,
-    "pnl_medio": -0.0318,
-    "wilson90lo": 0.4192,
-    "breakeven": 0.5199,
-    "p_binomial": 0.5898,
+    "n": 76,
+    "hit": 0.5,
+    "pnl_medio": -0.0586,
+    "wilson90lo": 0.4073,
+    "breakeven": 0.52,
+    "p_binomial": 0.6789,
     "split_half": [
-     0.0226,
-     -0.0862
+     -0.0056,
+     -0.1116
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 128,
-    "hit": 0.5469,
-    "pnl_medio": -0.0619,
-    "wilson90lo": 0.4743,
-    "breakeven": 0.5803,
-    "p_binomial": 0.8044,
+    "n": 132,
+    "hit": 0.5379,
+    "pnl_medio": -0.0723,
+    "wilson90lo": 0.4665,
+    "breakeven": 0.5783,
+    "p_binomial": 0.8483,
     "split_half": [
-     -0.0958,
-     -0.028
+     -0.0991,
+     -0.0455
     ],
     "pasa_rigor": false
    }
@@ -651,62 +651,62 @@
  },
  "MOMENTUM_IBS_15M_FADE#BTC#15min#BUY_NO": {
   "original": {
-   "n": 1296,
-   "hit": 0.4066,
-   "pnl_medio": -0.0658,
+   "n": 1307,
+   "hit": 0.407,
+   "pnl_medio": -0.0654,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 174,
-   "hit": 0.4713,
-   "pnl_medio": -0.1312,
-   "ask_medio": 0.5291,
-   "breakeven": 0.5291,
-   "wilson90lo": 0.4099,
-   "p_binomial": 0.9454,
+   "n": 181,
+   "hit": 0.4696,
+   "pnl_medio": -0.1342,
+   "ask_medio": 0.529,
+   "breakeven": 0.529,
+   "wilson90lo": 0.4095,
+   "p_binomial": 0.953,
    "split_half": [
-    -0.0639,
-    -0.1986
+    -0.0967,
+    -0.1712
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 153,
-    "hit": 0.4902,
-    "pnl_medio": -0.0938,
-    "wilson90lo": 0.4245,
-    "breakeven": 0.529,
-    "p_binomial": 0.8511,
+    "n": 160,
+    "hit": 0.4875,
+    "pnl_medio": -0.0988,
+    "wilson90lo": 0.4232,
+    "breakeven": 0.5289,
+    "p_binomial": 0.8705,
     "split_half": [
-     -0.048,
-     -0.139
+     -0.0495,
+     -0.1482
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 81,
-    "hit": 0.4938,
-    "pnl_medio": -0.0879,
-    "wilson90lo": 0.4041,
+    "n": 88,
+    "hit": 0.4886,
+    "pnl_medio": -0.0974,
+    "wilson90lo": 0.4026,
     "breakeven": 0.5286,
-    "p_binomial": 0.7702,
+    "p_binomial": 0.8048,
     "split_half": [
-     0.0699,
-     -0.2418
+     -0.0319,
+     -0.163
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 66,
-    "hit": 0.4545,
-    "pnl_medio": -0.1669,
-    "wilson90lo": 0.3575,
+    "n": 70,
+    "hit": 0.4429,
+    "pnl_medio": -0.1893,
+    "wilson90lo": 0.3491,
     "breakeven": 0.5298,
-    "p_binomial": 0.911,
+    "p_binomial": 0.9425,
     "split_half": [
-     -0.4027,
-     0.0688
+     -0.4397,
+     0.061
     ],
     "pasa_rigor": false
    }
@@ -715,22 +715,22 @@
  },
  "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min#BUY_YES": {
   "original": {
-   "n": 4046,
-   "hit": 0.6592,
-   "pnl_medio": -0.1116,
+   "n": 4090,
+   "hit": 0.6584,
+   "pnl_medio": -0.1126,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 355,
-   "hit": 0.2423,
-   "pnl_medio": -0.1859,
-   "ask_medio": 0.2883,
-   "breakeven": 0.2883,
-   "wilson90lo": 0.2069,
-   "p_binomial": 0.9772,
+   "n": 362,
+   "hit": 0.2376,
+   "pnl_medio": -0.2026,
+   "ask_medio": 0.2878,
+   "breakeven": 0.2878,
+   "wilson90lo": 0.2028,
+   "p_binomial": 0.9862,
    "split_half": [
-    -0.181,
-    -0.1907
+    -0.1621,
+    -0.243
    ],
    "pasa_rigor": false
   },
@@ -744,15 +744,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 112,
-    "hit": 0.2589,
-    "pnl_medio": -0.1217,
-    "wilson90lo": 0.1971,
-    "breakeven": 0.2911,
-    "p_binomial": 0.802,
+    "n": 114,
+    "hit": 0.2544,
+    "pnl_medio": -0.138,
+    "wilson90lo": 0.1935,
+    "breakeven": 0.2912,
+    "p_binomial": 0.8335,
     "split_half": [
-     -0.1653,
-     -0.0781
+     -0.1808,
+     -0.0951
     ],
     "pasa_rigor": false
    }
@@ -761,22 +761,22 @@
  },
  "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min#BUY_YES": {
   "original": {
-   "n": 5106,
-   "hit": 0.7197,
-   "pnl_medio": -0.0931,
+   "n": 5125,
+   "hit": 0.7194,
+   "pnl_medio": -0.0937,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 240,
-   "hit": 0.125,
-   "pnl_medio": -0.4682,
-   "ask_medio": 0.1889,
-   "breakeven": 0.1889,
-   "wilson90lo": 0.094,
+   "n": 247,
+   "hit": 0.1255,
+   "pnl_medio": -0.4707,
+   "ask_medio": 0.1887,
+   "breakeven": 0.1887,
+   "wilson90lo": 0.0948,
    "p_binomial": 0.9969,
    "split_half": [
-    -0.4619,
-    -0.4745
+    -0.4762,
+    -0.4652
    ],
    "pasa_rigor": false
   },
@@ -790,15 +790,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 86,
-    "hit": 0.1047,
-    "pnl_medio": -0.5263,
-    "wilson90lo": 0.0619,
-    "breakeven": 0.1888,
-    "p_binomial": 0.9883,
+    "n": 90,
+    "hit": 0.1111,
+    "pnl_medio": -0.5112,
+    "wilson90lo": 0.0676,
+    "breakeven": 0.1872,
+    "p_binomial": 0.9818,
     "split_half": [
-     -0.4402,
-     -0.6123
+     -0.4673,
+     -0.5551
     ],
     "pasa_rigor": false
    }
@@ -807,22 +807,22 @@
  },
  "GBM_LATE_15M#XRP#15min#BUY_NO": {
   "original": {
-   "n": 2725,
-   "hit": 0.3193,
-   "pnl_medio": -0.2162,
+   "n": 2751,
+   "hit": 0.3199,
+   "pnl_medio": -0.2128,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 110,
-   "hit": 0.7364,
-   "pnl_medio": 0.0109,
-   "ask_medio": 0.7254,
-   "breakeven": 0.7254,
-   "wilson90lo": 0.6622,
-   "p_binomial": 0.4464,
+   "n": 115,
+   "hit": 0.7391,
+   "pnl_medio": 0.0175,
+   "ask_medio": 0.7233,
+   "breakeven": 0.7233,
+   "wilson90lo": 0.6668,
+   "p_binomial": 0.3968,
    "split_half": [
-    0.0261,
-    -0.0043
+    0.0103,
+    0.0245
    ],
    "pasa_rigor": false
   },
@@ -836,15 +836,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 43,
-    "hit": 0.814,
-    "pnl_medio": 0.0939,
-    "wilson90lo": 0.6989,
-    "breakeven": 0.7495,
-    "p_binomial": 0.2154,
+    "n": 45,
+    "hit": 0.8,
+    "pnl_medio": 0.0746,
+    "wilson90lo": 0.6862,
+    "breakeven": 0.7458,
+    "p_binomial": 0.2587,
     "split_half": [
-     0.2089,
-     -0.0159
+     0.1516,
+     0.0008
     ],
     "pasa_rigor": false
    }
@@ -853,22 +853,22 @@
  },
  "UPDOWN_GBM_15M_TARDIO#BTC#15min#BUY_YES": {
   "original": {
-   "n": 707,
-   "hit": 0.3847,
-   "pnl_medio": -0.2131,
+   "n": 712,
+   "hit": 0.382,
+   "pnl_medio": -0.22,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 77,
-   "hit": 0.7013,
-   "pnl_medio": -0.0193,
-   "ask_medio": 0.6651,
-   "breakeven": 0.6651,
-   "wilson90lo": 0.6099,
-   "p_binomial": 0.2939,
+   "n": 78,
+   "hit": 0.7051,
+   "pnl_medio": -0.0138,
+   "ask_medio": 0.6657,
+   "breakeven": 0.6657,
+   "wilson90lo": 0.6145,
+   "p_binomial": 0.2712,
    "split_half": [
-    -0.0251,
-    -0.0137
+    -0.0193,
+    -0.0084
    ],
    "pasa_rigor": false
   },
@@ -882,15 +882,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 18,
-    "hit": 0.5556,
-    "pnl_medio": -0.2408,
-    "wilson90lo": 0.3685,
-    "breakeven": 0.6667,
-    "p_binomial": 0.8924,
+    "n": 19,
+    "hit": 0.5789,
+    "pnl_medio": -0.2067,
+    "wilson90lo": 0.3945,
+    "breakeven": 0.6689,
+    "p_binomial": 0.8588,
     "split_half": [
      0.087,
-     -0.5686
+     -0.471
     ],
     "pasa_rigor": false
    }
@@ -899,22 +899,22 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#BTC#15min#BUY_NO": {
   "original": {
-   "n": 3580,
-   "hit": 0.367,
-   "pnl_medio": -0.1108,
+   "n": 3614,
+   "hit": 0.3677,
+   "pnl_medio": -0.1088,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 295,
-   "hit": 0.6136,
-   "pnl_medio": -0.2276,
-   "ask_medio": 0.7176,
-   "breakeven": 0.7176,
-   "wilson90lo": 0.5661,
+   "n": 302,
+   "hit": 0.6093,
+   "pnl_medio": -0.2341,
+   "ask_medio": 0.7171,
+   "breakeven": 0.7171,
+   "wilson90lo": 0.5623,
    "p_binomial": 1.0,
    "split_half": [
-    -0.1497,
-    -0.305
+    -0.1474,
+    -0.3208
    ],
    "pasa_rigor": false
   },
@@ -928,15 +928,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 81,
-    "hit": 0.6049,
-    "pnl_medio": -0.209,
-    "wilson90lo": 0.5136,
-    "breakeven": 0.6893,
-    "p_binomial": 0.9586,
+    "n": 83,
+    "hit": 0.6024,
+    "pnl_medio": -0.2131,
+    "wilson90lo": 0.5122,
+    "breakeven": 0.6913,
+    "p_binomial": 0.9671,
     "split_half": [
-     -0.2706,
-     -0.1489
+     -0.2897,
+     -0.1383
     ],
     "pasa_rigor": false
    }
@@ -945,22 +945,22 @@
  },
  "UPDOWN_GBM_15M_TARDIO#XRP#15min#BUY_NO": {
   "original": {
-   "n": 2216,
-   "hit": 0.3682,
-   "pnl_medio": -0.1128,
+   "n": 2245,
+   "hit": 0.3697,
+   "pnl_medio": -0.1095,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 87,
-   "hit": 0.5057,
-   "pnl_medio": -0.3074,
-   "ask_medio": 0.6794,
-   "breakeven": 0.6794,
-   "wilson90lo": 0.4187,
+   "n": 88,
+   "hit": 0.5114,
+   "pnl_medio": -0.3011,
+   "ask_medio": 0.6807,
+   "breakeven": 0.6807,
+   "wilson90lo": 0.4247,
    "p_binomial": 0.9997,
    "split_half": [
-    -0.2159,
-    -0.3969
+    -0.2042,
+    -0.398
    ],
    "pasa_rigor": false
   },
@@ -991,22 +991,22 @@
  },
  "UPDOWN_GBM_15M_TARDIO#SOL#15min#BUY_NO": {
   "original": {
-   "n": 2726,
-   "hit": 0.3764,
-   "pnl_medio": -0.1232,
+   "n": 2755,
+   "hit": 0.3782,
+   "pnl_medio": -0.1197,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 164,
-   "hit": 0.6159,
-   "pnl_medio": -0.0549,
-   "ask_medio": 0.6362,
-   "breakeven": 0.6362,
-   "wilson90lo": 0.552,
-   "p_binomial": 0.7351,
+   "n": 167,
+   "hit": 0.6048,
+   "pnl_medio": -0.0728,
+   "ask_medio": 0.6327,
+   "breakeven": 0.6327,
+   "wilson90lo": 0.5414,
+   "p_binomial": 0.7971,
    "split_half": [
-    -0.0511,
-    -0.0587
+    -0.0424,
+    -0.1028
    ],
    "pasa_rigor": false
   },
@@ -1037,22 +1037,22 @@
  },
  "FAVORITO_CONFIRMADO#BTC#5min#BUY_YES": {
   "original": {
-   "n": 10619,
-   "hit": 0.5323,
-   "pnl_medio": -0.1671,
+   "n": 10695,
+   "hit": 0.5318,
+   "pnl_medio": -0.1679,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 397,
-   "hit": 0.2746,
-   "pnl_medio": -0.3316,
-   "ask_medio": 0.3799,
-   "breakeven": 0.3799,
-   "wilson90lo": 0.2393,
+   "n": 403,
+   "hit": 0.273,
+   "pnl_medio": -0.3359,
+   "ask_medio": 0.3796,
+   "breakeven": 0.3796,
+   "wilson90lo": 0.2381,
    "p_binomial": 1.0,
    "split_half": [
-    -0.3022,
-    -0.3608
+    -0.2898,
+    -0.3818
    ],
    "pasa_rigor": false
   },
@@ -1066,15 +1066,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 127,
-    "hit": 0.2913,
-    "pnl_medio": -0.284,
-    "wilson90lo": 0.2299,
-    "breakeven": 0.3867,
-    "p_binomial": 0.9903,
+    "n": 129,
+    "hit": 0.2946,
+    "pnl_medio": -0.2759,
+    "wilson90lo": 0.2333,
+    "breakeven": 0.3869,
+    "p_binomial": 0.9887,
     "split_half": [
-     -0.2844,
-     -0.2837
+     -0.2964,
+     -0.2558
     ],
     "pasa_rigor": false
    }
@@ -1083,9 +1083,9 @@
  },
  "MOMENTUM_IBS_5M_BALLENA#ETH#5min#BUY_YES": {
   "original": {
-   "n": 8731,
-   "hit": 0.3036,
-   "pnl_medio": -0.3127,
+   "n": 8771,
+   "hit": 0.3035,
+   "pnl_medio": -0.313,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -1129,22 +1129,22 @@
  },
  "FAVORITO_CONFIRMADO#ETH#15min#BUY_YES": {
   "original": {
-   "n": 6111,
-   "hit": 0.642,
-   "pnl_medio": -0.1353,
+   "n": 6134,
+   "hit": 0.6418,
+   "pnl_medio": -0.1358,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 277,
-   "hit": 0.1588,
-   "pnl_medio": -0.4467,
-   "ask_medio": 0.2368,
-   "breakeven": 0.2368,
-   "wilson90lo": 0.126,
-   "p_binomial": 0.9994,
+   "n": 282,
+   "hit": 0.1596,
+   "pnl_medio": -0.4493,
+   "ask_medio": 0.2347,
+   "breakeven": 0.2347,
+   "wilson90lo": 0.127,
+   "p_binomial": 0.9992,
    "split_half": [
-    -0.2215,
-    -0.6704
+    -0.2391,
+    -0.6595
    ],
    "pasa_rigor": false
   },
@@ -1158,15 +1158,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 75,
-    "hit": 0.1467,
-    "pnl_medio": -0.6662,
-    "wilson90lo": 0.0918,
-    "breakeven": 0.2519,
-    "p_binomial": 0.9906,
+    "n": 79,
+    "hit": 0.1519,
+    "pnl_medio": -0.6567,
+    "wilson90lo": 0.0971,
+    "breakeven": 0.2456,
+    "p_binomial": 0.9846,
     "split_half": [
-     -0.6561,
-     -0.6761
+     -0.6763,
+     -0.6375
     ],
     "pasa_rigor": false
    }
@@ -1175,22 +1175,22 @@
  },
  "FAVORITO_CONFIRMADO#DOGE#5min#BUY_YES": {
   "original": {
-   "n": 14292,
-   "hit": 0.5051,
+   "n": 14383,
+   "hit": 0.505,
    "pnl_medio": -0.2502,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 128,
-   "hit": 0.2734,
-   "pnl_medio": -0.2474,
-   "ask_medio": 0.3563,
-   "breakeven": 0.3563,
-   "wilson90lo": 0.2138,
-   "p_binomial": 0.9815,
+   "n": 130,
+   "hit": 0.2692,
+   "pnl_medio": -0.2598,
+   "ask_medio": 0.3566,
+   "breakeven": 0.3566,
+   "wilson90lo": 0.2104,
+   "p_binomial": 0.9865,
    "split_half": [
-    -0.3632,
-    -0.1317
+    -0.3169,
+    -0.2027
    ],
    "pasa_rigor": false
   },
@@ -1204,14 +1204,14 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 47,
-    "hit": 0.2979,
-    "pnl_medio": -0.2576,
-    "wilson90lo": 0.2016,
-    "breakeven": 0.3626,
-    "p_binomial": 0.8592,
+    "n": 48,
+    "hit": 0.2917,
+    "pnl_medio": -0.2741,
+    "wilson90lo": 0.1972,
+    "breakeven": 0.3627,
+    "p_binomial": 0.8811,
     "split_half": [
-     -0.5096,
+     -0.5321,
      -0.0161
     ],
     "pasa_rigor": false
@@ -1221,22 +1221,22 @@
  },
  "FAVORITO_CONFIRMADO#XRP#5min#BUY_YES": {
   "original": {
-   "n": 12040,
-   "hit": 0.5094,
-   "pnl_medio": -0.2243,
+   "n": 12125,
+   "hit": 0.5097,
+   "pnl_medio": -0.2236,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 232,
-   "hit": 0.2586,
-   "pnl_medio": -0.3296,
+   "n": 235,
+   "hit": 0.2553,
+   "pnl_medio": -0.3388,
    "ask_medio": 0.3654,
    "breakeven": 0.3654,
-   "wilson90lo": 0.2143,
-   "p_binomial": 0.9998,
+   "wilson90lo": 0.2115,
+   "p_binomial": 0.9999,
    "split_half": [
-    -0.2771,
-    -0.3821
+    -0.2584,
+    -0.4185
    ],
    "pasa_rigor": false
   },
@@ -1250,15 +1250,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 95,
-    "hit": 0.2737,
-    "pnl_medio": -0.292,
-    "wilson90lo": 0.2055,
-    "breakeven": 0.3668,
-    "p_binomial": 0.9786,
+    "n": 96,
+    "hit": 0.2708,
+    "pnl_medio": -0.2999,
+    "wilson90lo": 0.2033,
+    "breakeven": 0.3669,
+    "p_binomial": 0.982,
     "split_half": [
-     -0.0382,
-     -0.5404
+     -0.0041,
+     -0.5956
     ],
     "pasa_rigor": false
    }
@@ -1267,9 +1267,9 @@
  },
  "BALLENAS_TARDIAS#BTC#15min#BUY_YES": {
   "original": {
-   "n": 2695,
-   "hit": 0.5777,
-   "pnl_medio": -0.1525,
+   "n": 2708,
+   "hit": 0.5764,
+   "pnl_medio": -0.1531,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -1304,22 +1304,22 @@
  },
  "MOMENTUM_IBS_5M_BALLENA#BTC#5min#BUY_YES": {
   "original": {
-   "n": 9422,
-   "hit": 0.3107,
-   "pnl_medio": -0.2924,
+   "n": 9466,
+   "hit": 0.311,
+   "pnl_medio": -0.2919,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 365,
-   "hit": 0.5452,
-   "pnl_medio": -0.124,
-   "ask_medio": 0.5988,
-   "breakeven": 0.5988,
-   "wilson90lo": 0.5022,
-   "p_binomial": 0.9834,
+   "n": 369,
+   "hit": 0.542,
+   "pnl_medio": -0.1294,
+   "ask_medio": 0.5984,
+   "breakeven": 0.5984,
+   "wilson90lo": 0.4992,
+   "p_binomial": 0.9878,
    "split_half": [
-    -0.0646,
-    -0.183
+    -0.0584,
+    -0.2
    ],
    "pasa_rigor": false
   },
@@ -1333,15 +1333,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 113,
-    "hit": 0.5575,
-    "pnl_medio": -0.0649,
-    "wilson90lo": 0.4802,
-    "breakeven": 0.5912,
-    "p_binomial": 0.7952,
+    "n": 115,
+    "hit": 0.5565,
+    "pnl_medio": -0.0673,
+    "wilson90lo": 0.4799,
+    "breakeven": 0.5917,
+    "p_binomial": 0.8058,
     "split_half": [
-     0.0939,
-     -0.2208
+     0.0738,
+     -0.2059
     ],
     "pasa_rigor": false
    }
@@ -1350,9 +1350,9 @@
  },
  "LIQUIDACIONES_60M#SOL#60min#BUY_NO": {
   "original": {
-   "n": 236,
-   "hit": 0.322,
-   "pnl_medio": -0.1687,
+   "n": 238,
+   "hit": 0.3235,
+   "pnl_medio": -0.1669,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -1417,9 +1417,9 @@
  },
  "LIQUIDACIONES_60M#ETH#60min#BUY_NO": {
   "original": {
-   "n": 364,
-   "hit": 0.3599,
-   "pnl_medio": -0.1173,
+   "n": 369,
+   "hit": 0.3577,
+   "pnl_medio": -0.1192,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -1463,62 +1463,62 @@
  },
  "UPDOWN_GBM#BTC#5min#BUY_NO": {
   "original": {
-   "n": 5480,
-   "hit": 0.4573,
-   "pnl_medio": -0.0495,
+   "n": 5539,
+   "hit": 0.4584,
+   "pnl_medio": -0.0482,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 1008,
-   "hit": 0.4663,
-   "pnl_medio": -0.0976,
-   "ask_medio": 0.5048,
-   "breakeven": 0.5048,
-   "wilson90lo": 0.4405,
-   "p_binomial": 0.9934,
+   "n": 1027,
+   "hit": 0.4645,
+   "pnl_medio": -0.1013,
+   "ask_medio": 0.5049,
+   "breakeven": 0.5049,
+   "wilson90lo": 0.439,
+   "p_binomial": 0.9956,
    "split_half": [
-    -0.0784,
-    -0.1168
+    -0.0795,
+    -0.1231
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 898,
-    "hit": 0.461,
-    "pnl_medio": -0.1078,
-    "wilson90lo": 0.4338,
-    "breakeven": 0.5046,
-    "p_binomial": 0.9959,
+    "n": 917,
+    "hit": 0.4591,
+    "pnl_medio": -0.1117,
+    "wilson90lo": 0.4322,
+    "breakeven": 0.5047,
+    "p_binomial": 0.9974,
     "split_half": [
-     -0.0902,
-     -0.1253
+     -0.0913,
+     -0.1322
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 538,
-    "hit": 0.4758,
-    "pnl_medio": -0.079,
+    "n": 549,
+    "hit": 0.4754,
+    "pnl_medio": -0.0799,
     "wilson90lo": 0.4406,
-    "breakeven": 0.5051,
-    "p_binomial": 0.9193,
+    "breakeven": 0.5052,
+    "p_binomial": 0.925,
     "split_half": [
-     -0.0581,
-     -0.0998
+     -0.0539,
+     -0.1058
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 232,
-    "hit": 0.4741,
-    "pnl_medio": -0.0817,
-    "wilson90lo": 0.4208,
-    "breakeven": 0.5045,
-    "p_binomial": 0.8388,
+    "n": 235,
+    "hit": 0.4723,
+    "pnl_medio": -0.0854,
+    "wilson90lo": 0.4194,
+    "breakeven": 0.5047,
+    "p_binomial": 0.855,
     "split_half": [
-     -0.1178,
-     -0.0456
+     -0.1083,
+     -0.0626
     ],
     "pasa_rigor": false
    }
@@ -1527,9 +1527,9 @@
  },
  "BALLENAS_TARDIAS#ETH#5min#BUY_YES": {
   "original": {
-   "n": 8526,
-   "hit": 0.3422,
-   "pnl_medio": -0.418,
+   "n": 8589,
+   "hit": 0.3409,
+   "pnl_medio": -0.4211,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -1564,44 +1564,44 @@
  },
  "FAVORITO_CONFIRMADO#BTC#60min#BUY_YES": {
   "original": {
-   "n": 2045,
-   "hit": 0.557,
-   "pnl_medio": -0.0924,
+   "n": 2062,
+   "hit": 0.5567,
+   "pnl_medio": -0.0927,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 230,
-   "hit": 0.4609,
-   "pnl_medio": 0.0793,
-   "ask_medio": 0.4172,
-   "breakeven": 0.4172,
-   "wilson90lo": 0.4076,
-   "p_binomial": 0.1015,
+   "n": 233,
+   "hit": 0.4592,
+   "pnl_medio": 0.0751,
+   "ask_medio": 0.4167,
+   "breakeven": 0.4167,
+   "wilson90lo": 0.4063,
+   "p_binomial": 0.1058,
    "split_half": [
-    0.0202,
-    0.1384
+    0.011,
+    0.1386
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 12,
+    "n": 14,
     "veredicto": "n_insuficiente"
    },
    "smart_money_consensus>0": {
-    "n": 10,
+    "n": 11,
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 72,
-    "hit": 0.5139,
-    "pnl_medio": 0.1762,
-    "wilson90lo": 0.4183,
-    "breakeven": 0.4313,
-    "p_binomial": 0.098,
+    "n": 73,
+    "hit": 0.5068,
+    "pnl_medio": 0.1594,
+    "wilson90lo": 0.4121,
+    "breakeven": 0.4299,
+    "p_binomial": 0.1136,
     "split_half": [
      -0.0239,
-     0.3763
+     0.3378
     ],
     "pasa_rigor": false
    }
@@ -1622,62 +1622,62 @@
  },
  "UPDOWN_GBM#BTC#5min#BUY_YES": {
   "original": {
-   "n": 5165,
-   "hit": 0.4565,
-   "pnl_medio": -0.0676,
+   "n": 5205,
+   "hit": 0.4559,
+   "pnl_medio": -0.0685,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 897,
-   "hit": 0.5039,
-   "pnl_medio": -0.0053,
-   "ask_medio": 0.4972,
-   "breakeven": 0.4972,
-   "wilson90lo": 0.4765,
-   "p_binomial": 0.3569,
+   "n": 909,
+   "hit": 0.5017,
+   "pnl_medio": -0.0101,
+   "ask_medio": 0.4973,
+   "breakeven": 0.4973,
+   "wilson90lo": 0.4744,
+   "p_binomial": 0.4095,
    "split_half": [
-    -0.0948,
-    0.0839
+    -0.1028,
+    0.0823
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 793,
-    "hit": 0.5019,
-    "pnl_medio": -0.0099,
-    "wilson90lo": 0.4727,
-    "breakeven": 0.4974,
-    "p_binomial": 0.4138,
+    "n": 805,
+    "hit": 0.4994,
+    "pnl_medio": -0.0153,
+    "wilson90lo": 0.4704,
+    "breakeven": 0.4975,
+    "p_binomial": 0.4712,
     "split_half": [
-     -0.1111,
-     0.091
+     -0.0941,
+     0.0634
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 428,
-    "hit": 0.5187,
-    "pnl_medio": 0.0239,
-    "wilson90lo": 0.479,
-    "breakeven": 0.4976,
-    "p_binomial": 0.2051,
+    "n": 438,
+    "hit": 0.516,
+    "pnl_medio": 0.018,
+    "wilson90lo": 0.4767,
+    "breakeven": 0.4977,
+    "p_binomial": 0.2371,
     "split_half": [
-     -0.0702,
-     0.1179
+     -0.0545,
+     0.0905
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 199,
+    "n": 201,
     "hit": 0.5025,
-    "pnl_medio": -0.0082,
-    "wilson90lo": 0.4446,
-    "breakeven": 0.4973,
-    "p_binomial": 0.4694,
+    "pnl_medio": -0.0084,
+    "wilson90lo": 0.4448,
+    "breakeven": 0.4974,
+    "p_binomial": 0.4702,
     "split_half": [
-     -0.0638,
-     0.0468
+     -0.0528,
+     0.0355
     ],
     "pasa_rigor": false
    }
@@ -1686,62 +1686,62 @@
  },
  "UPDOWN_GBM#ETH#5min#BUY_YES": {
   "original": {
-   "n": 4727,
-   "hit": 0.4544,
-   "pnl_medio": -0.0555,
+   "n": 4752,
+   "hit": 0.4539,
+   "pnl_medio": -0.0558,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 534,
-   "hit": 0.4551,
-   "pnl_medio": -0.1128,
-   "ask_medio": 0.5004,
-   "breakeven": 0.5004,
-   "wilson90lo": 0.4199,
-   "p_binomial": 0.9838,
+   "n": 541,
+   "hit": 0.4529,
+   "pnl_medio": -0.1175,
+   "ask_medio": 0.501,
+   "breakeven": 0.501,
+   "wilson90lo": 0.418,
+   "p_binomial": 0.9888,
    "split_half": [
-    -0.183,
+    -0.1926,
     -0.0426
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 354,
-    "hit": 0.4492,
-    "pnl_medio": -0.1262,
-    "wilson90lo": 0.4062,
-    "breakeven": 0.5007,
-    "p_binomial": 0.977,
+    "n": 361,
+    "hit": 0.446,
+    "pnl_medio": -0.1331,
+    "wilson90lo": 0.4035,
+    "breakeven": 0.5017,
+    "p_binomial": 0.985,
     "split_half": [
-     -0.2339,
-     -0.0186
+     -0.2362,
+     -0.0305
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 256,
-    "hit": 0.4844,
-    "pnl_medio": -0.0511,
-    "wilson90lo": 0.4334,
-    "breakeven": 0.5005,
-    "p_binomial": 0.7184,
+    "n": 261,
+    "hit": 0.4828,
+    "pnl_medio": -0.0549,
+    "wilson90lo": 0.4323,
+    "breakeven": 0.5016,
+    "p_binomial": 0.7487,
     "split_half": [
-     -0.0306,
-     -0.0717
+     -0.0303,
+     -0.0794
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 120,
-    "hit": 0.425,
-    "pnl_medio": -0.1761,
-    "wilson90lo": 0.3532,
-    "breakeven": 0.5007,
-    "p_binomial": 0.9601,
+    "n": 121,
+    "hit": 0.4215,
+    "pnl_medio": -0.1833,
+    "wilson90lo": 0.3502,
+    "breakeven": 0.5006,
+    "p_binomial": 0.9667,
     "split_half": [
      -0.2239,
-     -0.1283
+     -0.1434
     ],
     "pasa_rigor": false
    }
@@ -1750,62 +1750,62 @@
  },
  "UPDOWN_GBM#XRP#15min#BUY_NO": {
   "original": {
-   "n": 3410,
-   "hit": 0.4792,
-   "pnl_medio": -0.0528,
+   "n": 3441,
+   "hit": 0.4783,
+   "pnl_medio": -0.0537,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 1190,
-   "hit": 0.4731,
-   "pnl_medio": -0.0739,
+   "n": 1208,
+   "hit": 0.4752,
+   "pnl_medio": -0.0698,
    "ask_medio": 0.5001,
    "breakeven": 0.5001,
-   "wilson90lo": 0.4494,
-   "p_binomial": 0.9706,
+   "wilson90lo": 0.4516,
+   "p_binomial": 0.961,
    "split_half": [
-    -0.031,
-    -0.1168
+    -0.0326,
+    -0.107
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 509,
-    "hit": 0.4656,
-    "pnl_medio": -0.0887,
-    "wilson90lo": 0.4295,
-    "breakeven": 0.4998,
-    "p_binomial": 0.9438,
+    "n": 523,
+    "hit": 0.4685,
+    "pnl_medio": -0.0831,
+    "wilson90lo": 0.4328,
+    "breakeven": 0.4999,
+    "p_binomial": 0.9309,
     "split_half": [
-     -0.0664,
-     -0.1108
+     -0.0448,
+     -0.1213
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 282,
-    "hit": 0.4752,
-    "pnl_medio": -0.069,
-    "wilson90lo": 0.4267,
-    "breakeven": 0.4999,
-    "p_binomial": 0.8135,
+    "n": 286,
+    "hit": 0.4755,
+    "pnl_medio": -0.0684,
+    "wilson90lo": 0.4274,
+    "breakeven": 0.5,
+    "p_binomial": 0.8121,
     "split_half": [
-     -0.04,
-     -0.098
+     -0.0397,
+     -0.0971
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 372,
-    "hit": 0.4704,
-    "pnl_medio": -0.0791,
-    "wilson90lo": 0.4282,
-    "breakeven": 0.4999,
-    "p_binomial": 0.8829,
+    "n": 381,
+    "hit": 0.4724,
+    "pnl_medio": -0.0752,
+    "wilson90lo": 0.4307,
+    "breakeven": 0.5,
+    "p_binomial": 0.8701,
     "split_half": [
-     -0.0178,
-     -0.1405
+     -0.007,
+     -0.143
     ],
     "pasa_rigor": false
    }
@@ -1814,22 +1814,22 @@
  },
  "FAVORITO_CONFIRMADO#ETH#5min#BUY_NO": {
   "original": {
-   "n": 9506,
-   "hit": 0.5225,
-   "pnl_medio": -0.1756,
+   "n": 9585,
+   "hit": 0.522,
+   "pnl_medio": -0.1767,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 374,
-   "hit": 0.2968,
-   "pnl_medio": -0.2385,
-   "ask_medio": 0.3833,
-   "breakeven": 0.3833,
-   "wilson90lo": 0.2595,
-   "p_binomial": 0.9998,
+   "n": 380,
+   "hit": 0.3,
+   "pnl_medio": -0.2282,
+   "ask_medio": 0.3826,
+   "breakeven": 0.3826,
+   "wilson90lo": 0.2629,
+   "p_binomial": 0.9997,
    "split_half": [
-    -0.1406,
-    -0.3365
+    -0.1407,
+    -0.3157
    ],
    "pasa_rigor": false
   },
@@ -1843,15 +1843,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 114,
-    "hit": 0.2895,
-    "pnl_medio": -0.2763,
-    "wilson90lo": 0.2251,
-    "breakeven": 0.3943,
-    "p_binomial": 0.9924,
+    "n": 116,
+    "hit": 0.2931,
+    "pnl_medio": -0.2694,
+    "wilson90lo": 0.2289,
+    "breakeven": 0.3944,
+    "p_binomial": 0.991,
     "split_half": [
-     -0.1083,
-     -0.4442
+     -0.1246,
+     -0.4142
     ],
     "pasa_rigor": false
    }
@@ -1860,22 +1860,22 @@
  },
  "FAVORITO_CONFIRMADO#BNB#5min#BUY_NO": {
   "original": {
-   "n": 5399,
-   "hit": 0.5355,
-   "pnl_medio": -0.1623,
+   "n": 5448,
+   "hit": 0.5354,
+   "pnl_medio": -0.1625,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 95,
-   "hit": 0.2526,
-   "pnl_medio": -0.3454,
-   "ask_medio": 0.3763,
-   "breakeven": 0.3763,
-   "wilson90lo": 0.1868,
-   "p_binomial": 0.9961,
+   "n": 98,
+   "hit": 0.2551,
+   "pnl_medio": -0.3368,
+   "ask_medio": 0.3764,
+   "breakeven": 0.3764,
+   "wilson90lo": 0.1899,
+   "p_binomial": 0.996,
    "split_half": [
-    -0.2626,
-    -0.4265
+    -0.2479,
+    -0.4257
    ],
    "pasa_rigor": false
   },
@@ -1889,15 +1889,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 31,
-    "hit": 0.3226,
-    "pnl_medio": -0.0224,
-    "wilson90lo": 0.2036,
-    "breakeven": 0.3755,
-    "p_binomial": 0.7844,
+    "n": 33,
+    "hit": 0.3333,
+    "pnl_medio": 0.0047,
+    "wilson90lo": 0.2156,
+    "breakeven": 0.3767,
+    "p_binomial": 0.7532,
     "split_half": [
-     -0.2584,
-     0.1988
+     -0.3079,
+     0.299
     ],
     "pasa_rigor": false
    }
@@ -1970,22 +1970,22 @@
  },
  "FAVORITO_CONFIRMADO#SOL#5min#BUY_YES": {
   "original": {
-   "n": 11269,
-   "hit": 0.5018,
-   "pnl_medio": -0.2221,
+   "n": 11355,
+   "hit": 0.5013,
+   "pnl_medio": -0.2228,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 278,
-   "hit": 0.2986,
-   "pnl_medio": -0.2322,
-   "ask_medio": 0.3744,
-   "breakeven": 0.3744,
-   "wilson90lo": 0.2555,
-   "p_binomial": 0.9967,
+   "n": 281,
+   "hit": 0.306,
+   "pnl_medio": -0.2137,
+   "ask_medio": 0.3748,
+   "breakeven": 0.3748,
+   "wilson90lo": 0.2629,
+   "p_binomial": 0.9933,
    "split_half": [
-    -0.29,
-    -0.1743
+    -0.2787,
+    -0.1492
    ],
    "pasa_rigor": false
   },
@@ -1999,15 +1999,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 99,
-    "hit": 0.2626,
-    "pnl_medio": -0.3305,
-    "wilson90lo": 0.1969,
-    "breakeven": 0.3759,
-    "p_binomial": 0.9935,
+    "n": 101,
+    "hit": 0.2772,
+    "pnl_medio": -0.293,
+    "wilson90lo": 0.2105,
+    "breakeven": 0.3762,
+    "p_binomial": 0.986,
     "split_half": [
-     -0.2005,
-     -0.4579
+     -0.2175,
+     -0.3669
     ],
     "pasa_rigor": false
    }
@@ -2016,22 +2016,22 @@
  },
  "FAVORITO_CONFIRMADO#BTC#5min#BUY_NO": {
   "original": {
-   "n": 9522,
-   "hit": 0.5381,
-   "pnl_medio": -0.1462,
+   "n": 9598,
+   "hit": 0.5382,
+   "pnl_medio": -0.1461,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 390,
-   "hit": 0.2385,
-   "pnl_medio": -0.4218,
-   "ask_medio": 0.3784,
-   "breakeven": 0.3784,
-   "wilson90lo": 0.2048,
+   "n": 398,
+   "hit": 0.2337,
+   "pnl_medio": -0.4344,
+   "ask_medio": 0.378,
+   "breakeven": 0.378,
+   "wilson90lo": 0.2006,
    "p_binomial": 1.0,
    "split_half": [
-    -0.3907,
-    -0.453
+    -0.3916,
+    -0.4773
    ],
    "pasa_rigor": false
   },
@@ -2045,15 +2045,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 129,
-    "hit": 0.1705,
-    "pnl_medio": -0.6235,
-    "wilson90lo": 0.123,
-    "breakeven": 0.3831,
+    "n": 132,
+    "hit": 0.1667,
+    "pnl_medio": -0.6332,
+    "wilson90lo": 0.1201,
+    "breakeven": 0.3828,
     "p_binomial": 1.0,
     "split_half": [
-     -0.62,
-     -0.6269
+     -0.5883,
+     -0.678
     ],
     "pasa_rigor": false
    }
@@ -2062,22 +2062,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min#BUY_YES": {
   "original": {
-   "n": 15626,
+   "n": 15742,
    "hit": 0.6006,
    "pnl_medio": -0.2222,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 148,
-   "hit": 0.1622,
-   "pnl_medio": -0.416,
-   "ask_medio": 0.2626,
-   "breakeven": 0.2626,
-   "wilson90lo": 0.1185,
-   "p_binomial": 0.9987,
+   "n": 153,
+   "hit": 0.1569,
+   "pnl_medio": -0.4367,
+   "ask_medio": 0.262,
+   "breakeven": 0.262,
+   "wilson90lo": 0.1145,
+   "p_binomial": 0.9993,
    "split_half": [
-    -0.2459,
-    -0.5861
+    -0.267,
+    -0.6042
    ],
    "pasa_rigor": false
   },
@@ -2091,14 +2091,14 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 45,
-    "hit": 0.1556,
-    "pnl_medio": -0.4629,
-    "wilson90lo": 0.0866,
-    "breakeven": 0.2684,
-    "p_binomial": 0.9754,
+    "n": 46,
+    "hit": 0.1522,
+    "pnl_medio": -0.4756,
+    "wilson90lo": 0.0847,
+    "breakeven": 0.2685,
+    "p_binomial": 0.9796,
     "split_half": [
-     -0.1735,
+     -0.2116,
      -0.7397
     ],
     "pasa_rigor": false
@@ -2108,22 +2108,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min#BUY_YES": {
   "original": {
-   "n": 13893,
-   "hit": 0.6188,
-   "pnl_medio": -0.1842,
+   "n": 14001,
+   "hit": 0.6185,
+   "pnl_medio": -0.1845,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 411,
-   "hit": 0.1606,
-   "pnl_medio": -0.4399,
-   "ask_medio": 0.2706,
-   "breakeven": 0.2706,
-   "wilson90lo": 0.133,
+   "n": 422,
+   "hit": 0.1588,
+   "pnl_medio": -0.4471,
+   "ask_medio": 0.271,
+   "breakeven": 0.271,
+   "wilson90lo": 0.1317,
    "p_binomial": 1.0,
    "split_half": [
-    -0.4083,
-    -0.4714
+    -0.4102,
+    -0.4839
    ],
    "pasa_rigor": false
   },
@@ -2137,15 +2137,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 123,
-    "hit": 0.1463,
-    "pnl_medio": -0.4849,
-    "wilson90lo": 0.1015,
-    "breakeven": 0.2654,
-    "p_binomial": 0.9995,
+    "n": 127,
+    "hit": 0.1417,
+    "pnl_medio": -0.5027,
+    "wilson90lo": 0.0983,
+    "breakeven": 0.2662,
+    "p_binomial": 0.9998,
     "split_half": [
-     -0.4105,
-     -0.5582
+     -0.3559,
+     -0.6473
     ],
     "pasa_rigor": false
    }
@@ -2154,22 +2154,22 @@
  },
  "FAVORITO_CONFIRMADO#ETH#60min#BUY_YES": {
   "original": {
-   "n": 1193,
-   "hit": 0.5775,
-   "pnl_medio": -0.2345,
+   "n": 1201,
+   "hit": 0.5754,
+   "pnl_medio": -0.2396,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 77,
-   "hit": 0.3506,
-   "pnl_medio": -0.1554,
-   "ask_medio": 0.3715,
-   "breakeven": 0.3715,
-   "wilson90lo": 0.2677,
-   "p_binomial": 0.6871,
+   "n": 78,
+   "hit": 0.359,
+   "pnl_medio": -0.1267,
+   "ask_medio": 0.3709,
+   "breakeven": 0.3709,
+   "wilson90lo": 0.2757,
+   "p_binomial": 0.6279,
    "split_half": [
-    -0.1307,
-    -0.1795
+    -0.1543,
+    -0.0992
    ],
    "pasa_rigor": false
   },
@@ -2188,15 +2188,15 @@
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 36,
-    "hit": 0.3056,
-    "pnl_medio": -0.3399,
-    "wilson90lo": 0.1966,
-    "breakeven": 0.3858,
-    "p_binomial": 0.8783,
+    "n": 37,
+    "hit": 0.3243,
+    "pnl_medio": -0.2744,
+    "wilson90lo": 0.2135,
+    "breakeven": 0.3843,
+    "p_binomial": 0.8204,
     "split_half": [
      -0.5063,
-     -0.1735
+     -0.0548
     ],
     "pasa_rigor": false
    },
@@ -2218,36 +2218,36 @@
  },
  "GBM_LATE_15M_TARDIO#SOL#15min#BUY_NO": {
   "original": {
-   "n": 1272,
+   "n": 1276,
    "hit": 0.2704,
-   "pnl_medio": -0.4867,
+   "pnl_medio": -0.484,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 41,
-   "hit": 0.5854,
-   "pnl_medio": -0.1406,
-   "ask_medio": 0.6116,
-   "breakeven": 0.6116,
-   "wilson90lo": 0.4574,
-   "p_binomial": 0.696,
+   "n": 42,
+   "hit": 0.5952,
+   "pnl_medio": -0.1289,
+   "ask_medio": 0.6146,
+   "breakeven": 0.6146,
+   "wilson90lo": 0.4686,
+   "p_binomial": 0.6651,
    "split_half": [
-    -0.1528,
-    -0.1289
+    -0.0943,
+    -0.1636
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 21,
-    "hit": 0.4762,
-    "pnl_medio": -0.373,
-    "wilson90lo": 0.3101,
-    "breakeven": 0.564,
-    "p_binomial": 0.8489,
+    "n": 22,
+    "hit": 0.5,
+    "pnl_medio": -0.3401,
+    "wilson90lo": 0.3345,
+    "breakeven": 0.572,
+    "p_binomial": 0.8159,
     "split_half": [
-     -0.1561,
-     -0.5701
+     -0.2374,
+     -0.4429
     ],
     "pasa_rigor": false
    },
@@ -2273,9 +2273,9 @@
  },
  "GBM_LATE_15M_PYCONFIRMADO#BTC#15min#BUY_YES": {
   "original": {
-   "n": 241,
-   "hit": 0.3444,
-   "pnl_medio": -0.5531,
+   "n": 246,
+   "hit": 0.3455,
+   "pnl_medio": -0.5375,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -2285,9 +2285,9 @@
  },
  "GBM_LATE_15M_TARDIO#ETH#15min#BUY_NO": {
   "original": {
-   "n": 1130,
-   "hit": 0.2796,
-   "pnl_medio": -0.4814,
+   "n": 1139,
+   "hit": 0.2792,
+   "pnl_medio": -0.4831,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -2340,22 +2340,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min#BUY_YES": {
   "original": {
-   "n": 16666,
-   "hit": 0.5945,
-   "pnl_medio": -0.2376,
+   "n": 16841,
+   "hit": 0.5943,
+   "pnl_medio": -0.238,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 114,
-   "hit": 0.1404,
-   "pnl_medio": -0.5391,
-   "ask_medio": 0.2617,
-   "breakeven": 0.2617,
-   "wilson90lo": 0.0951,
-   "p_binomial": 0.9994,
+   "n": 118,
+   "hit": 0.1441,
+   "pnl_medio": -0.5262,
+   "ask_medio": 0.2619,
+   "breakeven": 0.2619,
+   "wilson90lo": 0.0989,
+   "p_binomial": 0.9993,
    "split_half": [
-    -0.6024,
-    -0.4759
+    -0.5571,
+    -0.4953
    ],
    "pasa_rigor": false
   },
@@ -2369,15 +2369,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 34,
-    "hit": 0.1471,
-    "pnl_medio": -0.5163,
-    "wilson90lo": 0.0735,
-    "breakeven": 0.2597,
-    "p_binomial": 0.9622,
+    "n": 36,
+    "hit": 0.1667,
+    "pnl_medio": -0.4468,
+    "wilson90lo": 0.0887,
+    "breakeven": 0.2608,
+    "p_binomial": 0.9363,
     "split_half": [
-     -0.8401,
-     -0.1925
+     -0.8517,
+     -0.0418
     ],
     "pasa_rigor": false
    }
@@ -2386,22 +2386,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min#BUY_YES": {
   "original": {
-   "n": 13574,
-   "hit": 0.6296,
-   "pnl_medio": -0.1667,
+   "n": 13676,
+   "hit": 0.6295,
+   "pnl_medio": -0.1668,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 441,
-   "hit": 0.1542,
-   "pnl_medio": -0.4725,
-   "ask_medio": 0.272,
-   "breakeven": 0.272,
-   "wilson90lo": 0.128,
+   "n": 451,
+   "hit": 0.1552,
+   "pnl_medio": -0.4682,
+   "ask_medio": 0.2719,
+   "breakeven": 0.2719,
+   "wilson90lo": 0.1292,
    "p_binomial": 1.0,
    "split_half": [
-    -0.5943,
-    -0.3512
+    -0.5886,
+    -0.3484
    ],
    "pasa_rigor": false
   },
@@ -2415,15 +2415,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 124,
-    "hit": 0.1613,
-    "pnl_medio": -0.453,
-    "wilson90lo": 0.1143,
-    "breakeven": 0.2681,
-    "p_binomial": 0.9983,
+    "n": 127,
+    "hit": 0.1654,
+    "pnl_medio": -0.438,
+    "wilson90lo": 0.1182,
+    "breakeven": 0.2684,
+    "p_binomial": 0.9978,
     "split_half": [
-     -0.7447,
-     -0.1613
+     -0.7495,
+     -0.1313
     ],
     "pasa_rigor": false
    }
@@ -2432,36 +2432,36 @@
  },
  "UPDOWN_GBM#SOL#15min#BUY_YES": {
   "original": {
-   "n": 1815,
-   "hit": 0.4556,
-   "pnl_medio": -0.1801,
+   "n": 1834,
+   "hit": 0.4537,
+   "pnl_medio": -0.1866,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 793,
-   "hit": 0.5221,
-   "pnl_medio": 0.0251,
+   "n": 797,
+   "hit": 0.5232,
+   "pnl_medio": 0.0275,
    "ask_medio": 0.5009,
    "breakeven": 0.5009,
-   "wilson90lo": 0.4929,
-   "p_binomial": 0.1239,
+   "wilson90lo": 0.4941,
+   "p_binomial": 0.1104,
    "split_half": [
-    0.0603,
-    -0.0101
+    0.0548,
+    0.0003
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 483,
-    "hit": 0.5114,
-    "pnl_medio": 0.0011,
-    "wilson90lo": 0.474,
-    "breakeven": 0.5016,
-    "p_binomial": 0.3495,
+    "n": 486,
+    "hit": 0.5123,
+    "pnl_medio": 0.0032,
+    "wilson90lo": 0.4751,
+    "breakeven": 0.5015,
+    "p_binomial": 0.3326,
     "split_half": [
-     0.0961,
-     -0.0935
+     0.0866,
+     -0.0802
     ],
     "pasa_rigor": false
    },
@@ -2479,15 +2479,15 @@
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 217,
-    "hit": 0.4654,
-    "pnl_medio": -0.0949,
-    "wilson90lo": 0.4105,
+    "n": 219,
+    "hit": 0.4658,
+    "pnl_medio": -0.0943,
+    "wilson90lo": 0.4111,
     "breakeven": 0.5025,
-    "p_binomial": 0.877,
+    "p_binomial": 0.8759,
     "split_half": [
-     -0.0194,
-     -0.1697
+     -0.0102,
+     -0.1777
     ],
     "pasa_rigor": false
    }
@@ -2496,36 +2496,36 @@
  },
  "MOMENTUM_IBS_15M_BALLENA#ETH#15min#BUY_YES": {
   "original": {
-   "n": 3981,
-   "hit": 0.4115,
-   "pnl_medio": -0.1298,
+   "n": 4008,
+   "hit": 0.4109,
+   "pnl_medio": -0.1297,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 521,
-   "hit": 0.5336,
-   "pnl_medio": -0.0519,
+   "n": 523,
+   "hit": 0.5335,
+   "pnl_medio": -0.0522,
    "ask_medio": 0.5508,
    "breakeven": 0.5508,
-   "wilson90lo": 0.4976,
-   "p_binomial": 0.798,
+   "wilson90lo": 0.4975,
+   "p_binomial": 0.8001,
    "split_half": [
-    -0.0734,
-    -0.0304
+    -0.0771,
+    -0.0274
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 210,
-    "hit": 0.4905,
-    "pnl_medio": -0.0779,
-    "wilson90lo": 0.4342,
-    "breakeven": 0.5213,
-    "p_binomial": 0.8325,
+    "n": 211,
+    "hit": 0.4882,
+    "pnl_medio": -0.0825,
+    "wilson90lo": 0.4321,
+    "breakeven": 0.5214,
+    "p_binomial": 0.8498,
     "split_half": [
      -0.1015,
-     -0.0544
+     -0.0638
     ],
     "pasa_rigor": false
    },
@@ -2543,14 +2543,14 @@
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 161,
-    "hit": 0.5528,
-    "pnl_medio": -0.0167,
-    "wilson90lo": 0.488,
-    "breakeven": 0.5536,
-    "p_binomial": 0.5406,
+    "n": 162,
+    "hit": 0.5494,
+    "pnl_medio": -0.023,
+    "wilson90lo": 0.4848,
+    "breakeven": 0.5535,
+    "p_binomial": 0.5738,
     "split_half": [
-     -0.0184,
+     -0.0311,
      -0.015
     ],
     "pasa_rigor": false
@@ -2560,62 +2560,62 @@
  },
  "UPDOWN_GBM#ETH#5min#BUY_NO": {
   "original": {
-   "n": 5018,
-   "hit": 0.4576,
-   "pnl_medio": -0.0479,
+   "n": 5057,
+   "hit": 0.457,
+   "pnl_medio": -0.0485,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 608,
-   "hit": 0.4539,
-   "pnl_medio": -0.1224,
+   "n": 614,
+   "hit": 0.4544,
+   "pnl_medio": -0.1214,
    "ask_medio": 0.5042,
    "breakeven": 0.5042,
-   "wilson90lo": 0.421,
-   "p_binomial": 0.9942,
+   "wilson90lo": 0.4216,
+   "p_binomial": 0.994,
    "split_half": [
-    -0.1363,
-    -0.1085
+    -0.1253,
+    -0.1175
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 435,
-    "hit": 0.4506,
-    "pnl_medio": -0.1292,
-    "wilson90lo": 0.4118,
+    "n": 441,
+    "hit": 0.4512,
+    "pnl_medio": -0.1277,
+    "wilson90lo": 0.4127,
     "breakeven": 0.5042,
-    "p_binomial": 0.9889,
+    "p_binomial": 0.9885,
     "split_half": [
-     -0.1091,
-     -0.1493
+     -0.1126,
+     -0.1427
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 307,
-    "hit": 0.4495,
-    "pnl_medio": -0.13,
-    "wilson90lo": 0.4035,
+    "n": 310,
+    "hit": 0.4484,
+    "pnl_medio": -0.132,
+    "wilson90lo": 0.4026,
     "breakeven": 0.5039,
-    "p_binomial": 0.9753,
+    "p_binomial": 0.9779,
     "split_half": [
-     -0.1947,
-     -0.0658
+     -0.1925,
+     -0.0714
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 142,
-    "hit": 0.4507,
-    "pnl_medio": -0.129,
-    "wilson90lo": 0.3836,
+    "n": 145,
+    "hit": 0.4552,
+    "pnl_medio": -0.1202,
+    "wilson90lo": 0.3886,
     "breakeven": 0.5048,
-    "p_binomial": 0.9152,
+    "p_binomial": 0.8994,
     "split_half": [
-     -0.2161,
-     -0.042
+     -0.1993,
+     -0.0421
     ],
     "pasa_rigor": false
    }
@@ -2688,62 +2688,62 @@
  },
  "UPDOWN_GBM#ETH#15min#BUY_NO": {
   "original": {
-   "n": 4455,
-   "hit": 0.4745,
-   "pnl_medio": -0.0425,
+   "n": 4497,
+   "hit": 0.4757,
+   "pnl_medio": -0.0413,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 1592,
-   "hit": 0.5182,
-   "pnl_medio": 0.017,
-   "ask_medio": 0.5033,
-   "breakeven": 0.5033,
-   "wilson90lo": 0.4976,
-   "p_binomial": 0.1214,
+   "n": 1626,
+   "hit": 0.516,
+   "pnl_medio": 0.0121,
+   "ask_medio": 0.5034,
+   "breakeven": 0.5034,
+   "wilson90lo": 0.4956,
+   "p_binomial": 0.16,
    "split_half": [
-    -0.0063,
-    0.0404
+    -0.0081,
+    0.0323
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 1150,
-    "hit": 0.5217,
-    "pnl_medio": 0.0251,
-    "wilson90lo": 0.4975,
-    "breakeven": 0.504,
-    "p_binomial": 0.1207,
+    "n": 1183,
+    "hit": 0.519,
+    "pnl_medio": 0.019,
+    "wilson90lo": 0.4951,
+    "breakeven": 0.5041,
+    "p_binomial": 0.1595,
     "split_half": [
-     -0.002,
-     0.0522
+     0.0076,
+     0.0303
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 814,
-    "hit": 0.5184,
-    "pnl_medio": 0.0114,
-    "wilson90lo": 0.4896,
-    "breakeven": 0.5037,
-    "p_binomial": 0.2109,
+    "n": 826,
+    "hit": 0.5169,
+    "pnl_medio": 0.0084,
+    "wilson90lo": 0.4883,
+    "breakeven": 0.5036,
+    "p_binomial": 0.2326,
     "split_half": [
-     -0.0165,
-     0.0392
+     -0.0167,
+     0.0335
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 489,
-    "hit": 0.5297,
-    "pnl_medio": 0.0369,
-    "wilson90lo": 0.4925,
-    "breakeven": 0.5032,
-    "p_binomial": 0.13,
+    "n": 500,
+    "hit": 0.528,
+    "pnl_medio": 0.033,
+    "wilson90lo": 0.4912,
+    "breakeven": 0.5031,
+    "p_binomial": 0.1429,
     "split_half": [
-     0.0629,
-     0.011
+     0.0685,
+     -0.0025
     ],
     "pasa_rigor": false
    }
@@ -3059,9 +3059,9 @@
  },
  "FAVORITO_CONFIRMADO#SOL#15min#BUY_NO": {
   "original": {
-   "n": 1495,
-   "hit": 0.5385,
-   "pnl_medio": -0.4093,
+   "n": 1504,
+   "hit": 0.5372,
+   "pnl_medio": -0.4116,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -3071,22 +3071,22 @@
  },
  "GBM_LATE_15M#XRP#15min#BUY_YES": {
   "original": {
-   "n": 3290,
-   "hit": 0.2991,
-   "pnl_medio": -0.1901,
+   "n": 3314,
+   "hit": 0.2987,
+   "pnl_medio": -0.1909,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 203,
-   "hit": 0.734,
-   "pnl_medio": -0.0334,
-   "ask_medio": 0.747,
-   "breakeven": 0.747,
-   "wilson90lo": 0.6801,
-   "p_binomial": 0.697,
+   "n": 208,
+   "hit": 0.7356,
+   "pnl_medio": -0.0289,
+   "ask_medio": 0.7456,
+   "breakeven": 0.7456,
+   "wilson90lo": 0.6825,
+   "p_binomial": 0.6636,
    "split_half": [
-    0.0171,
-    -0.0834
+    0.0231,
+    -0.0809
    ],
    "pasa_rigor": false
   },
@@ -3117,9 +3117,9 @@
  },
  "UPDOWN_GBM_15M_TARDIO#XRP#15min#BUY_YES": {
   "original": {
-   "n": 1067,
-   "hit": 0.2727,
-   "pnl_medio": -0.226,
+   "n": 1073,
+   "hit": 0.2721,
+   "pnl_medio": -0.2285,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -3227,22 +3227,22 @@
  },
  "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min#BUY_NO": {
   "original": {
-   "n": 11094,
-   "hit": 0.4978,
-   "pnl_medio": -0.2044,
+   "n": 11214,
+   "hit": 0.4979,
+   "pnl_medio": -0.2042,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 160,
-   "hit": 0.2,
-   "pnl_medio": -0.5168,
-   "ask_medio": 0.3894,
-   "breakeven": 0.3894,
-   "wilson90lo": 0.1532,
+   "n": 166,
+   "hit": 0.1988,
+   "pnl_medio": -0.5166,
+   "ask_medio": 0.3881,
+   "breakeven": 0.3881,
+   "wilson90lo": 0.1529,
    "p_binomial": 1.0,
    "split_half": [
-    -0.6268,
-    -0.4069
+    -0.6421,
+    -0.3912
    ],
    "pasa_rigor": false
   },
@@ -3256,15 +3256,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 62,
-    "hit": 0.1613,
-    "pnl_medio": -0.6108,
-    "wilson90lo": 0.0989,
-    "breakeven": 0.3829,
+    "n": 63,
+    "hit": 0.1587,
+    "pnl_medio": -0.6178,
+    "wilson90lo": 0.0973,
+    "breakeven": 0.3837,
     "p_binomial": 1.0,
     "split_half": [
      -0.5977,
-     -0.6239
+     -0.6372
     ],
     "pasa_rigor": false
    }
@@ -3392,22 +3392,22 @@
  },
  "GBM_LATE_15M#SOL#15min#BUY_NO": {
   "original": {
-   "n": 3467,
-   "hit": 0.351,
+   "n": 3500,
+   "hit": 0.3511,
    "pnl_medio": -0.1422,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 149,
-   "hit": 0.5839,
-   "pnl_medio": -0.1935,
+   "n": 152,
+   "hit": 0.5789,
+   "pnl_medio": -0.202,
    "ask_medio": 0.6759,
    "breakeven": 0.6759,
-   "wilson90lo": 0.5165,
-   "p_binomial": 0.9927,
+   "wilson90lo": 0.5123,
+   "p_binomial": 0.9952,
    "split_half": [
-    -0.2319,
-    -0.1557
+    -0.2535,
+    -0.1506
    ],
    "pasa_rigor": false
   },
@@ -3421,15 +3421,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 55,
-    "hit": 0.6182,
-    "pnl_medio": -0.1719,
-    "wilson90lo": 0.5073,
-    "breakeven": 0.6991,
-    "p_binomial": 0.9247,
+    "n": 58,
+    "hit": 0.6034,
+    "pnl_medio": -0.1952,
+    "wilson90lo": 0.4955,
+    "breakeven": 0.6979,
+    "p_binomial": 0.9536,
     "split_half": [
-     -0.299,
-     -0.0493
+     -0.3508,
+     -0.0396
     ],
     "pasa_rigor": false
    }
@@ -3502,22 +3502,22 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#ETH#15min#BUY_NO": {
   "original": {
-   "n": 2866,
-   "hit": 0.3538,
-   "pnl_medio": -0.1871,
+   "n": 2895,
+   "hit": 0.3537,
+   "pnl_medio": -0.1837,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 257,
-   "hit": 0.6809,
-   "pnl_medio": -0.0734,
+   "n": 261,
+   "hit": 0.6782,
+   "pnl_medio": -0.0769,
    "ask_medio": 0.7071,
    "breakeven": 0.7071,
-   "wilson90lo": 0.6314,
-   "p_binomial": 0.8391,
+   "wilson90lo": 0.629,
+   "p_binomial": 0.863,
    "split_half": [
-    -0.0327,
-    -0.1138
+    -0.0276,
+    -0.1257
    ],
    "pasa_rigor": false
   },
@@ -3531,15 +3531,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 80,
-    "hit": 0.6875,
-    "pnl_medio": -0.0641,
-    "wilson90lo": 0.5973,
-    "breakeven": 0.6899,
-    "p_binomial": 0.572,
+    "n": 83,
+    "hit": 0.6747,
+    "pnl_medio": -0.0822,
+    "wilson90lo": 0.5858,
+    "breakeven": 0.691,
+    "p_binomial": 0.6741,
     "split_half": [
-     -0.0091,
-     -0.1191
+     -0.0043,
+     -0.1583
     ],
     "pasa_rigor": false
    }
@@ -3548,9 +3548,9 @@
  },
  "GBM_LATE_5M#SOL#5min#BUY_NO": {
   "original": {
-   "n": 303,
-   "hit": 0.2904,
-   "pnl_medio": -0.3451,
+   "n": 304,
+   "hit": 0.2895,
+   "pnl_medio": -0.3507,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -3560,22 +3560,22 @@
  },
  "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#XRP#15min#BUY_YES": {
   "original": {
-   "n": 5705,
-   "hit": 0.6408,
-   "pnl_medio": -0.1344,
+   "n": 5769,
+   "hit": 0.6405,
+   "pnl_medio": -0.1348,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 208,
-   "hit": 0.2308,
-   "pnl_medio": -0.2131,
-   "ask_medio": 0.2853,
-   "breakeven": 0.2853,
-   "wilson90lo": 0.1864,
-   "p_binomial": 0.9677,
+   "n": 216,
+   "hit": 0.2407,
+   "pnl_medio": -0.1791,
+   "ask_medio": 0.2854,
+   "breakeven": 0.2854,
+   "wilson90lo": 0.1963,
+   "p_binomial": 0.9387,
    "split_half": [
-    -0.2541,
-    -0.1721
+    -0.2517,
+    -0.1066
    ],
    "pasa_rigor": false
   },
@@ -3589,15 +3589,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 68,
-    "hit": 0.2206,
-    "pnl_medio": -0.2711,
-    "wilson90lo": 0.1495,
-    "breakeven": 0.2859,
-    "p_binomial": 0.9105,
+    "n": 70,
+    "hit": 0.2286,
+    "pnl_medio": -0.2424,
+    "wilson90lo": 0.157,
+    "breakeven": 0.286,
+    "p_binomial": 0.886,
     "split_half": [
-     -0.1157,
-     -0.4265
+     -0.1424,
+     -0.3424
     ],
     "pasa_rigor": false
    }
@@ -3606,22 +3606,22 @@
  },
  "FAVORITO_CONFIRMADO#ETH#5min#BUY_YES": {
   "original": {
-   "n": 10827,
-   "hit": 0.5141,
-   "pnl_medio": -0.1901,
+   "n": 10917,
+   "hit": 0.5136,
+   "pnl_medio": -0.1908,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 324,
-   "hit": 0.3025,
-   "pnl_medio": -0.2479,
-   "ask_medio": 0.3864,
-   "breakeven": 0.3864,
-   "wilson90lo": 0.2623,
-   "p_binomial": 0.9993,
+   "n": 330,
+   "hit": 0.3,
+   "pnl_medio": -0.2552,
+   "ask_medio": 0.3857,
+   "breakeven": 0.3857,
+   "wilson90lo": 0.2603,
+   "p_binomial": 0.9995,
    "split_half": [
-    -0.2171,
-    -0.2787
+    -0.2166,
+    -0.2938
    ],
    "pasa_rigor": false
   },
@@ -3635,15 +3635,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 110,
-    "hit": 0.2545,
-    "pnl_medio": -0.3943,
-    "wilson90lo": 0.1927,
+    "n": 113,
+    "hit": 0.2566,
+    "pnl_medio": -0.3905,
+    "wilson90lo": 0.1953,
     "breakeven": 0.3802,
-    "p_binomial": 0.9981,
+    "p_binomial": 0.998,
     "split_half": [
-     -0.5068,
-     -0.2819
+     -0.4704,
+     -0.312
     ],
     "pasa_rigor": false
    }
@@ -3762,49 +3762,49 @@
  },
  "UPDOWN_GBM#XRP#15min#BUY_YES": {
   "original": {
-   "n": 822,
-   "hit": 0.4209,
-   "pnl_medio": -0.3366,
+   "n": 830,
+   "hit": 0.4217,
+   "pnl_medio": -0.3337,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 296,
-   "hit": 0.5135,
-   "pnl_medio": 0.009,
+   "n": 299,
+   "hit": 0.5117,
+   "pnl_medio": 0.0052,
    "ask_medio": 0.5003,
    "breakeven": 0.5003,
-   "wilson90lo": 0.4658,
-   "p_binomial": 0.3455,
+   "wilson90lo": 0.4643,
+   "p_binomial": 0.3678,
    "split_half": [
-    -0.0747,
-    0.0926
+    -0.0674,
+    0.0774
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 115,
-    "hit": 0.4696,
-    "pnl_medio": -0.0828,
-    "wilson90lo": 0.3946,
-    "breakeven": 0.5007,
-    "p_binomial": 0.7766,
+    "n": 117,
+    "hit": 0.4701,
+    "pnl_medio": -0.0817,
+    "wilson90lo": 0.3957,
+    "breakeven": 0.5006,
+    "p_binomial": 0.7743,
     "split_half": [
-     -0.1472,
-     -0.0194
+     -0.1628,
+     -0.0019
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 77,
-    "hit": 0.5195,
-    "pnl_medio": 0.0208,
-    "wilson90lo": 0.4268,
+    "n": 78,
+    "hit": 0.5256,
+    "pnl_medio": 0.0335,
+    "wilson90lo": 0.4333,
     "breakeven": 0.5006,
-    "p_binomial": 0.414,
+    "p_binomial": 0.371,
     "split_half": [
-     0.0354,
-     0.0065
+     0.0076,
+     0.0594
     ],
     "pasa_rigor": false
    },
@@ -3826,9 +3826,9 @@
  },
  "UPDOWN_GBM_15M_TARDIO#SOL#15min#BUY_YES": {
   "original": {
-   "n": 872,
-   "hit": 0.2672,
-   "pnl_medio": -0.251,
+   "n": 883,
+   "hit": 0.265,
+   "pnl_medio": -0.2568,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -3872,22 +3872,22 @@
  },
  "UPDOWN_GBM_15M_TARDIO#BTC#15min#BUY_NO": {
   "original": {
-   "n": 2261,
-   "hit": 0.3061,
-   "pnl_medio": -0.1427,
+   "n": 2279,
+   "hit": 0.3063,
+   "pnl_medio": -0.1423,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 304,
-   "hit": 0.6974,
-   "pnl_medio": -0.095,
-   "ask_medio": 0.7323,
-   "breakeven": 0.7323,
-   "wilson90lo": 0.6524,
-   "p_binomial": 0.9238,
+   "n": 305,
+   "hit": 0.6984,
+   "pnl_medio": -0.0946,
+   "ask_medio": 0.7331,
+   "breakeven": 0.7331,
+   "wilson90lo": 0.6535,
+   "p_binomial": 0.9233,
    "split_half": [
     -0.138,
-    -0.052
+    -0.0515
    ],
    "pasa_rigor": false
   },
@@ -3918,22 +3918,22 @@
  },
  "STRUCT_NO_15M#BTC#15min#BUY_NO": {
   "original": {
-   "n": 5456,
-   "hit": 0.5086,
-   "pnl_medio": -0.0103,
+   "n": 5479,
+   "hit": 0.5079,
+   "pnl_medio": -0.011,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 1658,
-   "hit": 0.4626,
-   "pnl_medio": -0.0808,
+   "n": 1681,
+   "hit": 0.4652,
+   "pnl_medio": -0.0753,
    "ask_medio": 0.4923,
    "breakeven": 0.4923,
-   "wilson90lo": 0.4425,
-   "p_binomial": 0.9927,
+   "wilson90lo": 0.4453,
+   "p_binomial": 0.9876,
    "split_half": [
-    -0.1129,
-    -0.0487
+    -0.1127,
+    -0.0379
    ],
    "pasa_rigor": false
   },
@@ -3952,28 +3952,28 @@
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 824,
-    "hit": 0.4782,
-    "pnl_medio": -0.0484,
-    "wilson90lo": 0.4496,
-    "breakeven": 0.4925,
-    "p_binomial": 0.8039,
+    "n": 835,
+    "hit": 0.4802,
+    "pnl_medio": -0.044,
+    "wilson90lo": 0.4519,
+    "breakeven": 0.4924,
+    "p_binomial": 0.7702,
     "split_half": [
-     -0.093,
-     -0.0038
+     -0.0844,
+     -0.0037
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 531,
-    "hit": 0.4652,
-    "pnl_medio": -0.076,
-    "wilson90lo": 0.4298,
-    "breakeven": 0.4928,
-    "p_binomial": 0.9065,
+    "n": 549,
+    "hit": 0.4718,
+    "pnl_medio": -0.0619,
+    "wilson90lo": 0.4369,
+    "breakeven": 0.4927,
+    "p_binomial": 0.8473,
     "split_half": [
-     -0.1478,
-     -0.0045
+     -0.147,
+     0.0228
     ],
     "pasa_rigor": false
    }
@@ -3982,9 +3982,9 @@
  },
  "FAVORITO_CONFIRMADO#BTC#15min#BUY_NO": {
   "original": {
-   "n": 2006,
-   "hit": 0.5703,
-   "pnl_medio": -0.3648,
+   "n": 2008,
+   "hit": 0.5702,
+   "pnl_medio": -0.3646,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4028,54 +4028,54 @@
  },
  "FAVORITO_CONFIRMADO#ETH#15min#BUY_NO": {
   "original": {
-   "n": 2514,
-   "hit": 0.5998,
-   "pnl_medio": -0.2808,
+   "n": 2531,
+   "hit": 0.5986,
+   "pnl_medio": -0.2847,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 51,
-   "hit": 0.3922,
-   "pnl_medio": -0.0139,
-   "ask_medio": 0.3436,
-   "breakeven": 0.3436,
-   "wilson90lo": 0.2879,
-   "p_binomial": 0.2769,
+   "n": 55,
+   "hit": 0.4,
+   "pnl_medio": 0.0144,
+   "ask_medio": 0.3416,
+   "breakeven": 0.3416,
+   "wilson90lo": 0.2985,
+   "p_binomial": 0.2188,
    "split_half": [
-    -0.282,
-    0.2439
+    -0.3389,
+    0.355
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 34,
-    "hit": 0.3824,
-    "pnl_medio": -0.0573,
-    "wilson90lo": 0.2588,
-    "breakeven": 0.3722,
-    "p_binomial": 0.5158,
+    "n": 38,
+    "hit": 0.3947,
+    "pnl_medio": -0.0119,
+    "wilson90lo": 0.2755,
+    "breakeven": 0.3663,
+    "p_binomial": 0.4171,
     "split_half": [
-     -0.3766,
-     0.2619
+     -0.2985,
+     0.2748
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 26,
-    "hit": 0.3077,
-    "pnl_medio": -0.1723,
-    "wilson90lo": 0.183,
-    "breakeven": 0.3212,
-    "p_binomial": 0.6306,
+    "n": 30,
+    "hit": 0.3333,
+    "pnl_medio": -0.0994,
+    "wilson90lo": 0.2108,
+    "breakeven": 0.3205,
+    "p_binomial": 0.5084,
     "split_half": [
-     0.0395,
-     -0.3841
+     -0.1058,
+     -0.093
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 11,
+    "n": 12,
     "veredicto": "n_insuficiente"
    }
   },
@@ -4083,9 +4083,9 @@
  },
  "UPDOWN_GBM#BTC#15min#BUY_YES": {
   "original": {
-   "n": 296,
-   "hit": 0.3919,
-   "pnl_medio": -0.4493,
+   "n": 298,
+   "hit": 0.3893,
+   "pnl_medio": -0.46,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4095,22 +4095,22 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#BTC#15min#BUY_YES": {
   "original": {
-   "n": 3471,
-   "hit": 0.3109,
-   "pnl_medio": -0.2175,
+   "n": 3498,
+   "hit": 0.3113,
+   "pnl_medio": -0.2151,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 369,
-   "hit": 0.7398,
-   "pnl_medio": -0.0773,
-   "ask_medio": 0.7612,
-   "breakeven": 0.7612,
-   "wilson90lo": 0.7006,
-   "p_binomial": 0.8471,
+   "n": 377,
+   "hit": 0.7401,
+   "pnl_medio": -0.0755,
+   "ask_medio": 0.7606,
+   "breakeven": 0.7606,
+   "wilson90lo": 0.7013,
+   "p_binomial": 0.8404,
    "split_half": [
-    -0.0835,
-    -0.0711
+    -0.0757,
+    -0.0754
    ],
    "pasa_rigor": false
   },
@@ -4124,15 +4124,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 119,
-    "hit": 0.7059,
-    "pnl_medio": -0.1186,
-    "wilson90lo": 0.6332,
-    "breakeven": 0.7458,
-    "p_binomial": 0.8648,
+    "n": 120,
+    "hit": 0.7083,
+    "pnl_medio": -0.114,
+    "wilson90lo": 0.6361,
+    "breakeven": 0.7454,
+    "p_binomial": 0.85,
     "split_half": [
-     -0.1753,
-     -0.0628
+     -0.1682,
+     -0.0598
     ],
     "pasa_rigor": false
    }
@@ -4141,22 +4141,22 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#BNB#15min#BUY_YES": {
   "original": {
-   "n": 2591,
-   "hit": 0.3045,
-   "pnl_medio": -0.2919,
+   "n": 2619,
+   "hit": 0.3032,
+   "pnl_medio": -0.2916,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 93,
-   "hit": 0.7634,
-   "pnl_medio": -0.1098,
-   "ask_medio": 0.8052,
-   "breakeven": 0.8052,
-   "wilson90lo": 0.6841,
-   "p_binomial": 0.8732,
+   "n": 96,
+   "hit": 0.75,
+   "pnl_medio": -0.1267,
+   "ask_medio": 0.8053,
+   "breakeven": 0.8053,
+   "wilson90lo": 0.6711,
+   "p_binomial": 0.9291,
    "split_half": [
-    -0.0586,
-    -0.16
+    -0.0525,
+    -0.2009
    ],
    "pasa_rigor": false
   },
@@ -4242,22 +4242,22 @@
  },
  "FAVORITO_CONFIRMADO#DOGE#5min#BUY_NO": {
   "original": {
-   "n": 5800,
-   "hit": 0.524,
-   "pnl_medio": -0.1784,
+   "n": 5871,
+   "hit": 0.5248,
+   "pnl_medio": -0.177,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 50,
-   "hit": 0.22,
-   "pnl_medio": -0.4421,
-   "ask_medio": 0.3602,
-   "breakeven": 0.3602,
-   "wilson90lo": 0.1394,
-   "p_binomial": 0.989,
+   "n": 51,
+   "hit": 0.2157,
+   "pnl_medio": -0.454,
+   "ask_medio": 0.3616,
+   "breakeven": 0.3616,
+   "wilson90lo": 0.1366,
+   "p_binomial": 0.9918,
    "split_half": [
     -0.4455,
-    -0.4388
+    -0.4623
    ],
    "pasa_rigor": false
   },
@@ -4271,15 +4271,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 18,
-    "hit": 0.2222,
-    "pnl_medio": -0.4304,
-    "wilson90lo": 0.1039,
-    "breakeven": 0.3706,
-    "p_binomial": 0.9444,
+    "n": 19,
+    "hit": 0.2105,
+    "pnl_medio": -0.463,
+    "wilson90lo": 0.0982,
+    "breakeven": 0.3737,
+    "p_binomial": 0.9616,
     "split_half": [
      -0.4764,
-     -0.3844
+     -0.451
     ],
     "pasa_rigor": false
    }
@@ -4352,9 +4352,9 @@
  },
  "GBM_LATE_60M#ETH#60min#BUY_YES": {
   "original": {
-   "n": 381,
-   "hit": 0.3622,
-   "pnl_medio": -0.4398,
+   "n": 384,
+   "hit": 0.362,
+   "pnl_medio": -0.44,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4398,21 +4398,21 @@
  },
  "LIQUIDACIONES_5M#ETH#5min#BUY_YES": {
   "original": {
-   "n": 900,
-   "hit": 0.2433,
-   "pnl_medio": -0.2968,
+   "n": 908,
+   "hit": 0.2423,
+   "pnl_medio": -0.2976,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 2,
+   "n": 3,
    "veredicto": "n_insuficiente"
   }
  },
  "GBM_LATE_60M#BTC#60min#BUY_YES": {
   "original": {
-   "n": 364,
-   "hit": 0.3654,
-   "pnl_medio": -0.5182,
+   "n": 367,
+   "hit": 0.3624,
+   "pnl_medio": -0.5244,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4465,9 +4465,9 @@
  },
  "LIQUIDACIONES_5M#BTC#5min#BUY_YES": {
   "original": {
-   "n": 454,
-   "hit": 0.2379,
-   "pnl_medio": -0.3505,
+   "n": 466,
+   "hit": 0.2339,
+   "pnl_medio": -0.3525,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4477,22 +4477,22 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#ETH#15min#BUY_YES": {
   "original": {
-   "n": 2875,
-   "hit": 0.3068,
-   "pnl_medio": -0.2585,
+   "n": 2896,
+   "hit": 0.3066,
+   "pnl_medio": -0.2584,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 234,
-   "hit": 0.6923,
-   "pnl_medio": -0.0473,
-   "ask_medio": 0.7334,
-   "breakeven": 0.7334,
-   "wilson90lo": 0.6407,
-   "p_binomial": 0.9311,
+   "n": 238,
+   "hit": 0.6975,
+   "pnl_medio": -0.0438,
+   "ask_medio": 0.7356,
+   "breakeven": 0.7356,
+   "wilson90lo": 0.6465,
+   "p_binomial": 0.9186,
    "split_half": [
-    -0.0522,
-    -0.0425
+    -0.0567,
+    -0.0309
    ],
    "pasa_rigor": false
   },
@@ -4506,15 +4506,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 66,
-    "hit": 0.6061,
-    "pnl_medio": -0.2172,
-    "wilson90lo": 0.5048,
-    "breakeven": 0.7174,
-    "p_binomial": 0.9817,
+    "n": 67,
+    "hit": 0.6119,
+    "pnl_medio": -0.2119,
+    "wilson90lo": 0.5115,
+    "breakeven": 0.7199,
+    "p_binomial": 0.9798,
     "split_half": [
      -0.1744,
-     -0.26
+     -0.2484
     ],
     "pasa_rigor": false
    }
@@ -4523,22 +4523,22 @@
  },
  "UPDOWN_GBM#SOL#5min#BUY_YES": {
   "original": {
-   "n": 1569,
-   "hit": 0.4181,
-   "pnl_medio": -0.1074,
+   "n": 1584,
+   "hit": 0.4167,
+   "pnl_medio": -0.1104,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 63,
-   "hit": 0.5397,
-   "pnl_medio": 0.0528,
-   "ask_medio": 0.504,
-   "breakeven": 0.504,
-   "wilson90lo": 0.4369,
-   "p_binomial": 0.3299,
+   "n": 64,
+   "hit": 0.5469,
+   "pnl_medio": 0.0666,
+   "ask_medio": 0.5042,
+   "breakeven": 0.5042,
+   "wilson90lo": 0.4447,
+   "p_binomial": 0.2888,
    "split_half": [
-    -0.0548,
-    0.1571
+    -0.0289,
+    0.162
    ],
    "pasa_rigor": false
   },
@@ -4557,28 +4557,28 @@
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 20,
-    "hit": 0.55,
-    "pnl_medio": 0.0809,
-    "wilson90lo": 0.3722,
-    "breakeven": 0.5015,
-    "p_binomial": 0.4172,
+    "n": 21,
+    "hit": 0.5714,
+    "pnl_medio": 0.1216,
+    "wilson90lo": 0.3959,
+    "breakeven": 0.5024,
+    "p_binomial": 0.3399,
     "split_half": [
      -0.0203,
-     0.1822
+     0.2505
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 20,
-    "hit": 0.45,
-    "pnl_medio": -0.1235,
-    "wilson90lo": 0.2841,
-    "breakeven": 0.5032,
-    "p_binomial": 0.7576,
+    "n": 21,
+    "hit": 0.4762,
+    "pnl_medio": -0.0731,
+    "wilson90lo": 0.3101,
+    "breakeven": 0.504,
+    "p_binomial": 0.6817,
     "split_half": [
      0.1818,
-     -0.4287
+     -0.3048
     ],
     "pasa_rigor": false
    }
@@ -4587,22 +4587,22 @@
  },
  "FAVORITO_CONFIRMADO#SOL#5min#BUY_NO": {
   "original": {
-   "n": 9049,
-   "hit": 0.5096,
-   "pnl_medio": -0.198,
+   "n": 9133,
+   "hit": 0.5098,
+   "pnl_medio": -0.1978,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 284,
-   "hit": 0.2113,
-   "pnl_medio": -0.4707,
-   "ask_medio": 0.3821,
-   "breakeven": 0.3821,
-   "wilson90lo": 0.1742,
+   "n": 290,
+   "hit": 0.2138,
+   "pnl_medio": -0.4603,
+   "ask_medio": 0.3813,
+   "breakeven": 0.3813,
+   "wilson90lo": 0.1769,
    "p_binomial": 1.0,
    "split_half": [
-    -0.4919,
-    -0.4496
+    -0.5034,
+    -0.4172
    ],
    "pasa_rigor": false
   },
@@ -4616,15 +4616,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 97,
-    "hit": 0.2268,
-    "pnl_medio": -0.4317,
-    "wilson90lo": 0.1648,
-    "breakeven": 0.3821,
-    "p_binomial": 0.9996,
+    "n": 99,
+    "hit": 0.2323,
+    "pnl_medio": -0.4094,
+    "wilson90lo": 0.1702,
+    "breakeven": 0.381,
+    "p_binomial": 0.9994,
     "split_half": [
-     -0.5437,
-     -0.322
+     -0.5541,
+     -0.2676
     ],
     "pasa_rigor": false
    }
@@ -4633,54 +4633,54 @@
  },
  "GBM_LATE_15M_TARDIO#SOL#15min#BUY_YES": {
   "original": {
-   "n": 1182,
-   "hit": 0.2445,
-   "pnl_medio": -0.4985,
+   "n": 1192,
+   "hit": 0.2458,
+   "pnl_medio": -0.4863,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 41,
-   "hit": 0.6098,
-   "pnl_medio": -0.1862,
-   "ask_medio": 0.6995,
-   "breakeven": 0.6995,
-   "wilson90lo": 0.4814,
-   "p_binomial": 0.9201,
+   "n": 42,
+   "hit": 0.5952,
+   "pnl_medio": -0.2068,
+   "ask_medio": 0.7038,
+   "breakeven": 0.7038,
+   "wilson90lo": 0.4686,
+   "p_binomial": 0.9531,
    "split_half": [
-    -0.1731,
-    -0.1986
+    -0.146,
+    -0.2676
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 24,
-    "hit": 0.5417,
-    "pnl_medio": -0.2642,
-    "wilson90lo": 0.3788,
-    "breakeven": 0.6771,
-    "p_binomial": 0.9459,
+    "n": 25,
+    "hit": 0.52,
+    "pnl_medio": -0.2956,
+    "wilson90lo": 0.3619,
+    "breakeven": 0.6852,
+    "p_binomial": 0.9738,
     "split_half": [
      -0.1901,
-     -0.3383
+     -0.393
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 16,
-    "hit": 0.625,
-    "pnl_medio": -0.1668,
-    "wilson90lo": 0.4219,
-    "breakeven": 0.6991,
-    "p_binomial": 0.8225,
+    "n": 17,
+    "hit": 0.5882,
+    "pnl_medio": -0.2187,
+    "wilson90lo": 0.3933,
+    "breakeven": 0.7097,
+    "p_binomial": 0.9112,
     "split_half": [
      0.0066,
-     -0.3401
+     -0.419
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 8,
+    "n": 9,
     "veredicto": "n_insuficiente"
    }
   },
@@ -4688,9 +4688,9 @@
  },
  "GBM_LATE_60M_FADE#SOL#60min#BUY_YES": {
   "original": {
-   "n": 74,
-   "hit": 0.1216,
-   "pnl_medio": -0.3367,
+   "n": 75,
+   "hit": 0.12,
+   "pnl_medio": -0.339,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4700,62 +4700,62 @@
  },
  "UPDOWN_GBM#BTC#60min#BUY_YES": {
   "original": {
-   "n": 1683,
-   "hit": 0.4736,
-   "pnl_medio": -0.0328,
+   "n": 1702,
+   "hit": 0.4724,
+   "pnl_medio": -0.034,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 712,
-   "hit": 0.5169,
-   "pnl_medio": 0.0038,
-   "ask_medio": 0.5051,
-   "breakeven": 0.5051,
-   "wilson90lo": 0.486,
-   "p_binomial": 0.2784,
+   "n": 727,
+   "hit": 0.5186,
+   "pnl_medio": 0.0067,
+   "ask_medio": 0.5053,
+   "breakeven": 0.5053,
+   "wilson90lo": 0.4881,
+   "p_binomial": 0.2493,
    "split_half": [
-    0.0081,
-    -0.0006
+    0.0172,
+    -0.0038
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 519,
-    "hit": 0.5356,
-    "pnl_medio": 0.0391,
-    "wilson90lo": 0.4995,
+    "n": 523,
+    "hit": 0.5354,
+    "pnl_medio": 0.0385,
+    "wilson90lo": 0.4994,
     "breakeven": 0.5066,
-    "p_binomial": 0.1005,
+    "p_binomial": 0.1017,
     "split_half": [
-     0.0216,
-     0.0566
+     0.0134,
+     0.0636
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 363,
-    "hit": 0.5372,
-    "pnl_medio": 0.0448,
-    "wilson90lo": 0.494,
-    "breakeven": 0.5054,
-    "p_binomial": 0.1231,
+    "n": 372,
+    "hit": 0.5403,
+    "pnl_medio": 0.0505,
+    "wilson90lo": 0.4977,
+    "breakeven": 0.5057,
+    "p_binomial": 0.0993,
     "split_half": [
-     0.0926,
-     -0.0027
+     0.1052,
+     -0.0042
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 197,
-    "hit": 0.5787,
-    "pnl_medio": 0.1329,
-    "wilson90lo": 0.5201,
-    "breakeven": 0.5036,
-    "p_binomial": 0.0207,
+    "n": 200,
+    "hit": 0.585,
+    "pnl_medio": 0.1443,
+    "wilson90lo": 0.5269,
+    "breakeven": 0.504,
+    "p_binomial": 0.0131,
     "split_half": [
-     0.0925,
-     0.1729
+     0.0901,
+     0.1985
     ],
     "pasa_rigor": true
    }
@@ -4764,22 +4764,22 @@
  },
  "UPDOWN_GBM#ETH#60min#BUY_YES": {
   "original": {
-   "n": 1693,
-   "hit": 0.482,
-   "pnl_medio": -0.0288,
+   "n": 1710,
+   "hit": 0.4813,
+   "pnl_medio": -0.0295,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 664,
-   "hit": 0.5241,
-   "pnl_medio": 0.0278,
+   "n": 673,
+   "hit": 0.5245,
+   "pnl_medio": 0.0287,
    "ask_medio": 0.5019,
    "breakeven": 0.5019,
-   "wilson90lo": 0.4922,
-   "p_binomial": 0.135,
+   "wilson90lo": 0.4928,
+   "p_binomial": 0.1285,
    "split_half": [
-    -0.0124,
-    0.068
+    0.0005,
+    0.0569
    ],
    "pasa_rigor": false
   },
@@ -4798,28 +4798,28 @@
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 325,
-    "hit": 0.52,
-    "pnl_medio": 0.0193,
-    "wilson90lo": 0.4744,
+    "n": 328,
+    "hit": 0.5213,
+    "pnl_medio": 0.0221,
+    "wilson90lo": 0.476,
     "breakeven": 0.5003,
-    "p_binomial": 0.2561,
+    "p_binomial": 0.2395,
     "split_half": [
-     0.0195,
-     0.0191
+     0.0194,
+     0.0248
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 174,
-    "hit": 0.5402,
-    "pnl_medio": 0.0573,
-    "wilson90lo": 0.4779,
-    "breakeven": 0.5043,
-    "p_binomial": 0.1913,
+    "n": 178,
+    "hit": 0.5393,
+    "pnl_medio": 0.0555,
+    "wilson90lo": 0.4777,
+    "breakeven": 0.5042,
+    "p_binomial": 0.1946,
     "split_half": [
-     -0.0343,
-     0.1489
+     -0.0335,
+     0.1445
     ],
     "pasa_rigor": false
    }
@@ -4828,9 +4828,9 @@
  },
  "GBM_LATE_15M_TARDIO#ETH#15min#BUY_YES": {
   "original": {
-   "n": 1320,
-   "hit": 0.2629,
-   "pnl_medio": -0.5296,
+   "n": 1327,
+   "hit": 0.2615,
+   "pnl_medio": -0.5375,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4892,22 +4892,22 @@
  },
  "FAVORITO_CONFIRMADO#XRP#5min#BUY_NO": {
   "original": {
-   "n": 7543,
-   "hit": 0.5275,
-   "pnl_medio": -0.1727,
+   "n": 7611,
+   "hit": 0.5279,
+   "pnl_medio": -0.1723,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 84,
-   "hit": 0.2381,
-   "pnl_medio": -0.3682,
-   "ask_medio": 0.3604,
-   "breakeven": 0.3604,
-   "wilson90lo": 0.1706,
-   "p_binomial": 0.9941,
+   "n": 86,
+   "hit": 0.2326,
+   "pnl_medio": -0.384,
+   "ask_medio": 0.3595,
+   "breakeven": 0.3595,
+   "wilson90lo": 0.1665,
+   "p_binomial": 0.9959,
    "split_half": [
-    -0.1266,
-    -0.6097
+    -0.0832,
+    -0.6849
    ],
    "pasa_rigor": false
   },
@@ -4950,9 +4950,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min#BUY_NO": {
   "original": {
-   "n": 899,
-   "hit": 0.3081,
-   "pnl_medio": -0.3006,
+   "n": 903,
+   "hit": 0.3079,
+   "pnl_medio": -0.3042,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -4996,22 +4996,22 @@
  },
  "GBM_LATE_15M#ETH#15min#BUY_NO": {
   "original": {
-   "n": 2176,
-   "hit": 0.3355,
-   "pnl_medio": -0.2666,
+   "n": 2184,
+   "hit": 0.3356,
+   "pnl_medio": -0.2672,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 114,
-   "hit": 0.5614,
-   "pnl_medio": -0.2222,
-   "ask_medio": 0.6161,
-   "breakeven": 0.6161,
-   "wilson90lo": 0.4844,
-   "p_binomial": 0.9018,
+   "n": 115,
+   "hit": 0.5565,
+   "pnl_medio": -0.2294,
+   "ask_medio": 0.6151,
+   "breakeven": 0.6151,
+   "wilson90lo": 0.4799,
+   "p_binomial": 0.9165,
    "split_half": [
     -0.2693,
-    -0.1752
+    -0.1903
    ],
    "pasa_rigor": false
   },
@@ -5043,15 +5043,15 @@
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 36,
-    "hit": 0.5556,
-    "pnl_medio": -0.2337,
-    "wilson90lo": 0.4202,
-    "breakeven": 0.6212,
-    "p_binomial": 0.8377,
+    "n": 37,
+    "hit": 0.5405,
+    "pnl_medio": -0.2558,
+    "wilson90lo": 0.4076,
+    "breakeven": 0.6182,
+    "p_binomial": 0.8727,
     "split_half": [
      -0.2473,
-     -0.2201
+     -0.2638
     ],
     "pasa_rigor": false
    }
@@ -5060,9 +5060,9 @@
  },
  "GBM_LATE_15M_PYCONFIRMADO#SOL#15min#BUY_NO": {
   "original": {
-   "n": 429,
-   "hit": 0.2471,
-   "pnl_medio": -0.3858,
+   "n": 431,
+   "hit": 0.2483,
+   "pnl_medio": -0.3843,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5072,22 +5072,22 @@
  },
  "GBM_LATE_15M#BTC#15min#BUY_NO": {
   "original": {
-   "n": 1422,
-   "hit": 0.2897,
-   "pnl_medio": -0.4208,
+   "n": 1428,
+   "hit": 0.2913,
+   "pnl_medio": -0.4148,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 58,
-   "hit": 0.4828,
-   "pnl_medio": -0.394,
-   "ask_medio": 0.6645,
-   "breakeven": 0.6645,
-   "wilson90lo": 0.378,
-   "p_binomial": 0.9986,
+   "n": 59,
+   "hit": 0.4746,
+   "pnl_medio": -0.4051,
+   "ask_medio": 0.6584,
+   "breakeven": 0.6584,
+   "wilson90lo": 0.3711,
+   "p_binomial": 0.9988,
    "split_half": [
     -0.4008,
-    -0.3872
+    -0.4093
    ],
    "pasa_rigor": false
   },
@@ -5106,15 +5106,15 @@
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 33,
-    "hit": 0.4545,
-    "pnl_medio": -0.4213,
-    "wilson90lo": 0.3209,
-    "breakeven": 0.6279,
-    "p_binomial": 0.9862,
+    "n": 34,
+    "hit": 0.4412,
+    "pnl_medio": -0.4398,
+    "wilson90lo": 0.3106,
+    "breakeven": 0.6184,
+    "p_binomial": 0.9884,
     "split_half": [
-     -0.5401,
-     -0.3095
+     -0.4968,
+     -0.3827
     ],
     "pasa_rigor": false
    },
@@ -5136,62 +5136,62 @@
  },
  "UPDOWN_GBM#BTC#15min#BUY_NO": {
   "original": {
-   "n": 1930,
-   "hit": 0.4513,
-   "pnl_medio": -0.029,
+   "n": 1947,
+   "hit": 0.4525,
+   "pnl_medio": -0.028,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 757,
-   "hit": 0.4914,
-   "pnl_medio": -0.0519,
-   "ask_medio": 0.5102,
-   "breakeven": 0.5102,
-   "wilson90lo": 0.4616,
-   "p_binomial": 0.858,
+   "n": 772,
+   "hit": 0.4883,
+   "pnl_medio": -0.0581,
+   "ask_medio": 0.5101,
+   "breakeven": 0.5101,
+   "wilson90lo": 0.4588,
+   "p_binomial": 0.8936,
    "split_half": [
-    -0.1005,
-    -0.0034
+    -0.0934,
+    -0.0228
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 635,
-    "hit": 0.4756,
-    "pnl_medio": -0.0764,
-    "wilson90lo": 0.4432,
-    "breakeven": 0.5055,
-    "p_binomial": 0.9389,
+    "n": 645,
+    "hit": 0.4729,
+    "pnl_medio": -0.0822,
+    "wilson90lo": 0.4407,
+    "breakeven": 0.5056,
+    "p_binomial": 0.9556,
     "split_half": [
-     -0.1098,
-     -0.0432
+     -0.1051,
+     -0.0595
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 392,
-    "hit": 0.5255,
-    "pnl_medio": 0.022,
-    "wilson90lo": 0.484,
+    "n": 403,
+    "hit": 0.5236,
+    "pnl_medio": 0.018,
+    "wilson90lo": 0.4826,
     "breakeven": 0.5093,
-    "p_binomial": 0.2773,
+    "p_binomial": 0.3002,
     "split_half": [
-     -0.0429,
-     0.087
+     -0.0274,
+     0.0633
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 223,
-    "hit": 0.5291,
-    "pnl_medio": 0.0231,
+    "n": 229,
+    "hit": 0.5284,
+    "pnl_medio": 0.0214,
     "wilson90lo": 0.4741,
-    "breakeven": 0.5126,
-    "p_binomial": 0.3348,
+    "breakeven": 0.5123,
+    "p_binomial": 0.3373,
     "split_half": [
-     -0.0048,
-     0.0507
+     0.0218,
+     0.021
     ],
     "pasa_rigor": false
    }
@@ -5200,22 +5200,22 @@
  },
  "FAVORITO_CONFIRMADO#ETH#60min#BUY_NO": {
   "original": {
-   "n": 1676,
-   "hit": 0.543,
-   "pnl_medio": -0.0733,
+   "n": 1687,
+   "hit": 0.5436,
+   "pnl_medio": -0.072,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 211,
-   "hit": 0.4645,
-   "pnl_medio": 0.0351,
-   "ask_medio": 0.4418,
-   "breakeven": 0.4418,
-   "wilson90lo": 0.4088,
-   "p_binomial": 0.2764,
+   "n": 215,
+   "hit": 0.4605,
+   "pnl_medio": 0.0258,
+   "ask_medio": 0.4419,
+   "breakeven": 0.4419,
+   "wilson90lo": 0.4054,
+   "p_binomial": 0.3152,
    "split_half": [
-    0.1056,
-    -0.0349
+    0.1284,
+    -0.0759
    ],
    "pasa_rigor": false
   },
@@ -5229,15 +5229,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 70,
-    "hit": 0.4857,
-    "pnl_medio": 0.076,
-    "wilson90lo": 0.3898,
-    "breakeven": 0.4396,
-    "p_binomial": 0.2551,
+    "n": 71,
+    "hit": 0.4789,
+    "pnl_medio": 0.0601,
+    "wilson90lo": 0.3839,
+    "breakeven": 0.4398,
+    "p_binomial": 0.2922,
     "split_half": [
      0.2802,
-     -0.1283
+     -0.1539
     ],
     "pasa_rigor": false
    }
@@ -5246,9 +5246,9 @@
  },
  "LIQUIDACIONES_60M#BTC#60min#BUY_NO": {
   "original": {
-   "n": 271,
-   "hit": 0.4059,
-   "pnl_medio": -0.0973,
+   "n": 276,
+   "hit": 0.4022,
+   "pnl_medio": -0.1005,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5283,9 +5283,9 @@
  },
  "FAVORITO_CONFIRMADO#SOL#15min#BUY_YES": {
   "original": {
-   "n": 3098,
-   "hit": 0.6698,
-   "pnl_medio": -0.1878,
+   "n": 3101,
+   "hit": 0.6695,
+   "pnl_medio": -0.1884,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5320,9 +5320,9 @@
  },
  "ORDER_FLOW_5M#DOGE#5min#BUY_NO": {
   "original": {
-   "n": 182,
-   "hit": 0.2692,
-   "pnl_medio": -0.8758,
+   "n": 183,
+   "hit": 0.2732,
+   "pnl_medio": -0.8648,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5344,9 +5344,9 @@
  },
  "GBM_LATE_60M_PYCONFIRMADO#BTC#60min#BUY_NO": {
   "original": {
-   "n": 232,
-   "hit": 0.444,
-   "pnl_medio": -0.1381,
+   "n": 236,
+   "hit": 0.4449,
+   "pnl_medio": -0.1375,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5381,62 +5381,62 @@
  },
  "MOMENTUM_IBS_15M_BALLENA#ETH#15min#BUY_NO": {
   "original": {
-   "n": 3978,
-   "hit": 0.4145,
-   "pnl_medio": -0.1056,
+   "n": 4004,
+   "hit": 0.4151,
+   "pnl_medio": -0.1048,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 771,
-   "hit": 0.5344,
-   "pnl_medio": -0.0183,
-   "ask_medio": 0.5342,
-   "breakeven": 0.5342,
-   "wilson90lo": 0.5048,
-   "p_binomial": 0.5101,
+   "n": 781,
+   "hit": 0.5365,
+   "pnl_medio": -0.0145,
+   "ask_medio": 0.5343,
+   "breakeven": 0.5343,
+   "wilson90lo": 0.5071,
+   "p_binomial": 0.4649,
    "split_half": [
-    -0.0101,
-    -0.0265
+    -0.0183,
+    -0.0107
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 477,
-    "hit": 0.5597,
-    "pnl_medio": 0.0625,
-    "wilson90lo": 0.5221,
-    "breakeven": 0.5195,
-    "p_binomial": 0.0433,
+    "n": 486,
+    "hit": 0.5617,
+    "pnl_medio": 0.0658,
+    "wilson90lo": 0.5245,
+    "breakeven": 0.5198,
+    "p_binomial": 0.0353,
     "split_half": [
-     0.096,
-     0.0291
+     0.0885,
+     0.0432
     ],
     "pasa_rigor": true
    },
    "smart_money_consensus>0": {
-    "n": 287,
-    "hit": 0.5505,
-    "pnl_medio": 0.0432,
-    "wilson90lo": 0.502,
-    "breakeven": 0.5199,
-    "p_binomial": 0.1635,
+    "n": 291,
+    "hit": 0.5498,
+    "pnl_medio": 0.0414,
+    "wilson90lo": 0.5016,
+    "breakeven": 0.5201,
+    "p_binomial": 0.1693,
     "split_half": [
-     -0.0222,
-     0.1081
+     -0.0088,
+     0.0912
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 254,
-    "hit": 0.5551,
-    "pnl_medio": 0.0161,
-    "wilson90lo": 0.5035,
-    "breakeven": 0.5379,
-    "p_binomial": 0.3138,
+    "n": 259,
+    "hit": 0.556,
+    "pnl_medio": 0.018,
+    "wilson90lo": 0.5049,
+    "breakeven": 0.5378,
+    "p_binomial": 0.3008,
     "split_half": [
-     -0.0091,
-     0.0412
+     0.0051,
+     0.0307
     ],
     "pasa_rigor": false
    }
@@ -5445,62 +5445,62 @@
  },
  "MOMENTUM_IBS_15M_BALLENA#BTC#15min#BUY_NO": {
   "original": {
-   "n": 4154,
-   "hit": 0.4331,
-   "pnl_medio": -0.0903,
+   "n": 4170,
+   "hit": 0.4326,
+   "pnl_medio": -0.0916,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 784,
-   "hit": 0.514,
-   "pnl_medio": -0.0402,
-   "ask_medio": 0.5256,
-   "breakeven": 0.5256,
+   "n": 790,
+   "hit": 0.5139,
+   "pnl_medio": -0.0408,
+   "ask_medio": 0.5257,
+   "breakeven": 0.5257,
    "wilson90lo": 0.4847,
-   "p_binomial": 0.7534,
+   "p_binomial": 0.7568,
    "split_half": [
-    -0.0529,
-    -0.0275
+    -0.0554,
+    -0.0263
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 386,
-    "hit": 0.5285,
-    "pnl_medio": 0.0197,
+    "n": 390,
+    "hit": 0.5282,
+    "pnl_medio": 0.0189,
     "wilson90lo": 0.4866,
-    "breakeven": 0.5104,
-    "p_binomial": 0.2549,
+    "breakeven": 0.5105,
+    "p_binomial": 0.2583,
     "split_half": [
-     -0.0246,
-     0.0641
+     -0.0248,
+     0.0627
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 275,
-    "hit": 0.5018,
-    "pnl_medio": -0.0309,
-    "wilson90lo": 0.4524,
-    "breakeven": 0.5085,
-    "p_binomial": 0.611,
+    "n": 278,
+    "hit": 0.5,
+    "pnl_medio": -0.0347,
+    "wilson90lo": 0.4509,
+    "breakeven": 0.5086,
+    "p_binomial": 0.6352,
     "split_half": [
-     -0.1303,
-     0.0677
+     -0.1286,
+     0.0593
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 263,
-    "hit": 0.5285,
-    "pnl_medio": -0.0078,
-    "wilson90lo": 0.4778,
-    "breakeven": 0.5233,
-    "p_binomial": 0.4579,
+    "n": 268,
+    "hit": 0.5261,
+    "pnl_medio": -0.014,
+    "wilson90lo": 0.4759,
+    "breakeven": 0.5235,
+    "p_binomial": 0.4911,
     "split_half": [
-     0.0298,
-     -0.0452
+     0.0355,
+     -0.0636
     ],
     "pasa_rigor": false
    }
@@ -5521,9 +5521,9 @@
  },
  "UPDOWN_GBM#BTC#60min#BUY_NO": {
   "original": {
-   "n": 704,
-   "hit": 0.4602,
-   "pnl_medio": 0.0017,
+   "n": 717,
+   "hit": 0.4616,
+   "pnl_medio": 0.0022,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
@@ -5566,36 +5566,36 @@
  },
  "GBM_LATE_15M_TARDIO#BTC#15min#BUY_YES": {
   "original": {
-   "n": 1229,
-   "hit": 0.262,
-   "pnl_medio": -0.5698,
+   "n": 1237,
+   "hit": 0.2611,
+   "pnl_medio": -0.5747,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 62,
-   "hit": 0.7419,
-   "pnl_medio": 0.0239,
-   "ask_medio": 0.717,
-   "breakeven": 0.717,
-   "wilson90lo": 0.6418,
-   "p_binomial": 0.3915,
+   "n": 64,
+   "hit": 0.75,
+   "pnl_medio": 0.0301,
+   "ask_medio": 0.7202,
+   "breakeven": 0.7202,
+   "wilson90lo": 0.6521,
+   "p_binomial": 0.354,
    "split_half": [
-    0.0569,
-    -0.0091
+    0.0603,
+    -0.0002
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 57,
-    "hit": 0.7719,
-    "pnl_medio": 0.0661,
-    "wilson90lo": 0.6694,
-    "breakeven": 0.747,
-    "p_binomial": 0.3988,
+    "n": 59,
+    "hit": 0.7797,
+    "pnl_medio": 0.0713,
+    "wilson90lo": 0.6797,
+    "breakeven": 0.7494,
+    "p_binomial": 0.358,
     "split_half": [
-     0.0753,
-     0.0571
+     0.0771,
+     0.0657
     ],
     "pasa_rigor": false
    },
@@ -5630,36 +5630,36 @@
  },
  "UPDOWN_GBM#SOL#5min#BUY_NO": {
   "original": {
-   "n": 5710,
-   "hit": 0.4711,
-   "pnl_medio": -0.038,
+   "n": 5735,
+   "hit": 0.4713,
+   "pnl_medio": -0.0377,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 278,
-   "hit": 0.4424,
-   "pnl_medio": -0.1463,
-   "ask_medio": 0.5046,
-   "breakeven": 0.5046,
-   "wilson90lo": 0.3942,
-   "p_binomial": 0.9835,
+   "n": 283,
+   "hit": 0.4452,
+   "pnl_medio": -0.1408,
+   "ask_medio": 0.5047,
+   "breakeven": 0.5047,
+   "wilson90lo": 0.3974,
+   "p_binomial": 0.9803,
    "split_half": [
-    -0.0087,
-    -0.2839
+    -0.009,
+    -0.2717
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 210,
-    "hit": 0.4667,
-    "pnl_medio": -0.0962,
-    "wilson90lo": 0.4108,
-    "breakeven": 0.5041,
-    "p_binomial": 0.8759,
+    "n": 215,
+    "hit": 0.4698,
+    "pnl_medio": -0.0902,
+    "wilson90lo": 0.4145,
+    "breakeven": 0.5043,
+    "p_binomial": 0.86,
     "split_half": [
-     0.0359,
-     -0.2283
+     0.0347,
+     -0.2138
     ],
     "pasa_rigor": false
    },
@@ -5677,15 +5677,15 @@
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 74,
-    "hit": 0.4459,
-    "pnl_medio": -0.1428,
-    "wilson90lo": 0.3545,
+    "n": 76,
+    "hit": 0.4474,
+    "pnl_medio": -0.1389,
+    "wilson90lo": 0.357,
     "breakeven": 0.5052,
-    "p_binomial": 0.872,
+    "p_binomial": 0.8693,
     "split_half": [
-     0.0423,
-     -0.3278
+     0.0135,
+     -0.2914
     ],
     "pasa_rigor": false
    }
@@ -5694,9 +5694,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#SOL#15min#BUY_YES": {
   "original": {
-   "n": 706,
-   "hit": 0.2677,
-   "pnl_medio": -0.4178,
+   "n": 710,
+   "hit": 0.2676,
+   "pnl_medio": -0.4189,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5706,22 +5706,22 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#SOL#15min#BUY_YES": {
   "original": {
-   "n": 2032,
-   "hit": 0.2239,
-   "pnl_medio": -0.2955,
+   "n": 2047,
+   "hit": 0.2237,
+   "pnl_medio": -0.2949,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 157,
-   "hit": 0.7707,
-   "pnl_medio": -0.093,
-   "ask_medio": 0.8282,
-   "breakeven": 0.8282,
-   "wilson90lo": 0.7112,
-   "p_binomial": 0.9747,
+   "n": 163,
+   "hit": 0.773,
+   "pnl_medio": -0.089,
+   "ask_medio": 0.8274,
+   "breakeven": 0.8274,
+   "wilson90lo": 0.7148,
+   "p_binomial": 0.9704,
    "split_half": [
-    -0.0572,
-    -0.1282
+    -0.0774,
+    -0.1004
    ],
    "pasa_rigor": false
   },
@@ -5735,15 +5735,15 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 51,
-    "hit": 0.8039,
-    "pnl_medio": -0.0338,
-    "wilson90lo": 0.6982,
-    "breakeven": 0.8046,
-    "p_binomial": 0.5884,
+    "n": 52,
+    "hit": 0.8077,
+    "pnl_medio": -0.0298,
+    "wilson90lo": 0.7035,
+    "breakeven": 0.8055,
+    "p_binomial": 0.5675,
     "split_half": [
-     -0.0462,
-     -0.0218
+     -0.0388,
+     -0.0207
     ],
     "pasa_rigor": false
    }
@@ -5752,22 +5752,22 @@
  },
  "FAVORITO_CONFIRMADO#BTC#60min#BUY_NO": {
   "original": {
-   "n": 1708,
-   "hit": 0.5656,
-   "pnl_medio": -0.0968,
+   "n": 1722,
+   "hit": 0.5662,
+   "pnl_medio": -0.0956,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 286,
-   "hit": 0.3741,
-   "pnl_medio": -0.0996,
-   "ask_medio": 0.4037,
-   "breakeven": 0.4037,
-   "wilson90lo": 0.3284,
-   "p_binomial": 0.8601,
+   "n": 287,
+   "hit": 0.3728,
+   "pnl_medio": -0.1029,
+   "ask_medio": 0.4039,
+   "breakeven": 0.4039,
+   "wilson90lo": 0.3273,
+   "p_binomial": 0.8714,
    "split_half": [
     -0.0444,
-    -0.1547
+    -0.161
    ],
    "pasa_rigor": false
   },
@@ -5798,9 +5798,9 @@
  },
  "FAVORITO_CONFIRMADO#SOL#60min#BUY_NO": {
   "original": {
-   "n": 1078,
-   "hit": 0.5612,
-   "pnl_medio": -0.2707,
+   "n": 1087,
+   "hit": 0.5603,
+   "pnl_medio": -0.273,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5835,9 +5835,9 @@
  },
  "GBM_LATE_15M_PYCONFIRMADO#BTC#15min#BUY_NO": {
   "original": {
-   "n": 562,
-   "hit": 0.2883,
-   "pnl_medio": -0.3348,
+   "n": 565,
+   "hit": 0.292,
+   "pnl_medio": -0.327,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5847,22 +5847,22 @@
  },
  "UPDOWN_GBM#XRP#5min#BUY_NO": {
   "original": {
-   "n": 2292,
-   "hit": 0.4428,
-   "pnl_medio": -0.0664,
+   "n": 2313,
+   "hit": 0.444,
+   "pnl_medio": -0.0652,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 136,
-   "hit": 0.4338,
-   "pnl_medio": -0.1614,
-   "ask_medio": 0.5043,
-   "breakeven": 0.5043,
-   "wilson90lo": 0.3659,
-   "p_binomial": 0.9582,
+   "n": 140,
+   "hit": 0.4286,
+   "pnl_medio": -0.1722,
+   "ask_medio": 0.5042,
+   "breakeven": 0.5042,
+   "wilson90lo": 0.3618,
+   "p_binomial": 0.9697,
    "split_half": [
-    -0.0262,
-    -0.2966
+    -0.0554,
+    -0.289
    ],
    "pasa_rigor": false
   },
@@ -5894,15 +5894,15 @@
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 26,
-    "hit": 0.4615,
-    "pnl_medio": -0.1023,
-    "wilson90lo": 0.3121,
-    "breakeven": 0.5038,
-    "p_binomial": 0.7345,
+    "n": 27,
+    "hit": 0.4815,
+    "pnl_medio": -0.0618,
+    "wilson90lo": 0.3324,
+    "breakeven": 0.5039,
+    "p_binomial": 0.6644,
     "split_half": [
      0.05,
-     -0.2546
+     -0.1655
     ],
     "pasa_rigor": false
    }
@@ -5911,9 +5911,9 @@
  },
  "PRICE_TARGET_GBM_FADE#ETH#atexpiry#BUY_NO": {
   "original": {
-   "n": 122,
-   "hit": 0.541,
-   "pnl_medio": 0.267,
+   "n": 123,
+   "hit": 0.5447,
+   "pnl_medio": 0.2727,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
@@ -5931,9 +5931,9 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#BNB#15min#BUY_NO": {
   "original": {
-   "n": 1405,
-   "hit": 0.3324,
-   "pnl_medio": -0.2251,
+   "n": 1416,
+   "hit": 0.3312,
+   "pnl_medio": -0.2246,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -5977,9 +5977,9 @@
  },
  "FAVORITO_CONFIRMADO_15MIN_EXTREMO#BTC#15min#BUY_YES": {
   "original": {
-   "n": 449,
-   "hit": 0.9198,
-   "pnl_medio": -0.0545,
+   "n": 451,
+   "hit": 0.9202,
+   "pnl_medio": -0.0536,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6041,9 +6041,9 @@
  },
  "GBM_LATE_60M#SOL#60min#BUY_YES": {
   "original": {
-   "n": 298,
-   "hit": 0.3389,
-   "pnl_medio": -0.4404,
+   "n": 303,
+   "hit": 0.3465,
+   "pnl_medio": -0.4249,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6053,9 +6053,9 @@
  },
  "UPDOWN_GBM#ETH#240min#BUY_NO": {
   "original": {
-   "n": 251,
-   "hit": 0.4622,
-   "pnl_medio": -0.0384,
+   "n": 253,
+   "hit": 0.4625,
+   "pnl_medio": -0.0383,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6099,9 +6099,9 @@
  },
  "STREAK_MOM_5M#DOGE#5min#BUY_YES": {
   "original": {
-   "n": 690,
-   "hit": 0.2971,
-   "pnl_medio": -0.2146,
+   "n": 691,
+   "hit": 0.2967,
+   "pnl_medio": -0.2151,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6119,22 +6119,22 @@
  },
  "UPDOWN_GBM#ETH#60min#BUY_NO": {
   "original": {
-   "n": 295,
-   "hit": 0.4102,
-   "pnl_medio": -0.0537,
+   "n": 299,
+   "hit": 0.4114,
+   "pnl_medio": -0.0493,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 103,
-   "hit": 0.5534,
-   "pnl_medio": -0.0507,
-   "ask_medio": 0.5713,
-   "breakeven": 0.5713,
-   "wilson90lo": 0.4725,
-   "p_binomial": 0.6809,
+   "n": 105,
+   "hit": 0.5524,
+   "pnl_medio": -0.0503,
+   "ask_medio": 0.57,
+   "breakeven": 0.57,
+   "wilson90lo": 0.4722,
+   "p_binomial": 0.68,
    "split_half": [
-    0.056,
-    -0.1554
+    0.0347,
+    -0.1337
    ],
    "pasa_rigor": false
   },
@@ -6183,9 +6183,9 @@
  },
  "GBM_LATE_15M#ETH#15min#BUY_YES": {
   "original": {
-   "n": 1496,
-   "hit": 0.3743,
-   "pnl_medio": -0.1666,
+   "n": 1497,
+   "hit": 0.3747,
+   "pnl_medio": -0.1664,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6229,22 +6229,22 @@
  },
  "PRICE_TARGET_GBM_FADE#ETH#atexpiry#BUY_YES": {
   "original": {
-   "n": 95,
-   "hit": 0.2632,
-   "pnl_medio": -0.1503,
+   "n": 96,
+   "hit": 0.2604,
+   "pnl_medio": -0.154,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 17,
-   "hit": 0.8824,
-   "pnl_medio": 0.1623,
-   "ask_medio": 0.7644,
-   "breakeven": 0.7644,
-   "wilson90lo": 0.6994,
-   "p_binomial": 0.199,
+   "n": 18,
+   "hit": 0.8889,
+   "pnl_medio": 0.1794,
+   "ask_medio": 0.7597,
+   "breakeven": 0.7597,
+   "wilson90lo": 0.7136,
+   "p_binomial": 0.1564,
    "split_half": [
-    -0.0838,
-    0.381
+    -0.0172,
+    0.376
    ],
    "pasa_rigor": false
   },
@@ -6254,7 +6254,7 @@
     "veredicto": "n_insuficiente"
    },
    "smart_money_consensus>0": {
-    "n": 11,
+    "n": 12,
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
@@ -6266,30 +6266,30 @@
  },
  "UPDOWN_GBM#ETH#240min#BUY_YES": {
   "original": {
-   "n": 427,
-   "hit": 0.5293,
-   "pnl_medio": 0.0212,
+   "n": 430,
+   "hit": 0.5302,
+   "pnl_medio": 0.0222,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
  "GBM_LATE_60M#ETH#60min#BUY_NO": {
   "original": {
-   "n": 320,
-   "hit": 0.3187,
-   "pnl_medio": -0.3833,
+   "n": 325,
+   "hit": 0.32,
+   "pnl_medio": -0.3871,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 26,
-   "hit": 0.4231,
-   "pnl_medio": -0.5016,
-   "ask_medio": 0.4139,
-   "breakeven": 0.4139,
-   "wilson90lo": 0.2785,
-   "p_binomial": 0.5368,
+   "n": 27,
+   "hit": 0.4074,
+   "pnl_medio": -0.5219,
+   "ask_medio": 0.4003,
+   "breakeven": 0.4003,
+   "wilson90lo": 0.2673,
+   "p_binomial": 0.5426,
    "split_half": [
     -0.3198,
-    -0.6834
+    -0.7096
    ],
    "pasa_rigor": false
   },
@@ -6332,36 +6332,36 @@
  },
  "UPDOWN_GBM#DOGE#5min#BUY_NO": {
   "original": {
-   "n": 2423,
-   "hit": 0.447,
-   "pnl_medio": -0.069,
+   "n": 2431,
+   "hit": 0.4471,
+   "pnl_medio": -0.0687,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 198,
-   "hit": 0.4545,
-   "pnl_medio": -0.1123,
+   "n": 200,
+   "hit": 0.455,
+   "pnl_medio": -0.1114,
    "ask_medio": 0.5,
    "breakeven": 0.5,
-   "wilson90lo": 0.3973,
-   "p_binomial": 0.9116,
+   "wilson90lo": 0.3981,
+   "p_binomial": 0.9107,
    "split_half": [
-    -0.1542,
-    -0.0703
+    -0.1632,
+    -0.0596
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 75,
-    "hit": 0.4667,
-    "pnl_medio": -0.0869,
-    "wilson90lo": 0.3747,
-    "breakeven": 0.4997,
-    "p_binomial": 0.7542,
+    "n": 77,
+    "hit": 0.4675,
+    "pnl_medio": -0.0854,
+    "wilson90lo": 0.3767,
+    "breakeven": 0.4999,
+    "p_binomial": 0.7521,
     "split_half": [
-     -0.4366,
-     0.2537
+     -0.4527,
+     0.2726
     ],
     "pasa_rigor": false
    },
@@ -6396,9 +6396,9 @@
  },
  "GBM_LATE_15M_TARDIO#XRP#15min#BUY_NO": {
   "original": {
-   "n": 653,
-   "hit": 0.3553,
-   "pnl_medio": -0.5858,
+   "n": 654,
+   "hit": 0.3547,
+   "pnl_medio": -0.588,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6408,22 +6408,22 @@
  },
  "UPDOWN_GBM#XRP#5min#BUY_YES": {
   "original": {
-   "n": 946,
-   "hit": 0.4133,
-   "pnl_medio": -0.1071,
+   "n": 955,
+   "hit": 0.4136,
+   "pnl_medio": -0.1069,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 36,
-   "hit": 0.4722,
-   "pnl_medio": -0.0884,
+   "n": 37,
+   "hit": 0.4865,
+   "pnl_medio": -0.0592,
    "ask_medio": 0.5038,
    "breakeven": 0.5038,
-   "wilson90lo": 0.3421,
-   "p_binomial": 0.7069,
+   "wilson90lo": 0.3569,
+   "p_binomial": 0.646,
    "split_half": [
     0.0843,
-    -0.2611
+    -0.1951
    ],
    "pasa_rigor": false
   },
@@ -6601,9 +6601,9 @@
  },
  "GBM_LATE_15M_TARDIO#BTC#15min#BUY_NO": {
   "original": {
-   "n": 1283,
-   "hit": 0.3016,
-   "pnl_medio": -0.3245,
+   "n": 1289,
+   "hit": 0.3033,
+   "pnl_medio": -0.3183,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6693,9 +6693,9 @@
  },
  "UPDOWN_GBM#SOL#60min#BUY_YES": {
   "original": {
-   "n": 546,
-   "hit": 0.478,
-   "pnl_medio": -0.0443,
+   "n": 552,
+   "hit": 0.4783,
+   "pnl_medio": -0.0441,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6757,9 +6757,9 @@
  },
  "BALLENAS_CONFIRMADAS_15M#ETH#15min#BUY_YES": {
   "original": {
-   "n": 712,
-   "hit": 0.4593,
-   "pnl_medio": -0.4511,
+   "n": 715,
+   "hit": 0.4573,
+   "pnl_medio": -0.4577,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6769,9 +6769,9 @@
  },
  "FAVORITO_CONFIRMADO#SOL#240min#BUY_NO": {
   "original": {
-   "n": 294,
-   "hit": 0.5748,
-   "pnl_medio": 0.0148,
+   "n": 295,
+   "hit": 0.5729,
+   "pnl_medio": 0.0124,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
@@ -6813,9 +6813,9 @@
  },
  "PRICE_TARGET_GBM#SOL#atexpiry#BUY_NO": {
   "original": {
-   "n": 32,
-   "hit": 0.7188,
-   "pnl_medio": 0.195,
+   "n": 33,
+   "hit": 0.7273,
+   "pnl_medio": 0.1917,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
@@ -6876,17 +6876,17 @@
  },
  "UPDOWN_GBM#BTC#240min#BUY_YES": {
   "original": {
-   "n": 358,
-   "hit": 0.5084,
-   "pnl_medio": 0.0083,
+   "n": 364,
+   "hit": 0.5082,
+   "pnl_medio": 0.0079,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
  "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min#BUY_YES": {
   "original": {
-   "n": 820,
-   "hit": 0.2756,
-   "pnl_medio": -0.4525,
+   "n": 825,
+   "hit": 0.2752,
+   "pnl_medio": -0.4547,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -6948,22 +6948,22 @@
  },
  "UPDOWN_GBM#DOGE#5min#BUY_YES": {
   "original": {
-   "n": 2451,
+   "n": 2462,
    "hit": 0.4504,
    "pnl_medio": -0.0663,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 187,
-   "hit": 0.5829,
-   "pnl_medio": 0.1505,
+   "n": 188,
+   "hit": 0.5798,
+   "pnl_medio": 0.1441,
    "ask_medio": 0.5014,
    "breakeven": 0.5014,
-   "wilson90lo": 0.5228,
-   "p_binomial": 0.0154,
+   "wilson90lo": 0.5198,
+   "p_binomial": 0.0187,
    "split_half": [
-    0.1225,
-    0.1781
+    0.132,
+    0.1561
    ],
    "pasa_rigor": true
   },
@@ -6971,32 +6971,32 @@
  },
  "UPDOWN_GBM#ETH#15min#BUY_YES": {
   "original": {
-   "n": 436,
-   "hit": 0.3417,
-   "pnl_medio": -0.3179,
+   "n": 440,
+   "hit": 0.3386,
+   "pnl_medio": -0.3328,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 15,
-   "hit": 0.7333,
-   "pnl_medio": 0.1199,
-   "ask_medio": 0.6517,
-   "breakeven": 0.6517,
-   "wilson90lo": 0.5212,
-   "p_binomial": 0.357,
+   "n": 17,
+   "hit": 0.7647,
+   "pnl_medio": 0.1387,
+   "ask_medio": 0.6674,
+   "breakeven": 0.6674,
+   "wilson90lo": 0.567,
+   "p_binomial": 0.2834,
    "split_half": [
-    -0.359,
-    0.539
+    -0.2897,
+    0.5195
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 10,
+    "n": 12,
     "veredicto": "n_insuficiente"
    },
    "smart_money_consensus>0": {
-    "n": 7,
+    "n": 9,
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
@@ -7020,9 +7020,9 @@
  },
  "GBM_LATE_15M_TARDIO#BNB#15min#BUY_YES": {
   "original": {
-   "n": 457,
-   "hit": 0.3479,
-   "pnl_medio": -0.6461,
+   "n": 458,
+   "hit": 0.3493,
+   "pnl_medio": -0.6403,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7044,9 +7044,9 @@
  },
  "GBM_LATE_15M#BNB#15min#BUY_NO": {
   "original": {
-   "n": 199,
-   "hit": 0.402,
-   "pnl_medio": -0.3948,
+   "n": 206,
+   "hit": 0.4078,
+   "pnl_medio": -0.3738,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7056,9 +7056,9 @@
  },
  "STREAK_MOM_5M#ETH#5min#BUY_YES": {
   "original": {
-   "n": 1051,
-   "hit": 0.3092,
-   "pnl_medio": -0.2093,
+   "n": 1057,
+   "hit": 0.3075,
+   "pnl_medio": -0.211,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7080,9 +7080,9 @@
  },
  "GBM_LATE_60M_PYCONFIRMADO#BTC#60min#BUY_YES": {
   "original": {
-   "n": 79,
-   "hit": 0.4304,
-   "pnl_medio": -0.2077,
+   "n": 82,
+   "hit": 0.4146,
+   "pnl_medio": -0.2583,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7092,9 +7092,9 @@
  },
  "GBM_LATE_15M_TARDIO#DOGE#15min#BUY_NO": {
   "original": {
-   "n": 252,
-   "hit": 0.3651,
-   "pnl_medio": -0.5851,
+   "n": 253,
+   "hit": 0.3636,
+   "pnl_medio": -0.5908,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7104,9 +7104,9 @@
  },
  "GBM_LATE_60M_FADE#BTC#60min#BUY_YES": {
   "original": {
-   "n": 88,
-   "hit": 0.125,
-   "pnl_medio": -0.3038,
+   "n": 91,
+   "hit": 0.1319,
+   "pnl_medio": -0.2965,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7128,9 +7128,9 @@
  },
  "LEADLAG_BTC_XRP_15M#XRP#15min#BUY_NO": {
   "original": {
-   "n": 994,
-   "hit": 0.3602,
-   "pnl_medio": -0.3365,
+   "n": 1000,
+   "hit": 0.359,
+   "pnl_medio": -0.3384,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7140,22 +7140,22 @@
  },
  "UPDOWN_GBM#BTC#240min#BUY_NO": {
   "original": {
-   "n": 205,
-   "hit": 0.4585,
-   "pnl_medio": -0.0469,
+   "n": 208,
+   "hit": 0.4663,
+   "pnl_medio": -0.0393,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 42,
-   "hit": 0.5952,
-   "pnl_medio": 0.0718,
-   "ask_medio": 0.5294,
-   "breakeven": 0.5294,
-   "wilson90lo": 0.4686,
-   "p_binomial": 0.2426,
+   "n": 45,
+   "hit": 0.5556,
+   "pnl_medio": -0.003,
+   "ask_medio": 0.5271,
+   "breakeven": 0.5271,
+   "wilson90lo": 0.434,
+   "p_binomial": 0.4091,
    "split_half": [
-    -0.325,
-    0.4686
+    -0.2642,
+    0.2468
    ],
    "pasa_rigor": false
   },
@@ -7165,20 +7165,20 @@
     "veredicto": "n_insuficiente"
    },
    "smart_money_consensus>0": {
-    "n": 25,
-    "hit": 0.6,
-    "pnl_medio": 0.0298,
-    "wilson90lo": 0.4368,
-    "breakeven": 0.524,
-    "p_binomial": 0.2888,
+    "n": 27,
+    "hit": 0.5556,
+    "pnl_medio": -0.0502,
+    "wilson90lo": 0.4004,
+    "breakeven": 0.5222,
+    "p_binomial": 0.4401,
     "split_half": [
-     -0.081,
-     0.132
+     -0.1556,
+     0.0476
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 12,
+    "n": 14,
     "veredicto": "n_insuficiente"
    }
   },
@@ -7186,9 +7186,9 @@
  },
  "ORDER_FLOW_5M#XRP#5min#BUY_NO": {
   "original": {
-   "n": 202,
-   "hit": 0.2129,
-   "pnl_medio": -0.9327,
+   "n": 203,
+   "hit": 0.2118,
+   "pnl_medio": -0.9357,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7198,9 +7198,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#SOL#15min#BUY_NO": {
   "original": {
-   "n": 945,
-   "hit": 0.2497,
-   "pnl_medio": -0.5334,
+   "n": 951,
+   "hit": 0.2513,
+   "pnl_medio": -0.5226,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7235,9 +7235,9 @@
  },
  "GBM_LATE_15M#DOGE#15min#BUY_YES": {
   "original": {
-   "n": 572,
-   "hit": 0.3636,
-   "pnl_medio": -0.5368,
+   "n": 574,
+   "hit": 0.3624,
+   "pnl_medio": -0.5421,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7247,21 +7247,21 @@
  },
  "GBM_LATE_5M#DOGE#5min#BUY_YES": {
   "original": {
-   "n": 192,
-   "hit": 0.349,
-   "pnl_medio": -0.615,
+   "n": 198,
+   "hit": 0.3485,
+   "pnl_medio": -0.6178,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 4,
+   "n": 5,
    "veredicto": "n_insuficiente"
   }
  },
  "STREAK_FADE_5M#XRP#5min#BUY_NO": {
   "original": {
-   "n": 517,
-   "hit": 0.3385,
-   "pnl_medio": -0.1978,
+   "n": 519,
+   "hit": 0.3372,
+   "pnl_medio": -0.199,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7283,9 +7283,9 @@
  },
  "FAVORITO_CONFIRMADO#SOL#60min#BUY_YES": {
   "original": {
-   "n": 407,
-   "hit": 0.5233,
-   "pnl_medio": -0.2771,
+   "n": 413,
+   "hit": 0.5254,
+   "pnl_medio": -0.2754,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7319,9 +7319,9 @@
  },
  "GBM_LATE_15M_TARDIO#DOGE#15min#BUY_YES": {
   "original": {
-   "n": 388,
-   "hit": 0.3634,
-   "pnl_medio": -0.5613,
+   "n": 389,
+   "hit": 0.3625,
+   "pnl_medio": -0.5651,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7331,9 +7331,9 @@
  },
  "UPDOWN_GBM#DOGE#15min#BUY_NO": {
   "original": {
-   "n": 561,
-   "hit": 0.4474,
-   "pnl_medio": -0.1256,
+   "n": 563,
+   "hit": 0.4494,
+   "pnl_medio": -0.1209,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7386,9 +7386,9 @@
  },
  "UPDOWN_GBM#BNB#15min#BUY_NO": {
   "original": {
-   "n": 278,
-   "hit": 0.4388,
-   "pnl_medio": -0.148,
+   "n": 286,
+   "hit": 0.4545,
+   "pnl_medio": -0.1076,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7422,9 +7422,9 @@
  },
  "LIQUIDACIONES_5M#SOL#5min#BUY_YES": {
   "original": {
-   "n": 405,
-   "hit": 0.2247,
-   "pnl_medio": -0.2918,
+   "n": 408,
+   "hit": 0.2255,
+   "pnl_medio": -0.2905,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7434,22 +7434,22 @@
  },
  "UPDOWN_GBM_15M_TARDIO#BNB#15min#BUY_NO": {
   "original": {
-   "n": 626,
-   "hit": 0.3818,
-   "pnl_medio": -0.2065,
+   "n": 644,
+   "hit": 0.3882,
+   "pnl_medio": -0.1837,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 18,
-   "hit": 0.5556,
-   "pnl_medio": -0.2037,
-   "ask_medio": 0.6511,
-   "breakeven": 0.6511,
-   "wilson90lo": 0.3685,
-   "p_binomial": 0.8632,
+   "n": 20,
+   "hit": 0.5,
+   "pnl_medio": -0.2884,
+   "ask_medio": 0.6345,
+   "breakeven": 0.6345,
+   "wilson90lo": 0.3274,
+   "p_binomial": 0.9285,
    "split_half": [
-    -0.1082,
-    -0.2992
+    -0.2024,
+    -0.3743
    ],
    "pasa_rigor": false
   },
@@ -7463,7 +7463,7 @@
     "veredicto": "n_insuficiente"
    },
    "hora_utc[8,16)": {
-    "n": 6,
+    "n": 7,
     "veredicto": "n_insuficiente"
    }
   },
@@ -7483,9 +7483,9 @@
  },
  "STREAK_MOM_5M#SOL#5min#BUY_YES": {
   "original": {
-   "n": 750,
-   "hit": 0.284,
-   "pnl_medio": -0.2421,
+   "n": 755,
+   "hit": 0.2848,
+   "pnl_medio": -0.2411,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7495,9 +7495,9 @@
  },
  "GBM_LATE_5M#BTC#5min#BUY_YES": {
   "original": {
-   "n": 361,
-   "hit": 0.4072,
-   "pnl_medio": -0.4036,
+   "n": 362,
+   "hit": 0.4088,
+   "pnl_medio": -0.4019,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7507,9 +7507,9 @@
  },
  "GBM_LATE_5M#BTC#5min#BUY_NO": {
   "original": {
-   "n": 524,
-   "hit": 0.2634,
-   "pnl_medio": -0.6632,
+   "n": 527,
+   "hit": 0.2619,
+   "pnl_medio": -0.6711,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7519,9 +7519,9 @@
  },
  "MOMENTUM_IBS_15M_FADE#ETH#15min#BUY_NO": {
   "original": {
-   "n": 329,
-   "hit": 0.304,
-   "pnl_medio": -0.1448,
+   "n": 330,
+   "hit": 0.3061,
+   "pnl_medio": -0.1423,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7531,9 +7531,9 @@
  },
  "GBM_LATE_15M#BNB#15min#BUY_YES": {
   "original": {
-   "n": 525,
-   "hit": 0.3829,
-   "pnl_medio": -0.484,
+   "n": 527,
+   "hit": 0.3833,
+   "pnl_medio": -0.4822,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7543,9 +7543,9 @@
  },
  "FAVORITO_CONFIRMADO#SOL#240min#BUY_YES": {
   "original": {
-   "n": 281,
-   "hit": 0.4947,
-   "pnl_medio": -0.0642,
+   "n": 283,
+   "hit": 0.4982,
+   "pnl_medio": -0.0613,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7555,9 +7555,9 @@
  },
  "ORDER_FLOW_5M#SOL#5min#BUY_NO": {
   "original": {
-   "n": 125,
-   "hit": 0.304,
-   "pnl_medio": -0.7884,
+   "n": 126,
+   "hit": 0.3095,
+   "pnl_medio": -0.7666,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7579,17 +7579,21 @@
  },
  "STREAK_FADE_15M#SOL#15min#BUY_NO": {
   "original": {
-   "n": 18,
-   "hit": 0.4444,
-   "pnl_medio": 0.0421,
-   "veredicto": "original_ya_positivo_no_aplica"
+   "n": 19,
+   "hit": 0.4211,
+   "pnl_medio": -0.046,
+   "veredicto": "negativo_candidata_fade"
+  },
+  "fade_sin_filtro": {
+   "n": 0,
+   "veredicto": "n_insuficiente"
   }
  },
  "GBM_LATE_5M#SOL#5min#BUY_YES": {
   "original": {
-   "n": 481,
-   "hit": 0.2723,
-   "pnl_medio": -0.5852,
+   "n": 482,
+   "hit": 0.2718,
+   "pnl_medio": -0.5883,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7611,9 +7615,9 @@
  },
  "FAVORITO_CONFIRMADO_15MIN_EXTREMO#SOL#15min#BUY_YES": {
   "original": {
-   "n": 178,
-   "hit": 0.8764,
-   "pnl_medio": -0.1478,
+   "n": 181,
+   "hit": 0.8785,
+   "pnl_medio": -0.1435,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7623,9 +7627,9 @@
  },
  "STREAK_FADE_15M#XRP#15min#BUY_NO": {
   "original": {
-   "n": 149,
-   "hit": 0.2685,
-   "pnl_medio": -0.6792,
+   "n": 151,
+   "hit": 0.2715,
+   "pnl_medio": -0.6706,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7635,17 +7639,17 @@
  },
  "PRICE_TARGET_GBM_FADE#BTC#atexpiry#BUY_NO": {
   "original": {
-   "n": 128,
-   "hit": 0.5234,
-   "pnl_medio": 0.2117,
+   "n": 130,
+   "hit": 0.5154,
+   "pnl_medio": 0.2005,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
  "LEADLAG_BTC_XRP_15M#XRP#15min#BUY_YES": {
   "original": {
-   "n": 939,
-   "hit": 0.3291,
-   "pnl_medio": -0.4769,
+   "n": 949,
+   "hit": 0.3277,
+   "pnl_medio": -0.4763,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7679,9 +7683,9 @@
  },
  "GBM_LATE_15M_PYCONFIRMADO#SOL#15min#BUY_YES": {
   "original": {
-   "n": 264,
-   "hit": 0.2652,
-   "pnl_medio": -0.4663,
+   "n": 268,
+   "hit": 0.2649,
+   "pnl_medio": -0.4685,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7691,13 +7695,13 @@
  },
  "MOMENTUM_IBS_15M_FADE#SOL#15min#BUY_NO": {
   "original": {
-   "n": 957,
-   "hit": 0.3783,
-   "pnl_medio": -0.0864,
+   "n": 964,
+   "hit": 0.3776,
+   "pnl_medio": -0.0872,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 5,
+   "n": 6,
    "veredicto": "n_insuficiente"
   }
  },
@@ -7748,22 +7752,22 @@
  },
  "GBM_LATE_60M#BTC#60min#BUY_NO": {
   "original": {
-   "n": 403,
-   "hit": 0.3548,
-   "pnl_medio": -0.2474,
+   "n": 410,
+   "hit": 0.361,
+   "pnl_medio": -0.2427,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 53,
-   "hit": 0.5094,
-   "pnl_medio": -0.1529,
-   "ask_medio": 0.5291,
-   "breakeven": 0.5291,
-   "wilson90lo": 0.3988,
-   "p_binomial": 0.6651,
+   "n": 54,
+   "hit": 0.5,
+   "pnl_medio": -0.1695,
+   "ask_medio": 0.5221,
+   "breakeven": 0.5221,
+   "wilson90lo": 0.3908,
+   "p_binomial": 0.6781,
    "split_half": [
-    -0.397,
-    0.0821
+    -0.378,
+    0.0389
    ],
    "pasa_rigor": false
   },
@@ -7803,9 +7807,9 @@
  },
  "UPDOWN_GBM#BTC#daily#BUY_YES": {
   "original": {
-   "n": 41,
-   "hit": 0.3902,
-   "pnl_medio": -0.0191,
+   "n": 42,
+   "hit": 0.4048,
+   "pnl_medio": -0.0134,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7864,9 +7868,9 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#SOL#15min#BUY_NO": {
   "original": {
-   "n": 1552,
-   "hit": 0.299,
-   "pnl_medio": -0.3488,
+   "n": 1561,
+   "hit": 0.2985,
+   "pnl_medio": -0.3482,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7901,9 +7905,9 @@
  },
  "GBM_LATE_60M#SOL#60min#BUY_NO": {
   "original": {
-   "n": 220,
-   "hit": 0.4273,
-   "pnl_medio": -0.5099,
+   "n": 230,
+   "hit": 0.4261,
+   "pnl_medio": -0.5216,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7938,17 +7942,17 @@
  },
  "PRICE_TARGET_GBM#BTC#atexpiry#BUY_NO": {
   "original": {
-   "n": 190,
-   "hit": 0.5737,
-   "pnl_medio": 0.0145,
+   "n": 192,
+   "hit": 0.5729,
+   "pnl_medio": 0.0119,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
  "UPDOWN_OU_5M#BTC#5min#BUY_NO": {
   "original": {
-   "n": 52,
-   "hit": 0.2692,
-   "pnl_medio": -0.2302,
+   "n": 53,
+   "hit": 0.2642,
+   "pnl_medio": -0.2355,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7958,9 +7962,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#BTC#15min#BUY_NO": {
   "original": {
-   "n": 831,
-   "hit": 0.3153,
-   "pnl_medio": -0.3636,
+   "n": 837,
+   "hit": 0.3166,
+   "pnl_medio": -0.3565,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7970,21 +7974,21 @@
  },
  "UPDOWN_GBM_15M_TARDIO#BNB#15min#BUY_YES": {
   "original": {
-   "n": 264,
-   "hit": 0.2917,
-   "pnl_medio": -0.3662,
+   "n": 270,
+   "hit": 0.2963,
+   "pnl_medio": -0.3342,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 11,
+   "n": 12,
    "veredicto": "n_insuficiente"
   }
  },
  "UPDOWN_GBM_ETH_15M_HORA7#ETH#15min#BUY_NO": {
   "original": {
-   "n": 204,
-   "hit": 0.4951,
-   "pnl_medio": -0.046,
+   "n": 207,
+   "hit": 0.4928,
+   "pnl_medio": -0.0469,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -7994,9 +7998,9 @@
  },
  "UPDOWN_GBM_15M_TARDIO#ETH#15min#BUY_NO": {
   "original": {
-   "n": 396,
-   "hit": 0.4798,
-   "pnl_medio": -0.255,
+   "n": 399,
+   "hit": 0.4837,
+   "pnl_medio": -0.2419,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8049,9 +8053,9 @@
  },
  "LIQUIDACIONES_60M#SOL#60min#BUY_YES": {
   "original": {
-   "n": 232,
-   "hit": 0.3103,
-   "pnl_medio": -0.1889,
+   "n": 237,
+   "hit": 0.3207,
+   "pnl_medio": -0.1752,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8061,9 +8065,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#BTC#15min#BUY_YES": {
   "original": {
-   "n": 739,
-   "hit": 0.2571,
-   "pnl_medio": -0.6584,
+   "n": 741,
+   "hit": 0.2564,
+   "pnl_medio": -0.6621,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8097,9 +8101,9 @@
  },
  "STREAK_FADE_15M#XRP#15min#BUY_YES": {
   "original": {
-   "n": 161,
-   "hit": 0.2981,
-   "pnl_medio": -0.3952,
+   "n": 163,
+   "hit": 0.3006,
+   "pnl_medio": -0.3946,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8121,9 +8125,9 @@
  },
  "GBM_LATE_15M_PYCONFIRMADO#XRP#15min#BUY_NO": {
   "original": {
-   "n": 75,
-   "hit": 0.4133,
-   "pnl_medio": -0.045,
+   "n": 78,
+   "hit": 0.4231,
+   "pnl_medio": -0.0212,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8157,9 +8161,9 @@
  },
  "GBM_LATE_15M_PYCONFIRMADO#ETH#15min#BUY_NO": {
   "original": {
-   "n": 480,
-   "hit": 0.2729,
-   "pnl_medio": -0.3724,
+   "n": 489,
+   "hit": 0.2699,
+   "pnl_medio": -0.3818,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8218,21 +8222,21 @@
  },
  "GBM_LATE_15M#SOL#15min#BUY_YES": {
   "original": {
-   "n": 716,
-   "hit": 0.3142,
-   "pnl_medio": -0.3242,
+   "n": 718,
+   "hit": 0.3148,
+   "pnl_medio": -0.3228,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 21,
-   "hit": 0.5238,
-   "pnl_medio": -0.2422,
-   "ask_medio": 0.645,
-   "breakeven": 0.645,
-   "wilson90lo": 0.3523,
-   "p_binomial": 0.9154,
+   "n": 22,
+   "hit": 0.5,
+   "pnl_medio": -0.2789,
+   "ask_medio": 0.642,
+   "breakeven": 0.642,
+   "wilson90lo": 0.3345,
+   "p_binomial": 0.9441,
    "split_half": [
-    -0.0755,
+    -0.1641,
     -0.3936
    ],
    "pasa_rigor": false
@@ -8255,9 +8259,9 @@
  },
  "MOMENTUM_IBS_5M_FADE#ETH#5min#BUY_NO": {
   "original": {
-   "n": 977,
-   "hit": 0.4217,
-   "pnl_medio": -0.0643,
+   "n": 978,
+   "hit": 0.4213,
+   "pnl_medio": -0.0647,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8291,9 +8295,9 @@
  },
  "GBM_LATE_15M#DOGE#15min#BUY_NO": {
   "original": {
-   "n": 272,
-   "hit": 0.4154,
-   "pnl_medio": -0.3612,
+   "n": 273,
+   "hit": 0.4139,
+   "pnl_medio": -0.3673,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8303,9 +8307,9 @@
  },
  "MOMENTUM_IBS_5M_FADE#SOL#5min#BUY_NO": {
   "original": {
-   "n": 668,
-   "hit": 0.3982,
-   "pnl_medio": -0.0943,
+   "n": 670,
+   "hit": 0.3985,
+   "pnl_medio": -0.0939,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8315,9 +8319,9 @@
  },
  "MOMENTUM_IBS_5M_FADE#BTC#5min#BUY_YES": {
   "original": {
-   "n": 1107,
-   "hit": 0.4219,
-   "pnl_medio": -0.0807,
+   "n": 1113,
+   "hit": 0.4196,
+   "pnl_medio": -0.083,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8327,48 +8331,48 @@
  },
  "MOMENTUM_IBS_5M_FADE#BTC#5min#BUY_NO": {
   "original": {
-   "n": 728,
-   "hit": 0.397,
-   "pnl_medio": -0.0902,
+   "n": 737,
+   "hit": 0.3935,
+   "pnl_medio": -0.0939,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 30,
-   "hit": 0.4667,
-   "pnl_medio": -0.1378,
-   "ask_medio": 0.5293,
-   "breakeven": 0.5293,
-   "wilson90lo": 0.3259,
-   "p_binomial": 0.8081,
+   "n": 31,
+   "hit": 0.4516,
+   "pnl_medio": -0.1673,
+   "ask_medio": 0.5292,
+   "breakeven": 0.5292,
+   "wilson90lo": 0.3144,
+   "p_binomial": 0.852,
    "split_half": [
     -0.0093,
-    -0.2664
+    -0.3154
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 26,
-    "hit": 0.5,
-    "pnl_medio": -0.0731,
-    "wilson90lo": 0.3465,
-    "breakeven": 0.5288,
-    "p_binomial": 0.6889,
+    "n": 27,
+    "hit": 0.4815,
+    "pnl_medio": -0.1093,
+    "wilson90lo": 0.3324,
+    "breakeven": 0.5287,
+    "p_binomial": 0.7534,
     "split_half": [
      0.1508,
-     -0.297
+     -0.3508
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 19,
-    "hit": 0.4211,
-    "pnl_medio": -0.2284,
-    "wilson90lo": 0.2563,
-    "breakeven": 0.5297,
-    "p_binomial": 0.8808,
+    "n": 20,
+    "hit": 0.4,
+    "pnl_medio": -0.2695,
+    "wilson90lo": 0.2424,
+    "breakeven": 0.5295,
+    "p_binomial": 0.917,
     "split_half": [
-     -0.1848,
+     -0.2713,
      -0.2676
     ],
     "pasa_rigor": false
@@ -8391,29 +8395,29 @@
  },
  "UPDOWN_GBM#SOL#daily#BUY_NO": {
   "original": {
-   "n": 17,
-   "hit": 0.2353,
-   "pnl_medio": -0.2545,
+   "n": 18,
+   "hit": 0.2222,
+   "pnl_medio": -0.2687,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 7,
+   "n": 8,
    "veredicto": "n_insuficiente"
   }
  },
  "GBM_LATE_60M_PYCONFIRMADO#SOL#60min#BUY_YES": {
   "original": {
-   "n": 92,
-   "hit": 0.6848,
-   "pnl_medio": 0.1826,
+   "n": 93,
+   "hit": 0.6882,
+   "pnl_medio": 0.1894,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
  "GBM_LATE_15M_MULTIHORIZONTE#BNB#15min#BUY_YES": {
   "original": {
-   "n": 321,
-   "hit": 0.3614,
-   "pnl_medio": -0.5942,
+   "n": 323,
+   "hit": 0.3622,
+   "pnl_medio": -0.5906,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8423,9 +8427,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#DOGE#15min#BUY_YES": {
   "original": {
-   "n": 278,
-   "hit": 0.3345,
-   "pnl_medio": -0.7013,
+   "n": 279,
+   "hit": 0.3333,
+   "pnl_medio": -0.7061,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8435,9 +8439,9 @@
  },
  "GBM_LATE_15M_TARDIO#XRP#15min#BUY_YES": {
   "original": {
-   "n": 677,
-   "hit": 0.3427,
-   "pnl_medio": -0.6405,
+   "n": 679,
+   "hit": 0.3417,
+   "pnl_medio": -0.6447,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8447,9 +8451,9 @@
  },
  "PRICE_TARGET_GBM#ETH#atexpiry#BUY_NO": {
   "original": {
-   "n": 131,
-   "hit": 0.7405,
-   "pnl_medio": 0.2518,
+   "n": 132,
+   "hit": 0.7424,
+   "pnl_medio": 0.2502,
    "veredicto": "original_ya_positivo_no_aplica"
   }
  },
@@ -8503,9 +8507,9 @@
  },
  "LIQUIDACIONES_15M#ETH#15min#BUY_NO": {
   "original": {
-   "n": 184,
-   "hit": 0.2989,
-   "pnl_medio": -0.3307,
+   "n": 188,
+   "hit": 0.2979,
+   "pnl_medio": -0.3293,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8515,9 +8519,9 @@
  },
  "UPDOWN_GBM_IBS_ALTO#BTC#15min#BUY_YES": {
   "original": {
-   "n": 116,
-   "hit": 0.5517,
-   "pnl_medio": -0.0901,
+   "n": 117,
+   "hit": 0.547,
+   "pnl_medio": -0.1068,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8527,9 +8531,9 @@
  },
  "LIQUIDACIONES_15M#BTC#15min#BUY_YES": {
   "original": {
-   "n": 103,
-   "hit": 0.2233,
-   "pnl_medio": -0.2673,
+   "n": 105,
+   "hit": 0.2286,
+   "pnl_medio": -0.2607,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8551,9 +8555,9 @@
  },
  "ORDER_FLOW_5M#ETH#5min#BUY_NO": {
   "original": {
-   "n": 168,
-   "hit": 0.3631,
-   "pnl_medio": -0.4797,
+   "n": 169,
+   "hit": 0.3609,
+   "pnl_medio": -0.4889,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8563,9 +8567,9 @@
  },
  "GBM_LATE_15M_TARDIO#BNB#15min#BUY_NO": {
   "original": {
-   "n": 198,
-   "hit": 0.4293,
-   "pnl_medio": -0.2921,
+   "n": 200,
+   "hit": 0.43,
+   "pnl_medio": -0.29,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8587,9 +8591,9 @@
  },
  "GBM_LATE_5M#ETH#5min#BUY_NO": {
   "original": {
-   "n": 436,
-   "hit": 0.3119,
-   "pnl_medio": -0.487,
+   "n": 439,
+   "hit": 0.3098,
+   "pnl_medio": -0.4976,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8599,9 +8603,9 @@
  },
  "LIQUIDACIONES_15M#BTC#15min#BUY_NO": {
   "original": {
-   "n": 108,
-   "hit": 0.287,
-   "pnl_medio": -0.2264,
+   "n": 111,
+   "hit": 0.2793,
+   "pnl_medio": -0.234,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8617,9 +8621,9 @@
  },
  "GBM_LATE_15M_ESPACIO_ATR#XRP#15min#BUY_NO": {
   "original": {
-   "n": 322,
-   "hit": 0.354,
-   "pnl_medio": -0.5875,
+   "n": 323,
+   "hit": 0.3529,
+   "pnl_medio": -0.592,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8629,9 +8633,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#DOGE#15min#BUY_NO": {
   "original": {
-   "n": 189,
-   "hit": 0.3757,
-   "pnl_medio": -0.4982,
+   "n": 191,
+   "hit": 0.377,
+   "pnl_medio": -0.4936,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8832,9 +8836,9 @@
  },
  "LIQUIDACIONES_15M#DOGE#15min#BUY_NO": {
   "original": {
-   "n": 101,
-   "hit": 0.2574,
-   "pnl_medio": -0.5081,
+   "n": 108,
+   "hit": 0.2593,
+   "pnl_medio": -0.4902,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8868,21 +8872,21 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#XRP#15min#BUY_YES": {
   "original": {
-   "n": 347,
-   "hit": 0.3458,
-   "pnl_medio": -0.6427,
+   "n": 348,
+   "hit": 0.3448,
+   "pnl_medio": -0.6467,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 3,
+   "n": 4,
    "veredicto": "n_insuficiente"
   }
  },
  "LIQUIDACIONES_5M#DOGE#5min#BUY_NO": {
   "original": {
-   "n": 68,
-   "hit": 0.2059,
-   "pnl_medio": -1.2117,
+   "n": 72,
+   "hit": 0.2083,
+   "pnl_medio": -1.2022,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8912,9 +8916,9 @@
  },
  "GBM_LATE_60M_FADE#SOL#60min#BUY_NO": {
   "original": {
-   "n": 33,
-   "hit": 0.1212,
-   "pnl_medio": -0.3302,
+   "n": 35,
+   "hit": 0.1143,
+   "pnl_medio": -0.3405,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8936,9 +8940,9 @@
  },
  "STREAK_MOM_5M#SOL#5min#BUY_NO": {
   "original": {
-   "n": 659,
-   "hit": 0.2747,
-   "pnl_medio": -0.2466,
+   "n": 664,
+   "hit": 0.2741,
+   "pnl_medio": -0.247,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8948,9 +8952,9 @@
  },
  "STREAK_FADE_5M#ETH#5min#BUY_YES": {
   "original": {
-   "n": 284,
-   "hit": 0.3275,
-   "pnl_medio": -0.1958,
+   "n": 286,
+   "hit": 0.3252,
+   "pnl_medio": -0.198,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -8966,9 +8970,9 @@
  },
  "MOMENTUM_IBS_5M_FADE#XRP#5min#BUY_YES": {
   "original": {
-   "n": 428,
-   "hit": 0.4276,
-   "pnl_medio": -0.067,
+   "n": 429,
+   "hit": 0.4266,
+   "pnl_medio": -0.068,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -9105,9 +9109,9 @@
  },
  "LIQUIDACIONES_15M#BNB#15min#BUY_NO": {
   "original": {
-   "n": 110,
-   "hit": 0.1909,
-   "pnl_medio": -0.6541,
+   "n": 115,
+   "hit": 0.1913,
+   "pnl_medio": -0.6627,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -9123,9 +9127,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#XRP#15min#BUY_NO": {
   "original": {
-   "n": 379,
-   "hit": 0.3879,
-   "pnl_medio": -0.4312,
+   "n": 382,
+   "hit": 0.3874,
+   "pnl_medio": -0.4335,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -9153,62 +9157,62 @@
  },
  "STRUCT_NO_15M#ETH#15min#BUY_NO": {
   "original": {
-   "n": 4982,
-   "hit": 0.512,
-   "pnl_medio": -0.0059,
+   "n": 5036,
+   "hit": 0.5127,
+   "pnl_medio": -0.0054,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
-   "n": 1161,
-   "hit": 0.466,
-   "pnl_medio": -0.075,
-   "ask_medio": 0.4928,
-   "breakeven": 0.4928,
-   "wilson90lo": 0.442,
-   "p_binomial": 0.9682,
+   "n": 1203,
+   "hit": 0.463,
+   "pnl_medio": -0.0805,
+   "ask_medio": 0.4924,
+   "breakeven": 0.4924,
+   "wilson90lo": 0.4395,
+   "p_binomial": 0.9808,
    "split_half": [
-    -0.1169,
-    -0.0332
+    -0.1041,
+    -0.057
    ],
    "pasa_rigor": false
   },
   "filtros_regimen": {
    "ballenas_dentro_banda=False": {
-    "n": 763,
-    "hit": 0.4692,
-    "pnl_medio": -0.0674,
-    "wilson90lo": 0.4396,
-    "breakeven": 0.4923,
-    "p_binomial": 0.9054,
+    "n": 803,
+    "hit": 0.4658,
+    "pnl_medio": -0.0736,
+    "wilson90lo": 0.437,
+    "breakeven": 0.4918,
+    "p_binomial": 0.9348,
     "split_half": [
-     -0.1554,
-     0.0204
+     -0.1585,
+     0.0111
     ],
     "pasa_rigor": false
    },
    "smart_money_consensus>0": {
-    "n": 549,
-    "hit": 0.4718,
-    "pnl_medio": -0.0638,
-    "wilson90lo": 0.4369,
-    "breakeven": 0.4932,
-    "p_binomial": 0.8529,
+    "n": 564,
+    "hit": 0.4716,
+    "pnl_medio": -0.0637,
+    "wilson90lo": 0.4373,
+    "breakeven": 0.4929,
+    "p_binomial": 0.8535,
     "split_half": [
-     -0.0884,
-     -0.0394
+     -0.0861,
+     -0.0413
     ],
     "pasa_rigor": false
    },
    "hora_utc[8,16)": {
-    "n": 402,
-    "hit": 0.4677,
-    "pnl_medio": -0.0723,
-    "wilson90lo": 0.4271,
-    "breakeven": 0.4928,
-    "p_binomial": 0.8547,
+    "n": 425,
+    "hit": 0.4635,
+    "pnl_medio": -0.0792,
+    "wilson90lo": 0.4241,
+    "breakeven": 0.4919,
+    "p_binomial": 0.8883,
     "split_half": [
-     -0.0318,
-     -0.1128
+     -0.0257,
+     -0.1325
     ],
     "pasa_rigor": false
    }
@@ -9235,9 +9239,9 @@
  },
  "LIQUIDACIONES_15M#XRP#15min#BUY_NO": {
   "original": {
-   "n": 202,
-   "hit": 0.2673,
-   "pnl_medio": -0.2503,
+   "n": 210,
+   "hit": 0.2667,
+   "pnl_medio": -0.2506,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -9259,9 +9263,9 @@
  },
  "GBM_LATE_15M_MULTIHORIZONTE#BNB#15min#BUY_NO": {
   "original": {
-   "n": 130,
-   "hit": 0.3615,
-   "pnl_medio": -0.5692,
+   "n": 135,
+   "hit": 0.3704,
+   "pnl_medio": -0.5359,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -9307,9 +9311,9 @@
  },
  "UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH#15min#BUY_YES": {
   "original": {
-   "n": 84,
-   "hit": 0.5714,
-   "pnl_medio": -0.4669,
+   "n": 85,
+   "hit": 0.5647,
+   "pnl_medio": -0.4854,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -9343,7 +9347,7 @@
  },
  "LIQUIDACIONES_60M#XRP#60min#BUY_NO": {
   "original": {
-   "n": 11,
+   "n": 13,
    "veredicto": "n_insuficiente"
   }
  },
@@ -9403,9 +9407,9 @@
  },
  "MOMENTUM_IBS_5M_FADE#DOGE#5min#BUY_NO": {
   "original": {
-   "n": 588,
-   "hit": 0.4847,
-   "pnl_medio": -0.0276,
+   "n": 589,
+   "hit": 0.4839,
+   "pnl_medio": -0.0285,
    "veredicto": "negativo_candidata_fade"
   },
   "fade_sin_filtro": {
@@ -9428,6 +9432,18 @@
  "UPDOWN_OU_5M#DOGE#5min#BUY_YES": {
   "original": {
    "n": 8,
+   "veredicto": "n_insuficiente"
+  }
+ },
+ "GBM_LATE_15M_ESPACIO_ATR#XRP#15min#BUY_YES": {
+  "original": {
+   "n": 369,
+   "hit": 0.3848,
+   "pnl_medio": -0.4885,
+   "veredicto": "negativo_candidata_fade"
+  },
+  "fade_sin_filtro": {
+   "n": 0,
    "veredicto": "n_insuficiente"
   }
  }
