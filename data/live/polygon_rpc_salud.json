@@ -53,10 +53,10 @@
    "ultimo_aviso": 1796192588.3018262
   },
   "latest": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1795980188.4120433,
-   "ultimo_aviso": 1795980188.4120433
+   "ok": false,
+   "detalle": "RechazoPolitica: HTTP 403",
+   "desde": 1796203387.5283282,
+   "ultimo_aviso": 1796203387.5283282
   }
  },
  "https://gateway.tenderly.co/public/polygon": {
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-02T08:23:15+00:00"
+ "_actualizado_utc": "2026-12-02T09:23:07+00:00"
 }
