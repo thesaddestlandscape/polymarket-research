@@ -1,112 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-09-07T16:49:57+00:00",
-    "pipeline": {
-      "n_ciclos_resolve_postmortem": 614,
-      "resolve_postmortem_p50_s": 237.0,
-      "resolve_postmortem_p95_s": 502.0,
-      "resolve_postmortem_max_s": 667.0,
-      "n_ciclos_live_trade": 4470,
-      "hueco_live_trade_max_s": 115.0
-    },
-    "procesos_colgados": [],
-    "deploy": {
-      "n_screens": 14,
-      "stale": []
-    },
-    "disco": {
-      "pct_usado": 92.0,
-      "gb_libres": 6.1,
-      "git_gb": 0.0,
-      "data_gb": 32.16,
-      "datalogs_gb": 8.33
-    },
-    "ram": {
-      "ram_total_gb": 7.56,
-      "ram_disponible_gb": 2.05,
-      "ram_pct_libre": 27.2
-    },
-    "integridad_datos": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 535,
-      "n_results_total": 436022
-    },
-    "integridad_datos_sports": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 5
-    },
-    "carga_sistema": {
-      "load1": 11.9,
-      "load5": 12.57,
-      "load15": 12.35,
-      "nproc": 4,
-      "ratio5": 3.14,
-      "n_procesos_total": 223
-    },
-    "oom_kills": {
-      "n_oom_kills_24h": 1,
-      "eventos": [
-        {
-          "ts": "Sep 07 06:59:53",
-          "pid": "3614837",
-          "nombre": "python",
-          "rss_mb": 1252.6
-        }
-      ]
-    },
-    "git_push": {
-      "commits_sin_pushear": 0
-    },
-    "vigias_rotos": {
-      "n_vigias_rotos": 6,
-      "vigias": [
-        {
-          "log": "vigia_bot_wallets_gate_bucket.log",
-          "mtime_utc": "2026-09-07T07:04:02+00:00",
-          "ultima_linea_fallo": "subprocess.TimeoutExpired: Command '['/root/polymarket-research/.venv/bin/python', '/root/polymarket-research/analisis_bot_wallets_gate_bucket_25ago.py']' timed out after 300 seconds"
-        },
-        {
-          "log": "vigia_fade_regimen_arquetipoA.log",
-          "mtime_utc": "2026-09-07T07:02:26+00:00",
-          "ultima_linea_fallo": "ERROR ejecutando analisis_fade_regimen_arquetipoA.py: Traceback (most recent call last):"
-        },
-        {
-          "log": "vigia_gate_bucket_propio.log",
-          "mtime_utc": "2026-09-07T06:57:02+00:00",
-          "ultima_linea_fallo": "subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/root/polymarket-research/analisis_gate_bucket_propio_28jul.py']' timed out after 120 seconds"
-        },
-        {
-          "log": "vigia_gate_bucket_wallet_mirror.log",
-          "mtime_utc": "2026-09-07T15:49:27+00:00",
-          "ultima_linea_fallo": "[vigias_frecuentes_fase0] 🚨 vigia_gate_bucket_wallet_mirror murió: TimeoutExpired: Command '['/root/polymarket-research/.venv/bin/python', '/root/polymarket-research/analisis_wallet_mirror_gate_bucket"
-        },
-        {
-          "log": "vigia_gate_calibracion.log",
-          "mtime_utc": "2026-09-07T07:01:02+00:00",
-          "ultima_linea_fallo": "[vigia_gate_calibracion] ERROR TimeoutExpired: Command '['/usr/bin/python3', '/root/polymarket-research/analisis_gate_calibracion.py']' timed out after 120 seconds"
-        },
-        {
-          "log": "vigia_robustez.log",
-          "mtime_utc": "2026-09-06T22:16:07+00:00",
-          "ultima_linea_fallo": "Traceback (most recent call last):"
-        }
-      ]
-    },
-    "anomalias": [
-      "⏱️ ciclo resolve+postmortem tardó 667s (umbral 120s)",
-      "💾 disco al 92% (6.1GB libres)",
-      "🔥 CPU sobresuscrita: load5=12.57 en 4 cores (ratio=3.14x, umbral 3.0x) -- 223 procesos vivos",
-      "💀 1 OOM-kill(s) del kernel en 24h: python(pid 3614837, 1252.6MB)",
-      "🚨 vigía roto: vigia_bot_wallets_gate_bucket.log (última ejecución falló, mtime 2026-09-07T07:04:02+00:00) -- subprocess.TimeoutExpired: Command '['/root/polymarket-research/.venv/bin/python', '/root/polymarket-research/analisis_bot_wallets_gate_bucket_25ago.py']' timed out after 300 seconds",
-      "🚨 vigía roto: vigia_fade_regimen_arquetipoA.log (última ejecución falló, mtime 2026-09-07T07:02:26+00:00) -- ERROR ejecutando analisis_fade_regimen_arquetipoA.py: Traceback (most recent call last):",
-      "🚨 vigía roto: vigia_gate_bucket_propio.log (última ejecución falló, mtime 2026-09-07T06:57:02+00:00) -- subprocess.TimeoutExpired: Command '['/usr/bin/python3', '/root/polymarket-research/analisis_gate_bucket_propio_28jul.py']' timed out after 120 seconds",
-      "🚨 vigía roto: vigia_gate_bucket_wallet_mirror.log (última ejecución falló, mtime 2026-09-07T15:49:27+00:00) -- [vigias_frecuentes_fase0] 🚨 vigia_gate_bucket_wallet_mirror murió: TimeoutExpired: Command '['/root/polymarket-research/.venv/bin/python', '/root/polymarket-research/analisis_wallet_mirror_gate_bucket",
-      "🚨 vigía roto: vigia_gate_calibracion.log (última ejecución falló, mtime 2026-09-07T07:01:02+00:00) -- [vigia_gate_calibracion] ERROR TimeoutExpired: Command '['/usr/bin/python3', '/root/polymarket-research/analisis_gate_calibracion.py']' timed out after 120 seconds",
-      "🚨 vigía roto: vigia_robustez.log (última ejecución falló, mtime 2026-09-06T22:16:07+00:00) -- Traceback (most recent call last):"
-    ],
-    "estado": "ANOMALIA"
-  },
-  {
     "timestamp_utc": "2026-09-08T07:08:01+00:00",
     "pipeline": {
       "n_ciclos_resolve_postmortem": 581,
@@ -19237,6 +19130,236 @@
       "💾 disco al 92% (6.16GB libres)",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 329.5h (máx 2.25h)",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 329.3h (máx 2.25h)"
+    ],
+    "estado": "ANOMALIA"
+  },
+  {
+    "timestamp_utc": "2026-12-02T07:57:01+00:00",
+    "pipeline": {
+      "n_ciclos_resolve_postmortem": 136,
+      "resolve_postmortem_p50_s": 152.1,
+      "resolve_postmortem_p95_s": 282.5,
+      "resolve_postmortem_max_s": 751.8,
+      "resolve_postmortem_duraciones_s": [
+        162.4,
+        115.1,
+        205.7,
+        181.9,
+        170.7,
+        126.4,
+        307.0,
+        161.8,
+        195.2,
+        148.4,
+        150.1,
+        173.7,
+        125.8,
+        106.8,
+        224.0,
+        169.7,
+        109.0,
+        282.5,
+        131.2,
+        122.8,
+        256.6,
+        232.8,
+        125.3,
+        173.5,
+        108.6,
+        157.7,
+        172.5,
+        108.9,
+        228.0,
+        167.7,
+        104.2,
+        102.1,
+        159.7,
+        107.2,
+        103.1,
+        368.1,
+        124.7,
+        203.6,
+        166.9,
+        105.7,
+        116.5,
+        110.4,
+        354.7,
+        135.6,
+        318.8,
+        166.0,
+        173.6,
+        189.2,
+        118.4,
+        162.2,
+        201.5,
+        215.7,
+        133.5,
+        221.0,
+        169.8,
+        127.0,
+        213.2,
+        235.0,
+        116.8,
+        181.1,
+        213.1,
+        132.4,
+        187.3,
+        152.1,
+        148.4,
+        191.3,
+        118.6,
+        226.9,
+        168.9,
+        119.4,
+        112.5,
+        207.4,
+        141.6,
+        111.6,
+        173.2,
+        118.8,
+        191.2,
+        112.0,
+        233.6,
+        211.7,
+        751.8,
+        152.3,
+        132.2,
+        118.1,
+        120.2,
+        174.6,
+        232.2,
+        167.8,
+        117.9,
+        113.3,
+        116.0,
+        109.7,
+        107.7,
+        738.5,
+        94.5,
+        102.2,
+        101.0,
+        107.7,
+        99.4,
+        182.8,
+        148.7,
+        105.3,
+        104.1,
+        109.2,
+        102.8,
+        144.4,
+        149.5,
+        197.0,
+        163.0,
+        133.8,
+        187.4,
+        119.1,
+        161.0,
+        189.8,
+        163.3,
+        184.1,
+        115.3,
+        216.0,
+        154.1,
+        150.4,
+        93.6,
+        191.0,
+        92.0,
+        107.7,
+        160.6,
+        192.3,
+        99.0,
+        102.0,
+        109.1,
+        107.4,
+        187.0,
+        116.2,
+        206.2,
+        105.1,
+        202.0,
+        108.2
+      ],
+      "n_ciclos_live_trade": 4095,
+      "hueco_live_trade_max_s": 71.0
+    },
+    "procesos_colgados": [],
+    "deploy": {
+      "n_screens": 25,
+      "stale": [
+        "ejeclive",
+        "walletmirror",
+        "curvacierre",
+        "sportsfase0",
+        "freezeestado"
+      ]
+    },
+    "disco": {
+      "pct_usado": 92.0,
+      "gb_libres": 6.27,
+      "git_gb": 0.0,
+      "data_gb": 14.42,
+      "datalogs_gb": 9.24
+    },
+    "ram": {
+      "ram_total_gb": 15.24,
+      "ram_disponible_gb": 9.03,
+      "ram_pct_libre": 59.3
+    },
+    "integridad_datos": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 793,
+      "n_results_total": 1682596
+    },
+    "integridad_datos_sports": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 56
+    },
+    "carga_sistema": {
+      "load1": 8.32,
+      "load5": 6.22,
+      "load15": 6.18,
+      "nproc": 8,
+      "ratio5": 0.78,
+      "n_procesos_total": 306
+    },
+    "oom_kills": {
+      "n_oom_kills_24h": 0,
+      "eventos": []
+    },
+    "git_push": {
+      "commits_sin_pushear": 0
+    },
+    "vigias_rotos": {
+      "n_vigias_rotos": 1,
+      "vigias": [
+        {
+          "log": "vigia_ya_decidido_diario.log",
+          "mtime_utc": "2026-12-01T09:00:20+00:00",
+          "ultima_linea_fallo": "Traceback (most recent call last):"
+        }
+      ]
+    },
+    "gates_obsoletos": {
+      "n_gates_obsoletos": 2,
+      "gates": [
+        {
+          "gate": "wallet_mirror_gate_bucket.json",
+          "antiguedad_h": 353.5,
+          "maximo_h": 2.25
+        },
+        {
+          "gate": "wallet_mirror_gate_bucket_fino.json",
+          "antiguedad_h": 353.3,
+          "maximo_h": 2.25
+        }
+      ]
+    },
+    "anomalias": [
+      "⏱️ ciclo resolve+postmortem tardó 752s (umbral 400s)",
+      "⚠️ screens STALE (código en disco != código cargado): ejeclive, walletmirror, curvacierre, sportsfase0, freezeestado",
+      "💾 disco al 92% (6.27GB libres)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 353.5h (máx 2.25h)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 353.3h (máx 2.25h)",
+      "🚨 vigía roto: vigia_ya_decidido_diario.log (última ejecución falló, mtime 2026-12-01T09:00:20+00:00) -- Traceback (most recent call last):"
     ],
     "estado": "ANOMALIA"
   }
