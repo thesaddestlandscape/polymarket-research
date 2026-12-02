@@ -232,3 +232,10 @@ def test_keep_sh_recomprime_truncado_y_valido_y_barre_antiguos(tmp_path):
     est = [json.loads(l)["estado"] for l in open(tmp_path / "m.jsonl")]; assert est == ["OK", "OK"]
     r2 = subprocess.run(["bash", KEEPSH], env=env, capture_output=True, text=True); assert r2.returncode == 0              # idempotente
     assert sorted(x for x in os.listdir(k)) == sorted(zs)
+
+def test_retencion_limpia_tambien_el_gz_de_keep_cuando_convive_con_su_zst(vol):
+    n = "libro5_ms_2026-11-16_5.csv.gz"; g = vol["o"] / n; mk_gz(g, TXT); os.link(g, vol["p"] / n); os.link(g, vol["k"] / n); mk_zst(vol["k"] / (n[:-3] + ".zst"), TXT)
+    (vol["d2"] / "libro5_gz_excluidos.txt").write_text("2026-11-16\n"); run(vol, "--real", extra=dict(LIBRO5_DIRS=f'{vol["o"]} {vol["p"]} {vol["k"]}')); assert g.exists() and (vol["k"] / n).exists()   # F7: nada
+    (vol["d2"] / "libro5_gz_excluidos.txt").write_text(""); r = run(vol, "--real", extra=dict(LIBRO5_DIRS=f'{vol["o"]} {vol["p"]} {vol["k"]}'))
+    assert r.returncode == 0 and not g.exists() and not (vol["p"] / n).exists() and not (vol["k"] / n).exists() and (vol["k"] / (n[:-3] + ".zst")).exists()
+    assert "GB_liberables" in r.stdout and "inodos_con_enlaces_externos=0" in r.stdout

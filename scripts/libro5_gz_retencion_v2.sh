@@ -14,7 +14,7 @@
 #   10 4 * * * nice -n 19 ionice -c3 flock -n /tmp/libro5_gz_retencion.lock /root/polymarket-research/scripts/libro5_gz_retencion_v2.sh --real >> /root/polymarket-research/logs/libro5_gz_retencion_v2.log 2>&1
 set -u
 V=/mnt/HC_Volume_106538179; KEEP=${LIBRO5_KEEP:-$V/keep_libro5_ms_prot_permanente}
-DIRS=${LIBRO5_DIRS:-"$V/libro5_ms $V/libro5_ms_prot"}
+DIRS=${LIBRO5_DIRS:-"$V/libro5_ms $V/libro5_ms_prot $KEEP"}   # keep: gz que convivan con su zst (dias F7 al cerrar la exclusion)
 D2=${LIBRO5_D2:-/root/polymarket-research-datalogs/disco_2dic}
 EXCL=${LIBRO5_EXCL:-$D2/libro5_gz_excluidos.txt}; MAN=${LIBRO5_MAN:-$D2/libro5_gz_borrados_manifest.jsonl}
 LOG=${LIBRO5_LOG:-$D2/libro5_gz_retencion_v2.log}; MIN_AGE=${MIN_AGE_DIAS:-3}
