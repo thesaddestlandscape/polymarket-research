@@ -286,3 +286,5 @@ Base: PREREG_B_DECISION_K6V2_30nov.md v3 FIRMADO (sha d1e25794; datalogs/exp5bis
 
 ### 30-Nov ~15:00Z — estado cola reintegrada
 Hecho: ítem 1 (kills e-proceso α 0,001, tope duro, escalera, ADENDA §6 y 7 firmadas, config v2 24d05329), ítem 3 (guardas BTC: PoliticaMixta, guarda par común N1, libro cruzado; E1b BTC no aplica en ruta B), cables (re-pin, dry-run auto, cinta 29-N regenerada + S0c gamma, crons sa_ms2/escalera), plan 200k borrador (horizonte dic-2027), Q_cap neto DEV. Siguiente 1-Dic: ranking → plan 200k v2 → red-team → engineer → /code-review → FREEZE. Pendiente: ítem 2 enmienda banda lo.
+
+## ⭐ 1-Dic 20:00Z: COLA MAESTRA → /mnt/HC_Volume_106538179/datalogs_auto/exp5bis_27nov/paso3/sesgo_motor_29nov/COLA_MAESTRA_B_2dic.md (SUSTITUYE a esta). Canon: CANON_B_2dic.md.

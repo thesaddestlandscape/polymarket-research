@@ -21,3 +21,4 @@
 - 19-Nov RE-B-BLOQUEO-RE fase 1: EVIDENCE_INSUFFICIENT; expediente casos/RE-B-BLOQUEO-RE/EXPEDIENTE.md; siguiente: medir V7 (calldata txs públicas 20-23 Oct) + V3 + confirmación en tramo 17-Nov 04:20-05:50.
 - 19-Nov RE-B-BLOQUEO-RE fase 2: EVIDENCE_INSUFFICIENT; siguiente: más exposición con reloj fino (BTC/otros días) o medir el canal V7 en noviembre (calldata de tomadoras en vida de virtuales R1v2).
 - 23-Nov RE-F5-PUERTA0: PARTIALLY_SOLVED; expediente casos/RE-F5-PUERTA0/EXPEDIENTE.md; siguiente: firmar PREREG_RF5_ENTRADA_BORRADOR, generar órdenes B ≥18-Nov (cov_tx≥0,90), terminar gap_mark real.
+- 2026-12-01 RE-B-F4-PRECURSOR (cheap5m-reverse-engineer): B1 corregido (markout contra L), split hasheado, anatomía en diseño, mecanismo = carrera perdida de la cancelación por gatillo existente; spec PCP + orquestación congeladas. Siguiente: F5 engineer en motor + F6 validator.
