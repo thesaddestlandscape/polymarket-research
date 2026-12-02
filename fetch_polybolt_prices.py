@@ -44,18 +44,17 @@ ENV = REPO / "data" / "live" / ".env"
 WS_URL = "wss://ws-live-v2.polymarket.com/ws"
 SIMBOLOS = ["btcusd", "ethusd", "solusd", "xrpusd", "dogeusd", "bnbusd"]
 CANALES = {"price.crypto": "spot", "price.crypto.twap": "twap60"}
-# 24-Sep, failover de Chainlink (Javi: "no correr ni un riesgo"): RTDS
-# `crypto_prices_chainlink` se retirará sin fecha fija y ~20 consumidores leen
-# data/prices/chainlink_YYYY-MM-DD.csv. Si fetch_chainlink_prices.py (mismo
-# proceso fetchers_fase0.py) lleva > FALLBACK_TRAS_S sin tick RTDS, este hilo
-# escribe su spot `price.crypto` (sucesor oficial de ese topic, docs de
-# migración) en ESE MISMO CSV con source=polybolt_fallback, y avisa por
-# Telegram al entrar y al salir. Solo se activa si fetchers_fase0 lo habilita
-# (FALLBACK_CHAINLINK=True), nunca al ejecutar este módulo suelto.
+# 24-Sep: failover de Chainlink. 02-Dic (incidente RTDS -> PolyBolt, OK Javi): RTDS
+# `crypto_prices_chainlink` responde 400 "moved to PolyBolt" desde ~30-Nov 13:49Z, así que
+# este hilo es la FUENTE PRIMARIA de data/prices/chainlink_YYYY-MM-DD.csv: escribe los ticks
+# `price.crypto` provider=chainlink con source=chainlink (verificado idéntico al tick RTDS
+# del mismo ws_timestamp en las 6 monedas, ver fetch_chainlink_prices._escribir_tick, que
+# además aplica la regla anti-duplicados por activo y ws_timestamp). El spot PYTH YA NO se
+# escribe en ese CSV (antes source=polybolt_fallback: los lectores que no filtran `source`
+# lo mezclaban como si fuera Chainlink); Pyth sigue solo en polybolt_*.csv.
+# Solo se activa si fetchers_fase0 lo habilita (FALLBACK_CHAINLINK=True), nunca al
+# ejecutar este módulo suelto.
 FALLBACK_CHAINLINK = False
-FALLBACK_TRAS_S = 20
-_T_ARRANQUE = time.time()
-_en_fallback = False
 RECV_TIMEOUT_S = 30          # mismo criterio que fetch_chainlink_prices.py (cuelgue silencioso 28-Jul)
 RECONNECT_ESPERA_S = 5
 ESPERA_FALLO_DURO_S = 300    # 4001 auth / 4008 policy: docs "do not blindly reconnect"
@@ -151,8 +150,8 @@ def _vigilar_proveedor(canal: str, asset: str, src: str) -> None:
     if canal == "spot" and ahora - max(_ultimo_pyth.get(asset, 0.0), _t_conexion) > PYTH_CALLADO_S:
         txt = f"PolyBolt spot {asset}: sin filas pyth {PYTH_CALLADO_S}s pese a pedirlo (provider=pyth)"
         _aviso_limitado(("spot", asset, "pyth"), txt,
-                        f"⚠️ {txt}. Sin pyth: failover a chainlink_*.csv desactivado (fail-closed) "
-                        f"y el método TWAP solo-PolyBolt sin entrada.")
+                        f"⚠️ {txt}. Sin pyth: el método TWAP solo-PolyBolt queda sin entrada "
+                        f"(chainlink_*.csv no depende de pyth).")
 
 
 def _avisar(texto: str) -> None:
@@ -163,48 +162,27 @@ def _avisar(texto: str) -> None:
         _log(f"(no se pudo avisar por Telegram: {e})")
 
 
-def _failover_chainlink(filas: list) -> None:
-    global _en_fallback
+def _failover_chainlink(filas: list) -> int:
+    """Escribe en chainlink_*.csv los ticks spot provider=chainlink de `filas` (updates y
+    puntos de snapshot: estos rellenan el hueco de una reconexión; la regla anti-duplicados
+    de fcp._escribir_tick descarta los ya escritos). Nunca escribe pyth ni twap60.
+    Devuelve cuántas filas escribió.
+    Semántica (medida 02-Dic con 29-Nov, 6 monedas, ~85 k ticks/moneda): el tick chainlink de
+    PolyBolt = tick RTDS del mismo ws_timestamp (|d| ~1e-11 bps); contra la media RTDS de
+    [t-32, t-3] s, 1,0-1,6 bps. El comportamiento del 02-Oct (serie = media de ~35 s) NO está
+    presente hoy; vigia_chainlink_fuente_real.py comprueba cada 5 min que la media [e-62, e-3]
+    de estos ticks reproduce el twap60 oficial (si PolyBolt volviera a servir medias, salta)."""
     import fetch_chainlink_prices as fcp
-    ultimo = fcp.ULTIMO_TICK_RTDS_TS or _T_ARRANQUE
-    callado = time.time() - ultimo
-    if callado > FALLBACK_TRAS_S:
-        if not _en_fallback:
-            _en_fallback = True
-            _log(f"🚨 FAILOVER: RTDS Chainlink sin ticks {callado:.0f}s -- escribiendo PolyBolt en chainlink_*.csv")
-            _avisar(f"🚨 Chainlink RTDS sin ticks {callado:.0f}s: FAILOVER a PolyBolt activo "
-                    f"(chainlink_*.csv sigue alimentado, source=polybolt_fallback). Revisar RTDS.")
-        for _, asset, canal, v, ev_ts, _snap, src in filas:
-            if canal != "spot":
-                continue
-            # 02-Oct (aviso Telegram 02:53Z, tras un "server draining"): PolyBolt pasó el spot
-            # de `pyth` a `chainlink`, y esa serie NO es un spot: se ajusta a una media móvil
-            # de ~35 s de los ticks RTDS (BTC: mediana 0,10 bps contra la media de 35 s, 1,35
-            # bps contra el tick del mismo segundo; ~17 s de retraso). Meterla en chainlink_*.csv
-            # como tick fresco es peor que el hueco (shadow_predict no filtra `source`).
-            # Fail-closed: solo se escribe si el proveedor es uno de tiempo real conocido.
-            if src not in FALLBACK_PROVEEDORES_OK:
-                _fallback_omitido(asset, src)
-                continue
-            fcp._escribir_tick(asset, v, ev_ts, source="polybolt_fallback")
-    elif _en_fallback:
-        _en_fallback = False
-        _log("✅ RTDS Chainlink ha vuelto -- failover desactivado")
-        _avisar("✅ Chainlink RTDS ha vuelto: failover PolyBolt desactivado.")
-
-
-FALLBACK_PROVEEDORES_OK = frozenset({"pyth"})
-_fallback_omitido_ts: dict = {}
-
-
-def _fallback_omitido(asset: str, src: str) -> None:
-    if time.time() - _fallback_omitido_ts.get(asset, 0.0) < 3600:
-        return
-    _fallback_omitido_ts[asset] = time.time()
-    txt = (f"FAILOVER {asset}: NO se escribe en chainlink_*.csv: spot PolyBolt de proveedor "
-           f"'{src or '?'}' (media de 30 s, no es tick en tiempo real); falta pyth. Hueco hasta que vuelva RTDS.")
-    _log(f"🚨 {txt}")
-    _avisar(f"🚨 {txt}")
+    n = 0
+    puntos = [f for f in filas if f[2] == "spot" and f[6] == "chainlink"]
+    try:
+        puntos.sort(key=lambda f: int(f[4]))
+    except (TypeError, ValueError):
+        pass  # un ws_ts inválido lo descarta _escribir_tick
+    for _, asset, _canal, v, ev_ts, _snap, _src in puntos:
+        if fcp._escribir_tick(asset, v, ev_ts, source="chainlink"):
+            n += 1
+    return n
 
 
 class _FalloDuro(Exception):
@@ -244,7 +222,7 @@ async def _correr_una_conexion(cred: dict) -> None:
                 _log(f"⚠️ el servidor reporta {msg['dropped']} frames perdidos en {msg.get('channel')}")
             filas = _filas_de(msg)
             _escribir(filas)
-            if FALLBACK_CHAINLINK and filas and not filas[0][5]:
+            if FALLBACK_CHAINLINK and filas:
                 _failover_chainlink(filas)
             n += 1
             if n % 5000 == 0:
