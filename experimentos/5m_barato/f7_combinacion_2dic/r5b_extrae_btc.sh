@@ -2,12 +2,12 @@
 # r5b_extrae_btc.sh DIA -- (engineer 2-Dic noche; F7-BTC PASO 0) extrae de libro5_ms (L2 por WS, EXCHANGE t_ms) las filas d del lado B y los snapshots B de los tokens 5m BTC (l2/tok_DIA.txt de r5a_tokens.py, BTC-only).
 # DERIVADO de btc_pipe/r5b_extrae.sh (mismo awk) con 3 diferencias declaradas: (1) busca TAMBIEN en keep_libro5_ms_prot_permanente (16/17/26-N ya no estan en libro5_ms/libro5_ms_prot); (2) DEDUP POR PID (nombre sin extension):
 # el original deduplicaba por nombre completo, asi que un .csv.gz y su .csv.zst del mismo pid contaban DOS veces; (3) registra el rc del descompresor por fichero (RC en files_DIA.txt): un gz truncado => rc!=0 => el wrapper bloquea (no se acepta un dia con L2 parcial en silencio).
-# Preferencia por pid: .gz antes que .zst; a igualdad, directorio keep antes que prot antes que libro5_ms (orden alfabetico de ls). Solo lee las fuentes; escribe en btc_pipe/l2/.
+# Preferencia por pid: .zst antes que .gz (hallazgo 2-Dic 25-N: el .gz del pid 2744946 esta TRUNCADO (zcat rc=1) y su .zst, recomprimido, se lee entero; el pid 322546 solo existe como .zst); a igualdad, directorio keep antes que prot antes que libro5_ms (orden alfabetico de ls). Solo lee las fuentes; escribe en btc_pipe/l2/.
 d=$1; BP=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/btc_pipe; cd $BP || exit 3
 python3 -I -B r5a_tokens.py $d || exit 1
 [ -s l2/tok_$d.txt ] || { echo "tok_$d.txt vacio: sin tokens BTC 5m"; exit 2; }
 : > l2/d_$d.csv; : > l2/s_$d.csv; : > l2/g_$d.csv; : > l2/files_$d.txt; i=0; MAL=0
-LISTA=$(ls /mnt/HC_Volume_106538179/keep_libro5_ms_prot_permanente/libro5_ms_${d}_*.csv.* /mnt/HC_Volume_106538179/libro5_ms_prot/libro5_ms_${d}_*.csv.* /mnt/HC_Volume_106538179/libro5_ms/libro5_ms_${d}_*.csv.* 2>/dev/null | awk -F/ '{n=$NF; sub(/\.csv\.(gz|zst)$/,"",n); e=($NF ~ /\.gz$/)?0:1; print n"\t"e"\t"NR"\t"$0}' | sort -t$'\t' -k1,1 -k2,2n -k3,3n | awk -F'\t' '!s[$1]++{print $4}')
+LISTA=$(ls /mnt/HC_Volume_106538179/keep_libro5_ms_prot_permanente/libro5_ms_${d}_*.csv.* /mnt/HC_Volume_106538179/libro5_ms_prot/libro5_ms_${d}_*.csv.* /mnt/HC_Volume_106538179/libro5_ms/libro5_ms_${d}_*.csv.* 2>/dev/null | awk -F/ '{n=$NF; sub(/\.csv\.(gz|zst)$/,"",n); e=($NF ~ /\.zst$/)?0:1; print n"\t"e"\t"NR"\t"$0}' | sort -t$'\t' -k1,1 -k2,2n -k3,3n | awk -F'\t' '!s[$1]++{print $4}')
 for f in $LISTA; do
   i=$((i+1))
   case $f in *.zst) dec="zstd -dc";; *) dec="zcat";; esac

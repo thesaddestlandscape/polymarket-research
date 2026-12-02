@@ -64,11 +64,11 @@ def test_promueve_rechaza_ajeno_y_desajuste(tmp_path, monkeypatch):
     tb = sorted(G0.toks_btc_5m(D))[:2]; seed = tmp_path / 'seed/'; ordd = tmp_path / 'ord/'; seed.mkdir(); ordd.mkdir()
     monkeypatch.setattr(S, 'SEED', str(seed) + '/'); monkeypatch.setattr(S, 'ORD', str(ordd) + '/')
     pickle.dump({('btc', 1): 'lo'}, open(seed / f'clases_causales_v34_{D}.pkl', 'wb'))
-    _ords(['btc', 'btc'], tb).to_pickle(seed / f'ordenes_K6_base_{D}.pkl'); _ords(['btc', 'btc'], tb).to_pickle(seed / f'fn5bis_ordenes_{D}.pkl')
+    _ords(['btc', 'btc'], tb).to_pickle(seed / f'ordenes_K6_base_{D}.pkl'); _ords(['btc', 'btc'], tb).drop(columns=['token']).to_pickle(seed / f'fn5bis_ordenes_{D}.pkl')
     r = S.promueve(D); assert r['ordenes'] == 2 and (ordd / f'ordenes_K6_base_{D}.pkl').exists()
     _ords(['btc', 'eth'], tb).to_pickle(seed / f'ordenes_K6_base_{D}.pkl')
     with pytest.raises(SystemExit): S.promueve(D)                                       # una orden de ETH basta
-    _ords(['btc', 'btc'], tb).to_pickle(seed / f'ordenes_K6_base_{D}.pkl'); _ords(['btc'], tb[:1]).to_pickle(seed / f'fn5bis_ordenes_{D}.pkl')
+    _ords(['btc', 'btc'], tb).to_pickle(seed / f'ordenes_K6_base_{D}.pkl'); _ords(['btc'], tb[:1]).drop(columns=['token']).to_pickle(seed / f'fn5bis_ordenes_{D}.pkl')
     with pytest.raises(SystemExit): S.promueve(D)                                       # fn5bis excluyo ordenes (sin cadena): no se promueve
 
 

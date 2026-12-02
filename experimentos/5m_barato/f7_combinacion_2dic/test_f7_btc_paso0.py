@@ -116,5 +116,5 @@ def test_lanzadores_sintaxis_y_encadenado():
 
 def test_r5b_dedup_por_pid_y_keep():
     s = open(os.path.join(AQUI, 'r5b_extrae_btc.sh')).read()
-    assert 'keep_libro5_ms_prot_permanente' in s and "sub(/\\.csv\\.(gz|zst)$/" in s and 'PIPESTATUS' in s and 'exit 5' in s     # dedup por pid, dir keep, rc del descompresor
+    assert 'keep_libro5_ms_prot_permanente' in s and "sub(/\\.csv\\.(gz|zst)$/" in s and "/\\.zst$/)?0:1" in s and 'PIPESTATUS' in s and 'exit 5' in s     # dedup por pid, dir keep, rc del descompresor
     assert 'ms2ref/btc_pipe' in s and "ms2ref\n" not in s

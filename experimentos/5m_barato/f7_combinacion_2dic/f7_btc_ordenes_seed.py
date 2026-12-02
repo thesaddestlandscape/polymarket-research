@@ -102,6 +102,12 @@ def parches():
     SL.tabla_clases_dia = functools.partial(SL.tabla_clases_dia, monedas=('BTC',))
     RR.FB.carga_binance = _carga_binance_btc
     P.rejilla_cruzado = lambda *a, **k: pd.DataFrame()
+    import rf5_core as K5
+    assert K5.POLITICAS_K6['K6'][0] == 'F3' and K5.POLITICAS_K6['K6_menosF3'][0] is None
+    K5.POLITICAS_K6['K6'] = K5.POLITICAS_K6['K6_menosF3']   # SOLO en memoria: BTC no tiene cortes F3 (p80 por moneda) => la politica 'K6' de esta semilla = K6 menos F3 = V5+V6+Calma (igual que la familia BTC, F3 NA). El nombre/ficheros siguen siendo K6
+    kmon = SL.carga().ns['KMON']
+    assert set(kmon) == {'eth', 'sol', 'xrp'}, f'KMON cambio: {kmon}'
+    kmon['btc'] = 2           # k DEEP_PEG de BTC = 2: SUPUESTO declarado (igual que f7_frec_k6r_v6_btc: K6R_KDEEP btc=2; firmado eth 2, sol 1, xrp 1)
     return P, SL, SR, RR, EV
 
 
@@ -130,7 +136,11 @@ def promueve(dia):
     import pandas as pd
     tb = G0.toks_btc_5m(dia)
     R = pd.read_pickle(SEED + f'ordenes_K6_base_{dia}.pkl'); O = pd.read_pickle(SEED + f'fn5bis_ordenes_{dia}.pkl')
-    G0.exige_ordenes_btc(R, tb); G0.exige_ordenes_btc(O, tb)
+    G0.exige_ordenes_btc(R, tb)
+    if 'coin' not in O.columns or set(O.coin.astype(str).str.lower()) != {'btc'}:        # fn5bis_ordenes no lleva token: se valida por coin y por correspondencia fila a fila (mid) con las ordenes ya validadas
+        raise G0.CoinError('fn5bis_ordenes sin coin o con monedas ajenas')
+    if len(O) != len(R) or not (O.mid.astype(str).values == R.mid.astype(str).values).all():
+        raise G0.CoinError('fn5bis_ordenes no corresponde fila a fila con ordenes_K6_base (fn5bis_etapa2 excluyo/reordeno ordenes)')
     cl = pickle.load(open(SEED + f'clases_causales_v34_{dia}.pkl', 'rb')); G0.exige_clases_btc(cl)
     if len(O) != len(R):
         raise G0.CoinError(f'fn5bis_ordenes ({len(O)}) != ordenes_K6_base ({len(R)}): fn5bis_etapa2 excluyo la moneda (sin cadena)')
