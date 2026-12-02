@@ -8,7 +8,7 @@ def sha_b(b): return hashlib.sha256(b).hexdigest()
 def main(hasta):
     rows = open(HERE + 'tabla_suelo_ventanas_19nov.csv').read().split('\n'); hdr = rows[0]; body = [r for r in rows[1:] if r]
     sel = [r for r in body if '2026-11-18' <= r[:10] <= hasta]; dias = sorted({r[:10] for r in sel}); esperado = 288 * 6 * len(dias)
-    ok = dict(filas=len(sel), dias=dias, filas_esperadas=esperado, filas_ok=(len(sel) == esperado and len(dias) == int(hasta[8:]) - 17))
+    ok = dict(filas=len(sel), dias=dias, filas_esperadas=esperado, filas_ok=(len(sel) == esperado and len(dias) == (__import__('datetime').date.fromisoformat(hasta) - __import__('datetime').date(2026, 11, 17)).days))
     fir = [r for r in open(FIRMADA).read().split('\n')[1:] if r and r[:10] == '2026-11-17']; reg17 = [r for r in body if r[:10] == '2026-11-17']
     ok['17nov_identico_a_la_firmada'] = (fir == reg17 and len(fir) == 1728)
     if hasta >= '2026-11-22':
