@@ -1,19 +1,17 @@
 {
-  "ultimo_check": "2026-12-02T10:08:14.154281+00:00",
+  "ultimo_check": "2026-12-02T11:08:05.441296+00:00",
   "ultimo_resultado": {
     "n_ciclos": 6,
     "duraciones_s": [
-      286.4,
-      174.3,
-      207.7,
-      143.1,
-      104.8,
-      177.5
+      184.0,
+      159.9,
+      122.0,
+      116.0,
+      211.4,
+      122.8
     ],
-    "outliers_s": [
-      286.4
-    ],
-    "n_outliers": 1
+    "outliers_s": [],
+    "n_outliers": 0
   },
   "ultima_hora_avisada": "2026-12-01T16"
 }
