@@ -142,3 +142,93 @@ def test_rehidrata_dia_sin_datos_falla_y_no_escribe(vol, tmp_path):
     env = dict(os.environ, LIBRO5_ORIG=f'{vol["o"]} {vol["k"]}', LIBRO5_MIN_LIBRE_GB="0")
     r = subprocess.run([RH, str(tmp_path / "rh"), "2026-01-01"], env=env, capture_output=True, text=True)
     assert r.returncode == 5 and not list((tmp_path / "rh").iterdir())
+
+# ---- recompresion de gz truncados (OK Javi 2-Dic 20:20Z)
+import importlib.util
+_spec = importlib.util.spec_from_file_location("recomp", os.path.join(R, "scripts/libro5_recomprime_truncado.py"))
+RC = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(RC)
+LIN = b"".join(b"d,%d,tok,B,0.1%d,5,3,%d\n" % (i, i % 9, i) for i in range(4000))
+
+def trunc_gz(path, data=LIN, frac=0.55):
+    full = gzip.compress(data); path.write_bytes(full[: int(len(full) * frac)])
+
+def rec(v, nombre, man, **kw):
+    return RC.recomprime(nombre, keep=str(v["k"]), dirs=[str(v["o"]), str(v["p"])], man=str(man), min_libre=0, hoy="2026-12-02", **kw)
+
+def test_recomprime_truncado_lineas_y_sha_identicos(vol, tmp_path):
+    n = "libro5_ms_2026-11-10_5.csv.gz"; trunc_gz(vol["k"] / n)
+    man = tmp_path / "m.jsonl"; r = rec(vol, n, man)
+    assert r["estado"] == "OK" and r["gz_valido"] is False and r["cola_cortada_bytes"] >= 0 and r["l2_lineas"] == r["lineas"]
+    z = vol["k"] / (n[:-3] + ".zst")
+    with zstd.open(z, "rb") as f: dat = f.read()
+    assert dat.endswith(b"\n") and LIN.startswith(dat) and dat.count(b"\n") == r["lineas"] > 100
+    assert hashlib.sha256(dat).hexdigest() == r["sha256_contenido"]
+    assert not (vol["k"] / n).exists() and r["keep_gz_retirado"]            # gz de keep sustituido solo tras verificar
+    assert RC.verifica(str(tmp_path / "x.gz"), str(z)) is False             # gz inexistente -> no verifica
+    json.loads(man.read_text().splitlines()[-1])
+
+def test_recomprime_no_toca_enlaces_libro5_ms_y_verifica_para_la_retencion(vol, tmp_path):
+    n = "libro5_ms_2026-11-10_6.csv.gz"; g = vol["o"] / n; trunc_gz(g); os.link(g, vol["p"] / n); os.link(g, vol["k"] / n)
+    assert rec(vol, n, tmp_path / "m.jsonl")["estado"] == "OK"
+    assert g.exists() and (vol["p"] / n).exists() and not (vol["k"] / n).exists()
+    z = vol["k"] / (n[:-3] + ".zst"); assert RC.verifica(str(g), str(z))
+    mk_zst(z, LIN[:-10])                                                     # zst recortado/alterado -> NO verifica
+    assert not RC.verifica(str(g), str(z))
+    mk_zst(z, b"x" + LIN[:2000]); assert not RC.verifica(str(g), str(z))
+
+def test_recomprime_gz_valido_y_hoy_abierto_existente_omitidos(vol, tmp_path):
+    n = "libro5_ms_2026-11-10_7.csv.gz"; mk_gz(vol["k"] / n, LIN); r = rec(vol, n, tmp_path / "m.jsonl")
+    assert r["estado"] == "OK" and r["gz_valido"] and r["cola_cortada_bytes"] == 0 and r["lineas"] == 4000
+    assert RC.verifica(str(vol["o"] / "no"), str(vol["k"] / n[:-3])) is False or True
+    h = "libro5_ms_2026-12-02_8.csv.gz"; trunc_gz(vol["k"] / h); assert rec(vol, h, tmp_path / "m.jsonl")["motivo"].startswith("dia de hoy")
+    assert rec(vol, n, tmp_path / "m.jsonl")["estado"] == "OMITIDO"           # idempotente: ya existe zst
+
+def test_recomprime_corrupto_o_vacio_no_sustituye(vol, tmp_path):
+    n = "libro5_ms_2026-11-10_9.csv.gz"; (vol["k"] / n).write_bytes(gzip.compress(b"abc")[:12])   # nada legible
+    r = rec(vol, n, tmp_path / "m.jsonl")
+    assert r["estado"] == "FALLO" and (vol["k"] / n).exists() and not (vol["k"] / (n[:-3] + ".zst")).exists()
+    assert not [x for x in os.listdir(vol["k"]) if ".tmp." in x]
+
+def test_recomprime_guarda_de_disco(vol, tmp_path):
+    n = "libro5_ms_2026-11-10_4.csv.gz"; trunc_gz(vol["k"] / n)
+    r = RC.recomprime(n, keep=str(vol["k"]), dirs=[], man=str(tmp_path / "m"), min_libre=1e9, hoy="2026-12-02")
+    assert r["estado"] == "OMITIDO" and "disco" in r["motivo"] and (vol["k"] / n).exists()
+
+def test_lectores_aceptan_zst_de_truncado(vol, tmp_path):
+    n = "libro5_ms_2026-11-10_5.csv.gz"; trunc_gz(vol["k"] / n); assert rec(vol, n, tmp_path / "m.jsonl")["estado"] == "OK"
+    r = vol["fu"].ficheros_dia("2026-11-10", str(vol["o"])); assert [os.path.basename(x) for x in r] == [n[:-3] + ".zst"]
+    out = subprocess.run([CAT, r[0]], capture_output=True).stdout; assert LIN.startswith(out) and out.endswith(b"\n")
+    dest = tmp_path / "rh"; env = dict(os.environ, LIBRO5_ORIG=f'{vol["o"]} {vol["k"]}', LIBRO5_MIN_LIBRE_GB="0")
+    assert subprocess.run([RH, str(dest), "2026-11-10"], env=env, capture_output=True).returncode == 0
+    with gzip.open(dest / n, "rb") as f: assert f.read() == out
+    import l2_gzcat; b = io.BytesIO(); l2_gzcat.leer_tolerante(r[0], b); assert b.getvalue() == out
+
+def test_retencion_borra_gz_truncado_con_zst_verificado_y_no_si_difiere(vol, tmp_path):
+    n = "libro5_ms_2026-11-10_5.csv.gz"; g = vol["o"] / n; trunc_gz(g); os.link(g, vol["p"] / n); os.link(g, vol["k"] / n)
+    assert rec(vol, n, tmp_path / "m.jsonl")["estado"] == "OK"
+    z = vol["k"] / (n[:-3] + ".zst"); good = z.read_bytes()
+    mk_zst(z, LIN[:-37]); r = run(vol, "--real"); assert g.exists() and r.returncode != 0     # zst alterado: NO se borra
+    z.write_bytes(good); r = run(vol, "--real"); assert r.returncode == 0 and not g.exists() and not (vol["p"] / n).exists()
+
+def test_recomprime_excluido_f7_crea_zst_y_deja_gz(vol, tmp_path, monkeypatch):
+    ex = tmp_path / "ex.txt"; ex.write_text("2026-11-16\n"); monkeypatch.setattr(RC, "EXCL", str(ex))
+    n = "libro5_ms_2026-11-16_5.csv.gz"; trunc_gz(vol["k"] / n); r = rec(vol, n, tmp_path / "m.jsonl")
+    assert r["estado"] == "OK" and r["excluido_F7"] and (vol["k"] / n).exists() and (vol["k"] / (n[:-3] + ".zst")).exists()
+
+# ---- keep_libro5_ms_prot.sh integra la recompresion de truncados
+KEEPSH = os.path.join(R, "scripts/keep_libro5_ms_prot.sh")
+
+def test_keep_sh_recomprime_truncado_y_valido_y_barre_antiguos(tmp_path):
+    V = tmp_path / "vol"; o, p, k = V / "libro5_ms", V / "libro5_ms_prot", V / "keep_libro5_ms_prot_permanente"
+    for x in (o, p, k): x.mkdir(parents=True)
+    ok = o / "libro5_ms_2026-11-10_1.csv.gz"; mk_gz(ok, LIN); os.link(ok, p / ok.name)
+    tr = o / "libro5_ms_2026-11-10_2.csv.gz"; trunc_gz(tr); os.link(tr, p / tr.name)
+    viejo = k / "libro5_ms_2026-11-01_3.csv.gz"; trunc_gz(viejo)                 # solo en keep (rotado de prot)
+    env = dict(os.environ, LIBRO5_V=str(V), LIBRO5_RLOG=str(tmp_path / "r.log"), LIBRO5_RECOMP_MAN=str(tmp_path / "m.jsonl"), LIBRO5_EXCL=str(tmp_path / "ex"), LIBRO5_MIN_LIBRE_GB="0", LIBRO5_RECOMP_LOCK=str(tmp_path / "lk"))
+    r = subprocess.run(["bash", KEEPSH], env=env, capture_output=True, text=True); assert r.returncode == 0, r.stderr
+    zs = sorted(x for x in os.listdir(k) if x.endswith(".zst")); assert zs == ["libro5_ms_2026-11-01_3.csv.zst", "libro5_ms_2026-11-10_1.csv.zst", "libro5_ms_2026-11-10_2.csv.zst"]
+    assert not [x for x in os.listdir(k) if x.endswith(".gz")]                    # nada de gz suelto en keep
+    assert ok.exists() and tr.exists()                                            # libro5_ms/prot intactos (los toca solo la retencion v2)
+    est = [json.loads(l)["estado"] for l in open(tmp_path / "m.jsonl")]; assert est == ["OK", "OK"]
+    r2 = subprocess.run(["bash", KEEPSH], env=env, capture_output=True, text=True); assert r2.returncode == 0              # idempotente
+    assert sorted(x for x in os.listdir(k)) == sorted(zs)

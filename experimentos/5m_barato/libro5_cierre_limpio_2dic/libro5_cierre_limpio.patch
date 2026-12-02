@@ -1,0 +1,117 @@
+--- /root/polymarket-research/libro_estado_ws.py	2026-11-16 04:13:37.012149566 +0000
++++ libro_estado_ws.py	2026-12-02 20:23:51.311327617 +0000
+@@ -33,6 +33,7 @@
+ import fcntl
+ import gzip
+ import queue
++import signal
+ import random
+ import requests
+ import collections
+@@ -1315,6 +1316,8 @@
+         self.q = queue.Queue(maxsize=200000)
+         self.descartes = 0
+         self.vistos = set()
++        self.fin = threading.Event()        # 2-Dic: cierre limpio (SIGHUP/SIGTERM): el hilo escritor vuelca y cierra el miembro gzip
++        self.cerrado = threading.Event()
+         # 06-Oct (OK Javi): niveles ask 1-3 (fila l) SOLO de los 5m que cierran con un 15m y SOLO en su último tramo,
+         # para que vigia_5m_barato_forward.py reconstruya el VWAP multinivel. token -> cierre (epoch s)
+         self.l2 = {}
+@@ -1345,9 +1348,30 @@
+                 self.vistos.add(t)
+                 self.put(f"k,{int(time.time() * 1000)},{t},{a},{m},{mid},{fin},{lado}\n")
+ 
++    def cerrar(self, timeout=2.0):
++        """2-Dic: al recibir SIGHUP/SIGTERM el hilo escritor vuelca lo encolado y cierra el gzip (trailer incluido)."""
++        self.fin.set()
++        self.cerrado.wait(timeout)
++
+     def _loop(self):
+         dia, f, t_flush, desc_log = None, None, time.time(), 0
+         while True:
++            if self.fin.is_set():
++                try:
++                    limite = time.time() + 1.0          # vuelco acotado: la senal no puede colgar el hijo
++                    while f and time.time() < limite:
++                        f.write(self.q.get_nowait())
++                except queue.Empty:
++                    pass
++                except Exception:
++                    pass
++                try:
++                    if f:
++                        f.close()
++                except Exception:
++                    pass
++                self.cerrado.set()
++                return
+             try:
+                 linea = self.q.get(timeout=1.0)
+             except queue.Empty:
+@@ -2016,6 +2040,58 @@
+             pass
+ 
+ 
++def _cerrar_registro():
++    if _REGISTRO is not None:
++        try:
++            _REGISTRO.cerrar()
++        except Exception:
++            pass
++
++
++def _cerrar_tx():
++    """libro5_tx es texto plano con buffer de 8 KB: un os._exit sin flush dejaba una linea cortada a mitad en cada reinicio."""
++    tomado = _TXLK.acquire(timeout=0.5)         # si el hilo del socket lo tiene colgado, se sigue sin lock (la salida es inminente)
++    try:
++        f = _TX.get("f")
++        if f is not None:
++            f.flush()
++            f.close()
++            _TX["f"] = None
++    except Exception:
++        pass
++    finally:
++        if tomado:
++            _TXLK.release()
++
++
++_CIERRE_EN_CURSO = False
++
++
++def _cierre_limpio(signum=None, frame=None):
++    """2-Dic (OK Javi, engineer disco_2dic): SIGHUP (screen -X quit de verify_deploy --restart, el hijo comparte grupo de procesos con
++    el padre), SIGTERM e SIGINT cerraban el hijo EN SECO y dejaban el miembro gzip de libro5_ms_* sin trailer (gzip -t falla; 03:20/10:20/22:20).
++    Ahora: el escritor vuelca (max 1 s) y cierra el gzip de libro5 y de maker_ms (acotado: 3,5 s + 2 s) y se sale. Una segunda senal durante el
++    cierre se ignora; SIGKILL/OOM no se pueden atrapar (se pierden <=5 s, el fichero sigue legible hasta el ultimo vuelco)."""
++    global _CIERRE_EN_CURSO
++    if _CIERRE_EN_CURSO:
++        return
++    _CIERRE_EN_CURSO = True
++    try:
++        _cerrar_libro5()
++        _cerrar_registro()
++        _cerrar_tx()
++    finally:
++        os._exit(0)
++
++
++def _instalar_cierre_limpio():
++    for s in (signal.SIGHUP, signal.SIGTERM, signal.SIGINT):
++        try:
++            signal.signal(s, _cierre_limpio)
++        except (ValueError, OSError):
++            pass
++
++
+ def _alta_libro5(k, toks):
+     if _LIBRO5 is not None and not _LIBRO5.muerto:
+         try:
+@@ -2104,6 +2180,7 @@
+ def _main_hijo():
+     global _ES_HIJO
+     _ES_HIJO = True
++    _instalar_cierre_limpio()                       # 2-Dic: SIGHUP/SIGTERM/SIGINT cierran limpio libro5 y maker_ms
+     try:
+         # 17-Oct (Javi: "hazlo con las otras vías", VPS descartado): el lector a nice -10. Medido con renice a mano
+         # (12:18Z): sello->recepción p90 ~280 -> ~115 ms y p99 a la mitad con la máquina a load 12-23; la mediana ya

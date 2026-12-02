@@ -4,7 +4,7 @@
 # (por defecto 3; con todos los lectores migrados o rehidratados, 1) SOLO si, por fichero:
 #   1. existe el twin .zst en keep_libro5_ms_prot_permanente, no vacio                       (si no: omitido)
 #   2. `zstd -t` OK                                                                          (si no: FALLO, no se borra)
-#   3. cmp(gzip -dc gz, zstd -dc zst) identico (bit a bit)                                   (si no: FALLO, no se borra)
+#   3. cmp(gzip -dc gz, zstd -dc zst) identico (bit a bit); en gz TRUNCADOS: zst = prefijo legible exacto de `gzip -dc gz` y el resto del gz es una linea sin \\n   (si no: FALLO, no se borra)
 #   4. dia <= hoy - MIN_AGE_DIAS y NO esta en la lista de exclusion (fecha o basename)       (si no: omitido)
 #   5. fichero regular (-f, no symlink: trampa de `find` sin -type f), no abierto (fuser)
 # Un gz truncado (sin twin .zst: keep solo comprime gz validos) NO se borra nunca. Manifiesto sha256 de TODO lo borrado (JSONL).
@@ -22,7 +22,7 @@ REAL=0; [ "${1:-}" = "--real" ] && REAL=1
 mkdir -p "$D2"; touch "$EXCL"
 HOY=${LIBRO5_HOY:-$(date -u +%F)}; LIMITE=$(date -u -d "$HOY -$MIN_AGE days" +%F)
 ts() { date -u +%FT%TZ; }
-declare -A VISTO LINKS_INO SIZE_INO NLINK_INO   # VISTO: basename -> ok|no
+declare -A VERIF VISTO LINKS_INO SIZE_INO NLINK_INO   # VISTO: basename -> ok|no
 bor=0; omi=0; fal=0; lib=0; excl=0; nolibera=0
 bytes_lib=0
 for d in $DIRS; do
@@ -39,7 +39,9 @@ for d in $DIRS; do
     if [ -z "${VISTO[$clave]:-}" ]; then
       if fuser -s "$f" 2>/dev/null; then VISTO[$clave]=no; echo "$(ts) abierto, se omite $f" >> "$LOG"
       elif ! nice -n 19 ionice -c3 zstd -t -q "$z" 2>/dev/null; then VISTO[$clave]=no; fal=$((fal+1)); echo "$(ts) zstd -t FALLA, NO se borra: $f" >> "$LOG"
-      elif nice -n 19 ionice -c3 cmp -s <(gzip -dc "$f" 2>/dev/null) <(zstd -dcq "$z"); then VISTO[$clave]=ok
+      elif nice -n 19 ionice -c3 cmp -s <(gzip -dc "$f" 2>/dev/null) <(zstd -dcq "$z"); then VISTO[$clave]=ok; VERIF[$clave]=cmp
+      # gz TRUNCADO recomprimido (libro5_recomprime_truncado.py): el zst es EXACTAMENTE lo legible del gz (prefijo de `gzip -dc`, el resto = linea cortada sin \n)
+      elif nice -n 19 ionice -c3 python3 -I "$(dirname "$0")/libro5_recomprime_truncado.py" --verifica "$f" "$z"; then VISTO[$clave]=ok; VERIF[$clave]=prefijo_legible
       else VISTO[$clave]=no; fal=$((fal+1)); echo "$(ts) CMP DISTINTO o error, NO se borra: $f" >> "$LOG"; fi
     fi
     [ "${VISTO[$clave]}" = ok ] || { omi=$((omi+1)); continue; }
@@ -47,8 +49,8 @@ for d in $DIRS; do
     echo "$(ts) [$([ "$REAL" = 1 ] && echo borra || echo borraria)] $f bytes=$sz inodo=$ino enlaces=$nl dia=$fe" >> "$LOG"
     if [ "$REAL" = 1 ]; then
       sha=$(nice -n 19 ionice -c3 sha256sum "$f" | cut -d' ' -f1)
-      printf '{"ts":"%s","gz":"%s","inodo":%s,"bytes_gz":%s,"sha256_gz":"%s","zst":"%s","bytes_zst":%s,"enlaces_antes":%s,"min_age_dias":%s}\n' \
-        "$(ts)" "$f" "$ino" "$sz" "$sha" "$z" "$(stat -c %s "$z")" "$nl" "$MIN_AGE" >> "$MAN"
+      printf '{"ts":"%s","gz":"%s","inodo":%s,"bytes_gz":%s,"sha256_gz":"%s","zst":"%s","bytes_zst":%s,"enlaces_antes":%s,"min_age_dias":%s,"verificacion":"%s"}\n' \
+        "$(ts)" "$f" "$ino" "$sz" "$sha" "$z" "$(stat -c %s "$z")" "$nl" "$MIN_AGE" "${VERIF[$clave]:-}" >> "$MAN"
       rm -f -- "$f" && bor=$((bor+1))
     else
       bor=$((bor+1))   # en dry-run: "se borraria"
