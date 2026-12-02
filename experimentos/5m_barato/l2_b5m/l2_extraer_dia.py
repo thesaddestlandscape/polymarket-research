@@ -7,6 +7,8 @@ descartada, filas perdidas ESTIMADAS; y filas de salida). Nunca aborta por un gz
 import argparse, glob, json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import l2_gzcat
+sys.path.insert(0, "/root/polymarket-research")   # 2-Dic: lector comun gz/zst
+import libro5_fuentes
 
 AWK = r'''
 NR==1 {next}
@@ -19,7 +21,7 @@ END { print n+0 > cnt }
 
 
 def extraer(dia, orig, dest, pmax="0.40"):
-    ficheros = sorted(glob.glob(os.path.join(orig, f"libro5_ms_{dia}_*.csv.gz")))
+    ficheros = libro5_fuentes.ficheros_dia(dia, orig)   # .gz si existe, si no el .zst permanente (2-Dic)
     if not ficheros:
         return 3, {"dia": dia, "error": "sin ficheros origen (MISSING, no es 0)"}
     os.makedirs(dest, exist_ok=True)

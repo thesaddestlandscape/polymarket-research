@@ -9,6 +9,8 @@ Ademas guarda edad_q_s (t - recepcion del q usado) y flag stale si > STALE_S: la
 Mercados cuyo fichero m5_registro del dia aun no esta archivado (04:03 del dia siguiente) se SALTAN (no se escriben): los coge la pasada siguiente.
 Uso: markouts_desde_registro.py [--dry]   (env MDR_DL, MDR_VOL, MDR_OUT, MDR_L5)"""
 import os, sys, json, gzip, subprocess, datetime as dt, bisect, glob, tempfile, fcntl
+sys.path.insert(0, '/root/polymarket-research')
+import libro5_fuentes   # 2-Dic: lector comun gz/zst
 
 DL = os.environ.get('MDR_DL', '/root/polymarket-research-datalogs')
 VOL = os.environ.get('MDR_VOL', '/mnt/HC_Volume_106538179/m5_registro')
@@ -109,7 +111,7 @@ def _grep_f(path, tokens, extra=()):
     with tempfile.NamedTemporaryFile('w', suffix='.pats', delete=False) as pf:
         pf.write('\n'.join(list(tokens) + list(extra)) + '\n'); pn = pf.name
     try:
-        p = subprocess.run(f"zcat '{path}' | grep -a -F -f '{pn}'", shell=True, capture_output=True, text=True)
+        p = subprocess.run(f"{libro5_fuentes.cat_cmd(path)} 2>/dev/null | grep -a -F -f '{pn}'", shell=True, capture_output=True, text=True)   # 2-Dic: gz o zst
         return p.stdout.splitlines()
     finally: os.unlink(pn)
 
@@ -209,7 +211,7 @@ def series_libro5(recs, slug_tok):
         for d in dias(ini, ini + 500, atras=300): por_dia.setdefault(d, set()).add(t)
     res = {t: [] for t in tok_slugs}
     for d, toks in sorted(por_dia.items()):
-        for f in sorted(glob.glob(os.path.join(L5, f'libro5_ms_{d}_*.csv.gz'))):
+        for f in libro5_fuentes.ficheros_dia(d, L5):   # 2-Dic: .gz si existe, si no .zst permanente
             # cada fichero (pid) arranca sin estado: el servidor manda B al suscribir; sin B previo no hay mid
             for t, v in _libro5_parse(_grep_f(f, toks, extra=(',*,',)), list(toks)).items(): res[t] += v
     for v in res.values(): v.sort()

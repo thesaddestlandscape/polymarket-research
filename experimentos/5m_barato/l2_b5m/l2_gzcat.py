@@ -10,8 +10,38 @@ import json, os, sys, zlib
 CHUNK = 1 << 20
 
 
+def _leer_zst(path, salida):
+    import subprocess
+    st = {"fichero": os.path.basename(path), "bytes_comp": os.path.getsize(path), "bytes_comp_consumidos": os.path.getsize(path),
+          "lineas_ok": 0, "bytes_out": 0, "truncado": False, "corrupto": False, "error": None,
+          "linea_parcial_descartada_bytes": 0, "filas_perdidas_est": None, "formato": "zst"}
+    p = subprocess.Popen(["zstd", "-dcq", "--", str(path)], stdout=subprocess.PIPE)
+    resto = b""
+    while True:
+        c = p.stdout.read(CHUNK)
+        if not c:
+            break
+        buf = resto + c
+        i = buf.rfind(b"\n")
+        if i < 0:
+            resto = buf
+            continue
+        bl, resto = buf[:i + 1], buf[i + 1:]
+        salida.write(bl)
+        st["lineas_ok"] += bl.count(b"\n")
+        st["bytes_out"] += len(bl)
+    rc = p.wait()
+    if rc != 0:
+        st["corrupto"], st["error"] = True, f"zstd rc={rc}"
+    if resto:
+        st["linea_parcial_descartada_bytes"] = len(resto)
+    return st
+
+
 def leer_tolerante(path, salida, stats=None):
     """Vuelca lineas completas de `path` en `salida` (objeto con .write(bytes)). Devuelve dict de estadisticas."""
+    if str(path).endswith(".zst"):   # 2-Dic: copia permanente verificada (zstd -t + cmp con el gz); nunca truncada -> lectura directa
+        return _leer_zst(path, salida)
     st = {"fichero": os.path.basename(path), "bytes_comp": os.path.getsize(path), "bytes_comp_consumidos": 0,
           "lineas_ok": 0, "bytes_out": 0, "truncado": False, "corrupto": False, "error": None,
           "linea_parcial_descartada_bytes": 0, "filas_perdidas_est": None}

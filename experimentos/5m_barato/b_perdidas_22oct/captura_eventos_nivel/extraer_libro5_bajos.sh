@@ -10,15 +10,17 @@ PMAX="${PMAX:-0.20}"
 mkdir -p "$DEST"; OUT="$DEST/libro5_bajos_${DIA}.csv.gz"
 [ -s "$OUT" ] && { echo "ya existe $OUT"; exit 0; }
 TMP="$OUT.tmp.$$"
-N=$(ls "$ORIG"/libro5_ms_${DIA}_*.csv.gz 2>/dev/null | wc -l)
-for f in "$ORIG"/libro5_ms_${DIA}_*.csv.gz; do
+L5C=/root/polymarket-research/scripts/libro5_cat.sh   # 2-Dic: gz o zst permanente
+FICH=$("$L5C" --dia "$DIA" "$ORIG")
+N=$(echo "$FICH" | grep -c .)
+while read -r f; do
   [ -e "$f" ] || continue
-  zcat "$f" 2>/dev/null | awk -F, -v pmax="$PMAX" -v OFS=, '
+  "$L5C" "$f" 2>/dev/null | awk -F, -v pmax="$PMAX" -v OFS=, '
     NR==1 {next}
     $1=="T" || $1=="G" {print; next}
     $1=="d" { if ($4=="B" && $5+0 <= pmax) print; next }
     $1=="B" { n=split($4,a,";"); s=""; for(i=1;i<=n;i++){ split(a[i],kv,":"); if (kv[1]+0<=pmax) s=(s==""?a[i]:s";"a[i]) }
               print $1,$2,$3,s,"","",$7,$8; next }'
-done | gzip -6 > "$TMP"
+done <<< "$FICH" | gzip -6 > "$TMP"
 echo "$DIA: ficheros origen=$N"
 [ "$N" -gt 0 ] && mv "$TMP" "$OUT" && ls -la "$OUT" || rm -f "$TMP"
