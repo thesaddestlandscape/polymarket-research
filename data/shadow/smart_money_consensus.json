@@ -1,3 +1,10 @@
 {
-  "_actualizado": "2026-12-03T21:42:56+00:00"
+  "BTC": {
+    "smart_money_consensus": 0.25,
+    "n_trades_smart": 24,
+    "n_wallets_smart": 1,
+    "smart_money_consensus_ponderado": 0.7824,
+    "n_wallets_smart_ponderado": 1
+  },
+  "_actualizado": "2026-12-03T22:07:44+00:00"
 }
