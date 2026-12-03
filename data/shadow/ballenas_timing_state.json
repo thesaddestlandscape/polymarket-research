@@ -28,10 +28,10 @@
         "banda_lo": 0.0,
         "banda_hi": 0.05,
         "pasa_gates": false,
-        "n": 20748,
+        "n": 20747,
         "hit": 0.0164,
         "precio_medio": 0.0186,
-        "z": -2.338,
+        "z": -2.337,
         "n_wallets": 930,
         "top1_share": 1.0
       },
@@ -39,10 +39,10 @@
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 18284,
+        "n": 18282,
         "hit": 0.7774,
         "precio_medio": 0.806,
-        "z": -9.797,
+        "z": -9.802,
         "n_wallets": 942,
         "top1_share": 1.0
       },
@@ -50,10 +50,10 @@
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 11970,
-        "hit": 0.5505,
+        "n": 11964,
+        "hit": 0.5502,
         "precio_medio": 0.6062,
-        "z": -12.473,
+        "z": -12.519,
         "n_wallets": 773,
         "top1_share": 1.0
       },
@@ -61,15 +61,15 @@
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": false,
-        "n": 57004,
+        "n": 56977,
         "hit": 0.9664,
         "precio_medio": 0.9748,
-        "z": -12.796,
-        "n_wallets": 5081,
+        "z": -12.813,
+        "n_wallets": 5080,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "SOL#weekly": {
     "significativo": true,
@@ -141,7 +141,7 @@
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
+    "actualizado": "2026-12-03T03:08:01+00:00",
     "banda_lo": 0.7,
     "banda_hi": 0.9,
     "z": 4.206,
@@ -160,32 +160,32 @@
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": true,
-        "n": 58773,
-        "hit": 0.1741,
-        "precio_medio": 0.1447,
-        "z": 20.263,
-        "n_wallets": 3125,
-        "top1_share": 0.262
+        "n": 58880,
+        "hit": 0.1738,
+        "precio_medio": 0.1446,
+        "z": 20.086,
+        "n_wallets": 3128,
+        "top1_share": 0.263
       },
       {
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": false,
-        "n": 23419,
+        "n": 23418,
         "hit": 0.4051,
         "precio_medio": 0.3924,
-        "z": 3.986,
-        "n_wallets": 2169,
-        "top1_share": 0.824
+        "z": 3.991,
+        "n_wallets": 2168,
+        "top1_share": 0.823
       },
       {
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 22987,
+        "n": 22986,
         "hit": 0.586,
         "precio_medio": 0.6001,
-        "z": -4.344,
+        "z": -4.35,
         "n_wallets": 2082,
         "top1_share": 1.0
       },
@@ -193,62 +193,62 @@
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 37973,
-        "hit": 0.8016,
-        "precio_medio": 0.8109,
-        "z": -4.619,
-        "n_wallets": 2165,
+        "n": 38064,
+        "hit": 0.8021,
+        "precio_medio": 0.811,
+        "z": -4.437,
+        "n_wallets": 2167,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": false,
-        "n": 128543,
-        "hit": 0.9726,
+        "n": 128841,
+        "hit": 0.9727,
         "precio_medio": 0.9747,
-        "z": -4.725,
-        "n_wallets": 9970,
+        "z": -4.597,
+        "n_wallets": 9976,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
         "pasa_gates": false,
-        "n": 56300,
+        "n": 56533,
         "hit": 0.0136,
         "precio_medio": 0.0178,
-        "z": -7.477,
-        "n_wallets": 2553,
+        "z": -7.597,
+        "n_wallets": 2554,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
+    "actualizado": "2026-12-03T03:08:01+00:00",
     "banda_lo": 0.05,
     "banda_hi": 0.3,
-    "z": 20.263,
-    "n": 58773,
-    "n_wallets": 3125,
-    "top1_share": 0.262,
-    "rest_lo_min": 279.37,
+    "z": 20.086,
+    "n": 58880,
+    "n_wallets": 3128,
+    "top1_share": 0.263,
+    "rest_lo_min": 279.22,
     "rest_hi_min": 3381.48,
     "rest_mediana_min": 1023.02,
-    "n_ganadoras": 10232
+    "n_ganadoras": 10231
   },
   "DOGE#weekly": {
     "significativo": false,
     "bandas": [],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "XRP#weekly": {
     "significativo": false,
     "bandas": [],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "BNB#weekly": {
     "significativo": false,
     "bandas": [],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "ETH#240m": {
     "significativo": false,
@@ -279,12 +279,12 @@
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 2205,
-        "hit": 0.6023,
+        "n": 2200,
+        "hit": 0.6018,
         "precio_medio": 0.5853,
-        "z": 1.613,
-        "n_wallets": 110,
-        "top1_share": 1.069
+        "z": 1.57,
+        "n_wallets": 109,
+        "top1_share": 1.1
       },
       {
         "banda_lo": 0.05,
@@ -312,15 +312,15 @@
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": false,
-        "n": 1531,
-        "hit": 0.3736,
+        "n": 1527,
+        "hit": 0.3746,
         "precio_medio": 0.4045,
-        "z": -2.464,
-        "n_wallets": 115,
+        "z": -2.382,
+        "n_wallets": 114,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "BTC#240m": {
     "significativo": false,
@@ -340,34 +340,34 @@
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 5544,
-        "hit": 0.5967,
-        "precio_medio": 0.585,
-        "z": 1.762,
+        "n": 5536,
+        "hit": 0.5961,
+        "precio_medio": 0.5849,
+        "z": 1.694,
         "n_wallets": 450,
-        "top1_share": 1.236
+        "top1_share": 1.286
       },
       {
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 4266,
-        "hit": 0.7996,
-        "precio_medio": 0.7928,
-        "z": 1.088,
-        "n_wallets": 340,
-        "top1_share": 0.986
+        "n": 4258,
+        "hit": 0.7992,
+        "precio_medio": 0.7929,
+        "z": 1.022,
+        "n_wallets": 339,
+        "top1_share": 1.05
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 5406,
-        "hit": 0.1741,
+        "n": 5403,
+        "hit": 0.1742,
         "precio_medio": 0.171,
-        "z": 0.596,
-        "n_wallets": 532,
-        "top1_share": 3.986
+        "z": 0.62,
+        "n_wallets": 531,
+        "top1_share": 3.829
       },
       {
         "banda_lo": 0.0,
@@ -384,15 +384,15 @@
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": false,
-        "n": 4429,
-        "hit": 0.3581,
+        "n": 4424,
+        "hit": 0.3585,
         "precio_medio": 0.3999,
-        "z": -5.675,
-        "n_wallets": 511,
+        "z": -5.625,
+        "n_wallets": 509,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "SOL#240m": {
     "significativo": false,
@@ -423,12 +423,12 @@
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 1346,
-        "hit": 0.5906,
+        "n": 1344,
+        "hit": 0.59,
         "precio_medio": 0.5823,
-        "z": 0.617,
+        "z": 0.572,
         "n_wallets": 86,
-        "top1_share": 1.454
+        "top1_share": 1.57
       },
       {
         "banda_lo": 0.0,
@@ -464,7 +464,243 @@
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "SOL#60m": {
+    "significativo": true,
+    "bandas": [
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": true,
+        "n": 2798,
+        "hit": 0.9836,
+        "precio_medio": 0.9603,
+        "z": 6.297,
+        "n_wallets": 204,
+        "top1_share": 0.245
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": true,
+        "n": 2744,
+        "hit": 0.828,
+        "precio_medio": 0.7962,
+        "z": 4.132,
+        "n_wallets": 123,
+        "top1_share": 0.223
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 98,
+        "hit": 0.0204,
+        "precio_medio": 0.0246,
+        "z": -0.265,
+        "n_wallets": 36,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 1914,
+        "hit": 0.3913,
+        "precio_medio": 0.3983,
+        "z": -0.623,
+        "n_wallets": 140,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 2751,
+        "hit": 0.5849,
+        "precio_medio": 0.5948,
+        "z": -1.056,
+        "n_wallets": 156,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 1819,
+        "hit": 0.133,
+        "precio_medio": 0.1858,
+        "z": -5.786,
+        "n_wallets": 114,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00",
+    "banda_lo": 0.7,
+    "banda_hi": 0.9,
+    "z": 4.132,
+    "n": 2744,
+    "n_wallets": 123,
+    "top1_share": 0.223,
+    "rest_lo_min": 19.43,
+    "rest_hi_min": 39.0,
+    "rest_mediana_min": 28.98,
+    "n_ganadoras": 2272
+  },
+  "ETH#60m": {
+    "significativo": false,
+    "bandas": [
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 9015,
+        "hit": 0.609,
+        "precio_medio": 0.5826,
+        "z": 5.088,
+        "n_wallets": 290,
+        "top1_share": 0.563
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 5696,
+        "hit": 0.2119,
+        "precio_medio": 0.1902,
+        "z": 4.172,
+        "n_wallets": 236,
+        "top1_share": 0.63
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 612,
+        "hit": 0.0408,
+        "precio_medio": 0.0263,
+        "z": 2.247,
+        "n_wallets": 84,
+        "top1_share": 0.613
+      },
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": false,
+        "n": 6748,
+        "hit": 0.945,
+        "precio_medio": 0.9567,
+        "z": -4.712,
+        "n_wallets": 298,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 8305,
+        "hit": 0.3719,
+        "precio_medio": 0.4026,
+        "z": -5.703,
+        "n_wallets": 265,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 6794,
+        "hit": 0.7629,
+        "precio_medio": 0.7973,
+        "z": -7.061,
+        "n_wallets": 247,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "XRP#60m": {
+    "significativo": true,
+    "bandas": [
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": true,
+        "n": 2021,
+        "hit": 0.6522,
+        "precio_medio": 0.5959,
+        "z": 5.153,
+        "n_wallets": 100,
+        "top1_share": 0.291
+      },
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": true,
+        "n": 2208,
+        "hit": 0.9864,
+        "precio_medio": 0.9675,
+        "z": 5.012,
+        "n_wallets": 157,
+        "top1_share": 0.171
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": true,
+        "n": 2104,
+        "hit": 0.8265,
+        "precio_medio": 0.7917,
+        "z": 3.933,
+        "n_wallets": 108,
+        "top1_share": 0.266
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 68,
+        "hit": 0.0,
+        "precio_medio": 0.0248,
+        "z": -1.316,
+        "n_wallets": 19,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 1669,
+        "hit": 0.3703,
+        "precio_medio": 0.3968,
+        "z": -2.218,
+        "n_wallets": 95,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 1492,
+        "hit": 0.1588,
+        "precio_medio": 0.1836,
+        "z": -2.473,
+        "n_wallets": 86,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00",
+    "banda_lo": 0.5,
+    "banda_hi": 0.7,
+    "z": 5.153,
+    "n": 2021,
+    "n_wallets": 100,
+    "top1_share": 0.291,
+    "rest_lo_min": 29.28,
+    "rest_hi_min": 58.12,
+    "rest_mediana_min": 48.87,
+    "n_ganadoras": 1318
   },
   "DOGE#60m": {
     "significativo": false,
@@ -473,23 +709,23 @@
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 1173,
-        "hit": 0.8534,
-        "precio_medio": 0.7975,
-        "z": 4.761,
+        "n": 1171,
+        "hit": 0.8531,
+        "precio_medio": 0.7974,
+        "z": 4.742,
         "n_wallets": 55,
-        "top1_share": 0.444
+        "top1_share": 0.446
       },
       {
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": false,
-        "n": 1272,
-        "hit": 0.9843,
-        "precio_medio": 0.9673,
-        "z": 3.406,
+        "n": 1269,
+        "hit": 0.9842,
+        "precio_medio": 0.9671,
+        "z": 3.422,
         "n_wallets": 109,
-        "top1_share": 0.601
+        "top1_share": 0.597
       },
       {
         "banda_lo": 0.5,
@@ -506,21 +742,21 @@
         "banda_lo": 0.0,
         "banda_hi": 0.05,
         "pasa_gates": false,
-        "n": 27,
+        "n": 26,
         "hit": 0.0,
         "precio_medio": 0.0211,
-        "z": -0.762,
-        "n_wallets": 9,
+        "z": -0.749,
+        "n_wallets": 8,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 647,
-        "hit": 0.1406,
-        "precio_medio": 0.1748,
-        "z": -2.29,
+        "n": 645,
+        "hit": 0.1411,
+        "precio_medio": 0.1749,
+        "z": -2.259,
         "n_wallets": 39,
         "top1_share": 1.0
       },
@@ -528,323 +764,15 @@
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": false,
-        "n": 778,
-        "hit": 0.3213,
-        "precio_medio": 0.393,
-        "z": -4.094,
+        "n": 777,
+        "hit": 0.3218,
+        "precio_medio": 0.3931,
+        "z": -4.07,
         "n_wallets": 48,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
-  },
-  "ETH#60m": {
-    "significativo": false,
-    "bandas": [
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 9006,
-        "hit": 0.6096,
-        "precio_medio": 0.5828,
-        "z": 5.152,
-        "n_wallets": 290,
-        "top1_share": 0.563
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 5692,
-        "hit": 0.2121,
-        "precio_medio": 0.1901,
-        "z": 4.213,
-        "n_wallets": 237,
-        "top1_share": 0.627
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 610,
-        "hit": 0.041,
-        "precio_medio": 0.0263,
-        "z": 2.275,
-        "n_wallets": 85,
-        "top1_share": 0.601
-      },
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": false,
-        "n": 6764,
-        "hit": 0.9452,
-        "precio_medio": 0.9567,
-        "z": -4.665,
-        "n_wallets": 298,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 8303,
-        "hit": 0.3708,
-        "precio_medio": 0.4027,
-        "z": -5.927,
-        "n_wallets": 266,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 6824,
-        "hit": 0.7639,
-        "precio_medio": 0.7974,
-        "z": -6.877,
-        "n_wallets": 247,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
-  },
-  "XRP#60m": {
-    "significativo": true,
-    "bandas": [
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": true,
-        "n": 2023,
-        "hit": 0.6525,
-        "precio_medio": 0.5959,
-        "z": 5.183,
-        "n_wallets": 100,
-        "top1_share": 0.289
-      },
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": true,
-        "n": 2208,
-        "hit": 0.9864,
-        "precio_medio": 0.9676,
-        "z": 5.0,
-        "n_wallets": 156,
-        "top1_share": 0.172
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": true,
-        "n": 2112,
-        "hit": 0.8272,
-        "precio_medio": 0.7916,
-        "z": 4.023,
-        "n_wallets": 108,
-        "top1_share": 0.26
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 71,
-        "hit": 0.0,
-        "precio_medio": 0.0247,
-        "z": -1.342,
-        "n_wallets": 20,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 1675,
-        "hit": 0.3696,
-        "precio_medio": 0.3968,
-        "z": -2.281,
-        "n_wallets": 95,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 1492,
-        "hit": 0.1588,
-        "precio_medio": 0.1836,
-        "z": -2.472,
-        "n_wallets": 87,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
-    "banda_lo": 0.5,
-    "banda_hi": 0.7,
-    "z": 5.183,
-    "n": 2023,
-    "n_wallets": 100,
-    "top1_share": 0.289,
-    "rest_lo_min": 29.37,
-    "rest_hi_min": 58.12,
-    "rest_mediana_min": 48.87,
-    "n_ganadoras": 1320
-  },
-  "BTC#60m": {
-    "significativo": false,
-    "bandas": [
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": true,
-        "n": 10308,
-        "hit": 0.9682,
-        "precio_medio": 0.9576,
-        "z": 5.336,
-        "n_wallets": 600,
-        "top1_share": 0.104
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 19546,
-        "hit": 0.1816,
-        "precio_medio": 0.181,
-        "z": 0.191,
-        "n_wallets": 822,
-        "top1_share": 3.6
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 1793,
-        "hit": 0.0251,
-        "precio_medio": 0.0255,
-        "z": -0.119,
-        "n_wallets": 319,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 24328,
-        "hit": 0.3984,
-        "precio_medio": 0.4021,
-        "z": -1.171,
-        "n_wallets": 1020,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 27536,
-        "hit": 0.5658,
-        "precio_medio": 0.5814,
-        "z": -5.237,
-        "n_wallets": 1020,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 15535,
-        "hit": 0.7645,
-        "precio_medio": 0.7862,
-        "z": -6.59,
-        "n_wallets": 712,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
-  },
-  "SOL#60m": {
-    "significativo": true,
-    "bandas": [
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": true,
-        "n": 2809,
-        "hit": 0.9836,
-        "precio_medio": 0.9605,
-        "z": 6.29,
-        "n_wallets": 204,
-        "top1_share": 0.245
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": true,
-        "n": 2750,
-        "hit": 0.8284,
-        "precio_medio": 0.7961,
-        "z": 4.202,
-        "n_wallets": 123,
-        "top1_share": 0.219
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 103,
-        "hit": 0.0194,
-        "precio_medio": 0.0243,
-        "z": -0.321,
-        "n_wallets": 37,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 1919,
-        "hit": 0.3913,
-        "precio_medio": 0.3984,
-        "z": -0.627,
-        "n_wallets": 141,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 2752,
-        "hit": 0.5847,
-        "precio_medio": 0.5947,
-        "z": -1.077,
-        "n_wallets": 156,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 1816,
-        "hit": 0.1333,
-        "precio_medio": 0.1857,
-        "z": -5.744,
-        "n_wallets": 113,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
-    "banda_lo": 0.7,
-    "banda_hi": 0.9,
-    "z": 4.202,
-    "n": 2750,
-    "n_wallets": 123,
-    "top1_share": 0.219,
-    "rest_lo_min": 19.47,
-    "rest_hi_min": 38.98,
-    "rest_mediana_min": 28.98,
-    "n_ganadoras": 2278
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "BNB#60m": {
     "significativo": false,
@@ -853,43 +781,43 @@
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 1463,
-        "hit": 0.823,
+        "n": 1462,
+        "hit": 0.8228,
         "precio_medio": 0.7971,
-        "z": 2.463,
+        "z": 2.445,
         "n_wallets": 87,
-        "top1_share": 0.473
+        "top1_share": 0.476
       },
       {
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 1011,
-        "hit": 0.6192,
+        "n": 1015,
+        "hit": 0.6167,
         "precio_medio": 0.5989,
-        "z": 1.316,
+        "z": 1.163,
         "n_wallets": 71,
-        "top1_share": 0.895
+        "top1_share": 1.011
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 1324,
-        "hit": 0.1866,
+        "n": 1331,
+        "hit": 0.1856,
         "precio_medio": 0.1838,
-        "z": 0.257,
+        "z": 0.172,
         "n_wallets": 64,
-        "top1_share": 1.716
+        "top1_share": 2.61
       },
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
         "pasa_gates": false,
-        "n": 55,
-        "hit": 0.0182,
-        "precio_medio": 0.0215,
-        "z": -0.17,
+        "n": 56,
+        "hit": 0.0179,
+        "precio_medio": 0.0216,
+        "z": -0.194,
         "n_wallets": 16,
         "top1_share": 1.0
       },
@@ -897,10 +825,10 @@
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": false,
-        "n": 1151,
-        "hit": 0.9644,
+        "n": 1150,
+        "hit": 0.9643,
         "precio_medio": 0.9693,
-        "z": -0.969,
+        "z": -0.978,
         "n_wallets": 143,
         "top1_share": 1.0
       },
@@ -908,15 +836,395 @@
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": false,
-        "n": 1134,
-        "hit": 0.3377,
+        "n": 1139,
+        "hit": 0.338,
         "precio_medio": 0.3943,
-        "z": -3.9,
+        "z": -3.889,
         "n_wallets": 69,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "BTC#60m": {
+    "significativo": false,
+    "bandas": [
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": true,
+        "n": 10302,
+        "hit": 0.9682,
+        "precio_medio": 0.9575,
+        "z": 5.38,
+        "n_wallets": 602,
+        "top1_share": 0.103
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 19556,
+        "hit": 0.1815,
+        "precio_medio": 0.1809,
+        "z": 0.218,
+        "n_wallets": 822,
+        "top1_share": 3.377
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 1779,
+        "hit": 0.0253,
+        "precio_medio": 0.0255,
+        "z": -0.066,
+        "n_wallets": 318,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 24324,
+        "hit": 0.3992,
+        "precio_medio": 0.4021,
+        "z": -0.939,
+        "n_wallets": 1020,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 27526,
+        "hit": 0.565,
+        "precio_medio": 0.5813,
+        "z": -5.502,
+        "n_wallets": 1019,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 15465,
+        "hit": 0.7635,
+        "precio_medio": 0.7862,
+        "z": -6.905,
+        "n_wallets": 713,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "ETH#15m": {
+    "significativo": false,
+    "bandas": [
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": true,
+        "n": 16718,
+        "hit": 0.9694,
+        "precio_medio": 0.9521,
+        "z": 10.481,
+        "n_wallets": 544,
+        "top1_share": 0.133
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 19588,
+        "hit": 0.8019,
+        "precio_medio": 0.7966,
+        "z": 1.849,
+        "n_wallets": 698,
+        "top1_share": 0.399
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 24488,
+        "hit": 0.4081,
+        "precio_medio": 0.4045,
+        "z": 1.139,
+        "n_wallets": 802,
+        "top1_share": 0.471
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 17874,
+        "hit": 0.1842,
+        "precio_medio": 0.1881,
+        "z": -1.319,
+        "n_wallets": 600,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 27011,
+        "hit": 0.5731,
+        "precio_medio": 0.5826,
+        "z": -3.167,
+        "n_wallets": 904,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 1433,
+        "hit": 0.0063,
+        "precio_medio": 0.0262,
+        "z": -4.728,
+        "n_wallets": 196,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "BTC#15m": {
+    "significativo": true,
+    "bandas": [
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": true,
+        "n": 52608,
+        "hit": 0.433,
+        "precio_medio": 0.4051,
+        "z": 13.014,
+        "n_wallets": 2401,
+        "top1_share": 0.044
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": true,
+        "n": 42066,
+        "hit": 0.191,
+        "precio_medio": 0.1812,
+        "z": 5.213,
+        "n_wallets": 1896,
+        "top1_share": 0.096
+      },
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": false,
+        "n": 55714,
+        "hit": 0.9545,
+        "precio_medio": 0.9531,
+        "z": 1.596,
+        "n_wallets": 1357,
+        "top1_share": 3.238
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 51012,
+        "hit": 0.7948,
+        "precio_medio": 0.7994,
+        "z": -2.625,
+        "n_wallets": 1903,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 8204,
+        "hit": 0.0168,
+        "precio_medio": 0.0216,
+        "z": -2.997,
+        "n_wallets": 727,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 61886,
+        "hit": 0.5741,
+        "precio_medio": 0.5827,
+        "z": -4.303,
+        "n_wallets": 2501,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00",
+    "banda_lo": 0.3,
+    "banda_hi": 0.5,
+    "z": 13.014,
+    "n": 52608,
+    "n_wallets": 2401,
+    "top1_share": 0.044,
+    "rest_lo_min": 4.37,
+    "rest_hi_min": 13.78,
+    "rest_mediana_min": 9.77,
+    "n_ganadoras": 22778
+  },
+  "BNB#15m": {
+    "significativo": false,
+    "bandas": [
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 3001,
+        "hit": 0.6008,
+        "precio_medio": 0.5871,
+        "z": 1.527,
+        "n_wallets": 165,
+        "top1_share": 0.371
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 2730,
+        "hit": 0.1956,
+        "precio_medio": 0.1847,
+        "z": 1.473,
+        "n_wallets": 132,
+        "top1_share": 0.738
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 217,
+        "hit": 0.023,
+        "precio_medio": 0.0248,
+        "z": -0.164,
+        "n_wallets": 42,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 2663,
+        "hit": 0.3763,
+        "precio_medio": 0.399,
+        "z": -2.397,
+        "n_wallets": 155,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 2912,
+        "hit": 0.772,
+        "precio_medio": 0.8005,
+        "z": -3.853,
+        "n_wallets": 146,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": false,
+        "n": 3404,
+        "hit": 0.9448,
+        "precio_medio": 0.9609,
+        "z": -4.864,
+        "n_wallets": 144,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "DOGE#15m": {
+    "significativo": true,
+    "bandas": [
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": true,
+        "n": 3839,
+        "hit": 0.4379,
+        "precio_medio": 0.395,
+        "z": 5.428,
+        "n_wallets": 180,
+        "top1_share": 0.32
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 3822,
+        "hit": 0.2104,
+        "precio_medio": 0.1878,
+        "z": 3.571,
+        "n_wallets": 124,
+        "top1_share": 0.4
+      },
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": false,
+        "n": 2656,
+        "hit": 0.9703,
+        "precio_medio": 0.9661,
+        "z": 1.171,
+        "n_wallets": 145,
+        "top1_share": 0.502
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 333,
+        "hit": 0.006,
+        "precio_medio": 0.0206,
+        "z": -1.872,
+        "n_wallets": 46,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 4352,
+        "hit": 0.5538,
+        "precio_medio": 0.5828,
+        "z": -3.884,
+        "n_wallets": 210,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 2582,
+        "hit": 0.7339,
+        "precio_medio": 0.7919,
+        "z": -7.25,
+        "n_wallets": 148,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00",
+    "banda_lo": 0.3,
+    "banda_hi": 0.5,
+    "z": 5.428,
+    "n": 3839,
+    "n_wallets": 180,
+    "top1_share": 0.32,
+    "rest_lo_min": 7.85,
+    "rest_hi_min": 14.17,
+    "rest_mediana_min": 12.28,
+    "n_ganadoras": 1681
   },
   "XRP#15m": {
     "significativo": true,
@@ -925,34 +1233,34 @@
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": true,
-        "n": 6564,
-        "hit": 0.4305,
-        "precio_medio": 0.3992,
-        "z": 5.177,
-        "n_wallets": 286,
-        "top1_share": 0.169
+        "n": 6574,
+        "hit": 0.4317,
+        "precio_medio": 0.3993,
+        "z": 5.362,
+        "n_wallets": 287,
+        "top1_share": 0.166
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": true,
-        "n": 4914,
-        "hit": 0.2208,
-        "precio_medio": 0.1948,
-        "z": 4.599,
+        "n": 4913,
+        "hit": 0.2215,
+        "precio_medio": 0.1952,
+        "z": 4.651,
         "n_wallets": 221,
-        "top1_share": 0.264
+        "top1_share": 0.271
       },
       {
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": true,
-        "n": 4704,
-        "hit": 0.9724,
+        "n": 4699,
+        "hit": 0.9723,
         "precio_medio": 0.9629,
-        "z": 3.446,
-        "n_wallets": 230,
-        "top1_share": 0.33
+        "z": 3.422,
+        "n_wallets": 231,
+        "top1_share": 0.329
       },
       {
         "banda_lo": 0.0,
@@ -969,10 +1277,10 @@
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 7395,
-        "hit": 0.5817,
-        "precio_medio": 0.5836,
-        "z": -0.319,
+        "n": 7399,
+        "hit": 0.5826,
+        "precio_medio": 0.5835,
+        "z": -0.148,
         "n_wallets": 314,
         "top1_share": 1.0
       },
@@ -980,25 +1288,25 @@
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 5117,
-        "hit": 0.7495,
+        "n": 5080,
+        "hit": 0.7496,
         "precio_medio": 0.7865,
-        "z": -6.471,
+        "z": -6.411,
         "n_wallets": 243,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
+    "actualizado": "2026-12-03T03:08:01+00:00",
     "banda_lo": 0.3,
     "banda_hi": 0.5,
-    "z": 5.177,
-    "n": 6564,
-    "n_wallets": 286,
-    "top1_share": 0.169,
+    "z": 5.362,
+    "n": 6574,
+    "n_wallets": 287,
+    "top1_share": 0.166,
     "rest_lo_min": 5.22,
-    "rest_hi_min": 13.98,
-    "rest_mediana_min": 10.75,
-    "n_ganadoras": 2826
+    "rest_hi_min": 13.97,
+    "rest_mediana_min": 10.73,
+    "n_ganadoras": 2838
   },
   "SOL#15m": {
     "significativo": true,
@@ -1007,10 +1315,10 @@
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": true,
-        "n": 8260,
-        "hit": 0.4183,
-        "precio_medio": 0.4013,
-        "z": 3.151,
+        "n": 8281,
+        "hit": 0.4184,
+        "precio_medio": 0.4012,
+        "z": 3.2,
         "n_wallets": 384,
         "top1_share": 0.082
       },
@@ -1018,22 +1326,22 @@
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 5865,
-        "hit": 0.1968,
-        "precio_medio": 0.1919,
-        "z": 0.939,
-        "n_wallets": 315,
-        "top1_share": 0.858
+        "n": 5868,
+        "hit": 0.1979,
+        "precio_medio": 0.192,
+        "z": 1.13,
+        "n_wallets": 314,
+        "top1_share": 0.738
       },
       {
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": false,
-        "n": 6880,
-        "hit": 0.9545,
+        "n": 6898,
+        "hit": 0.9546,
         "precio_medio": 0.956,
-        "z": -0.613,
-        "n_wallets": 274,
+        "z": -0.552,
+        "n_wallets": 272,
         "top1_share": 1.0
       },
       {
@@ -1043,19 +1351,19 @@
         "n": 486,
         "hit": 0.0144,
         "precio_medio": 0.024,
-        "z": -1.388,
-        "n_wallets": 84,
+        "z": -1.386,
+        "n_wallets": 85,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 6336,
-        "hit": 0.7787,
+        "n": 6282,
+        "hit": 0.7786,
         "precio_medio": 0.802,
         "z": -4.651,
-        "n_wallets": 344,
+        "n_wallets": 342,
         "top1_share": 1.0
       },
       {
@@ -1063,332 +1371,24 @@
         "banda_hi": 0.7,
         "pasa_gates": false,
         "n": 8652,
-        "hit": 0.5533,
-        "precio_medio": 0.5799,
-        "z": -5.009,
-        "n_wallets": 431,
+        "hit": 0.5544,
+        "precio_medio": 0.5798,
+        "z": -4.776,
+        "n_wallets": 432,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
+    "actualizado": "2026-12-03T03:08:01+00:00",
     "banda_lo": 0.3,
     "banda_hi": 0.5,
-    "z": 3.151,
-    "n": 8260,
+    "z": 3.2,
+    "n": 8281,
     "n_wallets": 384,
     "top1_share": 0.082,
     "rest_lo_min": 5.08,
-    "rest_hi_min": 13.98,
+    "rest_hi_min": 13.97,
     "rest_mediana_min": 10.72,
-    "n_ganadoras": 3455
-  },
-  "DOGE#15m": {
-    "significativo": true,
-    "bandas": [
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": true,
-        "n": 3814,
-        "hit": 0.4386,
-        "precio_medio": 0.3951,
-        "z": 5.504,
-        "n_wallets": 182,
-        "top1_share": 0.311
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": true,
-        "n": 3829,
-        "hit": 0.2079,
-        "precio_medio": 0.1878,
-        "z": 3.19,
-        "n_wallets": 125,
-        "top1_share": 0.387
-      },
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": false,
-        "n": 2671,
-        "hit": 0.9704,
-        "precio_medio": 0.9659,
-        "z": 1.283,
-        "n_wallets": 146,
-        "top1_share": 0.443
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 335,
-        "hit": 0.006,
-        "precio_medio": 0.0205,
-        "z": -1.875,
-        "n_wallets": 46,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 4351,
-        "hit": 0.5537,
-        "precio_medio": 0.5829,
-        "z": -3.917,
-        "n_wallets": 210,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 2595,
-        "hit": 0.7368,
-        "precio_medio": 0.7921,
-        "z": -6.941,
-        "n_wallets": 148,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
-    "banda_lo": 0.3,
-    "banda_hi": 0.5,
-    "z": 5.504,
-    "n": 3814,
-    "n_wallets": 182,
-    "top1_share": 0.311,
-    "rest_lo_min": 7.85,
-    "rest_hi_min": 14.17,
-    "rest_mediana_min": 12.3,
-    "n_ganadoras": 1673
-  },
-  "ETH#15m": {
-    "significativo": false,
-    "bandas": [
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": true,
-        "n": 16728,
-        "hit": 0.9695,
-        "precio_medio": 0.9521,
-        "z": 10.493,
-        "n_wallets": 550,
-        "top1_share": 0.13
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 19728,
-        "hit": 0.8013,
-        "precio_medio": 0.7964,
-        "z": 1.712,
-        "n_wallets": 699,
-        "top1_share": 0.429
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 24618,
-        "hit": 0.4073,
-        "precio_medio": 0.4046,
-        "z": 0.852,
-        "n_wallets": 803,
-        "top1_share": 0.565
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 17892,
-        "hit": 0.1841,
-        "precio_medio": 0.1882,
-        "z": -1.415,
-        "n_wallets": 598,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 27138,
-        "hit": 0.5728,
-        "precio_medio": 0.5827,
-        "z": -3.325,
-        "n_wallets": 904,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 1427,
-        "hit": 0.0063,
-        "precio_medio": 0.0262,
-        "z": -4.707,
-        "n_wallets": 195,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
-  },
-  "BNB#15m": {
-    "significativo": false,
-    "bandas": [
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 3000,
-        "hit": 0.6007,
-        "precio_medio": 0.5871,
-        "z": 1.507,
-        "n_wallets": 164,
-        "top1_share": 0.375
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 2717,
-        "hit": 0.1951,
-        "precio_medio": 0.1845,
-        "z": 1.424,
-        "n_wallets": 132,
-        "top1_share": 0.766
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 215,
-        "hit": 0.0233,
-        "precio_medio": 0.0247,
-        "z": -0.139,
-        "n_wallets": 42,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 2655,
-        "hit": 0.377,
-        "precio_medio": 0.3991,
-        "z": -2.318,
-        "n_wallets": 155,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 2899,
-        "hit": 0.773,
-        "precio_medio": 0.8001,
-        "z": -3.649,
-        "n_wallets": 146,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": false,
-        "n": 3386,
-        "hit": 0.9445,
-        "precio_medio": 0.9609,
-        "z": -4.926,
-        "n_wallets": 144,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
-  },
-  "BTC#15m": {
-    "significativo": true,
-    "bandas": [
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": true,
-        "n": 52560,
-        "hit": 0.4314,
-        "precio_medio": 0.4052,
-        "z": 12.264,
-        "n_wallets": 2399,
-        "top1_share": 0.042
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": true,
-        "n": 41934,
-        "hit": 0.1892,
-        "precio_medio": 0.1812,
-        "z": 4.24,
-        "n_wallets": 1897,
-        "top1_share": 0.114
-      },
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": false,
-        "n": 55636,
-        "hit": 0.9544,
-        "precio_medio": 0.9531,
-        "z": 1.497,
-        "n_wallets": 1359,
-        "top1_share": 3.454
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 50879,
-        "hit": 0.7964,
-        "precio_medio": 0.7993,
-        "z": -1.615,
-        "n_wallets": 1904,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 8165,
-        "hit": 0.0169,
-        "precio_medio": 0.0216,
-        "z": -2.942,
-        "n_wallets": 724,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 61918,
-        "hit": 0.5756,
-        "precio_medio": 0.5826,
-        "z": -3.532,
-        "n_wallets": 2497,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
-    "banda_lo": 0.3,
-    "banda_hi": 0.5,
-    "z": 12.264,
-    "n": 52560,
-    "n_wallets": 2399,
-    "top1_share": 0.042,
-    "rest_lo_min": 4.38,
-    "rest_hi_min": 13.8,
-    "rest_mediana_min": 9.83,
-    "n_ganadoras": 22675
+    "n_ganadoras": 3465
   },
   "DOGE#5m": {
     "significativo": false,
@@ -1396,55 +1396,55 @@
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 71,
-        "hit": 0.0563,
-        "precio_medio": 0.0222,
-        "z": 1.952,
-        "n_wallets": 29,
-        "top1_share": 0.395
+        "pasa_gates": true,
+        "n": 70,
+        "hit": 0.0571,
+        "precio_medio": 0.0213,
+        "z": 2.08,
+        "n_wallets": 28,
+        "top1_share": 0.381
       },
       {
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 2543,
-        "hit": 0.5808,
-        "precio_medio": 0.5684,
-        "z": 1.264,
-        "n_wallets": 183,
-        "top1_share": 0.795
+        "n": 2534,
+        "hit": 0.5789,
+        "precio_medio": 0.5683,
+        "z": 1.076,
+        "n_wallets": 184,
+        "top1_share": 1.025
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 1052,
-        "hit": 0.2139,
-        "precio_medio": 0.2013,
-        "z": 1.018,
-        "n_wallets": 108,
-        "top1_share": 1.239
+        "n": 1041,
+        "hit": 0.2075,
+        "precio_medio": 0.2009,
+        "z": 0.528,
+        "n_wallets": 107,
+        "top1_share": 1.36
       },
       {
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": false,
-        "n": 1632,
-        "hit": 0.4056,
-        "precio_medio": 0.4067,
-        "z": -0.088,
-        "n_wallets": 145,
-        "top1_share": 1.0
+        "n": 1641,
+        "hit": 0.4113,
+        "precio_medio": 0.4073,
+        "z": 0.33,
+        "n_wallets": 144,
+        "top1_share": 1.545
       },
       {
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 1161,
-        "hit": 0.7614,
-        "precio_medio": 0.7913,
-        "z": -2.505,
+        "n": 1157,
+        "hit": 0.758,
+        "precio_medio": 0.7915,
+        "z": -2.808,
         "n_wallets": 150,
         "top1_share": 1.0
       },
@@ -1452,15 +1452,21 @@
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": false,
-        "n": 2574,
-        "hit": 0.9545,
-        "precio_medio": 0.9674,
-        "z": -3.658,
-        "n_wallets": 193,
+        "n": 2545,
+        "hit": 0.954,
+        "precio_medio": 0.9671,
+        "z": -3.706,
+        "n_wallets": 190,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00",
+    "banda_lo": 0.0,
+    "banda_hi": 0.05,
+    "z": 2.08,
+    "n": 70,
+    "n_wallets": 28,
+    "top1_share": 0.381
   },
   "BTC#5m": {
     "significativo": true,
@@ -1469,224 +1475,80 @@
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": true,
-        "n": 50100,
-        "hit": 0.9106,
-        "precio_medio": 0.805,
-        "z": 59.654,
-        "n_wallets": 3574,
+        "n": 50065,
+        "hit": 0.9137,
+        "precio_medio": 0.8054,
+        "z": 61.177,
+        "n_wallets": 3577,
         "top1_share": 0.036
       },
       {
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": true,
-        "n": 35275,
-        "hit": 0.678,
-        "precio_medio": 0.5958,
-        "z": 31.45,
-        "n_wallets": 3447,
-        "top1_share": 0.055
+        "n": 34709,
+        "hit": 0.6789,
+        "precio_medio": 0.5957,
+        "z": 31.567,
+        "n_wallets": 3419,
+        "top1_share": 0.056
       },
       {
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": true,
-        "n": 60177,
-        "hit": 0.9783,
-        "precio_medio": 0.9548,
-        "z": 27.747,
-        "n_wallets": 2943,
+        "n": 60376,
+        "hit": 0.9784,
+        "precio_medio": 0.9546,
+        "z": 28.063,
+        "n_wallets": 2960,
         "top1_share": 0.022
       },
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
         "pasa_gates": false,
-        "n": 6348,
-        "hit": 0.0113,
+        "n": 6330,
+        "hit": 0.0114,
         "precio_medio": 0.0204,
-        "z": -5.113,
-        "n_wallets": 1323,
+        "z": -5.09,
+        "n_wallets": 1321,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": false,
-        "n": 30048,
-        "hit": 0.3196,
-        "precio_medio": 0.3957,
-        "z": -26.987,
-        "n_wallets": 3040,
+        "n": 29601,
+        "hit": 0.3174,
+        "precio_medio": 0.3956,
+        "z": -27.514,
+        "n_wallets": 3008,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 35239,
-        "hit": 0.0843,
-        "precio_medio": 0.1782,
-        "z": -46.043,
-        "n_wallets": 2888,
+        "n": 35467,
+        "hit": 0.0818,
+        "precio_medio": 0.1778,
+        "z": -47.271,
+        "n_wallets": 2897,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
+    "actualizado": "2026-12-03T03:08:01+00:00",
     "banda_lo": 0.7,
     "banda_hi": 0.9,
-    "z": 59.654,
-    "n": 50100,
-    "n_wallets": 3574,
+    "z": 61.177,
+    "n": 50065,
+    "n_wallets": 3577,
     "top1_share": 0.036,
-    "rest_lo_min": 1.68,
+    "rest_lo_min": 1.7,
     "rest_hi_min": 3.7,
-    "rest_mediana_min": 2.73,
-    "n_ganadoras": 45621
-  },
-  "SOL#5m": {
-    "significativo": false,
-    "bandas": [
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": false,
-        "n": 4936,
-        "hit": 0.9678,
-        "precio_medio": 0.9625,
-        "z": 1.949,
-        "n_wallets": 458,
-        "top1_share": 0.116
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 2903,
-        "hit": 0.2056,
-        "precio_medio": 0.1998,
-        "z": 0.79,
-        "n_wallets": 260,
-        "top1_share": 0.958
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 4526,
-        "hit": 0.409,
-        "precio_medio": 0.4061,
-        "z": 0.393,
-        "n_wallets": 363,
-        "top1_share": 2.333
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 3145,
-        "hit": 0.801,
-        "precio_medio": 0.7989,
-        "z": 0.281,
-        "n_wallets": 427,
-        "top1_share": 1.986
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 231,
-        "hit": 0.0216,
-        "precio_medio": 0.0238,
-        "z": -0.212,
-        "n_wallets": 79,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 5511,
-        "hit": 0.5357,
-        "precio_medio": 0.5708,
-        "z": -5.274,
-        "n_wallets": 469,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
-  },
-  "BNB#5m": {
-    "significativo": false,
-    "bandas": [
-      {
-        "banda_lo": 0.5,
-        "banda_hi": 0.7,
-        "pasa_gates": false,
-        "n": 1563,
-        "hit": 0.6168,
-        "precio_medio": 0.5813,
-        "z": 2.839,
-        "n_wallets": 148,
-        "top1_share": 0.515
-      },
-      {
-        "banda_lo": 0.0,
-        "banda_hi": 0.05,
-        "pasa_gates": false,
-        "n": 30,
-        "hit": 0.1,
-        "precio_medio": 0.0255,
-        "z": 2.585,
-        "n_wallets": 17,
-        "top1_share": 0.43
-      },
-      {
-        "banda_lo": 0.7,
-        "banda_hi": 0.9,
-        "pasa_gates": false,
-        "n": 1104,
-        "hit": 0.8025,
-        "precio_medio": 0.7891,
-        "z": 1.098,
-        "n_wallets": 138,
-        "top1_share": 0.81
-      },
-      {
-        "banda_lo": 0.05,
-        "banda_hi": 0.3,
-        "pasa_gates": false,
-        "n": 861,
-        "hit": 0.1998,
-        "precio_medio": 0.2006,
-        "z": -0.057,
-        "n_wallets": 107,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.9,
-        "banda_hi": 1.0,
-        "pasa_gates": false,
-        "n": 2269,
-        "hit": 0.9625,
-        "precio_medio": 0.9684,
-        "z": -1.59,
-        "n_wallets": 169,
-        "top1_share": 1.0
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 1278,
-        "hit": 0.3717,
-        "precio_medio": 0.4077,
-        "z": -2.619,
-        "n_wallets": 141,
-        "top1_share": 1.0
-      }
-    ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "rest_mediana_min": 2.75,
+    "n_ganadoras": 45742
   },
   "XRP#5m": {
     "significativo": false,
@@ -1695,70 +1557,214 @@
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": true,
-        "n": 3198,
-        "hit": 0.9744,
-        "precio_medio": 0.9644,
-        "z": 3.034,
-        "n_wallets": 268,
-        "top1_share": 0.087
+        "n": 3196,
+        "hit": 0.9728,
+        "precio_medio": 0.9642,
+        "z": 2.623,
+        "n_wallets": 269,
+        "top1_share": 0.101
       },
       {
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 3870,
-        "hit": 0.5866,
-        "precio_medio": 0.57,
-        "z": 2.086,
-        "n_wallets": 300,
-        "top1_share": 1.064
-      },
-      {
-        "banda_lo": 0.3,
-        "banda_hi": 0.5,
-        "pasa_gates": false,
-        "n": 3483,
-        "hit": 0.4103,
-        "precio_medio": 0.4117,
-        "z": -0.168,
-        "n_wallets": 252,
-        "top1_share": 1.0
+        "n": 3837,
+        "hit": 0.588,
+        "precio_medio": 0.5705,
+        "z": 2.187,
+        "n_wallets": 301,
+        "top1_share": 0.954
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 2044,
-        "hit": 0.1967,
-        "precio_medio": 0.2016,
-        "z": -0.56,
+        "n": 2023,
+        "hit": 0.2046,
+        "precio_medio": 0.2003,
+        "z": 0.485,
         "n_wallets": 184,
+        "top1_share": 1.036
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 3442,
+        "hit": 0.4102,
+        "precio_medio": 0.4112,
+        "z": -0.112,
+        "n_wallets": 248,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
         "pasa_gates": false,
-        "n": 93,
-        "hit": 0.0108,
-        "precio_medio": 0.0198,
-        "z": -0.626,
-        "n_wallets": 43,
+        "n": 89,
+        "hit": 0.0112,
+        "precio_medio": 0.0205,
+        "z": -0.619,
+        "n_wallets": 40,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": false,
-        "n": 2330,
-        "hit": 0.7575,
-        "precio_medio": 0.7962,
-        "z": -4.634,
-        "n_wallets": 264,
+        "n": 2326,
+        "hit": 0.7584,
+        "precio_medio": 0.7963,
+        "z": -4.541,
+        "n_wallets": 263,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00"
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "BNB#5m": {
+    "significativo": false,
+    "bandas": [
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 1562,
+        "hit": 0.6172,
+        "precio_medio": 0.5814,
+        "z": 2.861,
+        "n_wallets": 148,
+        "top1_share": 0.532
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 28,
+        "hit": 0.1071,
+        "precio_medio": 0.0245,
+        "z": 2.827,
+        "n_wallets": 16,
+        "top1_share": 0.415
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 1123,
+        "hit": 0.8032,
+        "precio_medio": 0.7893,
+        "z": 1.144,
+        "n_wallets": 143,
+        "top1_share": 0.888
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 874,
+        "hit": 0.2002,
+        "precio_medio": 0.2003,
+        "z": -0.007,
+        "n_wallets": 108,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": false,
+        "n": 2190,
+        "hit": 0.9621,
+        "precio_medio": 0.9686,
+        "z": -1.748,
+        "n_wallets": 171,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 1305,
+        "hit": 0.3747,
+        "precio_medio": 0.4069,
+        "z": -2.365,
+        "n_wallets": 142,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00"
+  },
+  "SOL#5m": {
+    "significativo": false,
+    "bandas": [
+      {
+        "banda_lo": 0.9,
+        "banda_hi": 1.0,
+        "pasa_gates": true,
+        "n": 5126,
+        "hit": 0.9688,
+        "precio_medio": 0.9626,
+        "z": 2.342,
+        "n_wallets": 471,
+        "top1_share": 0.099
+      },
+      {
+        "banda_lo": 0.05,
+        "banda_hi": 0.3,
+        "pasa_gates": false,
+        "n": 2918,
+        "hit": 0.2118,
+        "precio_medio": 0.1997,
+        "z": 1.631,
+        "n_wallets": 263,
+        "top1_share": 0.72
+      },
+      {
+        "banda_lo": 0.3,
+        "banda_hi": 0.5,
+        "pasa_gates": false,
+        "n": 4507,
+        "hit": 0.414,
+        "precio_medio": 0.4067,
+        "z": 0.998,
+        "n_wallets": 371,
+        "top1_share": 1.022
+      },
+      {
+        "banda_lo": 0.7,
+        "banda_hi": 0.9,
+        "pasa_gates": false,
+        "n": 3167,
+        "hit": 0.8011,
+        "precio_medio": 0.7996,
+        "z": 0.203,
+        "n_wallets": 428,
+        "top1_share": 2.943
+      },
+      {
+        "banda_lo": 0.0,
+        "banda_hi": 0.05,
+        "pasa_gates": false,
+        "n": 227,
+        "hit": 0.022,
+        "precio_medio": 0.0237,
+        "z": -0.17,
+        "n_wallets": 79,
+        "top1_share": 1.0
+      },
+      {
+        "banda_lo": 0.5,
+        "banda_hi": 0.7,
+        "pasa_gates": false,
+        "n": 5563,
+        "hit": 0.5303,
+        "precio_medio": 0.5707,
+        "z": -6.092,
+        "n_wallets": 472,
+        "top1_share": 1.0
+      }
+    ],
+    "actualizado": "2026-12-03T03:08:01+00:00"
   },
   "ETH#5m": {
     "significativo": true,
@@ -1767,80 +1773,80 @@
         "banda_lo": 0.9,
         "banda_hi": 1.0,
         "pasa_gates": true,
-        "n": 12250,
-        "hit": 0.9641,
+        "n": 12430,
+        "hit": 0.9657,
         "precio_medio": 0.9546,
-        "z": 5.034,
-        "n_wallets": 713,
-        "top1_share": 0.05
+        "z": 5.938,
+        "n_wallets": 721,
+        "top1_share": 0.045
       },
       {
         "banda_lo": 0.7,
         "banda_hi": 0.9,
         "pasa_gates": true,
-        "n": 9394,
-        "hit": 0.8202,
-        "precio_medio": 0.801,
-        "z": 4.67,
+        "n": 9459,
+        "hit": 0.8243,
+        "precio_medio": 0.8007,
+        "z": 5.756,
         "n_wallets": 841,
-        "top1_share": 0.17
+        "top1_share": 0.149
       },
       {
         "banda_lo": 0.3,
         "banda_hi": 0.5,
         "pasa_gates": true,
-        "n": 9742,
-        "hit": 0.4278,
-        "precio_medio": 0.4107,
-        "z": 3.428,
-        "n_wallets": 813,
-        "top1_share": 0.106
+        "n": 9703,
+        "hit": 0.4282,
+        "precio_medio": 0.4103,
+        "z": 3.582,
+        "n_wallets": 806,
+        "top1_share": 0.108
       },
       {
         "banda_lo": 0.0,
         "banda_hi": 0.05,
         "pasa_gates": false,
-        "n": 758,
-        "hit": 0.029,
+        "n": 769,
+        "hit": 0.0286,
         "precio_medio": 0.0248,
-        "z": 0.755,
+        "z": 0.681,
         "n_wallets": 185,
-        "top1_share": 0.56
+        "top1_share": 0.616
       },
       {
         "banda_lo": 0.5,
         "banda_hi": 0.7,
         "pasa_gates": false,
-        "n": 12390,
-        "hit": 0.5554,
-        "precio_medio": 0.5782,
-        "z": -5.121,
-        "n_wallets": 995,
+        "n": 12328,
+        "hit": 0.5552,
+        "precio_medio": 0.5781,
+        "z": -5.159,
+        "n_wallets": 982,
         "top1_share": 1.0
       },
       {
         "banda_lo": 0.05,
         "banda_hi": 0.3,
         "pasa_gates": false,
-        "n": 7558,
-        "hit": 0.1537,
-        "precio_medio": 0.1794,
-        "z": -5.82,
-        "n_wallets": 567,
+        "n": 7581,
+        "hit": 0.15,
+        "precio_medio": 0.1788,
+        "z": -6.555,
+        "n_wallets": 566,
         "top1_share": 1.0
       }
     ],
-    "actualizado": "2026-12-03T02:08:01+00:00",
+    "actualizado": "2026-12-03T03:08:01+00:00",
     "banda_lo": 0.7,
     "banda_hi": 0.9,
-    "z": 4.67,
-    "n": 9394,
+    "z": 5.756,
+    "n": 9459,
     "n_wallets": 841,
-    "top1_share": 0.17,
-    "rest_lo_min": 1.78,
-    "rest_hi_min": 3.95,
-    "rest_mediana_min": 2.93,
-    "n_ganadoras": 7705
+    "top1_share": 0.149,
+    "rest_lo_min": 1.82,
+    "rest_hi_min": 3.97,
+    "rest_mediana_min": 2.97,
+    "n_ganadoras": 7797
   },
-  "_actualizado": "2026-12-03T02:08:01+00:00"
+  "_actualizado": "2026-12-03T03:08:01+00:00"
 }
