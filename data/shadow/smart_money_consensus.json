@@ -1,17 +1,10 @@
 {
   "BTC": {
-    "smart_money_consensus": 0.0578,
-    "n_trades_smart": 796,
-    "n_wallets_smart": 5,
-    "smart_money_consensus_ponderado": -0.0199,
-    "n_wallets_smart_ponderado": 5
+    "smart_money_consensus": 0.3196,
+    "n_trades_smart": 97,
+    "n_wallets_smart": 3,
+    "smart_money_consensus_ponderado": -0.1879,
+    "n_wallets_smart_ponderado": 3
   },
-  "ETH": {
-    "smart_money_consensus": -0.8514,
-    "n_trades_smart": 175,
-    "n_wallets_smart": 2,
-    "smart_money_consensus_ponderado": -0.7552,
-    "n_wallets_smart_ponderado": 2
-  },
-  "_actualizado": "2026-12-03T13:39:34+00:00"
+  "_actualizado": "2026-12-03T14:04:28+00:00"
 }
