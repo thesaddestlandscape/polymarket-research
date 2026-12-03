@@ -98,7 +98,7 @@ for i in 1 2 3 4 5; do
   [ -z "$hijos" ] && break
   sleep 1
 done
-if [ -n "${hijos:-}" ]; then log "el hijo viejo sigue vivo tras 5 s ($hijos): TERM"; kill $hijos; sleep 2; hijos=$(ps -eo pid,args | awk '/[l]ibro_estado_ws.py --hijo/ {print $1}'); [ -z "$hijos" ] || die "hijo viejo no muere ($hijos)"; fi
+if [ -n "${hijos:-}" ]; then log "el hijo viejo sigue vivo tras 5 s ($hijos): TERM"; kill $hijos; for i in 1 2 3 4 5 6 7 8; do sleep 1; hijos=$(ps -eo pid,args | awk '/[l]ibro_estado_ws.py --hijo/ {print $1}'); [ -z "$hijos" ] && break; done; [ -z "$hijos" ] || die "hijo viejo no muere en 8 s ($hijos)"; fi   # cierre limpio del hijo: failsafe 7 s
 log "observadores parado y sin hijo"
 log "== P5 habilitar bnreg y esperar a que sea el DUENO del lock (<=20 s) =="
 touch "$DL/BNREG_HABILITADO"; t5=$(date +%s)

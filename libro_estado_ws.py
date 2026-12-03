@@ -32,7 +32,9 @@ nunca. Ahora:
 import asyncio
 import fcntl
 import gzip
+import io
 import queue
+import signal
 import random
 import requests
 import collections
@@ -107,10 +109,16 @@ _ESTADO = {"iniciado": False, "n_tokens": 0, "n_eventos": 0, "ultimo_evento_ms":
 _ES_HIJO = False
 
 
+_LOG_FALLIDOS = [0]          # 2-Dic: logs que no se pudieron escribir (disco lleno...): solo en memoria, lo vuelca el log de cierre
+
+
 def _log(msg):
     # en el hijo stdout es el canal de datos: los logs van SIEMPRE a stderr (mismo fichero de log de la screen)
-    print(f"[{datetime.now(timezone.utc).isoformat(timespec='seconds')}] [libro_estado_ws] {msg}",
-          file=sys.stderr if _ES_HIJO else sys.stdout, flush=True)
+    try:
+        print(f"[{datetime.now(timezone.utc).isoformat(timespec='seconds')}] [libro_estado_ws] {msg}",
+              file=sys.stderr if _ES_HIJO else sys.stdout, flush=True)
+    except Exception:                  # 2-Dic: el logging JAMAS mata a un escritor ni salta un manejador de error (ENOSPC en el propio log)
+        _LOG_FALLIDOS[0] += 1
 
 
 def _trama(obj):
@@ -1105,26 +1113,35 @@ def _hilo_lector(proc):
     """Aplica los lotes del hijo. Si el padre va lento, los lotes esperan en la tubería / el emisor del hijo, nunca
     en el socket: el servidor no ve un consumidor lento."""
     f = proc.stdout
-    while True:
-        try:
-            lote = _leer_trama(f)
-        except Exception as e:
-            _log(f"lector del hijo: {type(e).__name__}: {e}")
-            lote = None
-        if lote is None:
-            return                                   # EOF: el hijo murió (el supervisor lo relanza)
-        ult = None
-        with _LOCK:
-            for tipo, tk, rec in lote:
-                if tipo == "h":
-                    _HIST.setdefault(tk, deque(maxlen=HIST_MAX)).append(rec)
-                    _TOP[tk] = (rec[0], rec[1], rec[7], rec[2], rec[8])
-                    ult = rec[0]
-                    _ESTADO["n_eventos"] += 1
-                elif tipo == "t":
-                    _TRADES.setdefault(tk, deque(maxlen=500)).append(rec)
-        if ult is not None:
-            _ESTADO["ultimo_evento_ms"] = ult
+    eof_limpio = False
+    try:
+        while True:
+            try:
+                lote = _leer_trama(f)
+            except Exception as e:
+                _log(f"lector del hijo: {type(e).__name__}: {e}")
+                return                               # (el finally termina al hijo)
+            if lote is None:
+                eof_limpio = True
+                return                               # EOF: el hijo murió (el supervisor lo relanza)
+            ult = None
+            with _LOCK:
+                for tipo, tk, rec in lote:
+                    if tipo == "h":
+                        _HIST.setdefault(tk, deque(maxlen=HIST_MAX)).append(rec)
+                        _TOP[tk] = (rec[0], rec[1], rec[7], rec[2], rec[8])
+                        ult = rec[0]
+                        _ESTADO["n_eventos"] += 1
+                    elif tipo == "t":
+                        _TRADES.setdefault(tk, deque(maxlen=500)).append(rec)
+            if ult is not None:
+                _ESTADO["ultimo_evento_ms"] = ult
+    finally:
+        if not eof_limpio:
+            try:
+                proc.terminate()                     # 2-Dic: hijo vivo sin que nadie lea su tuberia -> SIGTERM (cierre limpio)
+            except Exception:
+                pass
 
 
 def _supervisor():
@@ -1301,8 +1318,8 @@ class _Emisor:
                     out.write(_trama(lote))
                     out.flush()
                 except (BrokenPipeError, OSError):
-                    _cerrar_libro5()
-                    os._exit(0)                     # el padre murió
+                    _cerrar_todo(1)
+                    _salir_ya()                     # el padre murió (2-Dic: cierre completo compartido; unica ruta de salida, rc 1)
 
 
 class _Registro:
@@ -1311,10 +1328,29 @@ class _Registro:
     ilegible). Los lectores leen todos los del día y toleran el final truncado (vuelco cada 5 s).
     Hilo propio con cola acotada: si el disco va lento se DESCARTA (y se cuenta), nunca se frena la lectura del socket."""
 
+    ESCRITURA_FALLOS_MAX = 8        # 2-Dic (como _Libro5): errores de escritura seguidos sin un periodo sano -> PAUSA (no se crean ficheros; se sondea y se reanuda sola)
+    SANO_FLUSHES = 12               # ~1 min de volcados correctos (con datos) seguidos para dar por sano el disco
+    BACKOFF_MAX_S = 30              # techo BAJO del backoff (5,10,20,30,30...): un incidente corto pierde poco
+    SONDEO_S = 30.0                 # en PAUSA: cada 30 s se sondea el disco (escritura+fsync de prueba en un fichero fijo que se borra)
+    K_GRACIA_S = 900.0              # un token ausente de meta() conserva su k este tiempo (> backoff maximo 30 s): sus filas en cola tras una espera larga no quedan sin k
+
     def __init__(self):
         self.q = queue.Queue(maxsize=200000)
-        self.descartes = 0
-        self.vistos = set()
+        self.descartes = 0                  # TOTAL de lineas no escritas; desglose en self.dc
+        self.dc = {"llena": 0, "error": 0, "post": 0, "sin": 0, "pausa": 0}   # cola llena / error de escritura / post-cierre / cola no vaciada / puts durante la PAUSA
+        self.k_vista = {}                   # token -> ultima vez que aparecio en meta() (poda de k_lineas con K_GRACIA_S)
+        self.k_lineas = {}                  # 2-Dic: token -> fila k de los mercados VIVOS (solo la toca meta()); todo fichero nuevo la reescribe ANTES de cualquier dato
+        self.pausa = False                  # tras ESCRITURA_FALLOS_MAX errores seguidos: put() solo cuenta hasta que la sonda del disco salga bien
+        self.ks_f = set()                   # tokens cuyo k ya esta en el fichero actual (su k en cola seria un duplicado; solo el hilo escritor)
+        self.fin = threading.Event()        # 2-Dic: cierre limpio: el hilo escritor vuelca (acotado) y cierra el miembro gzip
+        self.cerrado = threading.Event()
+        self.lk = threading.Lock()          # 2-Dic: UN lock para fin/pausa + encolar + contadores (put desde el hilo del socket, contadores desde el escritor)
+        self.n_e = 0                        # 2-Dic: contador de sufijo (<pid>0<NNNN>, ver _sufijo): nunca se reescribe un fichero existente
+        self.dia_ne = None
+        self.ruta_f = None                  # (v12) ruta del fichero actual (para fijar su mtime si se suelta roto)
+        self.nb_lineas = 0                  # lineas/bytes escritos desde el ultimo flush correcto (su destino no esta garantizado si falla el fichero)
+        self.nb_bytes = 0
+        self.perdida_buffer_bytes = 0
         # 06-Oct (OK Javi): niveles ask 1-3 (fila l) SOLO de los 5m que cierran con un 15m y SOLO en su último tramo,
         # para que vigia_5m_barato_forward.py reconstruya el VWAP multinivel. token -> cierre (epoch s)
         self.l2 = {}
@@ -1322,15 +1358,33 @@ class _Registro:
         # libro ask COMPLETO en su último tramo (capacidad real de 5m barato / V7). Tipo nuevo: la fila l (3 niveles) no
         # cambia porque la lee el vigía congelado v4.
         self.l2full = set()
+        self._limpiar_sondas()              # 2-Dic: sondas huerfanas de pids muertos
         threading.Thread(target=self._loop, daemon=True, name="registro_ms").start()
 
+    def _c(self, n, causa):
+        """Cuenta n lineas no escritas (el llamante tiene `lk`)."""
+        self.descartes += n
+        self.dc[causa] += n
+
+    def _desc(self, n, causa):
+        with self.lk:
+            self._c(n, causa)
+
     def put(self, linea):
-        try:
-            self.q.put_nowait(linea)
-        except queue.Full:
-            self.descartes += 1
+        with self.lk:                       # check-fin/pausa + encolar + contar, atomico: lo que entra antes del cierre lo ve el drenaje final, lo posterior se cuenta
+            if self.fin.is_set():
+                self._c(1, "post")
+                return
+            if self.pausa:
+                self._c(1, "pausa")
+                return
+            try:
+                self.q.put_nowait(linea)
+            except queue.Full:
+                self._c(1, "llena")
 
     def meta(self, meta):
+        nuevos = {}
         for t, (a, m, mid, fin, lado) in meta.items():
             if m == "5min" and t not in self.l2:
                 try:
@@ -1341,38 +1395,268 @@ class _Registro:
                             self.l2full.add(t)
                 except (TypeError, ValueError):
                     pass
-            if t not in self.vistos:
-                self.vistos.add(t)
-                self.put(f"k,{int(time.time() * 1000)},{t},{a},{m},{mid},{fin},{lado}\n")
+            if t not in self.k_lineas:
+                nuevos[t] = f"k,{int(time.time() * 1000)},{t},{a},{m},{mid},{fin},{lado}\n"
+        ahora = time.time()
+        for t in meta:
+            self.k_vista[t] = ahora
+        ausentes = [t for t, v in self.k_vista.items() if t not in meta and ahora - v > self.K_GRACIA_S]
+        if nuevos or ausentes:       # (v14) copia-al-escribir: UN dict nuevo por meta() (el escritor itera/lee un dict que nunca se muta: sin RuntimeError ni lock); solo meta() lo reemplaza
+            self.k_lineas = {t: ln for t, ln in {**self.k_lineas, **nuevos}.items() if t not in ausentes}
+        for ln in nuevos.values():   # publicado ANTES de encolar: una fila de datos que llegue al escritor ya encuentra su k
+            self.put(ln)
+        for t in ausentes:     # solo se poda lo AUSENTE de un meta() que llego (nunca por reloj sin meta)    # acotado: un token que vuelve tras la gracia reemite su k
+            self.k_vista.pop(t, None)
+
+    @staticmethod
+    def _soltar_roto(f):
+        """2-Dic: tras un error NUNCA se hace flush/close del GzipFile/TextIOWrapper (recomprimiria el buffer y escribiria un trailer/CRC falso
+        sobre un flujo roto): solo se cierra el fichero crudo del SO y el GzipFile se desvia a un BytesIO desechable (lo que su GC intente volcar
+        no llega a ningun fichero ni imprime "Exception ignored"). El fichero queda truncado, igual que tras un corte (los lectores lo toleran)."""
+        try:
+            g = f.buffer
+            if g.fileobj is None:           # ya cerrado (un f.close() que fallo lo deja cerrado y con el crudo liberado): NO se desvia (reabririe su close -> zlib.error en el GC);
+                g.fileobj = io.BytesIO()    # solo se vacia a un sumidero lo que retenga su BufferedWriter (si no, su GC imprimiria "lost gzip_file") y se vuelve a dejar cerrado
+                try:
+                    g._buffer.flush()
+                except Exception:
+                    pass
+                finally:
+                    g.fileobj = None
+                return
+            raw = g.myfileobj
+            g.fileobj = io.BytesIO()        # PRIMERO el desvio (el close del crudo puede fallar al volcar su buffer: ENOSPC/EFBIG) ...
+        except Exception:
+            return
+        try:
+            raw.close()                     # ... y despues el fd crudo: el SO lo cierra aunque el volcado falle
+        except Exception:
+            pass
+
+    @staticmethod
+    def _sufijo(n):
+        """(v13) n=0 -> '' ; 1..9999 -> '0'+4 digitos ; despues '1'+12 digitos (sin fin practico). Solo digitos, ancho fijo por tramo y tramos en orden de caracter:
+        el orden por nombre es el de creacion y la clave de familia del vigia no cambia."""
+        if n <= 0:
+            return ""
+        return f"0{n:04d}" if n <= 9999 else f"1{n - 9999:012d}"
+
+    def _escribir(self, f, linea):
+        """(v12) Escribe una fila de la cola en el fichero actual. `ks_f` = tokens cuya k esta REALMENTE escrita en este fichero: una k duplicada no se
+        escribe (devuelve False) y una fila de datos de un token sin k (su k se descarto: cola llena / PAUSA) la lleva delante, copiada de k_lineas con
+        t_ms = ahora (como las del arranque del fichero). x/b llevan un simbolo, no un token: sin k."""
+        c = linea[0]
+        if c == "k":
+            tk = linea.split(",", 3)[2]
+            if tk in self.ks_f:
+                return False
+            f.write(linea)
+            self.ks_f.add(tk)
+            return True
+        if c in "hqtlL":
+            tk = linea.split(",", 3)[2]
+            if tk not in self.ks_f:
+                kl = self.k_lineas.get(tk)
+                if kl is not None:
+                    f.write(f"k,{int(time.time() * 1000)},{kl.split(',', 2)[2]}")
+                    self.ks_f.add(tk)
+        f.write(linea)
+        return True
+
+    def _roto(self, f):
+        """(v12) Suelta el fichero roto (_soltar_roto) y pone su mtime en now-300 s: cxb60_dryrun_fase0 solo trata como ACTIVO (y min() de W) un fichero con
+        mtime < 120 s, y uno roto ya no crece: sin esto congelaria W hasta 2 min."""
+        self._soltar_roto(f)
+        try:
+            t = time.time() - 300
+            os.utime(self.ruta_f, (t, t))
+        except Exception:
+            pass
+
+    def _cerrar_fichero(self, f):
+        """2-Dic: vuelca lo encolado (max 0,5 s) y cierra el gzip (trailer); acotado para no pasar el plazo del cierre compartido. Si la escritura
+        falla no se cierra el GzipFile roto (se suelta el fd crudo) y su buffer sin garantia se cuenta como perdido. Todo lo que sigue en cola al
+        terminar se cuenta (cola no vaciada) y lo posterior lo cuenta put() (post-cierre). Medianoche: las pocas lineas (<=0,5 s) van al fichero del
+        dia saliente; cada linea lleva su t_ms."""
+        roto = False
+        en_curso = None
+        try:
+            limite = time.time() + 0.5
+            while f is not None and time.time() < limite:
+                en_curso = self.q.get_nowait()
+                if self._escribir(f, en_curso):         # mismo filtro/k que _loop
+                    self.nb_lineas += 1
+                    self.nb_bytes += len(en_curso)
+                en_curso = None
+        except queue.Empty:
+            pass
+        except Exception:
+            roto = True
+            if en_curso is not None:
+                self._desc(1, "error")              # la linea en curso no llego a escribirse
+        with self.lk:                               # tras esto put() cuenta como post-cierre (fin esta puesto): el recuento de la cola es exacto
+            resto = self.q.qsize()
+            self._c(resto, "sin")
+        if f is None:
+            return
+        if roto:
+            self._desc(self.nb_lineas, "error")
+            self.perdida_buffer_bytes += self.nb_bytes
+            self._roto(f)
+            return
+        try:
+            f.close()
+        except Exception:
+            self._desc(self.nb_lineas, "error")     # el cierre fallo: el buffer sin volcar no esta garantizado
+            self.perdida_buffer_bytes += self.nb_bytes
+            self._roto(f)
+
+    def _pausar(self):
+        """ESCRITURA_FALLOS_MAX errores seguidos: PAUSA (no se crean mas ficheros). El estado se pone bajo `lk`; la cola pendiente se drena y cuenta FUERA del lock
+        (put() no se bloquea en el hilo del socket); desde aqui put() solo cuenta. Se reanuda sola cuando _sonda() sale bien."""
+        with self.lk:
+            self.pausa = True
+        n = 0
+        try:
+            while True:
+                self.q.get_nowait()
+                n += 1
+        except queue.Empty:
+            pass
+        if n:
+            self._desc(n, "error")              # (v14) lo que ya estaba en cola al entrar en PAUSA es de la rotura (error); "pausa" = lo que llega despues (put)
+        _log(f"registro_ms: PAUSA tras {self.ESCRITURA_FALLOS_MAX} errores de escritura seguidos; se sondea el disco cada {self.SONDEO_S:.0f} s y todo lo que llegue se cuenta ({self._resumen()})")
+
+    def _sonda(self):
+        """Sondeo BARATO y sin crear ficheros de datos: escritura + fsync de 64 KB en UN fichero oculto fijo que se borra SIEMPRE (finally). Decide SOLO la escritura
+        de prueba (la verdad del disco para ESTE proceso: root escribe en la reserva, donde statvfs.f_bavail diria 0)."""
+        p = REGISTRO_MS_DIR / f".sonda_maker_ms_{os.getpid()}"
+        try:
+            with open(p, "wb") as fh:
+                fh.write(b"0" * 65536)
+                fh.flush()
+                os.fsync(fh.fileno())
+            return True
+        except Exception:
+            return False
+        finally:
+            try:
+                os.unlink(p)
+            except OSError:
+                pass
+
+    @staticmethod
+    def _limpiar_sondas():
+        """Al arrancar: borra las sondas de pids que ya no existen (un kill durante el sondeo) y las de mtime > 5 min aunque el pid exista (pid reutilizado: una sonda
+        viva dura milisegundos)."""
+        try:
+            for p in REGISTRO_MS_DIR.glob(".sonda_maker_ms_*"):
+                try:
+                    try:
+                        os.kill(int(p.name.rsplit("_", 1)[1]), 0)
+                        vivo = True
+                    except ProcessLookupError:
+                        vivo = False
+                    except (ValueError, OSError):
+                        vivo = True
+                    if not vivo or time.time() - p.stat().st_mtime > 300:
+                        p.unlink()
+                except OSError:
+                    pass
+        except OSError:
+            pass
+
+    def _resumen(self):
+        d = self.dc
+        return (f"{self.descartes} lineas descartadas: cola llena {d['llena']}, error de escritura {d['error']}, pausa {d['pausa']}, "
+                f"post-cierre {d['post']}, cola no vaciada {d['sin']}")
 
     def _loop(self):
         dia, f, t_flush, desc_log = None, None, time.time(), 0
+        fallos = sanos = 0                          # errores de escritura seguidos / volcados sanos seguidos
         while True:
+            if self.fin.is_set():
+                self._cerrar_fichero(f)
+                self.cerrado.set()
+                return
+            if self.pausa:                          # sin ficheros: cada SONDEO_S se sondea el disco y, si esta sano, se reanuda sola (sin reinicio)
+                self.fin.wait(self.SONDEO_S)
+                if not self.fin.is_set() and self._sonda():
+                    with self.lk:
+                        self.pausa = False
+                    fallos, sanos = self.ESCRITURA_FALLOS_MAX - 1, 0     # a prueba: si el disco falla otra vez a la primera, vuelve a PAUSA (<=1 fichero por ciclo); 12 volcados sanos limpian el contador
+                    _log(f"registro_ms: REANUDADO: el disco vuelve a aceptar escrituras ({self._resumen()})")
+                continue
             try:
-                linea = self.q.get(timeout=1.0)
+                linea = self.q.get(timeout=0.2)     # 2-Dic: 1,0 -> 0,2 s para reaccionar a `fin` dentro del plazo del cierre
             except queue.Empty:
                 linea = None
             hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             try:
                 if hoy != dia:
-                    if f:
-                        f.close()
-                    dia = hoy
-                    ruta = REGISTRO_MS_DIR / f"maker_ms_{hoy}_{os.getpid()}.csv.gz"
-                    f = gzip.open(ruta, "wt", encoding="utf-8", compresslevel=9)   # 14-Oct (Javi): máxima compresión
-                    f.write("tipo,t_ms,id,c1,c2,c3,c4,c5\n")
-                    self.vistos = set()        # el mapa k se repite en el fichero de cada día
+                    if f is not None:
+                        f.close()                   # si falla, f sigue puesto: el manejador lo suelta
+                        f = None
+                        self.nb_lineas = self.nb_bytes = 0
+                    if hoy != self.dia_ne:
+                        self.n_e, self.dia_ne = 0, hoy      # el sufijo se reinicia cada dia
+                    while True:
+                        # sufijo SOLO de digitos: <pid> el 1o del dia y despues <pid>0<NNNN> (NNNN=0001..9999, ancho fijo: ordena bien por nombre y la clave de familia de
+                        # vigia_loggers_silenciosos lo quita); agotado el tramo "0" sigue el tramo "1" (<pid>1<NNNNNNNNNNNN>: '1' > '0', ancho fijo): NUNCA se para por falta de
+                        # sufijo. Modo "x": nunca se trunca un fichero existente (mismo pid el mismo dia, fichero de un error previo)
+                        ruta = REGISTRO_MS_DIR / f"maker_ms_{hoy}_{os.getpid()}{self._sufijo(self.n_e)}.csv.gz"
+                        try:
+                            nf = gzip.open(ruta, "xt", encoding="utf-8", compresslevel=9)   # 14-Oct (Javi): máxima compresión
+                            break
+                        except FileExistsError:
+                            self.n_e += 1
+                    self.ruta_f = ruta
+                    try:
+                        nf.write("tipo,t_ms,id,c1,c2,c3,c4,c5\n")
+                        nks = set()
+                        ahora_ms = int(time.time() * 1000)
+                        for t, ln in list(self.k_lineas.items()):   # mapa k de los mercados vivos ANTES de cualquier dato (clasifica() decide pm/bn por la 1a fila); t_ms = ahora
+                            nf.write(f"k,{ahora_ms},{ln.split(',', 2)[2]}")
+                            nks.add(t)
+                    except BaseException:
+                        self._roto(nf)
+                        raise
+                    f, dia, self.ks_f = nf, hoy, nks
+                    self.nb_lineas = self.nb_bytes = 0      # (cabecera y k copiados no son lineas de la cola)
                 if linea:
-                    f.write(linea)
+                    if self._escribir(f, linea):    # k duplicada: no se escribe; fila de un token sin k: lleva su k delante
+                        self.nb_lineas += 1
+                        self.nb_bytes += len(linea)
+                    linea = None                    # escrita: si falla el flush de abajo no se cuenta aparte
                 if time.time() - t_flush > 5:
                     f.flush()
                     t_flush = time.time()
+                    if self.nb_lineas:              # solo cuenta un volcado CON datos nuevos
+                        sanos += 1
+                    self.nb_lineas = self.nb_bytes = 0      # volcado correcto: lo anterior esta en disco
+                    if sanos >= self.SANO_FLUSHES:  # disco sano un rato: el contador de fallos vuelve a 0
+                        fallos = 0
                     if self.descartes != desc_log:
-                        _log(f"registro_ms: {self.descartes} líneas descartadas (cola llena)")
+                        _log(f"registro_ms: {self._resumen()}")
                         desc_log = self.descartes
             except Exception as e:
-                _log(f"registro_ms: {type(e).__name__}: {e}")
-                time.sleep(5)
+                fallos += 1
+                sanos = 0
+                _log(f"registro_ms: {type(e).__name__}: {e} (fallo {fallos}/{self.ESCRITURA_FALLOS_MAX})")
+                if linea:                           # sacada de la cola y no escrita: se cuenta (NO se reintenta: sin replay)
+                    self._desc(1, "error")
+                if self.nb_lineas:                  # lo escrito desde el ultimo flush correcto ya no esta garantizado: se cuenta
+                    self._desc(self.nb_lineas, "error")
+                    self.perdida_buffer_bytes += self.nb_bytes
+                    _log(f"registro_ms: perdida_buffer: {self.nb_lineas} lineas ~{self.nb_bytes} bytes sin garantia")
+                    self.nb_lineas = self.nb_bytes = 0
+                if f is not None:                   # fichero roto: solo se suelta el fd crudo; el siguiente open (modo "x") sube el sufijo solo
+                    self._roto(f)
+                    f, dia = None, None
+                if fallos >= self.ESCRITURA_FALLOS_MAX:
+                    self._pausar()
+                else:
+                    self.fin.wait(min(self.BACKOFF_MAX_S, 5 * 2 ** (fallos - 1)))     # backoff 5, 10, 20, 30, 30 ... s; despierta si hay cierre
 
 
 TXLOG_DIR = Path(os.environ.get("TXLOG_DIR", "/mnt/HC_Volume_106538179/libro5_tx"))
@@ -1390,6 +1674,9 @@ def _txlog(t_ev, tk, tx):
         ahora = time.time()
         dia = time.strftime("%Y-%m-%d", time.gmtime(ahora))
         with _TXLK:
+            if _TX.get("cerrado"):
+                _TX["tras_cierre"] = _TX.get("tras_cierre", 0) + 1     # 2-Dic: lineas llegadas tras cerrar (salida inminente): contadas y logueadas
+                return
             if _TX["dia"] != dia:
                 if _TX["f"] is not None:
                     _TX["f"].close()
@@ -1407,6 +1694,9 @@ def _txlog(t_ev, tk, tx):
                 _TX["flush"] = ahora
     except Exception:
         _TX["malos"] += 1
+
+
+_SIN_LK = threading.Lock()      # (solo para _Libro5 construidos con __new__ en tests, sin self.lk)
 
 
 class _Libro5:
@@ -1483,17 +1773,28 @@ class _Libro5:
     def put(self, items, recv=None):
         """Una sola escritura en cola por mensaje del WS. Único dueño de self.perdida: la pérdida se marca EN BANDA (la
         G,*,cola_llena va al frente del primer lote que sí entra, en su punto real del flujo)."""
-        if not self.activo or not items:
+        if not items:
             return
         r = _T_RECV[0] if recv is None else recv
-        if self.perdida:
-            items = [("G", int(time.time() * 1000), "*", "cola_llena")] + items
-        try:
-            self.q.put_nowait((r, items))
-            self.perdida = False
-        except queue.Full:
-            self.descartes += len(items)
-            self.perdida = True
+        with (getattr(self, "lk", None) or _SIN_LK):      # 2-Dic: fin + encolar + contar ATOMICO (como _Registro.put): lo que entra antes del cierre lo ve el drenaje final, lo posterior se cuenta
+            if not self.activo:                   # (v14) desactivado (pausa por volumen/interruptor, reintento tras error, autodesactivacion): nadie vaciaria esto -> CONTADO (antes se perdia sin contar)
+                self.descartes += len(items)
+                self.desc_desact = getattr(self, "desc_desact", 0) + len(items)
+                return
+            fin = getattr(self, "fin", None)      # (los tests construyen _Libro5 con __new__, sin fin ni lk)
+            if fin is not None and fin.is_set():   # tras el cierre no se encola (nadie lo vaciaria): contado (desc_cierre: post-cierre o cola no vaciada)
+                self.descartes += len(items)
+                self.desc_cierre = getattr(self, "desc_cierre", 0) + len(items)
+                return
+            if self.perdida:
+                items = [("G", int(time.time() * 1000), "*", "cola_llena")] + items
+            try:
+                self.q.put_nowait((r, items))
+                self.perdida = False
+            except queue.Full:
+                self.descartes += len(items)
+                self.desc_llena = getattr(self, "desc_llena", 0) + len(items)
+                self.perdida = True
 
     def grabable(self, tk, k):
         """Solo los 5m vivos y solo desde la conexión de su grupo dueño (un token no se graba dos veces)."""
@@ -1624,9 +1925,13 @@ class _Libro5:
             pass
 
     def _vaciar(self):
+        """(v14) Vacia la cola de un escritor desactivado (pausa/error): cada fila vaciada se CUENTA (descartes + desc_desact) bajo el lock de put()."""
         try:
             while True:
-                self.q.get_nowait()
+                n = len(self.q.get_nowait()[1])
+                with (getattr(self, "lk", None) or _SIN_LK):
+                    self.descartes += n
+                    self.desc_desact = getattr(self, "desc_desact", 0) + n
         except queue.Empty:
             pass
 
@@ -1694,7 +1999,17 @@ class _Libro5:
                 pass
             finally:
                 cerrar_fichero()
-                self._vaciar()
+                try:                                    # 2-Dic: lo que siga en cola se pierde al salir: se CUENTA (descartes; log de cierre), bajo el mismo lock que put()
+                    with self.lk:
+                        causa = "desc_cierre" if self.fin.is_set() else "desc_desact"     # (v11) cierre del proceso vs autodesactivacion/error: cada uno con su causa
+                        while True:
+                            n = len(self.q.get_nowait()[1])
+                            self.descartes += n
+                            setattr(self, causa, getattr(self, causa, 0) + n)
+                except queue.Empty:
+                    pass
+                except Exception:
+                    self._vaciar()
 
         while True:
             try:
@@ -1748,7 +2063,8 @@ class _Libro5:
                     if sanos >= self.SANO_FLUSHES:     # disco sano un rato: el contador de fallos vuelve a 0
                         fallos = 0
                     if self.descartes != desc_log:
-                        _log(f"registro_libro5: {self.descartes} filas descartadas (cola llena)")
+                        dcr, dds, dll = getattr(self, "desc_cierre", 0), getattr(self, "desc_desact", 0), getattr(self, "desc_llena", 0)     # 2-Dic/v14: contadores propios por causa (llena + cierre + desact == total)
+                        _log(f"registro_libro5: {self.descartes} filas descartadas (cola llena {dll}, post-cierre o cola no vaciada {dcr}, desactivacion/pausa/error {dds})")
                         desc_log = self.descartes
             except Exception as e:
                 fallos += 1
@@ -1793,8 +2109,8 @@ def _hilo_stdin():
         except Exception:
             m = None
         if m is None:
-            _cerrar_libro5()
-            os._exit(0)                             # EOF: el padre murió o cerró -> el hijo sale
+            _cerrar_todo(1)
+            _salir_ya()                             # EOF: el padre murió o cerró -> el hijo sale (2-Dic: cierre completo compartido; unica ruta de salida, rc 1)
         if m[0] == "tokens":
             if len(m) > 4 and _LIBRO5 is not None:      # ANTES de publicar la versión: el token ya está en libro5
                 try:                                    # cuando el gestor lo suscriba (no se pierde su primer B)
@@ -1804,8 +2120,11 @@ def _hilo_stdin():
             with _DES_LOCK:
                 _DESEADOS["univ"], _DESEADOS["extra"] = m[1], m[2]
                 _DESEADOS["claves"] = m[3] if len(m) > 3 else {}
-                if len(m) > 4:
-                    _REGISTRO.meta(m[4])
+                if len(m) > 4 and _REGISTRO is not None:
+                    try:
+                        _REGISTRO.meta(m[4])
+                    except Exception as e:
+                        _log(f"registro_ms: meta fallida: {type(e).__name__}: {e}")
                 _DESEADOS["ver"] += 1
 
 
@@ -2016,6 +2335,152 @@ def _cerrar_libro5():
             pass
 
 
+_CIERRE_LK = threading.Lock()
+_CIERRE = {"iniciado": False, "rc": 1}
+_CIERRE_HECHO = threading.Event()
+_CIERRE_PLAZO_S = 5.0          # plazo comun de los escritores; el failsafe duro es PLAZO + 2 s
+_LISTOS = threading.Event()    # los escritores (libro5, maker_ms) ya estan construidos (o su construccion fallo)
+
+
+def _salir_ya():
+    """UNICA ruta de salida del hijo tras un cierre (rutas de senal, EOF/BrokenPipe y failsafe): el codigo lo fija quien inicio el cierre
+    (128+senal, o 1 si fue perdida del padre), asi que es el mismo para el que cierra y para los que esperan."""
+    os._exit(_CIERRE["rc"])
+
+
+def _cerrar_tx():
+    """libro5_tx es texto plano con buffer de 8 KB: un os._exit sin flush dejaba una linea cortada a mitad en cada reinicio.
+    Marca `cerrado`: _txlog deja de escribir. Si el hilo del socket tiene el lock colgado (0,5 s) solo se marca (no se toca un fichero con un write en vuelo)
+    y queda CONTADO en _TX['sin_cerrar']. flush y close en try independientes."""
+    tomado = _TXLK.acquire(timeout=0.5)
+    try:
+        _TX["cerrado"] = True
+        if not tomado:
+            _TX["sin_cerrar"] = True
+            return
+        f = _TX.get("f")
+        _TX["f"] = None
+        if f is not None:
+            try:
+                if not f.closed:                 # tras una rotacion fallida puede quedar un fichero ya cerrado
+                    f.flush()
+            except Exception:
+                pass
+            finally:
+                try:
+                    f.close()
+                except Exception:
+                    pass
+    finally:
+        if tomado:
+            _TXLK.release()
+
+
+def _cerrar_todo(rc=1):
+    """2-Dic: UN cierre compartido e idempotente de libro5 + maker_ms + libro5_tx para las RUTAS DE SALIDA del hijo (senal, EOF de stdin, BrokenPipe
+    del emisor). El primero que llega lo ejecuta y fija el codigo de salida `rc` (avisa a los dos escritores a la vez y espera a ambos hasta un plazo
+    comun); los demas BLOQUEAN hasta que acaba. Quien llama sale despues SIEMPRE por _salir_ya(). FAILSAFE: un Timer duro (plazo + 2 s) llama a
+    _salir_ya pase lo que pase (flush/close colgados en el volumen): el hijo nunca queda vivo sin grabar. `_cerrar_libro5()` conserva su semantica
+    original (solo libro5; la usan tests y llamantes ajenos)."""
+    with _CIERRE_LK:
+        primero = not _CIERRE["iniciado"]
+        if primero:
+            _CIERRE["iniciado"], _CIERRE["rc"] = True, rc
+    if not primero:
+        _CIERRE_HECHO.wait(_CIERRE_PLAZO_S + 3.0)
+        return
+    t_ini = time.time()
+    vigilante = threading.Timer(_CIERRE_PLAZO_S + 2.0, _salir_ya)
+    vigilante.daemon = True
+    try:
+        try:
+            vigilante.start()
+        except Exception:                        # sin hilos disponibles: se sigue sin failsafe (los cierres estan acotados por su plazo)
+            pass
+        _LISTOS.wait(max(0.5, _CIERRE_PLAZO_S - 1.0))   # una senal durante la construccion de los escritores espera a que existan (_main_hijo no construye los que falten)
+        limite_esc = max(t_ini + _CIERRE_PLAZO_S, time.time() + 2.0)   # (v14) plazo UNICO desde t_ini (incluye la espera de _LISTOS), con >= 2 s tras ella: peor caso LISTOS 4,0 + 2,0 = 6,0 s < failsafe (PLAZO+2 = 7,0 s)
+        escritores = [x for x in (_LIBRO5, _REGISTRO) if x is not None]
+        d0 = {id(x): getattr(x, "descartes", 0) for x in escritores}     # snapshot: el log reporta los descartes DEL CIERRE (diferencia), no los acumulados
+        for x in escritores:
+            try:
+                x.fin.set()
+            except Exception:
+                pass
+        try:
+            _cerrar_tx()                         # (v12) independiente de los escritores (acotado 0,5 s): se cierra en cuanto se avisa a los escritores, no al final
+        except Exception:
+            pass
+        for x in escritores:
+            try:
+                x.cerrado.wait(max(0.0, limite_esc - time.time()))     # (v14) UN plazo compartido por ambos escritores
+            except Exception:
+                pass
+        try:
+            def dc(x):
+                return getattr(x, "descartes", 0) - d0.get(id(x), 0) if x is not None else "n/d"
+            _log(f"cierre limpio (rc {rc}): descartes_del_cierre registro_ms={dc(_REGISTRO)} (post_cierre={getattr(_REGISTRO, 'dc', {}).get('post', 'n/d')} "
+                 f"cola_sin_vaciar={getattr(_REGISTRO, 'dc', {}).get('sin', 'n/d')} perdida_buffer_bytes={getattr(_REGISTRO, 'perdida_buffer_bytes', 'n/d')}) "
+                 f"libro5={dc(_LIBRO5)} tx_tras_cierre={_TX.get('tras_cierre', 0)} tx_sin_cerrar={int(bool(_TX.get('sin_cerrar')))} log_fallidos={_LOG_FALLIDOS[0]} "
+                 f"(descartes acumulados registro_ms={getattr(_REGISTRO, 'descartes', 'n/d')}) en {time.time() - t_ini:.2f} s")
+        except Exception:
+            pass
+    finally:
+        vigilante.cancel()
+        _CIERRE_HECHO.set()
+
+
+_SENAL_PIPE = [None, None]
+_CERRADOR_OK = [True]
+_SENALES = (signal.SIGHUP, signal.SIGTERM, signal.SIGINT)
+
+
+def _noop_senal(signum, frame):
+    """Existe para que el manejador C de CPython escriba en la tuberia (set_wakeup_fd). Si el hilo cerrador murio de forma anomala se restaura
+    el comportamiento por defecto y se reenvia la senal (el proceso muere como antes del parche, nunca queda sordo)."""
+    if not _CERRADOR_OK[0]:
+        signal.signal(signum, signal.SIG_DFL)
+        os.kill(os.getpid(), signum)
+
+
+def _hilo_cerrador(r):
+    """UNICO hilo que reacciona a las senales. Bloquea en la tuberia de despertar: el manejador a nivel C (signal.set_wakeup_fd) escribe ahi el numero
+    de senal sin tomar ningun lock ni ejecutar codigo de la aplicacion, asi que no puede bloquear ni reentrar (una rafaga SIGHUP+SIGTERM solo apila
+    bytes). Se lee hasta un byte de HUP/TERM/INT (otros se ignoran): las siguientes senales quedan sin leer (ignoradas) mientras dura el cierre,
+    acotado por el failsafe de _cerrar_todo."""
+    b = None
+    try:
+        while True:
+            b = os.read(r, 1)
+            if not b or b[0] in _SENALES:
+                break
+    except OSError:                              # incluye InterruptedError
+        b = None
+    if b:
+        try:
+            _cerrar_todo(128 + b[0])
+        finally:
+            _salir_ya()
+    _CERRADOR_OK[0] = False                      # salida anomala sin cerrar: la proxima senal vuelve al comportamiento por defecto
+
+
+def _instalar_cierre_limpio():
+    """SIGHUP (screen -X quit de verify_deploy --restart: el hijo comparte grupo de procesos con el padre) / SIGTERM / SIGINT cerraban el hijo
+    EN SECO y dejaban sin trailer el gzip de libro5_ms_* (03:20/10:20/22:20). SIGKILL/OOM no se pueden atrapar (<=5 s perdidos, legible).
+    Debe llamarse desde el hilo principal. Si algo falla al instalar, se deja el comportamiento anterior (el hijo sigue funcionando)."""
+    try:
+        r, w = os.pipe()
+        _SENAL_PIPE[0], _SENAL_PIPE[1] = r, w
+        os.set_blocking(w, False)
+        threading.Thread(target=_hilo_cerrador, args=(r,), daemon=True, name="cerrador").start()
+        signal.set_wakeup_fd(w, warn_on_full_buffer=False)
+        for sg in _SENALES:
+            if signal.getsignal(sg) == signal.SIG_IGN:
+                continue                         # heredada como ignorada (nohup, &): se respeta
+            signal.signal(sg, _noop_senal)
+    except Exception as e:
+        _log(f"cierre limpio no instalado: {type(e).__name__}: {e}")
+
+
 def _alta_libro5(k, toks):
     if _LIBRO5 is not None and not _LIBRO5.muerto:
         try:
@@ -2104,6 +2569,7 @@ async def _una_sesion(k, emisor):
 def _main_hijo():
     global _ES_HIJO
     _ES_HIJO = True
+    _instalar_cierre_limpio()                       # 2-Dic: SIGHUP/SIGTERM/SIGINT -> cierre limpio de libro5, maker_ms y libro5_tx
     try:
         # 17-Oct (Javi: "hazlo con las otras vías", VPS descartado): el lector a nice -10. Medido con renice a mano
         # (12:18Z): sello->recepción p90 ~280 -> ~115 ms y p99 a la mitad con la máquina a load 12-23; la mediana ya
@@ -2114,14 +2580,16 @@ def _main_hijo():
         _log(f"no se pudo subir la prioridad del hijo: {e}")
     global _REGISTRO, _LIBRO5
     try:
-        _REGISTRO = _Registro()
+        if not _CIERRE["iniciado"]:                 # 2-Dic: senal durante el arranque: no se construyen escritores nuevos (nadie los cerraria)
+            _REGISTRO = _Registro()
     except Exception as e:
         _log(f"registro_ms desactivado: {type(e).__name__}: {e}")
-    if _REGISTRO is not None:                       # libro5 se apaga con el fichero _Libro5.INTERRUPTOR (persistente)
+    if _REGISTRO is not None and not _CIERRE["iniciado"]:   # libro5 se apaga con el fichero _Libro5.INTERRUPTOR (persistente)
         try:
             _LIBRO5 = _Libro5()
         except Exception as e:
             _log(f"registro_libro5 desactivado: {type(e).__name__}: {e}")
+    _LISTOS.set()                                   # 2-Dic: el cierre limpio puede asumir que los escritores existen (o no van a existir)
     emisor = _Emisor()
     threading.Thread(target=_hilo_stdin, daemon=True, name="stdin").start()
     while True:
