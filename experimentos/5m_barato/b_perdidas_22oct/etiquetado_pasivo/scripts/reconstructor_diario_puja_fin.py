@@ -19,7 +19,7 @@ def _sha(p):
 
 
 PARCHE = '/root/polymarket-research/experimentos/5m_barato/b_perdidas_22oct/parche_finalizar_huerfanas'      # ruta TRACKEADA en main
-PINS = {'reconstruir_puja_fin.py': '6ba9de79b076021b92c8ae7cf18fd76d4e3df4bbf77ea29639d6d47054457c09', 'markouts_desde_registro.py': '0d449499948ea8c9fbc323196e95b565286091f84875d0e491ed9fb03f305ae3', 'h47_robustez.py': '615fbbf42441b64d1d848e3bbc40c8fa3bdeb5b94051f637f9f099cb58104f27', 'pares_contabilidad.py': '0a41bc39108cdf8243613cd53dd7b92fa12c57846cc515c70e41ba8f191d1962'}   # sha256 completos de lo que el cron EJECUTA; cambiar el codigo exige actualizarlos aqui
+PINS = {'reconstruir_puja_fin.py': '6ba9de79b076021b92c8ae7cf18fd76d4e3df4bbf77ea29639d6d47054457c09', 'markouts_desde_registro.py': 'ea1f91ed14771ff2684b0485fc8b59d80d99599db2c83fba0820b2c2e3d950c0', 'h47_robustez.py': '615fbbf42441b64d1d848e3bbc40c8fa3bdeb5b94051f637f9f099cb58104f27', 'pares_contabilidad.py': '0a41bc39108cdf8243613cd53dd7b92fa12c57846cc515c70e41ba8f191d1962'}   # sha256 completos de lo que el cron EJECUTA; cambiar el codigo exige actualizarlos aqui
 
 
 PARCHE_MODS = ('h47_robustez.py', 'pares_contabilidad.py')      # viven en PARCHE; los otros dos, junto a este script
