@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-03T22:57:18+00:00",
+ "ts": "2026-12-03T23:00:08+00:00",
  "wallet": "0xB6eDe3A699f73cbe7f8A221c2cdAcEbFdf02028b",
  "free_usdc": 47.8776,
  "positions_value": 0.0,
@@ -655,8 +655,12 @@
   {
    "date": "2026-12-03",
    "pnl": 1.35
+  },
+  {
+   "date": "2026-12-04",
+   "pnl": 0.0
   }
  ],
- "pnl_hoy_real": 1.35,
- "pnl_7d_real": 0.46
+ "pnl_hoy_real": 0.0,
+ "pnl_7d_real": 0.07
 }
