@@ -1,10 +1,10 @@
 {
- "actualizado_utc": "2026-12-02T09:40:16+00:00",
+ "actualizado_utc": "2026-12-03T09:40:19+00:00",
  "fok_reales": {
-  "enviadas": 66,
-  "muertas": 13,
-  "muertas_resueltas": 13,
-  "muertas_que_ganarian": 11
+  "enviadas": 70,
+  "muertas": 14,
+  "muertas_resueltas": 14,
+  "muertas_que_ganarian": 12
  },
  "offsets": {
   "5m#-47": {
@@ -51,47 +51,47 @@
    "dif_ev_T47_menos_T45": 0.065
   },
   "15m#-47": {
-   "n": 42,
+   "n": 44,
    "pendientes": 0,
-   "dias": 29,
-   "acierto": 0.786,
+   "dias": 30,
+   "acierto": 0.795,
    "ask_medio": 0.765,
-   "ev_eur": 0.046,
+   "ev_eur": 0.056,
    "ic90_cierre": [
-    -0.116,
-    0.202
+    -0.1,
+    0.204
    ]
   },
   "15m#-46": {
-   "n": 42,
+   "n": 46,
    "pendientes": 0,
-   "dias": 25,
-   "acierto": 0.905,
-   "ask_medio": 0.727,
-   "ev_eur": 0.261,
+   "dias": 26,
+   "acierto": 0.913,
+   "ask_medio": 0.733,
+   "ev_eur": 0.259,
    "ic90_cierre": [
-    0.128,
-    0.384
+    0.144,
+    0.373
    ]
   },
   "15m#-45": {
-   "n": 41,
+   "n": 44,
    "pendientes": 0,
-   "dias": 30,
-   "acierto": 0.732,
-   "ask_medio": 0.731,
-   "ev_eur": -0.017,
+   "dias": 31,
+   "acierto": 0.75,
+   "ask_medio": 0.736,
+   "ev_eur": -0.001,
    "ic90_cierre": [
-    -0.176,
-    0.142
+    -0.15,
+    0.148
    ]
   },
   "15m#emparejado": {
-   "senales_T45": 41,
-   "tambien_a_T47": 11,
-   "solo_a_T47": 31,
-   "comunes_resueltos": 11,
-   "dif_ev_T47_menos_T45": 0.023
+   "senales_T45": 44,
+   "tambien_a_T47": 12,
+   "solo_a_T47": 32,
+   "comunes_resueltos": 12,
+   "dif_ev_T47_menos_T45": 0.026
   }
  },
  "rampa": {
@@ -121,19 +121,19 @@
    "bajar_escalon": false
   },
   "15m": {
-   "n": 20,
-   "dias": 17,
-   "pnl_eur": 5.28,
-   "ev_eur": 0.132,
+   "n": 23,
+   "dias": 18,
+   "pnl_eur": 6.62,
+   "ev_eur": 0.144,
    "ic90_dias": [
-    -0.08,
-    0.359
+    -0.044,
+    0.345
    ],
-   "ev_sin_2_mejores": 0.026,
-   "ev_ultimas_20": 0.132,
-   "enviadas": 27,
-   "fok_muertas": 3,
-   "fok_muertas_pct": 0.111,
+   "ev_sin_2_mejores": 0.057,
+   "ev_ultimas_20": 0.106,
+   "enviadas": 31,
+   "fok_muertas": 4,
+   "fok_muertas_pct": 0.129,
    "gates": {
     "n>=40": false,
     "dias>=10": true,
