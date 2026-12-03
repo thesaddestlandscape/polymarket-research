@@ -31,8 +31,13 @@ T_FIN = time.time() + MIN * 60
 NICE = ["nice", "-n", "19", "ionice", "-c3"]
 
 
+ERRORES = []
+
+
 def log(**k):
     k["ts"] = time.strftime("%FT%TZ", time.gmtime()); print(json.dumps(k), flush=True)
+    if "ERROR" in k.get("fase", "") or (k.get("fase") == "A_descartado" and k.get("motivo") == "sha distinto"):
+        ERRORES.append(k)
     if not DRY:
         with open(LIBRO, "a") as f:
             f.write(json.dumps(k) + "\n")
@@ -230,6 +235,27 @@ def fase_a():
     return liberado
 
 
+def avisar_errores():
+    """3-Dic (Javi): Telegram si hubo errores (latch 6 h). Un error nunca pierde datos (el original se conserva), pero hay que verlo."""
+    if not ERRORES or DRY:
+        return
+    lt = RED + "/_compactado_aviso_ts"
+    try:
+        if time.time() - float(open(lt).read()) < 6 * 3600:
+            return
+    except (OSError, ValueError):
+        pass
+    det = "; ".join(f"{e.get('fase')} {os.path.basename(e.get('ruta', ''))}: {e.get('error') or e.get('motivo', '')}"[:160] for e in ERRORES[:4])
+    try:
+        sys.path.insert(0, "/root/polymarket-research")
+        from shadow_digest import enviar_telegram
+        enviar_telegram(f"🧱 compactador_sin_perdida: {len(ERRORES)} errores en la pasada (originales CONSERVADOS, nada perdido). {det}. "
+                        f"Libro: {LIBRO}", bot="cripto")
+        open(lt, "w").write(str(time.time()))
+    except Exception as e:
+        print(f"telegram fallo: {e}", file=sys.stderr)
+
+
 def main():
     if not os.path.ismount(V):
         return 1
@@ -247,6 +273,7 @@ def main():
     l0 = shutil.disk_usage(V).free
     lb = 0 if os.environ.get("COMPACTA_SOLO") else fase_red()
     la = fase_a()
+    avisar_errores()
     print(json.dumps({"fin": time.strftime("%FT%TZ", time.gmtime()), "liberado_red_gb": round(lb / 1e9, 2), "liberado_zst_gb": round(la / 1e9, 2),
                       "libre_antes_gb": round(l0 / 1e9, 1), "libre_ahora_gb": round(shutil.disk_usage(V).free / 1e9, 1), "dry_run": DRY}))
     return 0
