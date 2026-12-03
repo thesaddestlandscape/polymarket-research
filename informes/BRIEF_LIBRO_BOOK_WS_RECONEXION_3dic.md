@@ -1,0 +1,9 @@
+# BRIEF — fetch_libro_book_ws: caídas «slow consumer» y reconexión cada 90 s con ~160 llamadas SÍNCRONAS a gamma dentro del bucle asyncio (3-Dic, chief; raíz de pérdida de datos del libro + churn de memoria)
+Hallazgo (informes/FUGA_FETCHERS_3dic.md, «hallazgo lateral»): hoy 163 caídas, 310/1013 menciones «slow consumer»; en cada reconexión ~160 llamadas síncronas a gamma bloquean el event loop y se suscriben todos los tokens de golpe. Referencia de cómo hacerlo bien: libro_estado_ws.py:~2500 (caché de token ids, suscripción por trozos). Trampa CLAUDE.md: WS del libro que cae por «slow consumer» (~40 % mensajes perdidos con 1 conexión) — ver reference_claude_md_recorte_26nov en memoria si hace falta.
+Producción: no reiniciar screens, no escribir en data/, no commitear. fetchers acaba de arrancar 19:37Z con el arreglo de memoria (a18df4ceb88).
+## Tareas (consumo mínimo)
+1. Medir el problema con datos de hoy: nº de caídas/h, causa, hueco de datos por caída (s sin filas en el CSV que escribe), % mensajes perdidos si se puede.
+2. Arreglo mínimo de raíz en el fetcher: (a) llamadas a gamma FUERA del bucle (caché de token ids refrescada en hilo/`asyncio.to_thread` o en intervalo), (b) suscripción por trozos, (c) consumo del WS sin bloqueo (cola + escritor aparte si hace falta), (d) revisar si la reconexión programada cada 90 s es necesaria. Sin cambiar formato/columnas del CSV.
+3. Prueba aislada 20-30 min contra el WS real escribiendo en scratchpad (/tmp/claude-0/s/371786268199/scratchpad/libro_ws/): caídas y memoria antes/después. Tests unitarios de lo tocado.
+4. Deja el patch (`informes/LIBRO_BOOK_WS_3dic.patch`, git apply --check OK) + comandos; el chief hace /code-review medium y aplica. Termina TODOS tus procesos de fondo antes de entregar.
+## Salida: `informes/LIBRO_BOOK_WS_3dic.md` (≤45 líneas).

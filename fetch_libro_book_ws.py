@@ -31,6 +31,8 @@ con el hallazgo de esta misma sesión de que el VPS está con la memoria
 muy ajustada (swap-in activo) — no se justifica ampliar el alcance sin
 medir primero el coste real de esto en producción.
 
+[03-Dic: SUPERADO -- ahora la suscripción se actualiza en caliente (operation subscribe/unsubscribe, en
+producción en libro_estado_ws.py desde 30-Sep), sin reconectar; ver _correr_una_conexion.]
 El canal no se probó para actualizar la suscripción en caliente (añadir/
 quitar assets sin reconectar) — para no arriesgar perder mensajes con un
 protocolo no verificado, este script simplemente RECONECTA cada
@@ -54,6 +56,8 @@ Si se corre standalone (deploy inicial / debug), usar:
 
 import csv
 import json
+import math
+import random
 import sys
 import time
 from datetime import datetime, timezone
@@ -72,12 +76,20 @@ DIR_DATALOGS = Path("/root/polymarket-research-datalogs")
 DIR_DATALOGS.mkdir(parents=True, exist_ok=True)
 
 WS_URL = "wss://ws-subscriptions-clob.polymarket.com/ws/market"
-REFRESCO_UNIVERSO_S = 90.0  # cada cuánto se recalcula el universo activo y se reconecta
-PING_INTERVAL_S = 10
+REFRESCO_UNIVERSO_S = 90.0  # cada cuánto se recalcula el universo activo (03-Dic: en caliente, sin reconectar)
+SUB_TROZO, SUB_PAUSA_S = 20, 0.25  # 03-Dic: suscripción en trozos (mismo valor que libro_estado_ws.py)
+MAX_QUEUE_FRAMES = 64  # 03-Dic: cola de frames POR CONEXIÓN del cliente websockets (por defecto 16; 18 conexiones)
+MAX_SIZE_BYTES = 2 ** 18  # 03-Dic: frame máximo recibido. Medido 150 s con 18 grupos: 64,6 KB (fotos de 20 tokens,
+# ETH#5min), media 618 B -> ×4 = 256 KiB. Peor caso teórico de colas: 18 × 64 × 256 KiB ≈ 288 MiB (real: ~KB).
+WS_PING_INTERVAL_S, WS_PING_TIMEOUT_S = 20, 20  # keepalive de protocolo (como libro_estado_ws.py)
+PING_INTERVAL_S = 10  # PING de texto que exige el canal; el servidor contesta "PONG"
 RECONNECT_ESPERA_S = 5
-RECV_TIMEOUT_S = 30  # mismo bug ya cazado en chainlink/polyactivity 28/29-Jul --
-# sin timeout, una conexión muerta en silencio (sin frame de cierre) deja el
-# bucle bloqueado para siempre sin lanzar excepción que main() pueda capturar.
+# 03-Dic (sustituye a RECV_TIMEOUT_S, bug cazado en chainlink/polyactivity 28/29-Jul: una conexión muerta en
+# silencio deja el lector bloqueado sin excepción): cada conexión anota la hora de su último mensaje, PONG incluido
+# (llega cada PING_INTERVAL_S aunque el grupo no tenga tráfico, p. ej. XRP#60min), y se cierra tras SILENCIO_MAX_S.
+SILENCIO_MAX_S = 60.0
+ESCALON_APERTURA_S = 0.75  # 03-Dic: grupos abiertos escalonados (sin tormenta de 18 handshakes a la vez)
+BACKOFF_MAX_S, BACKOFF_429_BASE_S, BACKOFF_429_MAX_S = 60.0, 30.0, 300.0
 
 # 01-Sep, corrección tras probar EN VIVO el diseño original (loguear cada
 # price_change crudo, 1 fila por evento): con 171 tokens suscritos a la vez
@@ -126,23 +138,36 @@ def _escribir_filas(filas: list) -> None:
             w.writerow(fila)
 
 
+# 03-Dic: caché de token ids por market_id. Antes cada reconexión (cada 90 s) hacía ~160 GET síncronos a
+# gamma DENTRO del bucle asyncio (~7 s sin leer el socket + hueco de datos). Los token ids de un mercado no
+# cambian: se piden una sola vez, solo para mercados nuevos, y siempre desde un hilo (asyncio.to_thread).
+_TOKEN_CACHE: dict = {}  # market_id -> (yes_token, no_token)
+
+
 def _tokens_activos() -> dict:
     """{asset_id: (market_id, activo, marco, lado)} del universo activo AHORA
     (misma fuente que fetch_libro_ambos_lados.py, cacheada 15s ahí). Incluye
     AMBOS lados (YES y NO) -- el canal de mercado del CLOB manda price_changes
     de los dos tokens del mismo "market" aunque solo te suscribas a uno, así
-    que sin esto la mitad de las filas quedaban con activo/marco vacíos."""
+    que sin esto la mitad de las filas quedaban con activo/marco vacíos.
+    SÍNCRONO (red a gamma solo para mercados no cacheados): llamarlo con asyncio.to_thread."""
     universo = _universo_activo()
     tokens = {}
     for mid, (activo, marco, _cid, _edt) in universo.items():
-        try:
-            yes_token, no_token, _cid_real = lt._get_token_ids(mid)
-        except Exception:
-            continue
+        par = _TOKEN_CACHE.get(mid)
+        if par is None:
+            try:
+                yes_token, no_token, _cid_real = lt._get_token_ids(mid)
+            except Exception:
+                continue  # se reintenta en el siguiente refresco
+            par = _TOKEN_CACHE[mid] = (yes_token, no_token)
+        yes_token, no_token = par
         if yes_token:
             tokens[yes_token] = (mid, activo, marco, "YES")
         if no_token:
             tokens[no_token] = (mid, activo, marco, "NO")
+    for mid in [m for m in _TOKEN_CACHE if m not in universo]:  # mercados vencidos: fuera de la caché
+        del _TOKEN_CACHE[mid]
     return tokens
 
 
@@ -185,142 +210,275 @@ def _flush_agregados(agregados: dict, tokens: dict) -> int:
     return len(filas)
 
 
-async def _correr_una_conexion() -> None:
-    tokens = _tokens_activos()
-    if not tokens:
-        _log("universo activo vacío (sin mercados abiertos ahora) — reintentando en breve")
-        await asyncio.sleep(RECONNECT_ESPERA_S)
+def _f(x):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def _acumular(agregados: dict, msg) -> int:
+    """Acumula en `agregados` un mensaje ya decodificado del canal (snapshot de libro con
+    "bids"/"asks" o evento incremental con "price_changes"). Solo memoria, NUNCA una fila por
+    evento -- ver FLUSH_INTERVALO_S (evita el ~34GB/día del diseño original). Devuelve nº de eventos."""
+    if not isinstance(msg, dict):
+        return 0
+    if "price_changes" in msg:
+        market = msg.get("market", "")
+        n = 0
+        for pc in msg.get("price_changes") or []:
+            if not isinstance(pc, dict):
+                continue
+            n += 1
+            asset_id = pc.get("asset_id", "")
+            if not asset_id:
+                continue
+            price, bb, ba = _f(pc.get("price")), _f(pc.get("best_bid")), _f(pc.get("best_ask"))
+            size = _f(pc.get("size") or 0) or 0.0
+            ag = agregados.get(asset_id)
+            if ag is None:
+                ag = agregados[asset_id] = {
+                    "market": market, "n": 0, "price_min": None, "price_max": None,
+                    "size_sum": 0.0, "best_bid_inicio": bb, "best_ask_inicio": ba,
+                    "best_bid_ultimo": bb, "best_ask_ultimo": ba,
+                }
+            ag["n"] += 1
+            ag["size_sum"] += size
+            if price is not None:
+                ag["price_min"] = price if ag["price_min"] is None else min(ag["price_min"], price)
+                ag["price_max"] = price if ag["price_max"] is None else max(ag["price_max"], price)
+            if bb is not None:
+                ag["best_bid_ultimo"] = bb
+            if ba is not None:
+                ag["best_ask_ultimo"] = ba
+        return n
+    if "asset_id" in msg and ("bids" in msg or "asks" in msg):
+        asset_id = msg.get("asset_id", "")
+        if not asset_id:
+            return 1
+        bids = msg.get("bids") or []
+        asks = msg.get("asks") or []
+        pb = [x for x in (_f(b.get("price")) for b in bids if isinstance(b, dict)) if x is not None]
+        pa = [x for x in (_f(a.get("price")) for a in asks if isinstance(a, dict)) if x is not None]
+        bb = max(pb) if pb else None
+        ba = min(pa) if pa else None
+        ag = agregados.get(asset_id)
+        if ag is None:
+            ag = agregados[asset_id] = {
+                "market": msg.get("market", ""), "n": 0, "price_min": None, "price_max": None,
+                "size_sum": 0.0, "best_bid_inicio": bb, "best_ask_inicio": ba,
+                "best_bid_ultimo": bb, "best_ask_ultimo": ba,
+            }
+        if bb is not None:
+            ag["best_bid_ultimo"] = bb
+        if ba is not None:
+            ag["best_ask_ultimo"] = ba
+        return 1
+    return 0
+
+
+def _grupos(tokens: dict) -> dict:
+    """{(activo, marco): set(token YES)}. 03-Dic: una conexión por grupo (ver _sesion)."""
+    g: dict = {}
+    for aid, (_mid, activo, marco, lado) in tokens.items():
+        if lado == "YES":
+            g.setdefault((activo, marco), set()).add(aid)
+    return g
+
+
+def _trozos(ids, n=None):
+    n = n or SUB_TROZO
+    ids = list(ids)
+    return [ids[i:i + n] for i in range(0, len(ids), n)]
+
+
+async def _suscribir_por_trozos(ws, ids, primero: bool) -> None:
+    """03-Dic (patrón de libro_estado_ws.py:_una_sesion, en producción desde 30-Sep): suscribir muchos tokens de
+    golpe hace que el servidor mande todas las fotos del libro en ráfaga, llene SU buffer de envío y corte con
+    1013 "slow consumer". Trozos de SUB_TROZO cada SUB_PAUSA_S; el lector sigue leyendo entre medias (tarea aparte)."""
+    for i, trozo in enumerate(_trozos(ids)):
+        if primero and i == 0:
+            await ws.send(json.dumps({"type": "market", "assets_ids": trozo}))
+        else:
+            await asyncio.sleep(SUB_PAUSA_S)
+            await ws.send(json.dumps({"assets_ids": trozo, "operation": "subscribe"}))
+
+
+async def _correr_una_conexion(k, estado: dict) -> None:
+    """Una conexión para el grupo k = (activo, marco). Sin reconexión programada: las altas/bajas del universo
+    se aplican en caliente (operation subscribe/unsubscribe, verificado en producción por libro_estado_ws.py
+    desde 30-Sep). Antes: UNA conexión con ~160 tokens rehecha cada 90 s (~12 s sin datos cada vez) y caídas
+    1013 "slow consumer" -- el buffer de envío del servidor es POR CONEXIÓN (trampa CLAUDE.md, 05-Oct)."""
+    suscritos = set(_grupos(estado["tokens_ult"]).get(k, ()))
+    ver = estado["ver"]  # capturada JUNTO con suscritos: un refresco durante el connect no se pierde
+    if not suscritos:
         return
-    # 01-Sep, fix probado en vivo: suscribirse a los 338 tokens (YES+NO) de
-    # golpe hace que NUESTRO propio mensaje de subscribe supere el límite de
-    # frame del servidor (1.048.576 bytes) -- cierra la conexión con 1009
-    # "message too big" antes de mandar nada. No hace falta de todas formas:
-    # el canal manda price_changes de AMBOS lados del mismo "market" aunque
-    # solo suscribas el token YES (visto en la 1ª prueba: llegaban asset_ids
-    # no suscritos, resultaron ser el lado NO). `tokens` sigue mapeando
-    # ambos lados para poder atribuir activo/marco/market_id correctamente
-    # al recibir esas filas del lado NO, solo el envío de suscripción se
-    # limita al YES.
-    asset_ids = [aid for aid, info in tokens.items() if info[3] == "YES"]
+    # max_queue: con el defecto (16) websockets deja de leer el TCP y el servidor corta con 1013; acotado por
+    # conexión para que un consumidor lento no crezca en memoria sin techo.
+    async with websockets.connect(WS_URL, open_timeout=10, close_timeout=5, max_queue=MAX_QUEUE_FRAMES,
+                                  max_size=MAX_SIZE_BYTES, ping_interval=WS_PING_INTERVAL_S,
+                                  ping_timeout=WS_PING_TIMEOUT_S) as ws:
+        _log(f"Conectado [{k[0]}#{k[1]}] a {WS_URL}, suscribiendo {len(suscritos)} tokens en trozos de {SUB_TROZO} "
+             f"(agregando cada {FLUSH_INTERVALO_S:.0f}s)")
+        ultimo = [time.time()]
 
-    async with websockets.connect(WS_URL, open_timeout=10, close_timeout=5) as ws:
-        sub = {"type": "market", "assets_ids": asset_ids}
-        await ws.send(json.dumps(sub))
-        n_monedas = len({v[1] for v in tokens.values() if v[1]})
-        _log(f"Conectado a {WS_URL}, suscrito a {len(asset_ids)} tokens "
-             f"({n_monedas} monedas, universo activo, agregando cada {FLUSH_INTERVALO_S:.0f}s)")
-        ping_task = asyncio.create_task(_mantener_ping(ws))
-        n_mensajes = n_filas_totales = 0
-        t_reconectar = time.time() + REFRESCO_UNIVERSO_S
-        t_flush = time.time() + FLUSH_INTERVALO_S
-        agregados: dict = {}  # asset_id -> dict de agregación de la ventana actual
+        async def _altas_bajas():
+            nonlocal ver
+            await _suscribir_por_trozos(ws, sorted(suscritos), primero=True)
+            while True:
+                if estado["ver"] == ver:
+                    await asyncio.sleep(1.0)
+                    continue
+                ver = estado["ver"]
+                deseados = _grupos(estado["tokens_ult"]).get(k, set())
+                if not deseados:
+                    await ws.close()  # grupo sin mercados vivos: cerrar (main lo reabre cuando vuelva)
+                    return
+                altas, bajas = sorted(deseados - suscritos), sorted(suscritos - deseados)
+                for trozo in _trozos(bajas):
+                    await ws.send(json.dumps({"assets_ids": trozo, "operation": "unsubscribe"}))
+                suscritos.difference_update(bajas)
+                if altas:
+                    suscritos.update(altas)
+                    await _suscribir_por_trozos(ws, altas, primero=False)
+
+        async def _vigia_silencio():
+            while True:
+                await asyncio.sleep(min(5.0, SILENCIO_MAX_S / 4))
+                hueco = time.time() - ultimo[0]
+                hm = estado.setdefault("hueco_max", {})
+                hm[k] = max(hm.get(k, 0.0), hueco)
+                if hueco > SILENCIO_MAX_S:
+                    raise TimeoutError(f"{hueco:.0f}s sin mensajes (ni PONG) en [{k[0]}#{k[1]}]")
+
+        async def _lector():
+            # sin wait_for por mensaje (creaba una Task por mensaje a ~4.000 eventos/s)
+            loads = json.loads
+            async for raw in ws:
+                ultimo[0] = time.time()
+                if not raw or raw == "PONG":
+                    continue
+                try:
+                    msg = loads(raw)
+                except (json.JSONDecodeError, TypeError, ValueError):
+                    continue
+                estado["n"] += _acumular(estado["ag"], msg)  # lista (no-dict) se descarta, como antes
+
+        tareas = [asyncio.create_task(c) for c in (_lector(), _mantener_ping(ws), _altas_bajas(), _vigia_silencio())]
+        n0 = estado["n"]
         try:
-            while time.time() < t_reconectar:
-                restante = min(t_reconectar, t_flush) - time.time()
-                try:
-                    raw = await asyncio.wait_for(ws.recv(), timeout=min(RECV_TIMEOUT_S, max(restante, 0.05)))
-                except asyncio.TimeoutError:
-                    raw = None
-
-                ahora = time.time()
-                if ahora >= t_flush:
-                    n_filas_totales += _flush_agregados(agregados, tokens)
-                    agregados = {}
-                    t_flush = ahora + FLUSH_INTERVALO_S
-                if ahora >= t_reconectar:
-                    break
-                if raw is None or not raw:
-                    continue
-                try:
-                    msg = json.loads(raw)
-                except (json.JSONDecodeError, TypeError):
-                    continue
-                if not isinstance(msg, dict):
-                    continue
-
-                # snapshot inicial de libro (dict con "bids"/"asks") o evento
-                # incremental (dict con "price_changes": [...]) -- ambos
-                # comparten "market"/"asset_id". Solo se acumula en memoria,
-                # NUNCA se escribe fila por evento -- ver comentario de
-                # FLUSH_INTERVALO_S arriba (evita el ~34GB/día del diseño
-                # original probado en vivo).
-                if "price_changes" in msg:
-                    market = msg.get("market", "")
-                    for pc in msg.get("price_changes", []):
-                        n_mensajes += 1
-                        asset_id = pc.get("asset_id", "")
-                        if not asset_id:
-                            continue
-                        try:
-                            price = float(pc.get("price"))
-                        except (TypeError, ValueError):
-                            price = None
-                        try:
-                            size = float(pc.get("size") or 0)
-                        except (TypeError, ValueError):
-                            size = 0.0
-                        try:
-                            bb = float(pc.get("best_bid"))
-                        except (TypeError, ValueError):
-                            bb = None
-                        try:
-                            ba = float(pc.get("best_ask"))
-                        except (TypeError, ValueError):
-                            ba = None
-                        ag = agregados.get(asset_id)
-                        if ag is None:
-                            ag = agregados[asset_id] = {
-                                "market": market, "n": 0, "price_min": None, "price_max": None,
-                                "size_sum": 0.0, "best_bid_inicio": bb, "best_ask_inicio": ba,
-                                "best_bid_ultimo": bb, "best_ask_ultimo": ba,
-                            }
-                        ag["n"] += 1
-                        ag["size_sum"] += size
-                        if price is not None:
-                            ag["price_min"] = price if ag["price_min"] is None else min(ag["price_min"], price)
-                            ag["price_max"] = price if ag["price_max"] is None else max(ag["price_max"], price)
-                        if bb is not None:
-                            ag["best_bid_ultimo"] = bb
-                        if ba is not None:
-                            ag["best_ask_ultimo"] = ba
-                elif "asset_id" in msg and ("bids" in msg or "asks" in msg):
-                    n_mensajes += 1
-                    asset_id = msg.get("asset_id", "")
-                    if not asset_id:
-                        continue
-                    bids = msg.get("bids") or []
-                    asks = msg.get("asks") or []
-                    bb = max((float(b.get("price", 0)) for b in bids), default=None) if bids else None
-                    ba = min((float(a.get("price", 0)) for a in asks), default=None) if asks else None
-                    ag = agregados.get(asset_id)
-                    if ag is None:
-                        ag = agregados[asset_id] = {
-                            "market": msg.get("market", ""), "n": 0, "price_min": None, "price_max": None,
-                            "size_sum": 0.0, "best_bid_inicio": bb, "best_ask_inicio": ba,
-                            "best_bid_ultimo": bb, "best_ask_ultimo": ba,
-                        }
-                    if bb is not None:
-                        ag["best_bid_ultimo"] = bb
-                    if ba is not None:
-                        ag["best_ask_ultimo"] = ba
-                if n_mensajes and n_mensajes % 5000 == 0:
-                    _log(f"{n_mensajes} eventos procesados, {n_filas_totales} filas-resumen escritas en esta conexión")
+            # la primera que termine (lector por cierre, vigía por silencio, error en altas/bajas) cierra la conexión
+            hechas, _ = await asyncio.wait(tareas, return_when=asyncio.FIRST_COMPLETED)
         finally:
-            ping_task.cancel()
-            n_filas_totales += _flush_agregados(agregados, tokens)  # no perder la ventana parcial al reconectar
-        _log(f"reconectando para refrescar universo (última conexión: {n_mensajes} eventos, {n_filas_totales} filas-resumen)")
+            for t in tareas:
+                t.cancel()
+            await asyncio.gather(*tareas, return_exceptions=True)
+        for t in hechas:
+            if not t.cancelled() and t.exception() is not None:
+                raise t.exception()
+        if ws.close_code not in (None, 1000):  # cierre por keepalive/servidor sin excepción: es una caída
+            raise ConnectionError(f"cerrada con código {ws.close_code} {getattr(ws, 'close_reason', '')}")
+        _log(f"conexión cerrada [{k[0]}#{k[1]}] (~{estado['n'] - n0} eventos de todas las conexiones mientras vivió)")
+
+
+def _espera_reintento(fallos: int, e=None) -> float:
+    """Backoff exponencial con jitter ×[0,5-1,5]; más largo si el servidor rechaza el handshake por 429."""
+    st = getattr(getattr(e, "response", None), "status_code", None)
+    if st == 429:
+        base = min(BACKOFF_429_MAX_S, BACKOFF_429_BASE_S * 2 ** max(fallos - 1, 0))
+    else:
+        base = min(BACKOFF_MAX_S, RECONNECT_ESPERA_S * 2 ** max(fallos - 1, 0))
+    return base * random.uniform(0.5, 1.5)
+
+
+async def _sesion(k, estado: dict, retraso: float = 0.0) -> None:
+    """Mantiene viva la conexión del grupo k; termina cuando el grupo ya no tiene mercados vivos."""
+    await asyncio.sleep(retraso)  # apertura escalonada (ver main)
+    fallos = 0
+    while _grupos(estado["tokens_ult"]).get(k):
+        t0, err = time.time(), None
+        try:
+            await _correr_una_conexion(k, estado)
+        except (websockets.exceptions.ConnectionClosed, websockets.exceptions.InvalidStatus,
+                OSError, asyncio.TimeoutError) as e:
+            err = e
+            _log(f"Conexión perdida [{k[0]}#{k[1]}] ({type(e).__name__}: {e})")
+        except Exception as e:
+            err = e
+            _log(f"Error inesperado [{k[0]}#{k[1]}] ({type(e).__name__}: {e})")
+        if err is not None:
+            estado["caidas"] += 1
+        fallos = 1 if time.time() - t0 > 60 else fallos + 1  # una conexión que vivió >60 s reinicia el backoff
+        await asyncio.sleep(_espera_reintento(fallos, err))
+
+
+async def _flusher(estado: dict) -> None:
+    while True:
+        await asyncio.sleep(FLUSH_INTERVALO_S)
+        ag, estado["ag"] = estado["ag"], {}
+        f = estado["flush_en_curso"] = asyncio.ensure_future(
+            asyncio.to_thread(_flush_agregados, ag, dict(estado["tokens"])))
+        try:
+            estado["filas"] += await asyncio.shield(f)  # si cancelan al flusher, el flush sigue y main lo espera
+            estado["flush_en_curso"] = None
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:
+            estado["flush_en_curso"] = None
+            _log(f"flush falló ({type(e).__name__}: {e}) — {len(ag)} filas-resumen perdidas")
 
 
 async def main() -> None:
     DIR_SHADOW.mkdir(parents=True, exist_ok=True)
-    while True:
+    estado = {"ag": {}, "tokens": {}, "tokens_ult": {}, "ver": 0, "n": 0, "filas": 0, "caidas": 0,
+              "flush_en_curso": None, "hueco_max": {}}
+    sesiones: dict = {}
+    flusher = asyncio.create_task(_flusher(estado))
+    t_log = 0.0
+    try:
+        while True:
+            try:
+                nuevos = await asyncio.to_thread(_tokens_activos)  # gamma FUERA del bucle (y casi siempre de caché)
+            except Exception as e:
+                _log(f"universo: error ({type(e).__name__}: {e})")
+                nuevos = {}
+            if nuevos:
+                # mapa = este refresco + el anterior: las filas de la ventana en curso de un token recién dado de
+                # baja siguen atribuyéndose; lo vencido sale en el refresco siguiente.
+                estado["tokens"] = {**estado["tokens_ult"], **nuevos}
+                estado["tokens_ult"] = nuevos
+                estado["ver"] += 1
+                i = 0
+                for k in _grupos(nuevos):
+                    if k not in sesiones or sesiones[k].done():
+                        sesiones[k] = asyncio.create_task(_sesion(k, estado, retraso=i * ESCALON_APERTURA_S))
+                        i += 1
+            else:
+                _log("universo activo vacío (sin mercados abiertos ahora) — reintentando en breve")
+            if time.time() - t_log >= 300:
+                vivas = sum(1 for t in sesiones.values() if not t.done())
+                _log(f"estado: {vivas} conexiones, {len(_grupos(estado['tokens_ult']))} grupos, "
+                     f"{sum(len(v) for v in _grupos(estado['tokens_ult']).values())} tokens; acumulado {estado['n']} "
+                     f"eventos, {estado['filas']} filas-resumen, {estado['caidas']} caídas; hueco máx. por grupo (s) "
+                     f"{ {f'{a}#{b}': round(v) for (a, b), v in sorted(estado['hueco_max'].items())} }")
+                t_log = time.time()
+                estado["hueco_max"] = {}  # hueco máx. por periodo de 300 s (y fuera los grupos expirados)
+            await asyncio.sleep(REFRESCO_UNIVERSO_S if nuevos else RECONNECT_ESPERA_S)
+    finally:
+        for t in [flusher, *sesiones.values()]:
+            t.cancel()
+        await asyncio.gather(flusher, *sesiones.values(), return_exceptions=True)
+        f = estado["flush_en_curso"]
+        if f is not None:  # flush cancelado a medias (o terminado sin contar): esperarlo y sumar sus filas
+            try:
+                estado["filas"] += await f  # el flush en curso termina antes del final
+            except Exception as e:
+                _log(f"flush en curso falló al cerrar ({type(e).__name__}: {e})")
         try:
-            await _correr_una_conexion()
-        except (websockets.exceptions.ConnectionClosed, OSError, asyncio.TimeoutError) as e:
-            _log(f"Conexión perdida ({type(e).__name__}: {e}) — reintentando en {RECONNECT_ESPERA_S}s")
+            estado["filas"] += _flush_agregados(estado["ag"], estado["tokens"])  # no perder la ventana parcial
         except Exception as e:
-            _log(f"Error inesperado ({type(e).__name__}: {e}) — reintentando en {RECONNECT_ESPERA_S}s")
-        await asyncio.sleep(RECONNECT_ESPERA_S)
+            _log(f"flush final falló ({type(e).__name__}: {e}) — {len(estado['ag'])} filas-resumen perdidas")
 
 
 if __name__ == "__main__":
