@@ -1,45 +1,38 @@
 {
   "BTC": {
-    "smart_money_consensus": 0.1238,
-    "n_trades_smart": 105,
-    "n_wallets_smart": 3,
-    "smart_money_consensus_ponderado": -0.2107,
-    "n_wallets_smart_ponderado": 3
-  },
-  "ETH": {
-    "smart_money_consensus": 0.0345,
-    "n_trades_smart": 29,
-    "n_wallets_smart": 3,
-    "smart_money_consensus_ponderado": -0.2629,
-    "n_wallets_smart_ponderado": 3
+    "smart_money_consensus": -0.0145,
+    "n_trades_smart": 483,
+    "n_wallets_smart": 4,
+    "smart_money_consensus_ponderado": -0.2428,
+    "n_wallets_smart_ponderado": 4
   },
   "BNB": {
-    "smart_money_consensus": -0.037,
-    "n_trades_smart": 27,
+    "smart_money_consensus": 1.0,
+    "n_trades_smart": 2,
     "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": -0.0149,
+    "smart_money_consensus_ponderado": 1.0,
     "n_wallets_smart_ponderado": 1
   },
+  "ETH": {
+    "smart_money_consensus": 0.3962,
+    "n_trades_smart": 53,
+    "n_wallets_smart": 3,
+    "smart_money_consensus_ponderado": 0.5756,
+    "n_wallets_smart_ponderado": 3
+  },
   "DOGE": {
-    "smart_money_consensus": -0.1429,
-    "n_trades_smart": 28,
+    "smart_money_consensus": 0.6667,
+    "n_trades_smart": 6,
     "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": -0.3394,
+    "smart_money_consensus_ponderado": 0.7472,
     "n_wallets_smart_ponderado": 1
   },
   "SOL": {
-    "smart_money_consensus": -0.2093,
-    "n_trades_smart": 43,
-    "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": -0.4674,
-    "n_wallets_smart_ponderado": 1
+    "smart_money_consensus": 0.6,
+    "n_trades_smart": 10,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": 0.2339,
+    "n_wallets_smart_ponderado": 2
   },
-  "XRP": {
-    "smart_money_consensus": 0.037,
-    "n_trades_smart": 54,
-    "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": -0.1513,
-    "n_wallets_smart_ponderado": 1
-  },
-  "_actualizado": "2026-12-03T15:22:05+00:00"
+  "_actualizado": "2026-12-03T15:46:38+00:00"
 }
