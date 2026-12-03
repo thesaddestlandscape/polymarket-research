@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""red_seguridad_datos.py (3-Dic, Javi: «no podemos perder ni un dato, de la forma mas inteligente y optima»).
+
+Red de seguridad CENTRAL contra TODA retencion (comprimir_data_historica.sh, libro5_gz_retencion_v2.sh, escritores con su
+propio unlink, huerfanos de mover_datalogs_a_sdb...). En vez de tocar ~30 escritores: cada hora, cada fichero INMUTABLE
+(.gz .zst .xz .bz2 .npz .parquet, mtime >30 min, nunca symlinks) queda referenciado desde RED/<ruta original>:
+  1) volumen: ENLACE DURO (0 bytes mientras exista el original; si una retencion lo borra, el dato sigue en la red);
+  2) raiz (otro FS): si en el volumen ya hay un fichero IDENTICO (mismo tamano + cmp byte a byte: proteger_forward, keep_*,
+     archivo_gz_raiz...), enlace duro a ese (0 bytes); si no, COPIA verificada (cp -p + cmp), solo si el volumen queda
+     con >= PISO_COPIA GB libres (14 GB: por encima de la pausa de libro5 a 10 GB y del suelo de B1 a 12 GB); lo que no cabe
+     queda pendiente para la siguiente hora y se avisa.
+Nunca borra nada fuera de RED, y dentro de RED solo sus propios .tmp. Medida: bytes que solo viven en la red (nlink==1)
+= lo que las retenciones habrian borrado -> RED/_estado.json + log. Uso: red_seguridad_datos.py [--dry-run]
+"""
+import filecmp, json, os, shutil, subprocess, sys, time
+
+V = "/mnt/HC_Volume_106538179"
+RED = V + "/red_seguridad"
+RAICES = ["/root/polymarket-research-datalogs", "/root/polymarket-research/data"]
+EXT = (".gz", ".zst", ".xz", ".bz2", ".npz", ".parquet")
+PISO_COPIA = float(os.environ.get("RED_PISO_COPIA_GB", "14")) * 1e9
+EXCL = (RED, V + "/git-", V + "/lost+found")
+EDAD = 1800
+DRY = "--dry-run" in sys.argv
+
+
+def candidatos(raiz, mismo_fs):
+    ahora = time.time()
+    for dp, dns, fns in os.walk(raiz):
+        dns[:] = [d for d in dns if not os.path.join(dp, d).startswith(EXCL) and not os.path.islink(os.path.join(dp, d))]
+        for n in fns:
+            if not n.endswith(EXT):
+                continue
+            p = os.path.join(dp, n)
+            try:
+                st = os.lstat(p)
+            except OSError:
+                continue
+            if not os.path.isfile(p) or os.path.islink(p) or ahora - st.st_mtime < EDAD:
+                continue
+            if mismo_fs is not None and st.st_dev != mismo_fs:
+                continue
+            yield p, st
+
+
+def main():
+    if not os.path.ismount(V):
+        print("volumen no montado"); return 1
+    dev = os.stat(V).st_dev
+    nl = nd = nc = pend = err = bc = 0
+    por_tam = {}
+    for p, st in candidatos(V, dev):
+        por_tam.setdefault(st.st_size, []).append(p)
+        d = RED + p
+        if os.path.lexists(d):
+            try:
+                if os.lstat(d).st_ino == st.st_ino:
+                    continue
+            except OSError:
+                continue
+            # el original se REESCRIBIO (inodo nuevo): la version vieja ya solo vive en la red; se protege tambien la nueva
+            d = f"{d}.v{int(st.st_mtime)}"
+            if os.path.lexists(d):
+                continue
+        if not DRY:
+            os.makedirs(os.path.dirname(d), exist_ok=True)
+            try:
+                os.link(p, d); nl += 1
+            except OSError as e:
+                err += 1; print(f"ERROR enlace {p}: {e}")
+        else:
+            nl += 1
+    for raiz in RAICES:
+        for p, st in sorted(candidatos(raiz, None), key=lambda x: x[1].st_mtime):   # mas viejos primero: los mas cerca de una retencion
+            if st.st_dev == dev:
+                continue
+            d = RED + p
+            if os.path.lexists(d):
+                if os.stat(d).st_size == st.st_size:
+                    continue
+                d = f"{d}.v{int(st.st_mtime)}"
+                if os.path.lexists(d):
+                    continue
+            gemelo = next((q for q in por_tam.get(st.st_size, []) if filecmp.cmp(p, q, shallow=False)), None)
+            if DRY:
+                nd += gemelo is not None; nc += gemelo is None; bc += 0 if gemelo else st.st_size; continue
+            os.makedirs(os.path.dirname(d), exist_ok=True)
+            if gemelo:
+                try:
+                    os.link(gemelo, d); nd += 1
+                except OSError as e:
+                    err += 1; print(f"ERROR enlace gemelo {p}: {e}")
+                continue
+            if shutil.disk_usage(V).free - st.st_size < PISO_COPIA:
+                pend += 1; continue
+            tmp = d + ".tmp"
+            try:
+                shutil.copy2(p, tmp)
+                if not filecmp.cmp(p, tmp, shallow=False):
+                    raise OSError("cmp distinto")
+                os.replace(tmp, d); nc += 1; bc += st.st_size
+            except OSError as e:
+                err += 1; print(f"ERROR copia {p}: {e}")
+                try: os.unlink(tmp)
+                except OSError: pass
+    resc = 0
+    for dp, _, fns in os.walk(RED):
+        for n in fns:
+            try:
+                st = os.lstat(os.path.join(dp, n))
+            except OSError:
+                continue
+            if st.st_nlink == 1:
+                resc += st.st_size
+    est = {"ts": time.strftime("%FT%TZ", time.gmtime()), "enlaces_volumen": nl, "enlaces_gemelo_raiz": nd, "copias_raiz": nc, "copias_raiz_gb": round(bc / 1e9, 2),
+           "pendientes_sin_espacio": pend, "errores": err, "rescatados_gb": round(resc / 1e9, 2),
+           "libre_sdb_gb": round(shutil.disk_usage(V).free / 1e9, 1), "dry_run": DRY}
+    if not DRY:
+        os.makedirs(RED, exist_ok=True)
+        with open(RED + "/_estado.json.tmp", "w") as f:
+            json.dump(est, f)
+        os.replace(RED + "/_estado.json.tmp", RED + "/_estado.json")
+    print(json.dumps(est))
+    if pend or err:
+        ult = RED + "/_aviso_ts"
+        try:
+            t = float(open(ult).read())
+        except (OSError, ValueError):
+            t = 0
+        if not DRY and time.time() - t > 6 * 3600:
+            try:
+                sys.path.insert(0, "/root/polymarket-research")
+                from shadow_digest import enviar_telegram
+                enviar_telegram(f"🛟 red_seguridad_datos: {pend} ficheros de la raíz SIN copia de respaldo por falta de espacio "
+                                f"(piso {PISO_COPIA/1e9:.0f} GB; sdb {est['libre_sdb_gb']} GB libres), errores={err}. Riesgo de perderlos "
+                                f"si una retención los borra antes de que haya sitio.", bot="cripto")
+                open(ult, "w").write(str(time.time()))
+            except Exception as e:
+                print(f"telegram fallo: {e}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
