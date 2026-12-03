@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-03T23:43:41+00:00",
+  "timestamp_utc": "2026-12-03T23:56:01+00:00",
   "estrategias": {
     "UPDOWN_GBM": {
       "activa": true,
@@ -162,7 +162,7 @@
         "n_oos_validado": 2206,
         "n_requerido": 1110.0,
         "mejora_media_oos": 0.0161,
-        "actualizado": "2026-12-03T23:43:47+00:00"
+        "actualizado": "2026-12-03T23:56:01+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -367,7 +367,7 @@
         "n_oos_validado": 5140,
         "n_requerido": 701.7,
         "mejora_media_oos": 0.0224,
-        "actualizado": "2026-12-03T23:43:47+00:00"
+        "actualizado": "2026-12-03T23:56:01+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -1584,7 +1584,7 @@
         "n_oos_validado": 7483,
         "n_requerido": 493.1,
         "mejora_media_oos": 0.0113,
-        "actualizado": "2026-12-03T23:43:47+00:00"
+        "actualizado": "2026-12-03T23:56:01+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -2267,13 +2267,13 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1113,
-      "n": 230848,
-      "pnl_total": -9491.679,
+      "n": 230851,
+      "pnl_total": -9494.892,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.111 n=230848 conf=1.00",
+      "motivo": "IC_bayes=+0.111 n=230851 conf=1.00",
       "apuesta_kelly": 1.11,
-      "n_BUY_YES": 126027,
-      "ic_BUY_YES": 0.101,
+      "n_BUY_YES": 126030,
+      "ic_BUY_YES": 0.1009,
       "apuesta_kelly_BUY_YES": 1.01,
       "activa_BUY_YES": true,
       "n_BUY_NO": 104821,
@@ -2283,11 +2283,11 @@
       "calibracion_prob": {
         "a": -0.05,
         "b": 0.65,
-        "n": 230848,
-        "n_oos_validado": 200834,
-        "n_requerido": 1791.6,
+        "n": 230851,
+        "n_oos_validado": 200837,
+        "n_requerido": 1790.4,
         "mejora_media_oos": 0.0131,
-        "actualizado": "2026-12-03T23:44:07+00:00"
+        "actualizado": "2026-12-03T23:56:19+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -2462,12 +2462,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1223,
-      "n": 49403,
-      "pnl_total": -1094.9958,
+      "n": 49404,
+      "pnl_total": -1096.0668,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.122 n=49403 conf=1.00",
+      "motivo": "IC_bayes=+0.122 n=49404 conf=1.00",
       "apuesta_kelly": 1.22,
-      "n_BUY_YES": 26593,
+      "n_BUY_YES": 26594,
       "ic_BUY_YES": 0.1227,
       "apuesta_kelly_BUY_YES": 1.23,
       "activa_BUY_YES": true,
@@ -2668,12 +2668,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1207,
-      "n": 42980,
-      "pnl_total": -780.8576,
+      "n": 42981,
+      "pnl_total": -781.9286,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.121 n=42980 conf=1.00",
+      "motivo": "IC_bayes=+0.121 n=42981 conf=1.00",
       "apuesta_kelly": 1.21,
-      "n_BUY_YES": 21805,
+      "n_BUY_YES": 21806,
       "ic_BUY_YES": 0.1145,
       "apuesta_kelly_BUY_YES": 1.15,
       "activa_BUY_YES": true,
@@ -3757,7 +3757,7 @@
         "n_oos_validado": 2826,
         "n_requerido": 24.5,
         "mejora_media_oos": 0.6218,
-        "actualizado": "2026-12-03T23:44:07+00:00"
+        "actualizado": "2026-12-03T23:56:19+00:00"
       },
       "filtros_causales": [
         {
@@ -4241,7 +4241,7 @@
         "n_oos_validado": 738,
         "n_requerido": 17.9,
         "mejora_media_oos": 0.3865,
-        "actualizado": "2026-12-03T23:44:07+00:00"
+        "actualizado": "2026-12-03T23:56:19+00:00"
       },
       "filtros_causales": [
         {
@@ -4706,7 +4706,7 @@
         "n_oos_validado": 1686,
         "n_requerido": 29.8,
         "mejora_media_oos": 0.2309,
-        "actualizado": "2026-12-03T23:44:07+00:00"
+        "actualizado": "2026-12-03T23:56:20+00:00"
       },
       "filtros_causales": [
         {
@@ -5284,7 +5284,7 @@
         "n_oos_validado": 32990,
         "n_requerido": 466.5,
         "mejora_media_oos": 0.0376,
-        "actualizado": "2026-12-03T23:44:08+00:00"
+        "actualizado": "2026-12-03T23:56:20+00:00"
       },
       "filtros_causales": [
         {
@@ -5679,7 +5679,7 @@
         "n_oos_validado": 12888,
         "n_requerido": 4736.1,
         "mejora_media_oos": 0.0046,
-        "actualizado": "2026-12-03T23:44:08+00:00"
+        "actualizado": "2026-12-03T23:56:20+00:00"
       },
       "filtros_causales": [
         {
@@ -5828,16 +5828,16 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1063,
-      "n": 31841,
-      "pnl_total": -1372.8093,
+      "n": 31842,
+      "pnl_total": -1373.8803,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.106 n=31841 conf=1.00",
+      "motivo": "IC_bayes=+0.106 n=31842 conf=1.00",
       "apuesta_kelly": 1.06,
       "n_BUY_NO": 14566,
       "ic_BUY_NO": 0.1265,
       "apuesta_kelly_BUY_NO": 1.27,
       "activa_BUY_NO": true,
-      "n_BUY_YES": 17275,
+      "n_BUY_YES": 17276,
       "ic_BUY_YES": 0.0893,
       "apuesta_kelly_BUY_YES": 0.89,
       "activa_BUY_YES": true
@@ -6412,7 +6412,7 @@
         "n_oos_validado": 50602,
         "n_requerido": 591.1,
         "mejora_media_oos": 0.0104,
-        "actualizado": "2026-12-03T23:44:10+00:00"
+        "actualizado": "2026-12-03T23:56:21+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -8184,7 +8184,7 @@
         "n_oos_validado": 65025,
         "n_requerido": 498.0,
         "mejora_media_oos": 0.0146,
-        "actualizado": "2026-12-03T23:44:12+00:00"
+        "actualizado": "2026-12-03T23:56:21+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -8723,7 +8723,7 @@
         "n_oos_validado": 1207,
         "n_requerido": 784.2,
         "mejora_media_oos": 0.0219,
-        "actualizado": "2026-12-03T23:44:12+00:00"
+        "actualizado": "2026-12-03T23:56:21+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -15382,7 +15382,7 @@
         "n_oos_validado": 978,
         "n_requerido": 399.5,
         "mejora_media_oos": 0.051,
-        "actualizado": "2026-12-03T23:44:12+00:00"
+        "actualizado": "2026-12-03T23:56:21+00:00"
       },
       "filtros_causales": [
         {
@@ -15884,7 +15884,7 @@
         "n_oos_validado": 750,
         "n_requerido": 594.7,
         "mejora_media_oos": 0.0263,
-        "actualizado": "2026-12-03T23:44:12+00:00"
+        "actualizado": "2026-12-03T23:56:22+00:00"
       },
       "filtros_causales": [
         {
@@ -17008,7 +17008,7 @@
         "n_oos_validado": 43499,
         "n_requerido": 5598.7,
         "mejora_media_oos": 0.003,
-        "actualizado": "2026-12-03T23:44:13+00:00"
+        "actualizado": "2026-12-03T23:56:22+00:00"
       },
       "filtros_causales": [
         {
@@ -17270,7 +17270,7 @@
         "n_oos_validado": 14222,
         "n_requerido": 1722.6,
         "mejora_media_oos": 0.0037,
-        "actualizado": "2026-12-03T23:44:13+00:00"
+        "actualizado": "2026-12-03T23:56:22+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -17844,7 +17844,7 @@
         "n_oos_validado": 2407,
         "n_requerido": 12.5,
         "mejora_media_oos": 0.8531,
-        "actualizado": "2026-12-03T23:44:13+00:00"
+        "actualizado": "2026-12-03T23:56:22+00:00"
       },
       "filtros_causales": [
         {
@@ -18057,7 +18057,7 @@
         "n_oos_validado": 4977,
         "n_requerido": 567.8,
         "mejora_media_oos": 0.0068,
-        "actualizado": "2026-12-03T23:44:13+00:00"
+        "actualizado": "2026-12-03T23:56:22+00:00"
       }
     },
     "LEADLAG_BTC_XRP_15M#XRP#15min": {
@@ -21006,12 +21006,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1072,
-      "n": 31723,
-      "pnl_total": -1399.342,
+      "n": 31724,
+      "pnl_total": -1400.413,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.107 n=31723 conf=1.00",
+      "motivo": "IC_bayes=+0.107 n=31724 conf=1.00",
       "apuesta_kelly": 1.07,
-      "n_BUY_YES": 17245,
+      "n_BUY_YES": 17246,
       "ic_BUY_YES": 0.0899,
       "apuesta_kelly_BUY_YES": 0.9,
       "activa_BUY_YES": true,
@@ -21023,14 +21023,14 @@
     "FAVORITO_CONFIRMADO#5min": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.1047,
-      "n": 192071,
-      "pnl_total": -8093.7995,
+      "ic_bayes": 0.1046,
+      "n": 192074,
+      "pnl_total": -8097.0125,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.105 n=192071 conf=1.00",
+      "motivo": "IC_bayes=+0.105 n=192074 conf=1.00",
       "apuesta_kelly": 1.05,
-      "n_BUY_YES": 105033,
-      "ic_BUY_YES": 0.0902,
+      "n_BUY_YES": 105036,
+      "ic_BUY_YES": 0.0901,
       "apuesta_kelly_BUY_YES": 0.9,
       "activa_BUY_YES": true,
       "n_BUY_NO": 87038,
@@ -21042,12 +21042,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1054,
-      "n": 32324,
-      "pnl_total": -614.15,
+      "n": 32325,
+      "pnl_total": -615.221,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.105 n=32324 conf=1.00",
+      "motivo": "IC_bayes=+0.105 n=32325 conf=1.00",
       "apuesta_kelly": 1.05,
-      "n_BUY_YES": 16526,
+      "n_BUY_YES": 16527,
       "ic_BUY_YES": 0.0992,
       "apuesta_kelly_BUY_YES": 0.99,
       "activa_BUY_YES": true,
@@ -21096,13 +21096,13 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1181,
-      "n": 31790,
-      "pnl_total": -294.979,
+      "n": 31791,
+      "pnl_total": -296.05,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.118 n=31790 conf=1.00",
+      "motivo": "IC_bayes=+0.118 n=31791 conf=1.00",
       "apuesta_kelly": 1.18,
-      "n_BUY_YES": 16170,
-      "ic_BUY_YES": 0.112,
+      "n_BUY_YES": 16171,
+      "ic_BUY_YES": 0.1119,
       "apuesta_kelly_BUY_YES": 1.12,
       "activa_BUY_YES": true,
       "n_BUY_NO": 15620,
@@ -21132,13 +21132,13 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1984,
-      "n": 133524,
-      "pnl_total": -9874.2851,
+      "n": 133527,
+      "pnl_total": -9877.4981,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.198 n=133524 conf=1.00",
+      "motivo": "IC_bayes=+0.198 n=133527 conf=1.00",
       "apuesta_kelly": 1.98,
-      "n_BUY_YES": 133471,
-      "ic_BUY_YES": 0.1986,
+      "n_BUY_YES": 133474,
+      "ic_BUY_YES": 0.1985,
       "apuesta_kelly_BUY_YES": 1.99,
       "activa_BUY_YES": true,
       "n_BUY_NO": 53,
@@ -21148,11 +21148,11 @@
       "calibracion_prob": {
         "a": 0.2,
         "b": 0.4,
-        "n": 133524,
-        "n_oos_validado": 117146,
-        "n_requerido": 619.8,
+        "n": 133527,
+        "n_oos_validado": 117149,
+        "n_requerido": 619.5,
         "mejora_media_oos": 0.031,
-        "actualizado": "2026-12-03T23:44:18+00:00"
+        "actualizado": "2026-12-03T23:56:27+00:00"
       },
       "filtros_causales": [
         {
@@ -21298,13 +21298,13 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1984,
-      "n": 133524,
-      "pnl_total": -9874.2851,
+      "n": 133527,
+      "pnl_total": -9877.4981,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.198 n=133524 conf=1.00",
+      "motivo": "IC_bayes=+0.198 n=133527 conf=1.00",
       "apuesta_kelly": 1.98,
-      "n_BUY_YES": 133471,
-      "ic_BUY_YES": 0.1986,
+      "n_BUY_YES": 133474,
+      "ic_BUY_YES": 0.1985,
       "apuesta_kelly_BUY_YES": 1.99,
       "activa_BUY_YES": true,
       "n_BUY_NO": 53,
@@ -21379,12 +21379,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1951,
-      "n": 22220,
-      "pnl_total": -1787.0398,
+      "n": 22221,
+      "pnl_total": -1788.1108,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.195 n=22220 conf=1.00",
+      "motivo": "IC_bayes=+0.195 n=22221 conf=1.00",
       "apuesta_kelly": 1.95,
-      "n_BUY_YES": 22220,
+      "n_BUY_YES": 22221,
       "ic_BUY_YES": 0.1951,
       "apuesta_kelly_BUY_YES": 1.95,
       "activa_BUY_YES": true,
@@ -21432,12 +21432,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1951,
-      "n": 22220,
-      "pnl_total": -1787.0398,
+      "n": 22221,
+      "pnl_total": -1788.1108,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.195 n=22220 conf=1.00",
+      "motivo": "IC_bayes=+0.195 n=22221 conf=1.00",
       "apuesta_kelly": 1.95,
-      "n_BUY_YES": 22220,
+      "n_BUY_YES": 22221,
       "ic_BUY_YES": 0.1951,
       "apuesta_kelly_BUY_YES": 1.95,
       "activa_BUY_YES": true
@@ -21446,12 +21446,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.2171,
-      "n": 21708,
-      "pnl_total": -847.8023,
+      "n": 21709,
+      "pnl_total": -848.8733,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.217 n=21708 conf=1.00",
+      "motivo": "IC_bayes=+0.217 n=21709 conf=1.00",
       "apuesta_kelly": 2.0,
-      "n_BUY_YES": 21682,
+      "n_BUY_YES": 21683,
       "ic_BUY_YES": 0.2178,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true,
@@ -21516,12 +21516,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.2171,
-      "n": 21708,
-      "pnl_total": -847.8023,
+      "n": 21709,
+      "pnl_total": -848.8733,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.217 n=21708 conf=1.00",
+      "motivo": "IC_bayes=+0.217 n=21709 conf=1.00",
       "apuesta_kelly": 2.0,
-      "n_BUY_YES": 21682,
+      "n_BUY_YES": 21683,
       "ic_BUY_YES": 0.2178,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true,
@@ -21533,14 +21533,14 @@
     "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.2232,
-      "n": 21514,
-      "pnl_total": -703.7783,
+      "ic_bayes": 0.2231,
+      "n": 21515,
+      "pnl_total": -704.8493,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.223 n=21514 conf=1.00",
+      "motivo": "IC_bayes=+0.223 n=21515 conf=1.00",
       "apuesta_kelly": 2.0,
-      "n_BUY_YES": 21514,
-      "ic_BUY_YES": 0.2232,
+      "n_BUY_YES": 21515,
+      "ic_BUY_YES": 0.2231,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true,
       "filtros_causales": [],
@@ -21574,14 +21574,14 @@
     "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.2232,
-      "n": 21514,
-      "pnl_total": -703.7783,
+      "ic_bayes": 0.2231,
+      "n": 21515,
+      "pnl_total": -704.8493,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.223 n=21514 conf=1.00",
+      "motivo": "IC_bayes=+0.223 n=21515 conf=1.00",
       "apuesta_kelly": 2.0,
-      "n_BUY_YES": 21514,
-      "ic_BUY_YES": 0.2232,
+      "n_BUY_YES": 21515,
+      "ic_BUY_YES": 0.2231,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true
     },
@@ -21734,16 +21734,16 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.2209,
-      "n": 18193,
-      "pnl_total": 15399.9948,
+      "n": 18194,
+      "pnl_total": 15407.2571,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.221 n=18193 conf=1.00",
+      "motivo": "IC_bayes=+0.221 n=18194 conf=1.00",
       "apuesta_kelly": 2.0,
       "n_BUY_YES": 10526,
       "ic_BUY_YES": 0.2284,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 7667,
+      "n_BUY_NO": 7668,
       "ic_BUY_NO": 0.2104,
       "apuesta_kelly_BUY_NO": 2.0,
       "activa_BUY_NO": true,
@@ -22430,16 +22430,16 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.2209,
-      "n": 18193,
-      "pnl_total": 15399.9948,
+      "n": 18194,
+      "pnl_total": 15407.2571,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.221 n=18193 conf=1.00",
+      "motivo": "IC_bayes=+0.221 n=18194 conf=1.00",
       "apuesta_kelly": 2.0,
       "n_BUY_YES": 10526,
       "ic_BUY_YES": 0.2284,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 7667,
+      "n_BUY_NO": 7668,
       "ic_BUY_NO": 0.2104,
       "apuesta_kelly_BUY_NO": 2.0,
       "activa_BUY_NO": true
@@ -22468,7 +22468,7 @@
         "n_oos_validado": 702,
         "n_requerido": 173.5,
         "mejora_media_oos": 0.023,
-        "actualizado": "2026-12-03T23:44:19+00:00"
+        "actualizado": "2026-12-03T23:56:27+00:00"
       },
       "filtros_causales": [
         {
@@ -22580,23 +22580,23 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1178,
-      "n": 51993,
-      "pnl_total": 587.3514,
+      "n": 51994,
+      "pnl_total": 587.9739,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.118 n=51993 conf=1.00",
+      "motivo": "IC_bayes=+0.118 n=51994 conf=1.00",
       "apuesta_kelly": 1.18,
-      "n_BUY_NO": 51993,
+      "n_BUY_NO": 51994,
       "ic_BUY_NO": 0.1178,
       "apuesta_kelly_BUY_NO": 1.18,
       "activa_BUY_NO": true,
       "calibracion_prob": {
         "a": 0.1,
         "b": 0.95,
-        "n": 51993,
-        "n_oos_validado": 45825,
-        "n_requerido": 4947.0,
+        "n": 51994,
+        "n_oos_validado": 45826,
+        "n_requerido": 4950.1,
         "mejora_media_oos": 0.004,
-        "actualizado": "2026-12-03T23:44:20+00:00"
+        "actualizado": "2026-12-03T23:56:28+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -22721,12 +22721,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1178,
-      "n": 51993,
-      "pnl_total": 587.3514,
+      "n": 51994,
+      "pnl_total": 587.9739,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.118 n=51993 conf=1.00",
+      "motivo": "IC_bayes=+0.118 n=51994 conf=1.00",
       "apuesta_kelly": 1.18,
-      "n_BUY_NO": 51993,
+      "n_BUY_NO": 51994,
       "ic_BUY_NO": 0.1178,
       "apuesta_kelly_BUY_NO": 1.18,
       "activa_BUY_NO": true
@@ -22864,12 +22864,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1167,
-      "n": 26114,
-      "pnl_total": 206.0244,
+      "n": 26115,
+      "pnl_total": 206.6469,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.117 n=26114 conf=1.00",
+      "motivo": "IC_bayes=+0.117 n=26115 conf=1.00",
       "apuesta_kelly": 1.17,
-      "n_BUY_NO": 26114,
+      "n_BUY_NO": 26115,
       "ic_BUY_NO": 0.1167,
       "apuesta_kelly_BUY_NO": 1.17,
       "activa_BUY_NO": true,
@@ -22917,12 +22917,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1167,
-      "n": 26114,
-      "pnl_total": 206.0244,
+      "n": 26115,
+      "pnl_total": 206.6469,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.117 n=26114 conf=1.00",
+      "motivo": "IC_bayes=+0.117 n=26115 conf=1.00",
       "apuesta_kelly": 1.17,
-      "n_BUY_NO": 26114,
+      "n_BUY_NO": 26115,
       "ic_BUY_NO": 0.1167,
       "apuesta_kelly_BUY_NO": 1.17,
       "activa_BUY_NO": true
@@ -23111,7 +23111,7 @@
         "n_oos_validado": 4396,
         "n_requerido": 8.3,
         "mejora_media_oos": 0.9699,
-        "actualizado": "2026-12-03T23:44:20+00:00"
+        "actualizado": "2026-12-03T23:56:28+00:00"
       },
       "filtros_causales": [
         {
@@ -23393,7 +23393,7 @@
         "n_oos_validado": 2907,
         "n_requerido": 634.5,
         "mejora_media_oos": 0.0192,
-        "actualizado": "2026-12-03T23:44:20+00:00"
+        "actualizado": "2026-12-03T23:56:28+00:00"
       }
     },
     "STREAK_FADE_5M#SOL#5min": {
@@ -23647,7 +23647,7 @@
         "n_oos_validado": 9539,
         "n_requerido": 1113.0,
         "mejora_media_oos": 0.01,
-        "actualizado": "2026-12-03T23:44:20+00:00"
+        "actualizado": "2026-12-03T23:56:28+00:00"
       }
     },
     "STREAK_MOM_5M#ETH#5min": {
@@ -24121,18 +24121,18 @@
     "GBM_LATE_5M#BTC#5min": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.2114,
-      "n": 3477,
-      "pnl_total": 2965.1485,
+      "ic_bayes": 0.2115,
+      "n": 3478,
+      "pnl_total": 2972.4108,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.211 n=3477 conf=1.00",
+      "motivo": "IC_bayes=+0.211 n=3478 conf=1.00",
       "apuesta_kelly": 2.0,
       "n_BUY_YES": 1349,
       "ic_BUY_YES": 0.2772,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 2128,
-      "ic_BUY_NO": 0.1695,
+      "n_BUY_NO": 2129,
+      "ic_BUY_NO": 0.1696,
       "apuesta_kelly_BUY_NO": 1.7,
       "activa_BUY_NO": true,
       "filtros_causales": [],
@@ -24442,18 +24442,18 @@
     "GBM_LATE_5M#BTC": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.2114,
-      "n": 3477,
-      "pnl_total": 2965.1485,
+      "ic_bayes": 0.2115,
+      "n": 3478,
+      "pnl_total": 2972.4108,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.211 n=3477 conf=1.00",
+      "motivo": "IC_bayes=+0.211 n=3478 conf=1.00",
       "apuesta_kelly": 2.0,
       "n_BUY_YES": 1349,
       "ic_BUY_YES": 0.2772,
       "apuesta_kelly_BUY_YES": 2.0,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 2128,
-      "ic_BUY_NO": 0.1695,
+      "n_BUY_NO": 2129,
+      "ic_BUY_NO": 0.1696,
       "apuesta_kelly_BUY_NO": 1.7,
       "activa_BUY_NO": true
     },
@@ -25721,28 +25721,28 @@
     "MOMENTUM_IBS_5M": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.0038,
-      "n": 4887,
-      "pnl_total": -3.618,
+      "ic_bayes": 0.0039,
+      "n": 4888,
+      "pnl_total": -2.3636,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.004 n=4887 conf=1.00",
+      "motivo": "IC_bayes=+0.004 n=4888 conf=1.00",
       "apuesta_kelly": 0.5,
       "n_BUY_YES": 2142,
       "ic_BUY_YES": -0.0093,
       "apuesta_kelly_BUY_YES": 0.5,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 2745,
-      "ic_BUY_NO": 0.014,
+      "n_BUY_NO": 2746,
+      "ic_BUY_NO": 0.0142,
       "apuesta_kelly_BUY_NO": 0.5,
       "activa_BUY_NO": true,
       "calibracion_prob": {
         "a": -0.05,
         "b": 0.05,
-        "n": 4887,
-        "n_oos_validado": 3773,
-        "n_requerido": 1037.7,
-        "mejora_media_oos": 0.017,
-        "actualizado": "2026-12-03T23:44:20+00:00"
+        "n": 4888,
+        "n_oos_validado": 3774,
+        "n_requerido": 1043.5,
+        "mejora_media_oos": 0.0169,
+        "actualizado": "2026-12-03T23:56:28+00:00"
       }
     },
     "MOMENTUM_IBS_5M#SOL#5min": {
@@ -25784,18 +25784,18 @@
     "MOMENTUM_IBS_5M#5min": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.0038,
-      "n": 4887,
-      "pnl_total": -3.618,
+      "ic_bayes": 0.0039,
+      "n": 4888,
+      "pnl_total": -2.3636,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.004 n=4887 conf=1.00",
+      "motivo": "IC_bayes=+0.004 n=4888 conf=1.00",
       "apuesta_kelly": 0.5,
       "n_BUY_YES": 2142,
       "ic_BUY_YES": -0.0093,
       "apuesta_kelly_BUY_YES": 0.5,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 2745,
-      "ic_BUY_NO": 0.014,
+      "n_BUY_NO": 2746,
+      "ic_BUY_NO": 0.0142,
       "apuesta_kelly_BUY_NO": 0.5,
       "activa_BUY_NO": true
     },
@@ -25965,19 +25965,19 @@
     "MOMENTUM_IBS_5M#XRP#5min": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.0193,
-      "n": 878,
-      "pnl_total": 15.6331,
+      "ic_bayes": 0.0199,
+      "n": 879,
+      "pnl_total": 16.8875,
       "causa_principal": "TIMING_CORTO",
-      "motivo": "IC_bayes=+0.019 n=878 conf=1.00",
+      "motivo": "IC_bayes=+0.020 n=879 conf=1.00",
       "apuesta_kelly": 0.5,
       "n_BUY_YES": 408,
       "ic_BUY_YES": -0.0317,
       "apuesta_kelly_BUY_YES": 0.5,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 470,
-      "ic_BUY_NO": 0.0636,
-      "apuesta_kelly_BUY_NO": 0.64,
+      "n_BUY_NO": 471,
+      "ic_BUY_NO": 0.0645,
+      "apuesta_kelly_BUY_NO": 0.65,
       "activa_BUY_NO": true,
       "filtros_causales": [
         {
@@ -26011,19 +26011,19 @@
     "MOMENTUM_IBS_5M#XRP": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": 0.0193,
-      "n": 878,
-      "pnl_total": 15.6331,
+      "ic_bayes": 0.0199,
+      "n": 879,
+      "pnl_total": 16.8875,
       "causa_principal": "TIMING_CORTO",
-      "motivo": "IC_bayes=+0.019 n=878 conf=1.00",
+      "motivo": "IC_bayes=+0.020 n=879 conf=1.00",
       "apuesta_kelly": 0.5,
       "n_BUY_YES": 408,
       "ic_BUY_YES": -0.0317,
       "apuesta_kelly_BUY_YES": 0.5,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 470,
-      "ic_BUY_NO": 0.0636,
-      "apuesta_kelly_BUY_NO": 0.64,
+      "n_BUY_NO": 471,
+      "ic_BUY_NO": 0.0645,
+      "apuesta_kelly_BUY_NO": 0.65,
       "activa_BUY_NO": true
     },
     "MOMENTUM_IBS_5M#DOGE#5min": {
@@ -26113,7 +26113,7 @@
         "n_oos_validado": 7291,
         "n_requerido": 292.3,
         "mejora_media_oos": 0.0322,
-        "actualizado": "2026-12-03T23:44:20+00:00"
+        "actualizado": "2026-12-03T23:56:28+00:00"
       }
     },
     "MOMENTUM_IBS_5M_FADE#SOL#5min": {
@@ -26470,7 +26470,7 @@
         "n_oos_validado": 9905,
         "n_requerido": 1347.8,
         "mejora_media_oos": 0.0146,
-        "actualizado": "2026-12-03T23:44:21+00:00"
+        "actualizado": "2026-12-03T23:56:28+00:00"
       },
       "filtros_causales": [
         {
@@ -26578,7 +26578,7 @@
         "n_oos_validado": 5988,
         "n_requerido": 175.9,
         "mejora_media_oos": 0.0426,
-        "actualizado": "2026-12-03T23:44:21+00:00"
+        "actualizado": "2026-12-03T23:56:28+00:00"
       },
       "filtros_causales": [
         {
@@ -27361,7 +27361,7 @@
         "n_oos_validado": 170887,
         "n_requerido": 2262.7,
         "mejora_media_oos": 0.0084,
-        "actualizado": "2026-12-03T23:44:22+00:00"
+        "actualizado": "2026-12-03T23:56:30+00:00"
       },
       "filtros_causales": [
         {
@@ -27667,7 +27667,7 @@
         "n_oos_validado": 70308,
         "n_requerido": 8877.3,
         "mejora_media_oos": 0.0027,
-        "actualizado": "2026-12-03T23:44:23+00:00"
+        "actualizado": "2026-12-03T23:56:31+00:00"
       }
     },
     "MOMENTUM_IBS_15M_BALLENA#BNB#15min": {
@@ -29298,27 +29298,27 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1005,
-      "n": 106963,
-      "pnl_total": -2189.9123,
+      "n": 106965,
+      "pnl_total": -2190.4634,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.101 n=106963 conf=1.00",
+      "motivo": "IC_bayes=+0.101 n=106965 conf=1.00",
       "apuesta_kelly": 1.01,
-      "n_BUY_YES": 50470,
+      "n_BUY_YES": 50471,
       "ic_BUY_YES": 0.0897,
       "apuesta_kelly_BUY_YES": 0.9,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 56493,
+      "n_BUY_NO": 56494,
       "ic_BUY_NO": 0.1102,
       "apuesta_kelly_BUY_NO": 1.1,
       "activa_BUY_NO": true,
       "calibracion_prob": {
         "a": -0.05,
         "b": 0.65,
-        "n": 106963,
-        "n_oos_validado": 95603,
-        "n_requerido": 3026.5,
+        "n": 106965,
+        "n_oos_validado": 95605,
+        "n_requerido": 3026.3,
         "mejora_media_oos": 0.0073,
-        "actualizado": "2026-12-03T23:44:25+00:00"
+        "actualizado": "2026-12-03T23:56:33+00:00"
       }
     },
     "FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL#5min": {
@@ -29353,16 +29353,16 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1009,
-      "n": 98266,
-      "pnl_total": -2386.085,
+      "n": 98268,
+      "pnl_total": -2386.6361,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.101 n=98266 conf=1.00",
+      "motivo": "IC_bayes=+0.101 n=98268 conf=1.00",
       "apuesta_kelly": 1.01,
-      "n_BUY_YES": 50470,
+      "n_BUY_YES": 50471,
       "ic_BUY_YES": 0.0897,
       "apuesta_kelly_BUY_YES": 0.9,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 47796,
+      "n_BUY_NO": 47797,
       "ic_BUY_NO": 0.1127,
       "apuesta_kelly_BUY_NO": 1.13,
       "activa_BUY_NO": true
@@ -29371,16 +29371,16 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1062,
-      "n": 49623,
-      "pnl_total": -652.5794,
+      "n": 49624,
+      "pnl_total": -653.6504,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.106 n=49623 conf=1.00",
+      "motivo": "IC_bayes=+0.106 n=49624 conf=1.00",
       "apuesta_kelly": 1.06,
       "n_BUY_NO": 24657,
       "ic_BUY_NO": 0.1153,
       "apuesta_kelly_BUY_NO": 1.15,
       "activa_BUY_NO": true,
-      "n_BUY_YES": 24966,
+      "n_BUY_YES": 24967,
       "ic_BUY_YES": 0.0973,
       "apuesta_kelly_BUY_YES": 0.97,
       "activa_BUY_YES": true
@@ -29389,16 +29389,16 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1047,
-      "n": 58320,
-      "pnl_total": -456.4067,
+      "n": 58321,
+      "pnl_total": -457.4777,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.105 n=58320 conf=1.00",
+      "motivo": "IC_bayes=+0.105 n=58321 conf=1.00",
       "apuesta_kelly": 1.05,
       "n_BUY_NO": 33354,
       "ic_BUY_NO": 0.1103,
       "apuesta_kelly_BUY_NO": 1.1,
       "activa_BUY_NO": true,
-      "n_BUY_YES": 24966,
+      "n_BUY_YES": 24967,
       "ic_BUY_YES": 0.0973,
       "apuesta_kelly_BUY_YES": 0.97,
       "activa_BUY_YES": true
@@ -29455,7 +29455,7 @@
         "n_oos_validado": 1781,
         "n_requerido": 832.2,
         "mejora_media_oos": 0.0203,
-        "actualizado": "2026-12-03T23:44:25+00:00"
+        "actualizado": "2026-12-03T23:56:33+00:00"
       }
     },
     "FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#ETH#60min": {
@@ -29718,12 +29718,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1099,
-      "n": 23139,
-      "pnl_total": -67.863,
+      "n": 23140,
+      "pnl_total": -67.3431,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.110 n=23139 conf=1.00",
+      "motivo": "IC_bayes=+0.110 n=23140 conf=1.00",
       "apuesta_kelly": 1.1,
-      "n_BUY_NO": 23139,
+      "n_BUY_NO": 23140,
       "ic_BUY_NO": 0.1099,
       "apuesta_kelly_BUY_NO": 1.1,
       "activa_BUY_NO": true
@@ -29732,12 +29732,12 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": 0.1099,
-      "n": 23139,
-      "pnl_total": -67.863,
+      "n": 23140,
+      "pnl_total": -67.3431,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=+0.110 n=23139 conf=1.00",
+      "motivo": "IC_bayes=+0.110 n=23140 conf=1.00",
       "apuesta_kelly": 1.1,
-      "n_BUY_NO": 23139,
+      "n_BUY_NO": 23140,
       "ic_BUY_NO": 0.1099,
       "apuesta_kelly_BUY_NO": 1.1,
       "activa_BUY_NO": true
@@ -30461,27 +30461,27 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": -0.0325,
-      "n": 25300,
-      "pnl_total": -294.1798,
+      "n": 25301,
+      "pnl_total": -292.6258,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=-0.032 n=25300 conf=1.00",
+      "motivo": "IC_bayes=-0.032 n=25301 conf=1.00",
       "apuesta_kelly": 0.5,
       "n_BUY_YES": 15399,
       "ic_BUY_YES": -0.0458,
       "apuesta_kelly_BUY_YES": 0.5,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 9901,
-      "ic_BUY_NO": -0.0118,
+      "n_BUY_NO": 9902,
+      "ic_BUY_NO": -0.0117,
       "apuesta_kelly_BUY_NO": 0.5,
       "activa_BUY_NO": true,
       "calibracion_prob": {
         "a": -0.05,
         "b": 0.8,
-        "n": 25300,
-        "n_oos_validado": 25099,
-        "n_requerido": 14568.2,
+        "n": 25301,
+        "n_oos_validado": 25100,
+        "n_requerido": 14514.0,
         "mejora_media_oos": 0.0021,
-        "actualizado": "2026-12-03T23:44:26+00:00"
+        "actualizado": "2026-12-03T23:56:34+00:00"
       },
       "filtros_causales": [
         {
@@ -30566,17 +30566,17 @@
       "activa": true,
       "edge_minimo": 0.02,
       "ic_bayes": -0.0342,
-      "n": 13002,
-      "pnl_total": -214.4845,
+      "n": 13003,
+      "pnl_total": -212.9305,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=-0.034 n=13002 conf=1.00",
+      "motivo": "IC_bayes=-0.034 n=13003 conf=1.00",
       "apuesta_kelly": 0.5,
       "n_BUY_YES": 8164,
       "ic_BUY_YES": -0.0473,
       "apuesta_kelly_BUY_YES": 0.5,
       "activa_BUY_YES": true,
-      "n_BUY_NO": 4838,
-      "ic_BUY_NO": -0.0122,
+      "n_BUY_NO": 4839,
+      "ic_BUY_NO": -0.0121,
       "apuesta_kelly_BUY_NO": 0.5,
       "activa_BUY_NO": true
     },
@@ -30706,14 +30706,14 @@
     "LIQUIDACIONES_DEPTH_FASE0#BTC#5min": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": -0.0287,
-      "n": 3692,
-      "pnl_total": -35.9614,
+      "ic_bayes": -0.0286,
+      "n": 3693,
+      "pnl_total": -34.4074,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=-0.029 n=3692 conf=1.00",
+      "motivo": "IC_bayes=-0.029 n=3693 conf=1.00",
       "apuesta_kelly": 0.5,
-      "n_BUY_NO": 1565,
-      "ic_BUY_NO": -0.0124,
+      "n_BUY_NO": 1566,
+      "ic_BUY_NO": -0.0121,
       "apuesta_kelly_BUY_NO": 0.5,
       "activa_BUY_NO": true,
       "n_BUY_YES": 2127,
@@ -30752,14 +30752,14 @@
     "LIQUIDACIONES_DEPTH_FASE0#BTC": {
       "activa": true,
       "edge_minimo": 0.02,
-      "ic_bayes": -0.0253,
-      "n": 7023,
-      "pnl_total": -17.1393,
+      "ic_bayes": -0.0252,
+      "n": 7024,
+      "pnl_total": -15.5853,
       "causa_principal": "DIRECTION_ERROR",
-      "motivo": "IC_bayes=-0.025 n=7023 conf=1.00",
+      "motivo": "IC_bayes=-0.025 n=7024 conf=1.00",
       "apuesta_kelly": 0.5,
-      "n_BUY_NO": 3105,
-      "ic_BUY_NO": 0.0014,
+      "n_BUY_NO": 3106,
+      "ic_BUY_NO": 0.0016,
       "apuesta_kelly_BUY_NO": 0.5,
       "activa_BUY_NO": true,
       "n_BUY_YES": 3918,
