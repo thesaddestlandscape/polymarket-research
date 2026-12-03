@@ -22,5 +22,35 @@
   "fecha": "2026-11-30",
   "n_ayer": 0,
   "mediana": 13
+ },
+ "BALLENAS_CONFIRMADAS_15M": {
+  "avisado": true,
+  "fecha": "2026-12-02",
+  "n_ayer": 0,
+  "mediana": 13
+ },
+ "BALLENAS_TARDIAS": {
+  "avisado": true,
+  "fecha": "2026-12-02",
+  "n_ayer": 0,
+  "mediana": 187
+ },
+ "CANDIDATA10_CONFIRMACION_CRUZADA": {
+  "avisado": true,
+  "fecha": "2026-12-02",
+  "n_ayer": 0,
+  "mediana": 368
+ },
+ "MOMENTUM_IBS_15M_BALLENA": {
+  "avisado": true,
+  "fecha": "2026-12-02",
+  "n_ayer": 0,
+  "mediana": 194
+ },
+ "MOMENTUM_IBS_5M_BALLENA": {
+  "avisado": true,
+  "fecha": "2026-12-02",
+  "n_ayer": 0,
+  "mediana": 581
  }
 }
