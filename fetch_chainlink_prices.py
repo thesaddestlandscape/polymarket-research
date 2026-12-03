@@ -39,6 +39,7 @@ Corre en screen propio (igual que pfinish):
 import asyncio
 import csv
 import json
+import os
 import threading
 import time
 from datetime import datetime, timedelta, timezone
@@ -240,7 +241,28 @@ async def _correr_una_conexion() -> None:
 # valores variables en la clave) y espera larga. Los ticks Chainlink llegan por PolyBolt
 # (fetch_polybolt_prices.py); este hilo sigue intentándolo cada 5 min por si RTDS vuelve.
 ESPERA_RECHAZO_S = 300
-_latch_causa: str | None = None
+# Latch PERSISTENTE (3-Dic): en memoria se perdía en cada reinicio de la screen fetchers (watchdog) y el
+# aviso se repetía por Telegram en cada reinicio. Estado en disco: {"causa": str|null}.
+LATCH_PATH = REPO / "data" / "live" / "rtds_chainlink_latch.json"
+
+
+def _leer_latch() -> str | None:
+    try:
+        return json.loads(LATCH_PATH.read_text()).get("causa")
+    except Exception:
+        return None
+
+
+def _guardar_latch(causa: str | None) -> None:
+    try:
+        tmp = LATCH_PATH.with_name(LATCH_PATH.name + f".{os.getpid()}.part")
+        tmp.write_text(json.dumps({"causa": causa, "ts": datetime.now(timezone.utc).isoformat()}))
+        os.replace(tmp, LATCH_PATH)
+    except Exception as e:
+        _log(f"(no se pudo guardar el latch RTDS: {e})")
+
+
+_latch_causa: str | None = _leer_latch()
 
 
 class _RechazoRTDS(Exception):
@@ -266,6 +288,7 @@ def _rechazo(e: "_RechazoRTDS") -> None:
          f"Chainlink llega por PolyBolt (fetch_polybolt_prices, source=chainlink); reintento en {ESPERA_RECHAZO_S}s")
     if _latch_causa != e.causa:
         _latch_causa = e.causa
+        _guardar_latch(_latch_causa)
         _avisar(f"🚨 RTDS Chainlink rechazado ({e.causa}, status {e.status}): {e.texto[:160]}. "
                 f"chainlink_*.csv se alimenta de PolyBolt provider=chainlink; vigía: vigia_chainlink_fuente_real.py.")
 
@@ -276,6 +299,7 @@ def _rtds_recuperado() -> None:
         _log(f"✅ RTDS vuelve a dar ticks Chainlink (causa previa {_latch_causa})")
         _avisar(f"✅ RTDS Chainlink vuelve a dar ticks (causa previa {_latch_causa}). Dedup por ws_timestamp con PolyBolt activo.")
         _latch_causa = None
+        _guardar_latch(None)
 
 
 async def main() -> None:

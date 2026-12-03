@@ -102,10 +102,11 @@ def test_rtds_400_lanza_rechazo(monkeypatch):
     assert e.value.causa == "rtds_movido_polybolt" and e.value.status == "400"
 
 
-def test_rechazo_latch_por_causa(monkeypatch):
+def test_rechazo_latch_por_causa(monkeypatch, tmp_path):
     enviados = []
     monkeypatch.setattr(fcp, "_avisar", enviados.append)
     monkeypatch.setattr(fcp, "_latch_causa", None)
+    monkeypatch.setattr(fcp, "LATCH_PATH", tmp_path / "latch.json")
     ex = fcp._RechazoRTDS(json.loads(MOVIDO))
     fcp._rechazo(ex)
     fcp._rechazo(fcp._RechazoRTDS(json.loads(MOVIDO)))
@@ -162,3 +163,18 @@ def test_vigia_semantica_twap(tmp_path, monkeypatch):
                  f"x,BTC,spot,1,{e},0,pyth\n")
     d = vig.desvio_twap_bps(ticks, ahora)
     assert len(d) == 1 and d[0] < 1e-6
+
+
+def test_latch_persiste_entre_reinicios(monkeypatch, tmp_path):
+    enviados = []
+    monkeypatch.setattr(fcp, "_avisar", enviados.append)
+    monkeypatch.setattr(fcp, "LATCH_PATH", tmp_path / "latch.json")
+    monkeypatch.setattr(fcp, "_latch_causa", None)
+    fcp._rechazo(fcp._RechazoRTDS(json.loads(MOVIDO)))
+    assert len(enviados) == 1
+    monkeypatch.setattr(fcp, "_latch_causa", fcp._leer_latch())   # simula reinicio del proceso
+    fcp._rechazo(fcp._RechazoRTDS(json.loads(MOVIDO)))
+    assert len(enviados) == 1
+    fcp._rtds_recuperado()
+    assert fcp._leer_latch() is None and len(enviados) == 2
+    assert not list(tmp_path.glob("*.part"))
