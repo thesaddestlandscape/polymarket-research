@@ -1,16 +1,17 @@
 {
-  "timestamp_utc": "2026-12-03T10:06:48+00:00",
+  "timestamp_utc": "2026-12-03T10:12:56+00:00",
   "estado_global": "DEGRADED",
   "alertas": [
-    "rechazos_1h:28 (rango=0, spike=0)"
+    "rechazos_1h:29 (rango=0, spike=0)",
+    "BTC:divergencia_0.68%"
   ],
   "rechazos_1h": {
     "rango": 0,
     "spike": 0,
-    "total": 28,
+    "total": 29,
     "cambio_fuente": 66,
     "por_sym": {
-      "BTC": 11,
+      "BTC": 12,
       "ETH": 7,
       "SOL": 6,
       "XRP": 4
@@ -19,51 +20,63 @@
   "assets": {
     "BTC": {
       "estado": "OK",
-      "n": 2981,
-      "age_seconds": 3.9,
-      "ultimo_precio": 53511.0,
+      "n": 2989,
+      "age_seconds": 5.5,
+      "ultimo_precio": 53500.035,
       "gaps": [],
       "alertas": []
     },
     "ETH": {
       "estado": "OK",
-      "n": 2981,
-      "age_seconds": 3.9,
-      "ultimo_precio": 1535.13,
+      "n": 2989,
+      "age_seconds": 5.5,
+      "ultimo_precio": 1533.035,
       "gaps": [],
       "alertas": []
     },
     "SOL": {
       "estado": "OK",
-      "n": 2981,
-      "age_seconds": 3.9,
-      "ultimo_precio": 65.66,
+      "n": 2989,
+      "age_seconds": 5.5,
+      "ultimo_precio": 65.65,
       "gaps": [],
       "alertas": []
     },
     "XRP": {
       "estado": "OK",
-      "n": 2981,
-      "age_seconds": 3.9,
-      "ultimo_precio": 0.886338,
+      "n": 2989,
+      "age_seconds": 5.5,
+      "ultimo_precio": 0.8901,
       "gaps": [],
       "alertas": []
     }
   },
   "cross_source": {
-    "timestamp_utc": "2026-12-03T10:02:06+00:00",
+    "timestamp_utc": "2026-12-03T10:08:17+00:00",
     "fuentes_activas": [
       "binance",
       "coinbase",
       "kraken"
     ],
     "consenso": {
-      "BTC": 52974.99,
-      "ETH": 1528.35,
-      "SOL": 65.185,
-      "XRP": 0.87945
+      "BTC": 53694.91,
+      "ETH": 1536.09,
+      "SOL": 65.68,
+      "XRP": 0.88679
     },
-    "alertas": [],
+    "alertas": [
+      {
+        "sym": "BTC",
+        "max_div_pct": 0.679,
+        "fuentes": {
+          "binance": 53694.91,
+          "coinbase": 53500.035,
+          "kraken": 53863.3
+        },
+        "consenso": 53694.91,
+        "accion": "ALERTA"
+      }
+    ],
     "bloqueados": []
   }
 }
