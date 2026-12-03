@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """f7_btc_stoprule.py [--evalua | --filtra TIER] -- (engineer 2-Dic noche; F7-BTC ENMIENDA A4: autonomia) SR1 del prereg BTC evaluada SIN persona, lado conservador.
-SR1: (i) carreras ganadas BTC (f4_btc_carreras, margenes tf-tau de los rellenos de P0B con salto adverso previo, DEV 16/17/25-N) con cota INFERIOR < 0,5 => STOP_PCP; (ii) ninguna celda PCP de T1 (F4_MODE=pcp) con EV ponderado por EUR (Σpnl/Σcoste de rellenos, 3 dias DEV)
-mayor que P0B => STOP_PCP; (iii) cualquier dato que falte (dia sin margenes, celda sin los 3 dias, P0B ausente) => STOP_PCP (missing != OK). STOP_PCP: T2..T4 se filtran a celdas SIN `F4_MODE=pcp` (sin G250/PA/G3/HOLD). Si no, PCP_OK: colas completas.
+SR1: (i) carreras ganadas BTC (f4_btc_carreras, margenes tf-tau de los rellenos de P0B con salto adverso previo, DEV 16/17/25-N) con cota INFERIOR < 0,5 => AVISO_PCP; (ii) ninguna celda PCP de T1 (F4_MODE=pcp) con EV ponderado por EUR (Σpnl/Σcoste de rellenos, 3 dias DEV)
+mayor que P0B => AVISO_PCP; (iii) cualquier dato que falte => AVISO_PCP (missing != OK). ENMIENDA A5: SOLO INFORMATIVA: escribe STOPRULE.json y el latido la muestra; NUNCA filtra colas (T2..T4 completas; nada de successive halving). La decision es de Javi.
 EV ponderado de rellenos = PROXY (no es el EV incondicional por lado armado del agregador de B); solo decide el gasto de sims, NO es una cifra de resultado. Escribe tanda/STOPRULE.json. 0 red, 0 ordenes."""
 import csv
 import glob
@@ -57,7 +57,7 @@ def decide(carreras_inf, ev_p0b, ev_pcp):
         buenas = {c: v for c, v in ev_pcp.items() if v is not None and v > ev_p0b}
         if not buenas:
             m.append(f'ninguna celda PCP de T1 supera a P0B (EV pond {ev_p0b:.4f}; evaluadas {sum(v is not None for v in ev_pcp.values())}/{len(ev_pcp)})')
-    return ('STOP_PCP' if m else 'PCP_OK'), m
+    return ('AVISO_PCP' if m else 'PCP_OK'), m
 
 
 def carreras_p0b(celda_p0b='P0B_BTC'):
@@ -103,7 +103,8 @@ def evalua(tanda=None):
 
 
 def filtra(lineas, decision):
-    return [l for l in lineas if not (decision == 'STOP_PCP' and 'F4_MODE=pcp' in l)]
+    """ENMIENDA A5: NO poda (identidad). Se conserva solo por compatibilidad; el lanzador ya no la usa."""
+    return list(lineas)
 
 
 if __name__ == '__main__':

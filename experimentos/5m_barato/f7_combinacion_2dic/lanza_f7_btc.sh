@@ -40,13 +40,12 @@ for TI in T0 TS T1; do                                   # ENMIENDA A4: barato p
   vencido && { echo "$(ts) plazo vencido tras $TI" >> $LOG; touch $T/FIN; exit 0; }
   touch $T/FIN_$TI
 done
-# ENMIENDA A4: SR1 evaluada AUTOMATICAMENTE (f7_btc_stoprule.py, lado conservador: lo no evaluable = STOP_PCP); sin GO manual
+# ENMIENDA A5 (Javi/chief): SR1 SOLO INFORMATIVA (STOPRULE.json + latido); NUNCA filtra colas: T2..T4 corren las 4.800 efectivas completas (sin successive halving)
 $CP bash -c "ulimit -v 3500000; cd $F7C; exec nice -n 19 ionice -c3 python3 -I -B f7_btc_stoprule.py" >> $LOG 2>&1
-[ -s $T/STOPRULE.json ] || python3 -I -B -c "import json; json.dump(dict(decision='STOP_PCP', motivos=['stoprule sin salida (cola omitida o fallo): lado conservador']), open('$T/STOPRULE.json','w'))"
-echo "$(ts) SR1 automatica: $(python3 -I -B -c "import json;d=json.load(open('$T/STOPRULE.json'));print(d['decision'],d.get('motivos'))")" >> $LOG
+echo "$(ts) SR1 INFORMATIVA (no poda): $(python3 -I -B -c "import json;d=json.load(open('$T/STOPRULE.json'));print(d['decision'],d.get('motivos'))" 2>/dev/null || echo sin_salida)" >> $LOG
 for TI in T2 T3 T4; do
-  python3 -I -B f7_btc_cfg.py cola $TI | python3 -I -B f7_btc_stoprule.py --filtra > $T/cola_$TI.txt || fallo "cola $TI" 3
-  [ -s $T/cola_$TI.txt ] || { echo "$(ts) $TI vacio tras filtro SR1" >> $LOG; continue; }
+  python3 -I -B f7_btc_cfg.py cola $TI > $T/cola_$TI.txt || fallo "cola $TI" 3
+  [ -s $T/cola_$TI.txt ] || fallo "cola $TI vacia" 3
   a=$(df -BG --output=avail "$Z" | tail -1 | tr -dc 0-9); [ -n "$a" ] && [ "$a" -ge 12 ] || { echo "$(ts) $TI omitido por disco" >> $T/OMITIDO_$TI.txt; continue; }
   orq $T/cola_$TI.txt $T/estado_$TI F7BTC-$TI; vencido && break
   touch $T/FIN_$TI

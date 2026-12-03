@@ -15,16 +15,18 @@ def df(q, pnl, cost):
 
 def test_decide_conservador():
     assert SR.decide(0.8, 0.01, {'a': 0.02}) == ('PCP_OK', [])
-    d, m = SR.decide(0.4, 0.01, {'a': 0.02}); assert d == 'STOP_PCP' and 'carreras' in m[0]
-    assert SR.decide(None, 0.01, {'a': 0.02})[0] == 'STOP_PCP'                       # no evaluable => STOP
-    assert SR.decide(0.8, None, {'a': 0.02})[0] == 'STOP_PCP'
-    assert SR.decide(0.8, 0.05, {'a': 0.02, 'b': None})[0] == 'STOP_PCP'              # ninguna supera a P0B; la incompleta no cuenta como mejor
-    assert SR.decide(0.8, 0.05, {})[0] == 'STOP_PCP'
+    d, m = SR.decide(0.4, 0.01, {'a': 0.02}); assert d == 'AVISO_PCP' and 'carreras' in m[0]
+    assert SR.decide(None, 0.01, {'a': 0.02})[0] == 'AVISO_PCP'                       # no evaluable => STOP
+    assert SR.decide(0.8, None, {'a': 0.02})[0] == 'AVISO_PCP'
+    assert SR.decide(0.8, 0.05, {'a': 0.02, 'b': None})[0] == 'AVISO_PCP'              # ninguna supera a P0B; la incompleta no cuenta como mejor
+    assert SR.decide(0.8, 0.05, {})[0] == 'AVISO_PCP'
 
 
-def test_filtra_pcp_solo_si_stop():
+def test_sr1_informativa_no_poda():
     L = ['A d 25 F7_KSEM=K6R F4_MODE=pcp F4_UP=x', 'B d 25 F7_KSEM=K6R F7_CALMA=off']
-    assert SR.filtra(L, 'STOP_PCP') == [L[1]] and SR.filtra(L, 'PCP_OK') == L
+    assert SR.filtra(L, 'AVISO_PCP') == L and SR.filtra(L, 'PCP_OK') == L                       # A5: nunca poda
+    s = open(os.path.join(AQUI, 'lanza_f7_btc.sh')).read()
+    assert '--filtra' not in s and 'cola $TI > $T/cola_$TI.txt' in s
 
 
 def test_ev_pond_y_missing(tmp_path):

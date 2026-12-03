@@ -21,7 +21,7 @@ for m in sorted(glob.glob(T + '/estado_*/run_manifest.json')):
     L.append(f"{fase}: {d.get('estado')} {c.get('hechos',0)}/{c.get('esperados',0)} hechos, fallidos {c.get('fallidos',0)}, pend {c.get('pendientes',0)} (act. hace {(time.time()-os.path.getmtime(m))/60:.0f} min)")
 sr = rd(T + '/STOPRULE.json')
 if sr:
-    d = json.loads(sr); L.append(f"SR1: {d.get('decision')} {d.get('motivos')}")
+    d = json.loads(sr); L.append(f"SR1 (solo informativa, no poda): {d.get('decision')} {d.get('motivos')}")
 la = os.getloadavg()[1]; nc = os.cpu_count(); mem = int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1]) // 1024
 disco = shutil.disk_usage('/mnt/HC_Volume_106538179').free / 1e9; raiz = shutil.disk_usage('/').free / 1e9
 if (not viv and not fin) or fallo or bloq or disco < 12 or raiz < 2: alarma = True
