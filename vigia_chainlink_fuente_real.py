@@ -29,7 +29,10 @@ ACTIVOS = ("BTC", "ETH", "SOL", "XRP", "DOGE", "BNB")
 VENTANA_S = 300
 COLA_BYTES = 1_048_576  # ~45 min de las 6 monedas a 1/s
 COLA_POLYBOLT_BYTES = 3_145_728  # ~45 min de polybolt (pyth+chainlink+twap60)
-UMBRAL_SEM_BPS = 0.05
+UMBRAL_SEM_BPS = 0.5     # 3-Dic: 0,05 calibrado con RTDS (~1e-4); con PolyBolt-tick la mediana oscila 0,001-0,064 bps con 60/60 ticks y ventana
+                         # exacta (falsos avisos). 0,5 bps = 8x el ruido maximo visto y 4x por debajo del margen minimo de decision (2 bps).
+UMBRAL_AC1 = 0.7         # 3-Dic: discriminador directo del fallo del 02-Oct: autocorrelacion lag-1 de los retornos 1 s. Ticks reales 0,13-0,31 (1.200 ticks, 3-Dic);
+                         # una media movil de ~35 s da ~0,97. "rara" si la mediana entre monedas supera UMBRAL_AC1.
 N_SEM_MIN = 6
 
 
@@ -103,14 +106,23 @@ def main() -> int:
     caidos = evaluar(ultima_recepcion(ahora, ticks), ahora)
     desv = sorted(desvio_twap_bps(ticks, ahora))
     med = desv[len(desv) // 2] if desv else None
-    sem = "rara" if (len(desv) >= N_SEM_MIN and med > UMBRAL_SEM_BPS) else "ok"
+    acs = []
+    for d in ticks.values():
+        ts_ = sorted(d)[-1200:]
+        r = [d[ts_[i + 1]] / d[ts_[i]] - 1 for i in range(len(ts_) - 1)]
+        if len(r) >= 300:
+            m = sum(r) / len(r); v = sum((x - m) ** 2 for x in r)
+            if v > 0:
+                acs.append(sum((r[i] - m) * (r[i + 1] - m) for i in range(len(r) - 1)) / v)
+    ac1 = sorted(acs)[len(acs) // 2] if acs else None
+    sem = "rara" if ((len(desv) >= N_SEM_MIN and med > UMBRAL_SEM_BPS) or (ac1 is not None and ac1 > UMBRAL_AC1)) else "ok"
     if "--test-alerta" in sys.argv:
         caidos = [(a, None) for a in ACTIVOS]
     estado = "caido" if caidos else "ok"
     detalle = ", ".join(f"{a} ({'sin filas' if s is None else f'{s}s'})" for a, s in caidos)
     print(f"[{ahora:%Y-%m-%dT%H:%M:%SZ}] estado={estado} {detalle} | semantica={sem} "
           f"(twap60 vs media ticks [e-62,e-3]: n={len(desv)} mediana={med if med is None else round(med, 5)} bps "
-          f"max={round(desv[-1], 3) if desv else None})", flush=True)
+          f"max={round(desv[-1], 3) if desv else None}; autocorr1 ticks={ac1 if ac1 is None else round(ac1, 3)})", flush=True)
     if "--test-alerta" in sys.argv:
         print("(test: no se toca el latch ni se envía Telegram)")
         return 0
@@ -123,7 +135,7 @@ def main() -> int:
                               f"{detalle}. PRECIERRE/NAIVE no opera esos activos. Revisar logs/polybolt.log y screen fetchers."),
         ("estado", "ok"): "✅ Chainlink real recuperado: las 6 monedas vuelven a tener filas source=chainlink.",
         ("semantica", "rara"): (f"🚨 chainlink_*.csv: la media de los ticks [e-62,e-3] NO reproduce el twap60 oficial "
-                                f"(mediana {med} bps en {len(desv)} cierres, normal ~1e-4). ¿PolyBolt sirve medias en vez "
+                                f"(mediana {med} bps en {len(desv)} cierres, umbral {UMBRAL_SEM_BPS}; autocorr1 de los ticks {ac1}, ticks reales ~0, media movil ~0,97). ¿PolyBolt sirve medias en vez "
                                 f"de ticks (como el 02-Oct)? Revisar antes de fiarse de TWAP/ref."),
         ("semantica", "ok"): "✅ chainlink_*.csv: los ticks vuelven a reproducir el twap60 oficial.",
     }

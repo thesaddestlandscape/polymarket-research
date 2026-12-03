@@ -9,6 +9,7 @@ Telegram solo si cambia el veredicto de alguna regla (latch por veredicto, NO po
 en la siguiente corrida y el vigia sale con codigo 1). Estado: DIR/estado_r3_shadow.json."""
 import argparse
 import hashlib
+import itertools
 import json
 import sys
 from collections import Counter, defaultdict
@@ -188,13 +189,14 @@ def cargar(dirn, desde, con_prueba=False):
             elif t == "fill":
                 fills.append(r)
             elif t == "smp":
-                smp.append(r)
+                # 3-Dic: MemoryError a 3 GB con 42 dias -> guardar solo los campos que usan informe() y b_real() (mismo resultado)
+                smp.append({k: r.get(k) for k in ("tipo", "slug", "lado", "r", "r2", "r3", "m3")})
             elif t == "dec":
                 # 09-Nov: OOM diario del 10:50 (5-6 GB con 18 dias): b_real solo usa las dec BASE/cons_x con r2; filtrar aqui (mismo criterio) y guardar solo sus campos
                 if r.get("lado") and r.get("r2") is not None and r.get("pol") == "BASE" and r.get("esc") == "cons_x":
                     decs.append({k: r.get(k) for k in ("tipo", "slug", "lado", "r", "r2", "r3", "pol", "esc")})
             elif t == "fin_t":
-                fint.append(r)
+                fint.append({k: r.get(k) for k in ("slug", "lado", "pol", "esc", "n_post")})
     for d in dias_en(dirn, "r3_desenlaces"):
         if d < desde:
             continue
@@ -270,7 +272,7 @@ def b_real(ledger, smp, decs, des, fin=None, fills=None, fint=None):
     if not p.exists():
         return {"disponible": False}
     idx = defaultdict(list)
-    for r in smp + decs:
+    for r in itertools.chain(smp, decs):
         if r.get("lado") and r.get("r2") is not None and (r["tipo"] == "smp" or (r.get("pol") == "BASE" and r.get("esc") == "cons_x")):
             idx[(r["slug"], r["lado"])].append((r["r"] / 1000.0, r["r2"], r["r3"]))
     first, finb = {}, {}

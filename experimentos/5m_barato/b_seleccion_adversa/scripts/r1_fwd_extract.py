@@ -8,7 +8,7 @@ import sys, os, json, time, gzip, requests
 import numpy as np, pandas as pd
 from datetime import datetime, timedelta, timezone
 DL = '/root/polymarket-research-datalogs/'; TAG = os.environ.get('SA_TAG', ''); OUTD = DL + 'sa_r1/' + (TAG + '/' if TAG else ''); os.makedirs(OUTD, exist_ok=True)
-EX = '0xe111180000d2663c0091e4f400237545b87b996b'; US = '0x659a40ff9920febc5a66836213040924343d297f'
+EX = '0xe111180000d2663c0091e4f400237545b87b996b'; EX3 = '0xe3333700ca9d93003f00f0f71f8515005f6c00aa'; US = '0x659a40ff9920febc5a66836213040924343d297f'
 COINS = tuple(os.environ.get('SA_COINS', 'eth,sol,xrp').split(','))
 def gmap(d):
     f = OUTD + f'gmap_{d}.json'
@@ -41,13 +41,20 @@ def extract(d):
         st = int(slug.rsplit('-', 1)[1]); coin = slug.split('-')[0].upper()
         for t, l in zip(v['toks'], ('YES', 'NO')): tok[t] = (coin, int(v['id']), st + 300, l, v['des'])
     nm = len(gm); cob = np.mean([v['des'] is not None for v in gm.values()]) if nm else 0
-    path = DL + f'onchain_fills_{d}.csv.gz'
-    if not os.path.exists(path): print(d, 'sin on-chain'); return 2
+    # 3-Dic: mercados Protocol V2 (SOL/XRP ~23-Nov, ETH/BTC 1-Dic 19:00Z) casan en ExchangeV3 -> fichero onchain_fills_v3_DIA.
+    # Antes solo se leia V1: desde el 24-Nov las unidades perdian SOL/XRP y el 2-Dic salio vacio. Se leen V1 + V3.
+    def buscar(n):
+        for b in (DL, '/mnt/HC_Volume_106538179/protegido_forward_11nov/', '/mnt/HC_Volume_106538179/datalogs_auto/'):
+            if os.path.exists(b + n): return b + n
+    paths = [q for q in (buscar(f'onchain_fills_{d}.csv.gz'), buscar(f'onchain_fills_v3_{d}.csv.gz')) if q]
+    if not paths: print(d, 'sin on-chain'); return 2
+    if d >= '2026-11-23' and not buscar(f'onchain_fills_v3_{d}.csv.gz'): print(d, 'falta onchain_fills_v3 (mercados V2): no se escribe'); return 3
     cols = ['tipo', 'bloque', 'ts', 'tx', 'li', 'oh', 'maker', 'taker', 'side', 'tok', 'maker_amt', 'taker_amt', 'fee']
     parts = []
-    for ch in pd.read_csv(path, header=0, names=cols, dtype={'tok': str, 'tx': str, 'maker': str, 'taker': str}, usecols=['tipo', 'ts', 'maker', 'taker', 'side', 'tok', 'maker_amt', 'taker_amt'], chunksize=500000, on_bad_lines='skip'):
-        ch = ch[(ch.tipo == 'F') & (ch.taker.str.lower() != EX) & ch.tok.isin(tok.keys())]
+    for ch in (c for path in paths for c in pd.read_csv(path, header=0, names=cols, dtype={'tok': str, 'tx': str, 'maker': str, 'taker': str}, usecols=['tipo', 'ts', 'maker', 'taker', 'side', 'tok', 'maker_amt', 'taker_amt'], chunksize=500000, on_bad_lines='skip')):
+        ch = ch[(ch.tipo == 'F') & ~ch.taker.str.lower().isin((EX, EX3)) & ch.tok.isin(tok.keys())]
         if len(ch): parts.append(ch.copy())
+    if not parts: print(d, 'on-chain sin fills de', COINS); return 3
     F = pd.concat(parts, ignore_index=True)
     F['maker'] = F.maker.str.lower()
     for i, c in enumerate(['act', 'mkt', 'fin', 'lado', 'des']): F[c] = F.tok.map(lambda t, i=i: tok[t][i])
