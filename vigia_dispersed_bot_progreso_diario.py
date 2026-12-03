@@ -58,7 +58,7 @@ def _leer_dryrun():
     total = 0
     por_bucket = defaultdict(lambda: [0, 0])  # [n_total, n_dispararia]
     with csv_rotado.abrir(DRYRUN_CSV) as f:
-        header = f.readline().rstrip("\n").split(",")
+        header = f.readline().rstrip("\r\n").split(",")
         idx = {h: i for i, h in enumerate(header)}
         i_arq, i_act, i_mar, i_buc, i_dec = (
             idx["arquetipo"], idx["activo"], idx["marco"],
@@ -67,7 +67,7 @@ def _leer_dryrun():
         i_ver = idx.get("gate_veredicto")
         for line in f:
             total += 1
-            parts = line.rstrip("\n").split(",")
+            parts = line.rstrip("\r\n").split(",")
             if len(parts) <= max(i_arq, i_act, i_mar, i_buc, i_dec, i_ver or 0):
                 continue
             if i_ver is not None and parts[i_ver] != "bueno_confirmado":

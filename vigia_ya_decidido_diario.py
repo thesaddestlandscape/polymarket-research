@@ -29,18 +29,23 @@ def main():
     if not CSV_IN.exists():
         msg = "⏳ *Ya decidido, aún abierto (ronda3 #5)*: todavía sin datos."
     else:
-        R = list(csv.DictReader(open(CSV_IN, encoding="utf-8")))
+        # 3-Dic: una sola pasada en streaming (antes list(DictReader) del CSV entero: ~2,8 GB de RSS y MemoryError con ulimit 4 GB).
         desde = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
-        vis = [r for r in R if r["evento"] in ("visto", "cambio")]
-        res = [r for r in R if r["evento"] == "resuelto"]
-        nuevos24 = {r["condition_id"] for r in vis if r["timestamp_utc"] >= desde}
-        comprables = {}
-        for r in vis:
-            c = _f(r["coste_real"])
-            if c is not None and c < 0.99:
-                comprables[r["condition_id"]] = r          # último estado visto
+        vistos, nuevos24, comprables, res = set(), set(), {}, []
+        with open(CSV_IN, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                ev_ = r["evento"]
+                if ev_ == "resuelto":
+                    res.append(r)
+                elif ev_ in ("visto", "cambio"):
+                    vistos.add(r["condition_id"])
+                    if r["timestamp_utc"] >= desde:
+                        nuevos24.add(r["condition_id"])
+                    c = _f(r["coste_real"])
+                    if c is not None and c < 0.99:
+                        comprables[r["condition_id"]] = r          # último estado visto
         L = ["⏳ *Ya decidido, aún abierto (ronda3 #5, FASE 0)* — informe diario",
-             f"Total acumulado: {len({r['condition_id'] for r in vis})} candidatos vistos (lado >=0,90), "
+             f"Total acumulado: {len(vistos)} candidatos vistos (lado >=0,90), "
              f"{len(comprables)} con coste real <0,99; nuevos 24h: {len(nuevos24)}; resueltos: {len(res)}."]
         ev = [(_f(r["retorno_bruto"]), _f(r["profundidad_usd"]) or 0, r) for r in comprables.values()
               if _f(r["retorno_bruto"])]
@@ -66,10 +71,19 @@ def main():
             L.append("Aún sin resoluciones con desenlace conocido (mide el acierto real del lado ganador).")
         ws = REPO / "data/shadow/ya_decidido_ws_fase0.csv"
         if ws.exists():
-            W = list(csv.DictReader(open(ws, encoding="utf-8")))
+            # 3-Dic: lectura en streaming (list(DictReader) del CSV entero = MemoryError con ulimit 4 GB);
+            # solo se guardan las filas YES de los offsets que se usan abajo (-5, 10, 600) y los 2 campos de precio.
             mk = {}
-            for r in W:
-                mk.setdefault((r["market_id"], r["token"]), {})[int(r["offset_s"])] = r
+            with open(ws, encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    if r["token"] != "YES":
+                        continue
+                    try:
+                        o = int(r["offset_s"])
+                    except (TypeError, ValueError):
+                        continue
+                    if o in (-5, 10, 600):
+                        mk.setdefault((r["market_id"], r["token"]), {})[o] = {"best_bid": r["best_bid"], "best_ask": r["best_ask"]}
             movs, quietos, n = [], 0, 0
             for (mid, tk), d in mk.items():
                 if tk != "YES":
