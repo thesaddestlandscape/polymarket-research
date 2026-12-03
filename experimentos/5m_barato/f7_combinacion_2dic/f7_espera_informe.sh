@@ -50,4 +50,16 @@ if cc.get('estado')=='MEDIDA': L.append('Cartera sin28: %+.2f/dia, monedas %s'%(
 L.append('Detalle: '+r['salida']+'/informe_condiciones.md')
 print('\n'.join(L))" > $OUT/telegram.txt 2>> $LOG && aviso "$(cat $OUT/telegram.txt)" || aviso "F7 B/C informe terminado rc=$rc pero sin resumen legible: ver $OUT/informe_condiciones.md"
 else aviso "F7 B/C informe de condiciones FALLO rc=$rc (OOM/timeout/entrada ausente). Ver $OUT/informe.stdout.log. Estado FAILED."; fi
+# ---- paso propio L1a/L2/L3 (f7_l123.py): DESPUES del rc y del aviso del informe, su propio job en la cola pesada y su propio timeout; try global: nunca cambia el rc ni el aviso del informe.
+l123(){
+  [ -n "${F7_ESPERA_SIN_L123:-}" ] && return 0
+  { [ $rc -eq 0 ] || [ $rc -eq 2 ]; } || { log "l123 omitido: informe rc=$rc"; return 0; }
+  L=$OUT/L123; mkdir -p $L || { aviso "F7 L1a/L2/L3 no ejecutado: no pude crear $L (disco?)"; return 0; }
+  while [ -z "${F7_ESPERA_SIN_VENTANA:-}" ]; do hm=$(date -u +%H%M); { [ "$hm" -ge 0600 ] && [ "$hm" -lt 0915 ]; } || break; sleep 300; done
+  $RUN bash -c "ulimit -v 3500000; cd $F7C; exec nice -n 19 ionice -c3 timeout ${F7_ESPERA_L123_TIMEOUT:-3000} python3 -I -B f7_l123.py --w $W --out $L ${F7_ESPERA_L123_EXTRA:-}" >> $L/l123.stdout.log 2>&1
+  r=$?; log "l123 rc=$r"
+  if { [ $r -eq 0 ] || [ $r -eq 2 ]; } && [ -s $L/l123_resumen.txt ]; then aviso "$(cat $L/l123_resumen.txt)"
+  else aviso "F7 L1a/L2/L3 FALLO rc=$r (124 = timeout): ver $L/l123.stdout.log. El informe de condiciones no se ve afectado."; fi
+}
+( l123 ) >> $LOG 2>&1 || log "paso l123 fallo (ignorado, no afecta al informe)"
 rm -f $W/espera_informe.pid; exit 0

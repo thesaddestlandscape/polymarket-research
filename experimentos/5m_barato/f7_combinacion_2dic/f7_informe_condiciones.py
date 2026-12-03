@@ -12,6 +12,7 @@ Que produce, por moneda (finalista sup + gemela INF + P0C8) y cartera:
  c) moneda sin finalista / con <3 dias DISENO validos o <3 dias validos = "SIN POTENCIA": sin cifras de EV (nunca 0) y fuera de la cartera.
 Exit: 0 COMPLETE, 2 PARTIAL/FAILED (alguna moneda con FALLO/BLOCKED o inconsistencia con decide), 3 entrada global ausente.
 Uso: python3 -I -B f7_informe_condiciones.py --w <.../tanda2/TOTAL> --out <dir> [--excluir 2026-11-28] [--telegram]
+L1a/L2/L3 (f7_l123.py) NO corren aqui: son un paso propio de f7_espera_informe.sh tras el rc del informe (su propio cron_pesado/timeout; nunca cambia el aviso del informe).
 Smoke (solo celdas ya existentes, sin decide): --smoke --p0 P0 --sin-gemela (exige W/C/finalistas_C.json sintetico)."""
 import argparse
 import glob
