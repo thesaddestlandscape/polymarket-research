@@ -1,22 +1,22 @@
 {
- "actualizado_utc": "2026-12-02T09:35:19+00:00",
+ "actualizado_utc": "2026-12-03T09:34:05+00:00",
  "regla": "H43 R5K congelada 17-Oct",
- "n_unidades": 3445,
- "dias": 31,
- "coste_usd": 31399.68,
- "pnl_usd": 2079.31,
- "ev_eur_ponderado": 0.0662,
- "ev_por_unidad": 0.0751,
+ "n_unidades": 3590,
+ "dias": 32,
+ "coste_usd": 32677.23,
+ "pnl_usd": 2117.34,
+ "ev_eur_ponderado": 0.0648,
+ "ev_por_unidad": 0.0757,
  "ic90_cierre": [
-  0.005,
+  0.007,
   0.126
  ],
  "ic90_dias": [
-  0.002,
-  0.139
+  0.003,
+  0.129
  ],
- "ev_sin_2_mejores_dias": 0.035,
- "ev_sin_top20_unidades": 0.038,
+ "ev_sin_2_mejores_dias": 0.0348,
+ "ev_sin_top20_unidades": 0.0377,
  "precio_medio": 0.184,
  "por_dia": {
   "2026-11-01": {
@@ -140,8 +140,12 @@
    "ev": -0.2023
   },
   "2026-12-01": {
-   "coste": 1094.27,
-   "ev": 0.259
+   "coste": 1238.69,
+   "ev": 0.1938
+  },
+  "2026-12-02": {
+   "coste": 1133.13,
+   "ev": 0.0719
   }
  },
  "cobertura": {
@@ -326,9 +330,15 @@
    "unidades_sin_desenlace": 0
   },
   "2026-12-01": {
-   "mercados": 228,
-   "con_desenlace": 228,
-   "unidades": 119,
+   "mercados": 288,
+   "con_desenlace": 288,
+   "unidades": 137,
+   "unidades_sin_desenlace": 0
+  },
+  "2026-12-02": {
+   "mercados": 288,
+   "con_desenlace": 288,
+   "unidades": 127,
    "unidades_sin_desenlace": 0
   }
  },
