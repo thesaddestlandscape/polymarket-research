@@ -1,608 +1,608 @@
 {
-  "generated_at": "2026-12-03T06:33:59.065473+00:00",
+  "generated_at": "2026-12-03T06:47:00.330081+00:00",
   "markets_file": "2026-12-03.csv",
-  "total_filtered": 1061,
-  "total_pairs": 674,
+  "total_filtered": 1064,
+  "total_pairs": 627,
   "candidates": [
     {
       "market_id_a": "701502",
       "question_a": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "price_yes_a": 0.2005,
-      "liq_a": 125739.0,
+      "price_yes_a": 0.154,
+      "liq_a": 129076.0,
       "market_id_b": "701503",
       "question_b": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-      "price_yes_b": 0.0595,
-      "liq_b": 122233.0
+      "price_yes_b": 0.0625,
+      "liq_b": 123237.0
     },
     {
       "market_id_a": "701502",
       "question_a": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "price_yes_a": 0.2005,
-      "liq_a": 125739.0,
+      "price_yes_a": 0.154,
+      "liq_a": 129076.0,
       "market_id_b": "1339767",
       "question_b": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "price_yes_b": 0.4205,
-      "liq_b": 109619.0
+      "price_yes_b": 0.3805,
+      "liq_b": 112748.0
     },
     {
       "market_id_a": "701502",
       "question_a": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "price_yes_a": 0.2005,
-      "liq_a": 125739.0,
+      "price_yes_a": 0.154,
+      "liq_a": 129076.0,
       "market_id_b": "1339768",
       "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "price_yes_b": 0.111,
-      "liq_b": 107364.0
+      "price_yes_b": 0.1005,
+      "liq_b": 111367.0
     },
     {
       "market_id_a": "701503",
       "question_a": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-      "price_yes_a": 0.0595,
-      "liq_a": 122233.0,
+      "price_yes_a": 0.0625,
+      "liq_a": 123237.0,
       "market_id_b": "1339767",
       "question_b": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "price_yes_b": 0.4205,
-      "liq_b": 109619.0
+      "price_yes_b": 0.3805,
+      "liq_b": 112748.0
     },
     {
       "market_id_a": "701503",
       "question_a": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-      "price_yes_a": 0.0595,
-      "liq_a": 122233.0,
+      "price_yes_a": 0.0625,
+      "liq_a": 123237.0,
       "market_id_b": "1339768",
       "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "price_yes_b": 0.111,
-      "liq_b": 107364.0
+      "price_yes_b": 0.1005,
+      "liq_b": 111367.0
+    },
+    {
+      "market_id_a": "701501",
+      "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
+      "price_yes_a": 0.715,
+      "liq_a": 96771.0,
+      "market_id_b": "701502",
+      "question_b": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+      "price_yes_b": 0.154,
+      "liq_b": 129076.0
     },
     {
       "market_id_a": "1339767",
       "question_a": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "price_yes_a": 0.4205,
-      "liq_a": 109619.0,
+      "price_yes_a": 0.3805,
+      "liq_a": 112748.0,
       "market_id_b": "1339768",
       "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "price_yes_b": 0.111,
-      "liq_b": 107364.0
+      "price_yes_b": 0.1005,
+      "liq_b": 111367.0
     },
     {
       "market_id_a": "701501",
       "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
-      "price_yes_a": 0.745,
-      "liq_a": 84844.0,
-      "market_id_b": "701502",
-      "question_b": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "price_yes_b": 0.2005,
-      "liq_b": 125739.0
-    },
-    {
-      "market_id_a": "701501",
-      "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
-      "price_yes_a": 0.745,
-      "liq_a": 84844.0,
+      "price_yes_a": 0.715,
+      "liq_a": 96771.0,
       "market_id_b": "701503",
       "question_b": "Will Bitcoin dip to $35,000 by December 31, 2026?",
-      "price_yes_b": 0.0595,
-      "liq_b": 122233.0
+      "price_yes_b": 0.0625,
+      "liq_b": 123237.0
     },
     {
       "market_id_a": "701501",
       "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
-      "price_yes_a": 0.745,
-      "liq_a": 84844.0,
+      "price_yes_a": 0.715,
+      "liq_a": 96771.0,
       "market_id_b": "1339767",
       "question_b": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "price_yes_b": 0.4205,
-      "liq_b": 109619.0
+      "price_yes_b": 0.3805,
+      "liq_b": 112748.0
     },
     {
       "market_id_a": "701501",
       "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
-      "price_yes_a": 0.745,
-      "liq_a": 84844.0,
+      "price_yes_a": 0.715,
+      "liq_a": 96771.0,
       "market_id_b": "1339768",
       "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "price_yes_b": 0.111,
-      "liq_b": 107364.0
+      "price_yes_b": 0.1005,
+      "liq_b": 111367.0
     },
     {
       "market_id_a": "2467362",
       "question_a": "Will Ethereum dip to $1,250 by December 31, 2026?",
-      "price_yes_a": 0.255,
-      "liq_a": 75244.0,
+      "price_yes_a": 0.245,
+      "liq_a": 77943.0,
       "market_id_b": "701553",
       "question_b": "Will Ethereum dip to $1,000 by December 31, 2026?",
-      "price_yes_b": 0.067,
-      "liq_b": 78616.0
-    },
-    {
-      "market_id_a": "920402",
-      "question_a": "Variational FDV above $800M one day after launch?",
-      "price_yes_a": 0.71,
-      "liq_a": 70979.0,
-      "market_id_b": "1028586",
-      "question_b": "Variational FDV above $500M one day after launch?",
-      "price_yes_b": 0.915,
-      "liq_b": 75084.0
+      "price_yes_b": 0.0605,
+      "liq_b": 79120.0
     },
     {
       "market_id_a": "920403",
       "question_a": "Variational FDV above $1B one day after launch?",
-      "price_yes_a": 0.535,
-      "liq_a": 69672.0,
+      "price_yes_a": 0.54,
+      "liq_a": 71596.0,
       "market_id_b": "1028586",
       "question_b": "Variational FDV above $500M one day after launch?",
       "price_yes_b": 0.915,
-      "liq_b": 75084.0
-    },
-    {
-      "market_id_a": "701552",
-      "question_a": "Will Ethereum dip to $1,500 by December 31, 2026?",
-      "price_yes_a": 0.6915,
-      "liq_a": 63614.0,
-      "market_id_b": "701553",
-      "question_b": "Will Ethereum dip to $1,000 by December 31, 2026?",
-      "price_yes_b": 0.067,
-      "liq_b": 78616.0
+      "liq_b": 75892.0
     },
     {
       "market_id_a": "920402",
       "question_a": "Variational FDV above $800M one day after launch?",
       "price_yes_a": 0.71,
-      "liq_a": 70979.0,
+      "liq_a": 70804.0,
+      "market_id_b": "1028586",
+      "question_b": "Variational FDV above $500M one day after launch?",
+      "price_yes_b": 0.915,
+      "liq_b": 75892.0
+    },
+    {
+      "market_id_a": "920402",
+      "question_a": "Variational FDV above $800M one day after launch?",
+      "price_yes_a": 0.71,
+      "liq_a": 70804.0,
       "market_id_b": "920403",
       "question_b": "Variational FDV above $1B one day after launch?",
-      "price_yes_b": 0.535,
-      "liq_b": 69672.0
+      "price_yes_b": 0.54,
+      "liq_b": 71596.0
+    },
+    {
+      "market_id_a": "701552",
+      "question_a": "Will Ethereum dip to $1,500 by December 31, 2026?",
+      "price_yes_a": 0.651,
+      "liq_a": 62738.0,
+      "market_id_b": "701553",
+      "question_b": "Will Ethereum dip to $1,000 by December 31, 2026?",
+      "price_yes_b": 0.0605,
+      "liq_b": 79120.0
     },
     {
       "market_id_a": "2467362",
       "question_a": "Will Ethereum dip to $1,250 by December 31, 2026?",
-      "price_yes_a": 0.255,
-      "liq_a": 75244.0,
+      "price_yes_a": 0.245,
+      "liq_a": 77943.0,
       "market_id_b": "701552",
       "question_b": "Will Ethereum dip to $1,500 by December 31, 2026?",
-      "price_yes_b": 0.6915,
-      "liq_b": 63614.0
+      "price_yes_b": 0.651,
+      "liq_b": 62738.0
     },
     {
-      "market_id_a": "7494879",
-      "question_a": "Will Bitcoin reach $75,000 in December?",
-      "price_yes_a": 0.045,
-      "liq_a": 61681.0,
-      "market_id_b": "7494881",
-      "question_b": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_b": 0.12,
-      "liq_b": 72880.0
+      "market_id_a": "7494899",
+      "question_a": "Will Ethereum reach $2,200 in December?",
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
+      "market_id_b": "7494901",
+      "question_b": "Will Ethereum reach $2,000 in December?",
+      "price_yes_b": 0.145,
+      "liq_b": 68227.0
     },
     {
       "market_id_a": "1028586",
       "question_a": "Variational FDV above $500M one day after launch?",
       "price_yes_a": 0.915,
-      "liq_a": 75084.0,
+      "liq_a": 75892.0,
       "market_id_b": "7350612",
       "question_b": "Variational FDV above $1.5B one day after launch?",
       "price_yes_b": 0.27,
-      "liq_b": 55966.0
+      "liq_b": 57217.0
     },
     {
-      "market_id_a": "7494899",
-      "question_a": "Will Ethereum reach $2,200 in December?",
-      "price_yes_a": 0.055,
-      "liq_a": 62359.0,
-      "market_id_b": "7494901",
-      "question_b": "Will Ethereum reach $2,000 in December?",
-      "price_yes_b": 0.145,
-      "liq_b": 66840.0
+      "market_id_a": "7494879",
+      "question_a": "Will Bitcoin reach $75,000 in December?",
+      "price_yes_a": 0.045,
+      "liq_a": 58886.0,
+      "market_id_b": "7494881",
+      "question_b": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_b": 0.125,
+      "liq_b": 71102.0
     },
     {
       "market_id_a": "7494901",
       "question_a": "Will Ethereum reach $2,000 in December?",
       "price_yes_a": 0.145,
-      "liq_a": 66840.0,
+      "liq_a": 68227.0,
       "market_id_b": "7494911",
       "question_b": "Will Ethereum dip to $1,000 in December?",
-      "price_yes_b": 0.065,
-      "liq_b": 61380.0
+      "price_yes_b": 0.0595,
+      "liq_b": 61485.0
     },
     {
       "market_id_a": "7494900",
       "question_a": "Will Ethereum reach $2,100 in December?",
       "price_yes_a": 0.095,
-      "liq_a": 60940.0,
+      "liq_a": 61352.0,
       "market_id_b": "7494901",
       "question_b": "Will Ethereum reach $2,000 in December?",
       "price_yes_b": 0.145,
-      "liq_b": 66840.0
+      "liq_b": 68227.0
     },
     {
       "market_id_a": "7494901",
       "question_a": "Will Ethereum reach $2,000 in December?",
       "price_yes_a": 0.145,
-      "liq_a": 66840.0,
+      "liq_a": 68227.0,
       "market_id_b": "7494910",
       "question_b": "Will Ethereum dip to $1,100 in December?",
-      "price_yes_b": 0.1,
-      "liq_b": 60761.0
+      "price_yes_b": 0.095,
+      "liq_b": 60895.0
     },
     {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
-      "market_id_b": "7494894",
-      "question_b": "Will Bitcoin dip to $37,500 in December?",
-      "price_yes_b": 0.0785,
-      "liq_b": 54333.0
+      "market_id_a": "920403",
+      "question_a": "Variational FDV above $1B one day after launch?",
+      "price_yes_a": 0.54,
+      "liq_a": 71596.0,
+      "market_id_b": "7350612",
+      "question_b": "Variational FDV above $1.5B one day after launch?",
+      "price_yes_b": 0.27,
+      "liq_b": 57217.0
     },
     {
       "market_id_a": "920402",
       "question_a": "Variational FDV above $800M one day after launch?",
       "price_yes_a": 0.71,
-      "liq_a": 70979.0,
+      "liq_a": 70804.0,
       "market_id_b": "7350612",
       "question_b": "Variational FDV above $1.5B one day after launch?",
       "price_yes_b": 0.27,
-      "liq_b": 55966.0
+      "liq_b": 57217.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
+      "market_id_b": "7494893",
+      "question_b": "Will Bitcoin dip to $40,000 in December?",
+      "price_yes_b": 0.0995,
+      "liq_b": 56871.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
+      "market_id_b": "7494894",
+      "question_b": "Will Bitcoin dip to $37,500 in December?",
+      "price_yes_b": 0.0655,
+      "liq_b": 56015.0
+    },
+    {
+      "market_id_a": "7494899",
+      "question_a": "Will Ethereum reach $2,200 in December?",
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
+      "market_id_b": "7494911",
+      "question_b": "Will Ethereum dip to $1,000 in December?",
+      "price_yes_b": 0.0595,
+      "liq_b": 61485.0
+    },
+    {
+      "market_id_a": "7494899",
+      "question_a": "Will Ethereum reach $2,200 in December?",
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
+      "market_id_b": "7494900",
+      "question_b": "Will Ethereum reach $2,100 in December?",
+      "price_yes_b": 0.095,
+      "liq_b": 61352.0
+    },
+    {
+      "market_id_a": "7494901",
+      "question_a": "Will Ethereum reach $2,000 in December?",
+      "price_yes_a": 0.145,
+      "liq_a": 68227.0,
+      "market_id_b": "7494909",
+      "question_b": "Will Ethereum dip to $1,200 in December?",
+      "price_yes_b": 0.16,
+      "liq_b": 58457.0
+    },
+    {
+      "market_id_a": "7494899",
+      "question_a": "Will Ethereum reach $2,200 in December?",
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
+      "market_id_b": "7494910",
+      "question_b": "Will Ethereum dip to $1,100 in December?",
+      "price_yes_b": 0.095,
+      "liq_b": 60895.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
+      "market_id_b": "7494889",
+      "question_b": "Will Bitcoin dip to $50,000 in December?",
+      "price_yes_b": 0.385,
+      "liq_b": 54932.0
     },
     {
       "market_id_a": "7494880",
       "question_a": "Will Bitcoin reach $72,500 in December?",
-      "price_yes_a": 0.085,
-      "liq_a": 53834.0,
+      "price_yes_a": 0.075,
+      "liq_a": 54793.0,
       "market_id_b": "7494881",
       "question_b": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_b": 0.12,
-      "liq_b": 72880.0
-    },
-    {
-      "market_id_a": "920403",
-      "question_a": "Variational FDV above $1B one day after launch?",
-      "price_yes_a": 0.535,
-      "liq_a": 69672.0,
-      "market_id_b": "7350612",
-      "question_b": "Variational FDV above $1.5B one day after launch?",
-      "price_yes_b": 0.27,
-      "liq_b": 55966.0
+      "price_yes_b": 0.125,
+      "liq_b": 71102.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
-      "market_id_b": "7494893",
-      "question_b": "Will Bitcoin dip to $40,000 in December?",
-      "price_yes_b": 0.1095,
-      "liq_b": 52744.0
-    },
-    {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
-      "market_id_b": "7494889",
-      "question_b": "Will Bitcoin dip to $50,000 in December?",
-      "price_yes_b": 0.42,
-      "liq_b": 52204.0
-    },
-    {
-      "market_id_a": "7494901",
-      "question_a": "Will Ethereum reach $2,000 in December?",
-      "price_yes_a": 0.145,
-      "liq_a": 66840.0,
-      "market_id_b": "7494909",
-      "question_b": "Will Ethereum dip to $1,200 in December?",
-      "price_yes_b": 0.185,
-      "liq_b": 57459.0
-    },
-    {
-      "market_id_a": "7494899",
-      "question_a": "Will Ethereum reach $2,200 in December?",
-      "price_yes_a": 0.055,
-      "liq_a": 62359.0,
-      "market_id_b": "7494911",
-      "question_b": "Will Ethereum dip to $1,000 in December?",
-      "price_yes_b": 0.065,
-      "liq_b": 61380.0
-    },
-    {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
-      "market_id_b": "7494882",
-      "question_b": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_b": 0.215,
-      "liq_b": 50754.0
-    },
-    {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
       "market_id_b": "7494891",
       "question_b": "Will Bitcoin dip to $45,000 in December?",
-      "price_yes_b": 0.185,
-      "liq_b": 50569.0
+      "price_yes_b": 0.175,
+      "liq_b": 54696.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
-      "market_id_b": "7494892",
-      "question_b": "Will Bitcoin dip to $42,500 in December?",
-      "price_yes_b": 0.135,
-      "liq_b": 50500.0
-    },
-    {
-      "market_id_a": "7494899",
-      "question_a": "Will Ethereum reach $2,200 in December?",
-      "price_yes_a": 0.055,
-      "liq_a": 62359.0,
-      "market_id_b": "7494900",
-      "question_b": "Will Ethereum reach $2,100 in December?",
-      "price_yes_b": 0.095,
-      "liq_b": 60940.0
-    },
-    {
-      "market_id_a": "7494899",
-      "question_a": "Will Ethereum reach $2,200 in December?",
-      "price_yes_a": 0.055,
-      "liq_a": 62359.0,
-      "market_id_b": "7494910",
-      "question_b": "Will Ethereum dip to $1,100 in December?",
-      "price_yes_b": 0.1,
-      "liq_b": 60761.0
-    },
-    {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
-      "market_id_b": "7494890",
-      "question_b": "Will Bitcoin dip to $47,500 in December?",
-      "price_yes_b": 0.27,
-      "liq_b": 50222.0
-    },
-    {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
       "market_id_b": "7494884",
       "question_b": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_b": 0.515,
-      "liq_b": 50152.0
+      "price_yes_b": 0.535,
+      "liq_b": 53683.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
-      "market_id_b": "7494883",
-      "question_b": "Will Bitcoin reach $65,000 in December?",
-      "price_yes_b": 0.325,
-      "liq_b": 50081.0
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
+      "market_id_b": "7494892",
+      "question_b": "Will Bitcoin dip to $42,500 in December?",
+      "price_yes_b": 0.115,
+      "liq_b": 53119.0
     },
     {
       "market_id_a": "920405",
       "question_a": "Variational FDV above $3B one day after launch?",
-      "price_yes_a": 0.072,
-      "liq_a": 47860.0,
+      "price_yes_a": 0.0715,
+      "liq_a": 47939.0,
       "market_id_b": "1028586",
       "question_b": "Variational FDV above $500M one day after launch?",
       "price_yes_b": 0.915,
-      "liq_b": 75084.0
-    },
-    {
-      "market_id_a": "7494900",
-      "question_a": "Will Ethereum reach $2,100 in December?",
-      "price_yes_a": 0.095,
-      "liq_a": 60940.0,
-      "market_id_b": "7494911",
-      "question_b": "Will Ethereum dip to $1,000 in December?",
-      "price_yes_b": 0.065,
-      "liq_b": 61380.0
-    },
-    {
-      "market_id_a": "7494910",
-      "question_a": "Will Ethereum dip to $1,100 in December?",
-      "price_yes_a": 0.1,
-      "liq_a": 60761.0,
-      "market_id_b": "7494911",
-      "question_b": "Will Ethereum dip to $1,000 in December?",
-      "price_yes_b": 0.065,
-      "liq_b": 61380.0
-    },
-    {
-      "market_id_a": "7494900",
-      "question_a": "Will Ethereum reach $2,100 in December?",
-      "price_yes_a": 0.095,
-      "liq_a": 60940.0,
-      "market_id_b": "7494910",
-      "question_b": "Will Ethereum dip to $1,100 in December?",
-      "price_yes_b": 0.1,
-      "liq_b": 60761.0
-    },
-    {
-      "market_id_a": "7494901",
-      "question_a": "Will Ethereum reach $2,000 in December?",
-      "price_yes_a": 0.145,
-      "liq_a": 66840.0,
-      "market_id_b": "7494902",
-      "question_b": "Will Ethereum reach $1,900 in December?",
-      "price_yes_b": 0.27,
-      "liq_b": 54713.0
+      "liq_b": 75892.0
     },
     {
       "market_id_a": "7494899",
       "question_a": "Will Ethereum reach $2,200 in December?",
-      "price_yes_a": 0.055,
-      "liq_a": 62359.0,
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
       "market_id_b": "7494909",
       "question_b": "Will Ethereum dip to $1,200 in December?",
-      "price_yes_b": 0.185,
-      "liq_b": 57459.0
+      "price_yes_b": 0.16,
+      "liq_b": 58457.0
     },
     {
       "market_id_a": "7494901",
       "question_a": "Will Ethereum reach $2,000 in December?",
       "price_yes_a": 0.145,
-      "liq_a": 66840.0,
+      "liq_a": 68227.0,
       "market_id_b": "7494907",
       "question_b": "Will Ethereum dip to $1,400 in December?",
-      "price_yes_b": 0.46,
-      "liq_b": 52773.0
+      "price_yes_b": 0.43,
+      "liq_b": 55497.0
+    },
+    {
+      "market_id_a": "7494901",
+      "question_a": "Will Ethereum reach $2,000 in December?",
+      "price_yes_a": 0.145,
+      "liq_a": 68227.0,
+      "market_id_b": "7494902",
+      "question_b": "Will Ethereum reach $1,900 in December?",
+      "price_yes_b": 0.265,
+      "liq_b": 55164.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.12,
-      "liq_a": 72880.0,
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
+      "market_id_b": "7494883",
+      "question_b": "Will Bitcoin reach $65,000 in December?",
+      "price_yes_b": 0.335,
+      "liq_b": 51860.0
+    },
+    {
+      "market_id_a": "7494900",
+      "question_a": "Will Ethereum reach $2,100 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 61352.0,
+      "market_id_b": "7494911",
+      "question_b": "Will Ethereum dip to $1,000 in December?",
+      "price_yes_b": 0.0595,
+      "liq_b": 61485.0
+    },
+    {
+      "market_id_a": "7494910",
+      "question_a": "Will Ethereum dip to $1,100 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 60895.0,
+      "market_id_b": "7494911",
+      "question_b": "Will Ethereum dip to $1,000 in December?",
+      "price_yes_b": 0.0595,
+      "liq_b": 61485.0
+    },
+    {
+      "market_id_a": "7494900",
+      "question_a": "Will Ethereum reach $2,100 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 61352.0,
+      "market_id_b": "7494910",
+      "question_b": "Will Ethereum dip to $1,100 in December?",
+      "price_yes_b": 0.095,
+      "liq_b": 60895.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
+      "market_id_b": "7494882",
+      "question_b": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_b": 0.205,
+      "liq_b": 50536.0
+    },
+    {
+      "market_id_a": "7494901",
+      "question_a": "Will Ethereum reach $2,000 in December?",
+      "price_yes_a": 0.145,
+      "liq_a": 68227.0,
+      "market_id_b": "7494908",
+      "question_b": "Will Ethereum dip to $1,300 in December?",
+      "price_yes_b": 0.275,
+      "liq_b": 53381.0
+    },
+    {
+      "market_id_a": "7372252",
+      "question_a": "Will the price of Bitcoin be above $58,000 on December 3?",
+      "price_yes_a": 0.375,
+      "liq_a": 58473.0,
+      "market_id_b": "7372254",
+      "question_b": "Will the price of Bitcoin be above $60,000 on December 3?",
+      "price_yes_b": 0.0735,
+      "liq_b": 62696.0
+    },
+    {
+      "market_id_a": "7494899",
+      "question_a": "Will Ethereum reach $2,200 in December?",
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
+      "market_id_b": "7494907",
+      "question_b": "Will Ethereum dip to $1,400 in December?",
+      "price_yes_b": 0.43,
+      "liq_b": 55497.0
+    },
+    {
+      "market_id_a": "7494899",
+      "question_a": "Will Ethereum reach $2,200 in December?",
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
+      "market_id_b": "7494902",
+      "question_b": "Will Ethereum reach $1,900 in December?",
+      "price_yes_b": 0.265,
+      "liq_b": 55164.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
+      "market_id_b": "7494890",
+      "question_b": "Will Bitcoin dip to $47,500 in December?",
+      "price_yes_b": 0.235,
+      "liq_b": 49259.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.125,
+      "liq_a": 71102.0,
       "market_id_b": "7494888",
       "question_b": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_b": 0.575,
-      "liq_b": 46649.0
+      "price_yes_b": 0.525,
+      "liq_b": 48877.0
+    },
+    {
+      "market_id_a": "7494909",
+      "question_a": "Will Ethereum dip to $1,200 in December?",
+      "price_yes_a": 0.16,
+      "liq_a": 58457.0,
+      "market_id_b": "7494911",
+      "question_b": "Will Ethereum dip to $1,000 in December?",
+      "price_yes_b": 0.0595,
+      "liq_b": 61485.0
+    },
+    {
+      "market_id_a": "7494900",
+      "question_a": "Will Ethereum reach $2,100 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 61352.0,
+      "market_id_b": "7494909",
+      "question_b": "Will Ethereum dip to $1,200 in December?",
+      "price_yes_b": 0.16,
+      "liq_b": 58457.0
+    },
+    {
+      "market_id_a": "920403",
+      "question_a": "Variational FDV above $1B one day after launch?",
+      "price_yes_a": 0.54,
+      "liq_a": 71596.0,
+      "market_id_b": "920405",
+      "question_b": "Variational FDV above $3B one day after launch?",
+      "price_yes_b": 0.0715,
+      "liq_b": 47939.0
+    },
+    {
+      "market_id_a": "7494909",
+      "question_a": "Will Ethereum dip to $1,200 in December?",
+      "price_yes_a": 0.16,
+      "liq_a": 58457.0,
+      "market_id_b": "7494910",
+      "question_b": "Will Ethereum dip to $1,100 in December?",
+      "price_yes_b": 0.095,
+      "liq_b": 60895.0
+    },
+    {
+      "market_id_a": "920404",
+      "question_a": "Variational FDV above $2B one day after launch?",
+      "price_yes_a": 0.121,
+      "liq_a": 43073.0,
+      "market_id_b": "1028586",
+      "question_b": "Variational FDV above $500M one day after launch?",
+      "price_yes_b": 0.915,
+      "liq_b": 75892.0
+    },
+    {
+      "market_id_a": "7494899",
+      "question_a": "Will Ethereum reach $2,200 in December?",
+      "price_yes_a": 0.05,
+      "liq_a": 65367.0,
+      "market_id_b": "7494908",
+      "question_b": "Will Ethereum dip to $1,300 in December?",
+      "price_yes_b": 0.275,
+      "liq_b": 53381.0
     },
     {
       "market_id_a": "920402",
       "question_a": "Variational FDV above $800M one day after launch?",
       "price_yes_a": 0.71,
-      "liq_a": 70979.0,
+      "liq_a": 70804.0,
       "market_id_b": "920405",
       "question_b": "Variational FDV above $3B one day after launch?",
-      "price_yes_b": 0.072,
-      "liq_b": 47860.0
-    },
-    {
-      "market_id_a": "7494909",
-      "question_a": "Will Ethereum dip to $1,200 in December?",
-      "price_yes_a": 0.185,
-      "liq_a": 57459.0,
-      "market_id_b": "7494911",
-      "question_b": "Will Ethereum dip to $1,000 in December?",
-      "price_yes_b": 0.065,
-      "liq_b": 61380.0
+      "price_yes_b": 0.0715,
+      "liq_b": 47939.0
     },
     {
       "market_id_a": "7494901",
       "question_a": "Will Ethereum reach $2,000 in December?",
       "price_yes_a": 0.145,
-      "liq_a": 66840.0,
-      "market_id_b": "7494908",
-      "question_b": "Will Ethereum dip to $1,300 in December?",
-      "price_yes_b": 0.295,
-      "liq_b": 51567.0
-    },
-    {
-      "market_id_a": "7494900",
-      "question_a": "Will Ethereum reach $2,100 in December?",
-      "price_yes_a": 0.095,
-      "liq_a": 60940.0,
-      "market_id_b": "7494909",
-      "question_b": "Will Ethereum dip to $1,200 in December?",
-      "price_yes_b": 0.185,
-      "liq_b": 57459.0
-    },
-    {
-      "market_id_a": "7494909",
-      "question_a": "Will Ethereum dip to $1,200 in December?",
-      "price_yes_a": 0.185,
-      "liq_a": 57459.0,
-      "market_id_b": "7494910",
-      "question_b": "Will Ethereum dip to $1,100 in December?",
-      "price_yes_b": 0.1,
-      "liq_b": 60761.0
-    },
-    {
-      "market_id_a": "920404",
-      "question_a": "Variational FDV above $2B one day after launch?",
-      "price_yes_a": 0.1215,
-      "liq_a": 43095.0,
-      "market_id_b": "1028586",
-      "question_b": "Variational FDV above $500M one day after launch?",
-      "price_yes_b": 0.915,
-      "liq_b": 75084.0
-    },
-    {
-      "market_id_a": "920403",
-      "question_a": "Variational FDV above $1B one day after launch?",
-      "price_yes_a": 0.535,
-      "liq_a": 69672.0,
-      "market_id_b": "920405",
-      "question_b": "Variational FDV above $3B one day after launch?",
-      "price_yes_b": 0.072,
-      "liq_b": 47860.0
-    },
-    {
-      "market_id_a": "7494899",
-      "question_a": "Will Ethereum reach $2,200 in December?",
-      "price_yes_a": 0.055,
-      "liq_a": 62359.0,
-      "market_id_b": "7494902",
-      "question_b": "Will Ethereum reach $1,900 in December?",
-      "price_yes_b": 0.27,
-      "liq_b": 54713.0
-    },
-    {
-      "market_id_a": "7494902",
-      "question_a": "Will Ethereum reach $1,900 in December?",
-      "price_yes_a": 0.27,
-      "liq_a": 54713.0,
-      "market_id_b": "7494911",
-      "question_b": "Will Ethereum dip to $1,000 in December?",
-      "price_yes_b": 0.065,
-      "liq_b": 61380.0
-    },
-    {
-      "market_id_a": "7494879",
-      "question_a": "Will Bitcoin reach $75,000 in December?",
-      "price_yes_a": 0.045,
-      "liq_a": 61681.0,
-      "market_id_b": "7494894",
-      "question_b": "Will Bitcoin dip to $37,500 in December?",
-      "price_yes_b": 0.0785,
-      "liq_b": 54333.0
-    },
-    {
-      "market_id_a": "7494900",
-      "question_a": "Will Ethereum reach $2,100 in December?",
-      "price_yes_a": 0.095,
-      "liq_a": 60940.0,
-      "market_id_b": "7494902",
-      "question_b": "Will Ethereum reach $1,900 in December?",
-      "price_yes_b": 0.27,
-      "liq_b": 54713.0
-    },
-    {
-      "market_id_a": "7494879",
-      "question_a": "Will Bitcoin reach $75,000 in December?",
-      "price_yes_a": 0.045,
-      "liq_a": 61681.0,
-      "market_id_b": "7494880",
-      "question_b": "Will Bitcoin reach $72,500 in December?",
-      "price_yes_b": 0.085,
-      "liq_b": 53834.0
-    },
-    {
-      "market_id_a": "7494902",
-      "question_a": "Will Ethereum reach $1,900 in December?",
-      "price_yes_a": 0.27,
-      "liq_a": 54713.0,
-      "market_id_b": "7494910",
-      "question_b": "Will Ethereum dip to $1,100 in December?",
-      "price_yes_b": 0.1,
-      "liq_b": 60761.0
-    },
-    {
-      "market_id_a": "7494901",
-      "question_a": "Will Ethereum reach $2,000 in December?",
-      "price_yes_a": 0.145,
-      "liq_a": 66840.0,
+      "liq_a": 68227.0,
       "market_id_b": "7494903",
       "question_b": "Will Ethereum reach $1,800 in December?",
-      "price_yes_b": 0.46,
-      "liq_b": 48312.0
+      "price_yes_b": 0.465,
+      "liq_b": 49676.0
+    },
+    {
+      "market_id_a": "7494907",
+      "question_a": "Will Ethereum dip to $1,400 in December?",
+      "price_yes_a": 0.43,
+      "liq_a": 55497.0,
+      "market_id_b": "7494911",
+      "question_b": "Will Ethereum dip to $1,000 in December?",
+      "price_yes_b": 0.0595,
+      "liq_b": 61485.0
+    },
+    {
+      "market_id_a": "7494900",
+      "question_a": "Will Ethereum reach $2,100 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 61352.0,
+      "market_id_b": "7494907",
+      "question_b": "Will Ethereum dip to $1,400 in December?",
+      "price_yes_b": 0.43,
+      "liq_b": 55497.0
     }
   ]
 }
