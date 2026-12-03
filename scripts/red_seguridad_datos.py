@@ -16,6 +16,7 @@ import filecmp, json, os, shutil, subprocess, sys, time
 
 V = "/mnt/HC_Volume_106538179"
 RED = V + "/red_seguridad"
+RED_RAIZ = "/root/red_seguridad_raiz"   # 3-Dic: enlace duro en la raiz mientras no haya sitio para copiarlo al volumen (0 bytes)
 RAICES = ["/root/polymarket-research-datalogs", "/root/polymarket-research/data"]
 EXT = (".gz", ".zst", ".xz", ".bz2", ".npz", ".parquet")
 PISO_COPIA = float(os.environ.get("RED_PISO_COPIA_GB", "14")) * 1e9
@@ -47,7 +48,7 @@ def main():
     if not os.path.ismount(V):
         print("volumen no montado"); return 1
     dev = os.stat(V).st_dev
-    nl = nd = nc = pend = err = bc = 0
+    nl = nd = nc = pend = err = bc = nr = 0
     por_tam = {}
     for p, st in candidatos(V, dev):
         por_tam.setdefault(st.st_size, []).append(p)
@@ -70,13 +71,20 @@ def main():
                 err += 1; print(f"ERROR enlace {p}: {e}")
         else:
             nl += 1
-    for raiz in RAICES:
+    for raiz in RAICES + [RED_RAIZ]:
+        if not os.path.isdir(raiz):
+            continue
         for p, st in sorted(candidatos(raiz, None), key=lambda x: x[1].st_mtime):   # mas viejos primero: los mas cerca de una retencion
             if st.st_dev == dev:
                 continue
-            d = RED + p
+            orig = p[len(RED_RAIZ):] if raiz == RED_RAIZ else p
+            if raiz == RED_RAIZ and st.st_nlink > 1:
+                continue          # el original sigue vivo: se trata desde su ruta original
+            d = RED + orig; dr = RED_RAIZ + orig
             if os.path.lexists(d):
                 if os.stat(d).st_size == st.st_size:
+                    if not DRY and os.path.lexists(dr) and filecmp.cmp(d, dr, shallow=False):
+                        os.unlink(dr)   # ya hay copia verificada en el volumen: se libera el provisional de la raiz
                     continue
                 d = f"{d}.v{int(st.st_mtime)}"
                 if os.path.lexists(d):
@@ -88,17 +96,27 @@ def main():
             if gemelo:
                 try:
                     os.link(gemelo, d); nd += 1
+                    if os.path.lexists(dr) and filecmp.cmp(gemelo, dr, shallow=False):
+                        os.unlink(dr)
                 except OSError as e:
                     err += 1; print(f"ERROR enlace gemelo {p}: {e}")
                 continue
             if shutil.disk_usage(V).free - st.st_size < PISO_COPIA:
-                pend += 1; continue
+                # sin sitio en el volumen: enlace duro en la raiz (mismo FS, 0 bytes); una retencion ya no destruye el dato
+                if raiz != RED_RAIZ and not os.path.lexists(dr):
+                    try:
+                        os.makedirs(os.path.dirname(dr), exist_ok=True); os.link(p, dr); nr += 1
+                    except OSError as e:
+                        pend += 1; print(f"ERROR enlace raiz {p}: {e}")
+                continue
             tmp = d + ".tmp"
             try:
                 shutil.copy2(p, tmp)
                 if not filecmp.cmp(p, tmp, shallow=False):
                     raise OSError("cmp distinto")
                 os.replace(tmp, d); nc += 1; bc += st.st_size
+                if os.path.lexists(dr) and os.stat(dr).st_ino == st.st_ino:
+                    os.unlink(dr)   # ya hay copia verificada en el volumen (si p era el provisional, era el ultimo enlace: el dato vive en d)
             except OSError as e:
                 err += 1; print(f"ERROR copia {p}: {e}")
                 try: os.unlink(tmp)
@@ -113,7 +131,7 @@ def main():
             if st.st_nlink == 1:
                 resc += st.st_size
     est = {"ts": time.strftime("%FT%TZ", time.gmtime()), "enlaces_volumen": nl, "enlaces_gemelo_raiz": nd, "copias_raiz": nc, "copias_raiz_gb": round(bc / 1e9, 2),
-           "pendientes_sin_espacio": pend, "errores": err, "rescatados_gb": round(resc / 1e9, 2),
+           "enlaces_raiz_provisionales": nr, "pendientes_sin_espacio": pend, "errores": err, "rescatados_gb": round(resc / 1e9, 2),
            "libre_sdb_gb": round(shutil.disk_usage(V).free / 1e9, 1), "dry_run": DRY}
     if not DRY:
         os.makedirs(RED, exist_ok=True)
