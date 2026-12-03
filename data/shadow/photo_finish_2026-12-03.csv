@@ -1,0 +1,4 @@
+timestamp_utc,slug,market_id,condition_id,activo,ventana_min,end_date,restante_s,strike,strike_src,spot,spot_src,dist_pct,lado_rezagado,best_ask,ask_usd_le2c,ask_usd_le3c,ask_usd_le5c,best_bid,py_yes_evento,outcome_real,rezagado_gano
+2026-12-03T00:04:48+00:00,sol-updown-5m-1796256000,7519664,0x01255b23009daa835b84fcab6da67976b8000000000000000000000000000000,SOL,5,2026-12-03T00:05:00+00:00,11.6,70.56,kline_open,70.64,binance_ticker,0.11338,Down,0.01,39.31,41.41,73.95,,0.42,,
+2026-12-03T00:04:48+00:00,xrp-updown-5m-1796256000,7519669,0x01d56e230aea78ad32bf4179594b6ba42f000000000000000000000000000000,XRP,5,2026-12-03T00:05:00+00:00,11.6,0.9273,kline_open,0.9285,binance_ticker,0.12941,Down,0.01,47.15,50.03,59.57,,0.43,,
+2026-12-03T00:04:48+00:00,doge-updown-5m-1796256000,7519677,0x0153ba9135f038807a30cc3de67fd2c3e3000000000000000000000000000000,DOGE,5,2026-12-03T00:05:00+00:00,11.6,0.05779,kline_open,0.05786,binance_ticker,0.12113,Down,0.001,8.25,8.25,16.51,,0.59,,
