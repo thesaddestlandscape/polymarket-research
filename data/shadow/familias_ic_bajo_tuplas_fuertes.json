@@ -1,8 +1,8 @@
 {
  "LIQUIDACIONES_5M": {
-  "ic_bayes_familia": 0.0225,
+  "ic_bayes_familia": 0.0227,
   "n_tuplas_fuertes": 3,
-  "pnl_fiel_combinado_eur": 55.57,
+  "pnl_fiel_combinado_eur": 57.54,
   "tuplas": [
    {
     "k": "LIQUIDACIONES_5M#SOL#5min#BUY_YES",
@@ -16,8 +16,8 @@
    },
    {
     "k": "LIQUIDACIONES_5M#ETH#5min#BUY_YES",
-    "pnl_fiel_eur_sin_suelo": 15.9324,
-    "n_ejecutado": 621
+    "pnl_fiel_eur_sin_suelo": 17.907,
+    "n_ejecutado": 622
    }
   ]
  },
@@ -39,7 +39,7 @@
   ]
  },
  "STREAK_FADE_15M": {
-  "ic_bayes_familia": 0.0418,
+  "ic_bayes_familia": 0.0413,
   "n_tuplas_fuertes": 1,
   "pnl_fiel_combinado_eur": 26.99,
   "tuplas": [
@@ -63,7 +63,7 @@
   ]
  },
  "LIQUIDACIONES_15M": {
-  "ic_bayes_familia": 0.0261,
+  "ic_bayes_familia": 0.0262,
   "n_tuplas_fuertes": 1,
   "pnl_fiel_combinado_eur": 16.79,
   "tuplas": [
