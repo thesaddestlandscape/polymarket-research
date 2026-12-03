@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-02T08:27:53+00:00",
+ "generado_utc": "2026-12-03T08:28:09+00:00",
  "corte": "2026-09-30T10:00:00",
  "offset_s": 0.6,
  "hipotesis": {
@@ -15,12 +15,12 @@
     "dias_positivos": 3
    },
    "forward": {
-    "n": 16667,
-    "dias": 64,
-    "ev": -0.0328,
+    "n": 17085,
+    "dias": 65,
+    "ev": -0.0411,
     "ic90": [
-     -0.0822,
-     0.0213
+     -0.0917,
+     0.0113
     ],
     "dias_positivos": 21
    },
@@ -39,14 +39,14 @@
     "dias_positivos": 4
    },
    "forward": {
-    "n": 5436,
-    "dias": 64,
-    "ev": -0.011,
+    "n": 5549,
+    "dias": 65,
+    "ev": -0.014,
     "ic90": [
-     -0.0951,
-     0.084
+     -0.0984,
+     0.0769
     ],
-    "dias_positivos": 25
+    "dias_positivos": 26
    },
    "activo_top_pct": 33,
    "confirmada": false
@@ -63,16 +63,16 @@
     "dias_positivos": 3
    },
    "forward": {
-    "n": 4354,
-    "dias": 64,
-    "ev": -0.0607,
+    "n": 4513,
+    "dias": 65,
+    "ev": -0.0597,
     "ic90": [
-     -0.1505,
-     0.0333
+     -0.1476,
+     0.034
     ],
     "dias_positivos": 22
    },
-   "activo_top_pct": 30,
+   "activo_top_pct": 31,
    "confirmada": false
   },
   "H4 5m valor>=0,10 solo en RAFAGA": {
@@ -87,12 +87,12 @@
     "dias_positivos": 5
    },
    "forward": {
-    "n": 12363,
-    "dias": 60,
-    "ev": -0.0497,
+    "n": 12687,
+    "dias": 61,
+    "ev": -0.0659,
     "ic90": [
-     -0.1173,
-     0.0214
+     -0.136,
+     0.0047
     ],
     "dias_positivos": 20
    },
