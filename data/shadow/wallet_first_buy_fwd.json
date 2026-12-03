@@ -1,49 +1,19 @@
 {
- "actualizado_utc": "2026-12-02T07:52:29+00:00",
+ "actualizado_utc": "2026-12-03T07:52:14+00:00",
  "ultimo_dia": {
-  "dia": "2026-12-01",
+  "dia": "2026-12-02",
   "train_dias": [
+   "2026-12-01",
    "2026-11-30",
-   "2026-11-29",
-   "2026-11-28"
+   "2026-11-29"
   ],
-  "wallets_train_n>=15": 5429,
-  "seleccionadas": 93,
-  "eventos_dia_total": 340543,
+  "wallets_train_n>=15": 5568,
+  "seleccionadas": 104,
+  "eventos_dia_total": 0,
   "test": {
-   "0.3": {
-    "n": 1924,
-    "ev": -0.0249,
-    "t_iid": -1.24,
-    "n_mercados": 463,
-    "t_cluster_mercado": 0.27,
-    "wallets": 86,
-    "top5_share": null,
-    "ev_sin_top5": -0.0576,
-    "t_cluster_sin_top5": -0.98
-   },
-   "1.0": {
-    "n": 1904,
-    "ev": -0.0311,
-    "t_iid": -1.53,
-    "n_mercados": 463,
-    "t_cluster_mercado": 0.04,
-    "wallets": 86,
-    "top5_share": null,
-    "ev_sin_top5": -0.0558,
-    "t_cluster_sin_top5": -0.32
-   },
-   "3.0": {
-    "n": 1808,
-    "ev": -0.0263,
-    "t_iid": -1.24,
-    "n_mercados": 441,
-    "t_cluster_mercado": -0.73,
-    "wallets": 86,
-    "top5_share": null,
-    "ev_sin_top5": -0.0618,
-    "t_cluster_sin_top5": -1.48
-   }
+   "0.3": null,
+   "1.0": null,
+   "3.0": null
   }
  },
  "pool": {
