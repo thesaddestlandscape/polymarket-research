@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-12-03T13:26:01+00:00",
-  "bankroll_sim": 240834.87,
-  "pnl_total": 240814.87,
-  "n_ops": 1695922,
+  "timestamp_utc": "2026-12-03T13:36:29+00:00",
+  "bankroll_sim": 240860.4,
+  "pnl_total": 240840.4,
+  "n_ops": 1696017,
   "win_rate": 0.5735,
   "estrategias_activas": 638,
   "desactivadas": [
@@ -40,7 +40,7 @@
       "n": 606
     }
   ],
-  "brier_medio": 0.2293,
+  "brier_medio": 0.2292,
   "clv_medio": 0.0439,
   "monitor_5min": {
     "ou_5m": {
