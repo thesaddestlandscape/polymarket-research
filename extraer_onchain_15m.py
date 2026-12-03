@@ -20,6 +20,17 @@ DL = Path("/root/polymarket-research-datalogs")
 REG = VOL / "m15_registro"
 OUT = VOL / "m15_onchain"       # datalogs/m15_onchain es un enlace simbólico aquí
 MARCO, PREF = "15min", "m15"
+V3_OBLIGATORIA_DESDE = "2026-11-23"   # SOL/XRP/... a ExchangeV3 el 23-Nov 13:20Z; BTC/ETH 5m el 1-Dic 19:00Z (cadena_v2v3.V3_DESDE)
+_DIRS = (Path("/root/polymarket-research-datalogs"), Path("/mnt/HC_Volume_106538179/datalogs_auto"),
+         Path("/mnt/HC_Volume_106538179/protegido_forward_11nov"), Path("/root/polymarket-research-datalogs/keep_onchain_v3"))
+
+
+def _buscar(nombre):
+    """Primera ruta existente de un onchain_fills* (los días viejos se mueven al volumen o a carpetas keep)."""
+    for d in _DIRS:
+        if (d / nombre).exists():
+            return d / nombre
+    return None
 
 
 def tokens_15m(dia):
@@ -47,9 +58,15 @@ def extraer(dia, forzar=False):
     if dst.exists() and not forzar:
         print(f"{dia}: ya existe")
         return
-    src = DL / f"onchain_fills_{dia}.csv.gz"
-    if not src.exists():
-        print(f"{dia}: sin {src.name} (¿rotado?)")
+    # 3-Dic: desde 1-Dic 19:00Z BTC/ETH 5m (y SOL/XRP/... desde 23-Nov) operan en Protocol V2 (ExchangeV3 0xe3333700...):
+    # sus rellenos están en onchain_fills_v3_<dia> (fetch_polymarket_fills_onchain_v3.py, mismo esquema y token_id del CLOB).
+    # Se leen AMBAS cadenas; desde V3_OBLIGATORIA_DESDE sin fichero V3 no se extrae (fail-closed: saldría vacío/parcial).
+    srcs = [f for f in (_buscar(f"onchain_fills_{dia}.csv.gz"), _buscar(f"onchain_fills_v3_{dia}.csv.gz")) if f]
+    if dia >= V3_OBLIGATORIA_DESDE and not _buscar(f"onchain_fills_v3_{dia}.csv.gz"):
+        print(f"{dia}: falta onchain_fills_v3_{dia}.csv.gz (Protocol V2): NO se extrae (fail-closed)")
+        return
+    if not srcs:
+        print(f"{dia}: sin onchain_fills (¿rotado?)")
         return
     toks = tokens_15m(dia)
     if not toks:
@@ -57,21 +74,32 @@ def extraer(dia, forzar=False):
         return
     t0, n_in, n_out = time.time(), 0, 0
     tmp = dst.with_suffix(".tmp")
-    with gzip.open(src, "rt", errors="replace") as fi, gzip.open(tmp, "wt", compresslevel=6) as fo:
-        cab = fi.readline()
-        fo.write(cab)
-        i_tok = cab.rstrip("\n").split(",").index("token_id")
-        try:
-            for ln in fi:
-                n_in += 1
-                c = ln.split(",", i_tok + 2)
-                if len(c) > i_tok and c[i_tok] in toks:
-                    fo.write(ln)
-                    n_out += 1
-        except (EOFError, OSError):
-            pass
+    cab0 = None
+    with gzip.open(tmp, "wt", compresslevel=6) as fo:
+        for src in srcs:
+            with gzip.open(src, "rt", errors="replace") as fi:
+                cab = fi.readline()
+                if cab0 is None:
+                    cab0 = cab
+                    fo.write(cab)
+                elif cab != cab0:
+                    raise SystemExit(f"{dia}: cabecera distinta en {src.name}: aborto (no mezclo esquemas)")
+                i_tok = cab.rstrip("\n").split(",").index("token_id")
+                try:
+                    for ln in fi:
+                        n_in += 1
+                        c = ln.split(",", i_tok + 2)
+                        if len(c) > i_tok and c[i_tok] in toks:
+                            fo.write(ln)
+                            n_out += 1
+                except (EOFError, OSError):
+                    pass
+    if n_out == 0:
+        tmp.unlink()
+        print(f"{dia}: {len(toks)} tokens {MARCO}, {n_in:,} filas -> 0: NO se escribe (fail loud; revisar cadena V2/V3)")
+        return
     tmp.rename(dst)
-    print(f"{dia}: {len(toks)} tokens {MARCO}, {n_in:,} filas -> {n_out:,} ({dst.stat().st_size / 1e6:.0f} MB) en {time.time() - t0:.0f} s")
+    print(f"{dia}: {len(toks)} tokens {MARCO}, {"+".join("v3" if "_v3_" in f.name else "v1" for f in srcs)}, {n_in:,} filas -> {n_out:,} ({dst.stat().st_size / 1e6:.0f} MB) en {time.time() - t0:.0f} s")
 
 
 def main():

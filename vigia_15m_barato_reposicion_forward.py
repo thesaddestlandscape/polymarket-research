@@ -31,6 +31,7 @@ CONGELADA = REPO / "informes" / "m15v5_hipotesis_congelada_barato_reposicion_13o
 SHA = "d007dcbf98cefaa9403850fe5b91cd9f5d14a6ad4d64b23e40f37ea29f77b4c3"
 OUT = Path("/root/polymarket-research-datalogs/vigia_15m_barato_reposicion")
 EXCH = "0xe111180000d2663c0091e4f400237545b87b996b"
+EXCHS = (EXCH, "0xe3333700ca9d93003f00f0f71f8515005f6c00aa")   # 3-Dic: + ExchangeV3 (Protocol V2)
 PRIMER_DIA = date(2026, 10, 13)
 RNG = np.random.default_rng(13)
 
@@ -48,7 +49,7 @@ def unidades_dia(d):
         for x in pd.read_csv(fh, chunksize=150_000, dtype={"token_id": str, "tx": str, "maker": str, "taker": str},
                              usecols=["tipo", "ts_est", "tx", "log_index", "maker", "taker", "side", "token_id",
                                       "maker_amt", "taker_amt"]):
-            x = x[(x.tipo == "F") & (x.taker != EXCH) & x.token_id.isin(tok.keys())]     # solo rellenos MAKER BTC 15m
+            x = x[(x.tipo == "F") & (~x.taker.str.lower().isin(EXCHS)) & x.token_id.isin(tok.keys())]     # solo rellenos MAKER BTC 15m
             if not len(x):
                 continue
             tk = x.token_id
@@ -60,7 +61,8 @@ def unidades_dia(d):
                 "T": tk.map(lambda t: tok[t][2]).astype(float).values - x.ts_est.astype(float).values,
                 "lado": tk.map(lambda t: tok[t][3]).values, "venta": venta, "acc": acc, "usdc": usdc}))
     if not partes:
-        return pd.DataFrame(), 1.0
+        print(f"{d}: 0 rellenos maker en la celda: no se cachea (fail loud; se reintenta mañana)")
+        return None, None
     X = pd.concat(partes, ignore_index=True)
     X = X[X.acc > 0]
     X["lado_c"] = np.where(X.venta, np.where(X.lado == "YES", "NO", "YES"), X.lado)
@@ -157,7 +159,7 @@ def main():
     (OUT / "informe.txt").write_text(txt + "\n")
     (OUT / "informe.json").write_text(json.dumps(res, indent=1, default=str))
     print(txt)
-    enviar(txt)
+    enviar(txt if len(txt) <= 3900 else "\n".join(lin[:1] + ["(…días anteriores en informe.txt)"] + lin[-14:]))
 
 
 if __name__ == "__main__":

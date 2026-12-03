@@ -37,6 +37,7 @@ CONGELADA = REPO / "informes" / "m5v1_hipotesis_congelada_banda_barata_09oct.jso
 SHA = "b6cf2fed95e1c8ecad7c5981860b7790542df6b692f27c7bc196efa5c548dbde"
 OUT = Path("/root/polymarket-research-datalogs/vigia_5m_barato_maker")
 EXCH = "0xe111180000d2663c0091e4f400237545b87b996b"
+EXCHS = (EXCH, "0xe3333700ca9d93003f00f0f71f8515005f6c00aa")   # 3-Dic: + ExchangeV3 (Protocol V2)
 PRIMER_DIA = date(2026, 10, 9)
 RNG = np.random.default_rng(11)
 
@@ -56,7 +57,7 @@ def unidades_dia(d):
         for x in pd.read_csv(fh, chunksize=150_000, dtype={"token_id": str, "tx": str, "maker": str, "taker": str},
                              usecols=["tipo", "ts_est", "tx", "log_index", "maker", "taker", "side", "token_id",
                                       "maker_amt", "taker_amt"]):
-            x = x[(x.tipo == "F") & (x.taker != EXCH) & x.token_id.isin(tok.keys())]     # solo rellenos MAKER
+            x = x[(x.tipo == "F") & (~x.taker.str.lower().isin(EXCHS)) & x.token_id.isin(tok.keys())]     # solo rellenos MAKER
             if not len(x):
                 continue
             tk = x.token_id
@@ -68,6 +69,9 @@ def unidades_dia(d):
                 "tx": x.tx.values, "li": x.log_index.astype(int).values, "act": tk.map(t_act).values,
                 "mkt": tk.map(t_mkt).values, "T": tk.map(t_fin).astype(float).values - x.ts_est.astype(float).values,
                 "lado": lado, "venta": venta, "acc": acc, "usdc": usdc}))
+    if not partes:
+        print(f"{d}: 0 rellenos maker: no se cachea (fail loud; se reintenta mañana)")
+        return None, None
     X = pd.concat(partes, ignore_index=True)
     X = X[X.acc > 0]
     X["lado_c"] = np.where(X.venta, np.where(X.lado == "YES", "NO", "YES"), X.lado)
@@ -174,7 +178,7 @@ def main():
     print(txt)
     if a.telegram:
         from shadow_digest import enviar_telegram
-        enviar_telegram(txt)
+        enviar_telegram(txt if len(txt) <= 3900 else "\n".join(lin[:1] + ["(…días anteriores en informe.txt)"] + lin[-14:]))
 
 
 if __name__ == "__main__":
