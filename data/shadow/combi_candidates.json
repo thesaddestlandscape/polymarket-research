@@ -1,98 +1,108 @@
 {
-  "generated_at": "2026-12-03T04:11:27.150497+00:00",
+  "generated_at": "2026-12-03T04:24:17.206090+00:00",
   "markets_file": "2026-12-03.csv",
-  "total_filtered": 856,
-  "total_pairs": 635,
+  "total_filtered": 877,
+  "total_pairs": 618,
   "candidates": [
     {
       "market_id_a": "701502",
       "question_a": "Will Bitcoin dip to $45,000 by December 31, 2026?",
       "price_yes_a": 0.0965,
-      "liq_a": 121985.0,
+      "liq_a": 127637.0,
       "market_id_b": "1339768",
       "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
       "price_yes_b": 0.0555,
-      "liq_b": 119281.0
-    },
-    {
-      "market_id_a": "701501",
-      "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
-      "price_yes_a": 0.535,
-      "liq_a": 111453.0,
-      "market_id_b": "701502",
-      "question_b": "Will Bitcoin dip to $45,000 by December 31, 2026?",
-      "price_yes_b": 0.0965,
-      "liq_b": 121985.0
+      "liq_b": 123000.0
     },
     {
       "market_id_a": "701502",
       "question_a": "Will Bitcoin dip to $45,000 by December 31, 2026?",
       "price_yes_a": 0.0965,
-      "liq_a": 121985.0,
+      "liq_a": 127637.0,
       "market_id_b": "1339767",
       "question_b": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "price_yes_b": 0.251,
-      "liq_b": 110243.0
+      "price_yes_b": 0.2515,
+      "liq_b": 111281.0
     },
     {
       "market_id_a": "701501",
       "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
       "price_yes_a": 0.535,
-      "liq_a": 111453.0,
-      "market_id_b": "1339768",
-      "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
-      "price_yes_b": 0.0555,
-      "liq_b": 119281.0
+      "liq_a": 110693.0,
+      "market_id_b": "701502",
+      "question_b": "Will Bitcoin dip to $45,000 by December 31, 2026?",
+      "price_yes_b": 0.0965,
+      "liq_b": 127637.0
     },
     {
       "market_id_a": "1339767",
       "question_a": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "price_yes_a": 0.251,
-      "liq_a": 110243.0,
+      "price_yes_a": 0.2515,
+      "liq_a": 111281.0,
       "market_id_b": "1339768",
       "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
       "price_yes_b": 0.0555,
-      "liq_b": 119281.0
+      "liq_b": 123000.0
     },
     {
       "market_id_a": "701501",
       "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
       "price_yes_a": 0.535,
-      "liq_a": 111453.0,
+      "liq_a": 110693.0,
+      "market_id_b": "1339768",
+      "question_b": "Will Bitcoin dip to $40,000 by December 31, 2026?",
+      "price_yes_b": 0.0555,
+      "liq_b": 123000.0
+    },
+    {
+      "market_id_a": "701501",
+      "question_a": "Will Bitcoin dip to $55,000 by December 31, 2026?",
+      "price_yes_a": 0.535,
+      "liq_a": 110693.0,
       "market_id_b": "1339767",
       "question_b": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-      "price_yes_b": 0.251,
-      "liq_b": 110243.0
+      "price_yes_b": 0.2515,
+      "liq_b": 111281.0
     },
     {
       "market_id_a": "2467362",
       "question_a": "Will Ethereum dip to $1,250 by December 31, 2026?",
       "price_yes_a": 0.175,
-      "liq_a": 76088.0,
+      "liq_a": 76751.0,
       "market_id_b": "701553",
       "question_b": "Will Ethereum dip to $1,000 by December 31, 2026?",
       "price_yes_b": 0.0485,
-      "liq_b": 85724.0
+      "liq_b": 88178.0
     },
     {
       "market_id_a": "701552",
       "question_a": "Will Ethereum dip to $1,500 by December 31, 2026?",
       "price_yes_a": 0.4965,
-      "liq_a": 68344.0,
+      "liq_a": 66861.0,
       "market_id_b": "701553",
       "question_b": "Will Ethereum dip to $1,000 by December 31, 2026?",
       "price_yes_b": 0.0485,
-      "liq_b": 85724.0
+      "liq_b": 88178.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.155,
+      "liq_a": 78666.0,
+      "market_id_b": "7494888",
+      "question_b": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_b": 0.355,
+      "liq_b": 73337.0
     },
     {
       "market_id_a": "920402",
       "question_a": "Variational FDV above $800M one day after launch?",
       "price_yes_a": 0.73,
-      "liq_a": 73284.0,
+      "liq_a": 73304.0,
       "market_id_b": "1028586",
       "question_b": "Variational FDV above $500M one day after launch?",
       "price_yes_b": 0.915,
-      "liq_b": 77458.0
+      "liq_b": 77273.0
     },
     {
       "market_id_a": "920403",
@@ -102,73 +112,63 @@
       "market_id_b": "1028586",
       "question_b": "Variational FDV above $500M one day after launch?",
       "price_yes_b": 0.915,
-      "liq_b": 77458.0
+      "liq_b": 77273.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
       "price_yes_a": 0.155,
-      "liq_a": 78530.0,
+      "liq_a": 78666.0,
       "market_id_b": "7494893",
       "question_b": "Will Bitcoin dip to $40,000 in December?",
       "price_yes_b": 0.052,
-      "liq_b": 71163.0
-    },
-    {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.155,
-      "liq_a": 78530.0,
-      "market_id_b": "7494888",
-      "question_b": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_b": 0.355,
-      "liq_b": 71045.0
+      "liq_b": 71306.0
     },
     {
       "market_id_a": "7494879",
       "question_a": "Will Bitcoin reach $75,000 in December?",
       "price_yes_a": 0.065,
-      "liq_a": 70929.0,
+      "liq_a": 70763.0,
       "market_id_b": "7494881",
       "question_b": "Will Bitcoin reach $70,000 in December?",
       "price_yes_b": 0.155,
-      "liq_b": 78530.0
+      "liq_b": 78666.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
       "price_yes_a": 0.155,
-      "liq_a": 78530.0,
+      "liq_a": 78666.0,
       "market_id_b": "7494884",
       "question_b": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_b": 0.685,
-      "liq_b": 69384.0
+      "price_yes_b": 0.675,
+      "liq_b": 70048.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
       "price_yes_a": 0.155,
-      "liq_a": 78530.0,
+      "liq_a": 78666.0,
+      "market_id_b": "7494882",
+      "question_b": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_b": 0.265,
+      "liq_b": 69478.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.155,
+      "liq_a": 78666.0,
       "market_id_b": "7494892",
       "question_b": "Will Bitcoin dip to $42,500 in December?",
       "price_yes_b": 0.055,
-      "liq_b": 68065.0
-    },
-    {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.155,
-      "liq_a": 78530.0,
-      "market_id_b": "7494882",
-      "question_b": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_b": 0.275,
-      "liq_b": 68040.0
+      "liq_b": 67982.0
     },
     {
       "market_id_a": "920402",
       "question_a": "Variational FDV above $800M one day after launch?",
       "price_yes_a": 0.73,
-      "liq_a": 73284.0,
+      "liq_a": 73304.0,
       "market_id_b": "920403",
       "question_b": "Variational FDV above $1B one day after launch?",
       "price_yes_b": 0.555,
@@ -178,211 +178,271 @@
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
       "price_yes_a": 0.155,
-      "liq_a": 78530.0,
+      "liq_a": 78666.0,
       "market_id_b": "7494891",
       "question_b": "Will Bitcoin dip to $45,000 in December?",
       "price_yes_b": 0.095,
-      "liq_b": 66980.0
+      "liq_b": 67098.0
     },
     {
       "market_id_a": "7494880",
       "question_a": "Will Bitcoin reach $72,500 in December?",
       "price_yes_a": 0.095,
-      "liq_a": 66882.0,
+      "liq_a": 66507.0,
       "market_id_b": "7494881",
       "question_b": "Will Bitcoin reach $70,000 in December?",
       "price_yes_b": 0.155,
-      "liq_b": 78530.0
+      "liq_b": 78666.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
       "price_yes_a": 0.155,
-      "liq_a": 78530.0,
+      "liq_a": 78666.0,
       "market_id_b": "7494890",
       "question_b": "Will Bitcoin dip to $47,500 in December?",
       "price_yes_b": 0.145,
-      "liq_b": 66348.0
+      "liq_b": 66326.0
+    },
+    {
+      "market_id_a": "7494888",
+      "question_a": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_a": 0.355,
+      "liq_a": 73337.0,
+      "market_id_b": "7494893",
+      "question_b": "Will Bitcoin dip to $40,000 in December?",
+      "price_yes_b": 0.052,
+      "liq_b": 71306.0
+    },
+    {
+      "market_id_a": "7494881",
+      "question_a": "Will Bitcoin reach $70,000 in December?",
+      "price_yes_a": 0.155,
+      "liq_a": 78666.0,
+      "market_id_b": "7494883",
+      "question_b": "Will Bitcoin reach $65,000 in December?",
+      "price_yes_b": 0.445,
+      "liq_b": 65564.0
+    },
+    {
+      "market_id_a": "7494879",
+      "question_a": "Will Bitcoin reach $75,000 in December?",
+      "price_yes_a": 0.065,
+      "liq_a": 70763.0,
+      "market_id_b": "7494888",
+      "question_b": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_b": 0.355,
+      "liq_b": 73337.0
     },
     {
       "market_id_a": "2467362",
       "question_a": "Will Ethereum dip to $1,250 by December 31, 2026?",
       "price_yes_a": 0.175,
-      "liq_a": 76088.0,
+      "liq_a": 76751.0,
       "market_id_b": "701552",
       "question_b": "Will Ethereum dip to $1,500 by December 31, 2026?",
       "price_yes_b": 0.4965,
-      "liq_b": 68344.0
+      "liq_b": 66861.0
     },
     {
-      "market_id_a": "7494881",
-      "question_a": "Will Bitcoin reach $70,000 in December?",
-      "price_yes_a": 0.155,
-      "liq_a": 78530.0,
-      "market_id_b": "7494883",
-      "question_b": "Will Bitcoin reach $65,000 in December?",
-      "price_yes_b": 0.445,
-      "liq_b": 65697.0
+      "market_id_a": "7494884",
+      "question_a": "Will Bitcoin reach $62,500 in December?",
+      "price_yes_a": 0.675,
+      "liq_a": 70048.0,
+      "market_id_b": "7494888",
+      "question_b": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_b": 0.355,
+      "liq_b": 73337.0
+    },
+    {
+      "market_id_a": "7494882",
+      "question_a": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_a": 0.265,
+      "liq_a": 69478.0,
+      "market_id_b": "7494888",
+      "question_b": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_b": 0.355,
+      "liq_b": 73337.0
     },
     {
       "market_id_a": "1028586",
       "question_a": "Variational FDV above $500M one day after launch?",
       "price_yes_a": 0.915,
-      "liq_a": 77458.0,
+      "liq_a": 77273.0,
       "market_id_b": "7350612",
       "question_b": "Variational FDV above $1.5B one day after launch?",
       "price_yes_b": 0.24,
-      "liq_b": 64969.0
+      "liq_b": 64971.0
+    },
+    {
+      "market_id_a": "7494879",
+      "question_a": "Will Bitcoin reach $75,000 in December?",
+      "price_yes_a": 0.065,
+      "liq_a": 70763.0,
+      "market_id_b": "7494893",
+      "question_b": "Will Bitcoin dip to $40,000 in December?",
+      "price_yes_b": 0.052,
+      "liq_b": 71306.0
+    },
+    {
+      "market_id_a": "7494884",
+      "question_a": "Will Bitcoin reach $62,500 in December?",
+      "price_yes_a": 0.675,
+      "liq_a": 70048.0,
+      "market_id_b": "7494893",
+      "question_b": "Will Bitcoin dip to $40,000 in December?",
+      "price_yes_b": 0.052,
+      "liq_b": 71306.0
     },
     {
       "market_id_a": "7494888",
       "question_a": "Will Bitcoin dip to $52,500 in December?",
       "price_yes_a": 0.355,
-      "liq_a": 71045.0,
-      "market_id_b": "7494893",
-      "question_b": "Will Bitcoin dip to $40,000 in December?",
-      "price_yes_b": 0.052,
-      "liq_b": 71163.0
+      "liq_a": 73337.0,
+      "market_id_b": "7494892",
+      "question_b": "Will Bitcoin dip to $42,500 in December?",
+      "price_yes_b": 0.055,
+      "liq_b": 67982.0
     },
     {
       "market_id_a": "7494879",
       "question_a": "Will Bitcoin reach $75,000 in December?",
       "price_yes_a": 0.065,
-      "liq_a": 70929.0,
+      "liq_a": 70763.0,
+      "market_id_b": "7494884",
+      "question_b": "Will Bitcoin reach $62,500 in December?",
+      "price_yes_b": 0.675,
+      "liq_b": 70048.0
+    },
+    {
+      "market_id_a": "7494882",
+      "question_a": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_a": 0.265,
+      "liq_a": 69478.0,
       "market_id_b": "7494893",
       "question_b": "Will Bitcoin dip to $40,000 in December?",
       "price_yes_b": 0.052,
-      "liq_b": 71163.0
-    },
-    {
-      "market_id_a": "7494879",
-      "question_a": "Will Bitcoin reach $75,000 in December?",
-      "price_yes_a": 0.065,
-      "liq_a": 70929.0,
-      "market_id_b": "7494888",
-      "question_b": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_b": 0.355,
-      "liq_b": 71045.0
+      "liq_b": 71306.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
       "price_yes_a": 0.155,
-      "liq_a": 78530.0,
+      "liq_a": 78666.0,
       "market_id_b": "7494887",
       "question_b": "Will Bitcoin dip to $55,000 in December?",
       "price_yes_b": 0.565,
-      "liq_b": 62563.0
-    },
-    {
-      "market_id_a": "7494884",
-      "question_a": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_a": 0.685,
-      "liq_a": 69384.0,
-      "market_id_b": "7494893",
-      "question_b": "Will Bitcoin dip to $40,000 in December?",
-      "price_yes_b": 0.052,
-      "liq_b": 71163.0
+      "liq_b": 62031.0
     },
     {
       "market_id_a": "7494881",
       "question_a": "Will Bitcoin reach $70,000 in December?",
       "price_yes_a": 0.155,
-      "liq_a": 78530.0,
+      "liq_a": 78666.0,
       "market_id_b": "7494889",
       "question_b": "Will Bitcoin dip to $50,000 in December?",
       "price_yes_b": 0.245,
-      "liq_b": 61944.0
+      "liq_b": 62009.0
     },
     {
-      "market_id_a": "7494884",
-      "question_a": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_a": 0.685,
-      "liq_a": 69384.0,
-      "market_id_b": "7494888",
-      "question_b": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_b": 0.355,
-      "liq_b": 71045.0
+      "market_id_a": "7494888",
+      "question_a": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_a": 0.355,
+      "liq_a": 73337.0,
+      "market_id_b": "7494891",
+      "question_b": "Will Bitcoin dip to $45,000 in December?",
+      "price_yes_b": 0.095,
+      "liq_b": 67098.0
     },
     {
       "market_id_a": "7494879",
       "question_a": "Will Bitcoin reach $75,000 in December?",
       "price_yes_a": 0.065,
-      "liq_a": 70929.0,
+      "liq_a": 70763.0,
+      "market_id_b": "7494882",
+      "question_b": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_b": 0.265,
+      "liq_b": 69478.0
+    },
+    {
+      "market_id_a": "7494880",
+      "question_a": "Will Bitcoin reach $72,500 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 66507.0,
+      "market_id_b": "7494888",
+      "question_b": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_b": 0.355,
+      "liq_b": 73337.0
+    },
+    {
+      "market_id_a": "7494888",
+      "question_a": "Will Bitcoin dip to $52,500 in December?",
+      "price_yes_a": 0.355,
+      "liq_a": 73337.0,
+      "market_id_b": "7494890",
+      "question_b": "Will Bitcoin dip to $47,500 in December?",
+      "price_yes_b": 0.145,
+      "liq_b": 66326.0
+    },
+    {
+      "market_id_a": "7494882",
+      "question_a": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_a": 0.265,
+      "liq_a": 69478.0,
       "market_id_b": "7494884",
       "question_b": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_b": 0.685,
-      "liq_b": 69384.0
+      "price_yes_b": 0.675,
+      "liq_b": 70048.0
     },
     {
       "market_id_a": "7494892",
       "question_a": "Will Bitcoin dip to $42,500 in December?",
       "price_yes_a": 0.055,
-      "liq_a": 68065.0,
+      "liq_a": 67982.0,
       "market_id_b": "7494893",
       "question_b": "Will Bitcoin dip to $40,000 in December?",
       "price_yes_b": 0.052,
-      "liq_b": 71163.0
+      "liq_b": 71306.0
     },
     {
-      "market_id_a": "7494882",
-      "question_a": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_a": 0.275,
-      "liq_a": 68040.0,
-      "market_id_b": "7494893",
-      "question_b": "Will Bitcoin dip to $40,000 in December?",
-      "price_yes_b": 0.052,
-      "liq_b": 71163.0
-    },
-    {
-      "market_id_a": "7494888",
-      "question_a": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_a": 0.355,
-      "liq_a": 71045.0,
-      "market_id_b": "7494892",
-      "question_b": "Will Bitcoin dip to $42,500 in December?",
-      "price_yes_b": 0.055,
-      "liq_b": 68065.0
-    },
-    {
-      "market_id_a": "7494882",
-      "question_a": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_a": 0.275,
-      "liq_a": 68040.0,
+      "market_id_a": "7494883",
+      "question_a": "Will Bitcoin reach $65,000 in December?",
+      "price_yes_a": 0.445,
+      "liq_a": 65564.0,
       "market_id_b": "7494888",
       "question_b": "Will Bitcoin dip to $52,500 in December?",
       "price_yes_b": 0.355,
-      "liq_b": 71045.0
+      "liq_b": 73337.0
     },
     {
       "market_id_a": "7494879",
       "question_a": "Will Bitcoin reach $75,000 in December?",
       "price_yes_a": 0.065,
-      "liq_a": 70929.0,
+      "liq_a": 70763.0,
       "market_id_b": "7494892",
       "question_b": "Will Bitcoin dip to $42,500 in December?",
       "price_yes_b": 0.055,
-      "liq_b": 68065.0
+      "liq_b": 67982.0
     },
     {
-      "market_id_a": "7494879",
-      "question_a": "Will Bitcoin reach $75,000 in December?",
-      "price_yes_a": 0.065,
-      "liq_a": 70929.0,
-      "market_id_b": "7494882",
-      "question_b": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_b": 0.275,
-      "liq_b": 68040.0
+      "market_id_a": "7494891",
+      "question_a": "Will Bitcoin dip to $45,000 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 67098.0,
+      "market_id_b": "7494893",
+      "question_b": "Will Bitcoin dip to $40,000 in December?",
+      "price_yes_b": 0.052,
+      "liq_b": 71306.0
     },
     {
       "market_id_a": "920402",
       "question_a": "Variational FDV above $800M one day after launch?",
       "price_yes_a": 0.73,
-      "liq_a": 73284.0,
+      "liq_a": 73304.0,
       "market_id_b": "7350612",
       "question_b": "Variational FDV above $1.5B one day after launch?",
       "price_yes_b": 0.24,
-      "liq_b": 64969.0
+      "liq_b": 64971.0
     },
     {
       "market_id_a": "920403",
@@ -392,217 +452,157 @@
       "market_id_b": "7350612",
       "question_b": "Variational FDV above $1.5B one day after launch?",
       "price_yes_b": 0.24,
-      "liq_b": 64969.0
+      "liq_b": 64971.0
     },
     {
-      "market_id_a": "7494891",
-      "question_a": "Will Bitcoin dip to $45,000 in December?",
-      "price_yes_a": 0.095,
-      "liq_a": 66980.0,
-      "market_id_b": "7494893",
-      "question_b": "Will Bitcoin dip to $40,000 in December?",
-      "price_yes_b": 0.052,
-      "liq_b": 71163.0
-    },
-    {
-      "market_id_a": "7494880",
-      "question_a": "Will Bitcoin reach $72,500 in December?",
-      "price_yes_a": 0.095,
-      "liq_a": 66882.0,
-      "market_id_b": "7494893",
-      "question_b": "Will Bitcoin dip to $40,000 in December?",
-      "price_yes_b": 0.052,
-      "liq_b": 71163.0
-    },
-    {
-      "market_id_a": "7494888",
-      "question_a": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_a": 0.355,
-      "liq_a": 71045.0,
-      "market_id_b": "7494891",
-      "question_b": "Will Bitcoin dip to $45,000 in December?",
-      "price_yes_b": 0.095,
-      "liq_b": 66980.0
-    },
-    {
-      "market_id_a": "7494880",
-      "question_a": "Will Bitcoin reach $72,500 in December?",
-      "price_yes_a": 0.095,
-      "liq_a": 66882.0,
-      "market_id_b": "7494888",
-      "question_b": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_b": 0.355,
-      "liq_b": 71045.0
+      "market_id_a": "7494884",
+      "question_a": "Will Bitcoin reach $62,500 in December?",
+      "price_yes_a": 0.675,
+      "liq_a": 70048.0,
+      "market_id_b": "7494892",
+      "question_b": "Will Bitcoin dip to $42,500 in December?",
+      "price_yes_b": 0.055,
+      "liq_b": 67982.0
     },
     {
       "market_id_a": "7494879",
       "question_a": "Will Bitcoin reach $75,000 in December?",
       "price_yes_a": 0.065,
-      "liq_a": 70929.0,
+      "liq_a": 70763.0,
       "market_id_b": "7494891",
       "question_b": "Will Bitcoin dip to $45,000 in December?",
       "price_yes_b": 0.095,
-      "liq_b": 66980.0
+      "liq_b": 67098.0
     },
     {
-      "market_id_a": "7494879",
-      "question_a": "Will Bitcoin reach $75,000 in December?",
-      "price_yes_a": 0.065,
-      "liq_a": 70929.0,
-      "market_id_b": "7494880",
-      "question_b": "Will Bitcoin reach $72,500 in December?",
-      "price_yes_b": 0.095,
-      "liq_b": 66882.0
+      "market_id_a": "7494880",
+      "question_a": "Will Bitcoin reach $72,500 in December?",
+      "price_yes_a": 0.095,
+      "liq_a": 66507.0,
+      "market_id_b": "7494893",
+      "question_b": "Will Bitcoin dip to $40,000 in December?",
+      "price_yes_b": 0.052,
+      "liq_b": 71306.0
     },
     {
       "market_id_a": "7494890",
       "question_a": "Will Bitcoin dip to $47,500 in December?",
       "price_yes_a": 0.145,
-      "liq_a": 66348.0,
+      "liq_a": 66326.0,
       "market_id_b": "7494893",
       "question_b": "Will Bitcoin dip to $40,000 in December?",
       "price_yes_b": 0.052,
-      "liq_b": 71163.0
-    },
-    {
-      "market_id_a": "7494884",
-      "question_a": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_a": 0.685,
-      "liq_a": 69384.0,
-      "market_id_b": "7494892",
-      "question_b": "Will Bitcoin dip to $42,500 in December?",
-      "price_yes_b": 0.055,
-      "liq_b": 68065.0
+      "liq_b": 71306.0
     },
     {
       "market_id_a": "7494882",
       "question_a": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_a": 0.275,
-      "liq_a": 68040.0,
-      "market_id_b": "7494884",
-      "question_b": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_b": 0.685,
-      "liq_b": 69384.0
-    },
-    {
-      "market_id_a": "7494888",
-      "question_a": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_a": 0.355,
-      "liq_a": 71045.0,
-      "market_id_b": "7494890",
-      "question_b": "Will Bitcoin dip to $47,500 in December?",
-      "price_yes_b": 0.145,
-      "liq_b": 66348.0
+      "price_yes_a": 0.265,
+      "liq_a": 69478.0,
+      "market_id_b": "7494892",
+      "question_b": "Will Bitcoin dip to $42,500 in December?",
+      "price_yes_b": 0.055,
+      "liq_b": 67982.0
     },
     {
       "market_id_a": "7494879",
       "question_a": "Will Bitcoin reach $75,000 in December?",
       "price_yes_a": 0.065,
-      "liq_a": 70929.0,
-      "market_id_b": "7494890",
-      "question_b": "Will Bitcoin dip to $47,500 in December?",
-      "price_yes_b": 0.145,
-      "liq_b": 66348.0
-    },
-    {
-      "market_id_a": "7494883",
-      "question_a": "Will Bitcoin reach $65,000 in December?",
-      "price_yes_a": 0.445,
-      "liq_a": 65697.0,
-      "market_id_b": "7494893",
-      "question_b": "Will Bitcoin dip to $40,000 in December?",
-      "price_yes_b": 0.052,
-      "liq_b": 71163.0
-    },
-    {
-      "market_id_a": "7494883",
-      "question_a": "Will Bitcoin reach $65,000 in December?",
-      "price_yes_a": 0.445,
-      "liq_a": 65697.0,
-      "market_id_b": "7494888",
-      "question_b": "Will Bitcoin dip to $52,500 in December?",
-      "price_yes_b": 0.355,
-      "liq_b": 71045.0
-    },
-    {
-      "market_id_a": "7494879",
-      "question_a": "Will Bitcoin reach $75,000 in December?",
-      "price_yes_a": 0.065,
-      "liq_a": 70929.0,
-      "market_id_b": "7494883",
-      "question_b": "Will Bitcoin reach $65,000 in December?",
-      "price_yes_b": 0.445,
-      "liq_b": 65697.0
+      "liq_a": 70763.0,
+      "market_id_b": "7494880",
+      "question_b": "Will Bitcoin reach $72,500 in December?",
+      "price_yes_b": 0.095,
+      "liq_b": 66507.0
     },
     {
       "market_id_a": "7494884",
       "question_a": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_a": 0.685,
-      "liq_a": 69384.0,
+      "price_yes_a": 0.675,
+      "liq_a": 70048.0,
       "market_id_b": "7494891",
       "question_b": "Will Bitcoin dip to $45,000 in December?",
       "price_yes_b": 0.095,
-      "liq_b": 66980.0
+      "liq_b": 67098.0
+    },
+    {
+      "market_id_a": "7494879",
+      "question_a": "Will Bitcoin reach $75,000 in December?",
+      "price_yes_a": 0.065,
+      "liq_a": 70763.0,
+      "market_id_b": "7494890",
+      "question_b": "Will Bitcoin dip to $47,500 in December?",
+      "price_yes_b": 0.145,
+      "liq_b": 66326.0
+    },
+    {
+      "market_id_a": "7494883",
+      "question_a": "Will Bitcoin reach $65,000 in December?",
+      "price_yes_a": 0.445,
+      "liq_a": 65564.0,
+      "market_id_b": "7494893",
+      "question_b": "Will Bitcoin dip to $40,000 in December?",
+      "price_yes_b": 0.052,
+      "liq_b": 71306.0
+    },
+    {
+      "market_id_a": "7494882",
+      "question_a": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_a": 0.265,
+      "liq_a": 69478.0,
+      "market_id_b": "7494891",
+      "question_b": "Will Bitcoin dip to $45,000 in December?",
+      "price_yes_b": 0.095,
+      "liq_b": 67098.0
     },
     {
       "market_id_a": "7494880",
       "question_a": "Will Bitcoin reach $72,500 in December?",
       "price_yes_a": 0.095,
-      "liq_a": 66882.0,
+      "liq_a": 66507.0,
       "market_id_b": "7494884",
       "question_b": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_b": 0.685,
-      "liq_b": 69384.0
-    },
-    {
-      "market_id_a": "7494882",
-      "question_a": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_a": 0.275,
-      "liq_a": 68040.0,
-      "market_id_b": "7494892",
-      "question_b": "Will Bitcoin dip to $42,500 in December?",
-      "price_yes_b": 0.055,
-      "liq_b": 68065.0
+      "price_yes_b": 0.675,
+      "liq_b": 70048.0
     },
     {
       "market_id_a": "7494884",
       "question_a": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_a": 0.685,
-      "liq_a": 69384.0,
+      "price_yes_a": 0.675,
+      "liq_a": 70048.0,
       "market_id_b": "7494890",
       "question_b": "Will Bitcoin dip to $47,500 in December?",
       "price_yes_b": 0.145,
-      "liq_b": 66348.0
+      "liq_b": 66326.0
     },
     {
-      "market_id_a": "7494883",
-      "question_a": "Will Bitcoin reach $65,000 in December?",
-      "price_yes_a": 0.445,
-      "liq_a": 65697.0,
-      "market_id_b": "7494884",
-      "question_b": "Will Bitcoin reach $62,500 in December?",
-      "price_yes_b": 0.685,
-      "liq_b": 69384.0
+      "market_id_a": "7494879",
+      "question_a": "Will Bitcoin reach $75,000 in December?",
+      "price_yes_a": 0.065,
+      "liq_a": 70763.0,
+      "market_id_b": "7494883",
+      "question_b": "Will Bitcoin reach $65,000 in December?",
+      "price_yes_b": 0.445,
+      "liq_b": 65564.0
     },
     {
-      "market_id_a": "7494891",
-      "question_a": "Will Bitcoin dip to $45,000 in December?",
+      "market_id_a": "7494880",
+      "question_a": "Will Bitcoin reach $72,500 in December?",
       "price_yes_a": 0.095,
-      "liq_a": 66980.0,
-      "market_id_b": "7494892",
-      "question_b": "Will Bitcoin dip to $42,500 in December?",
-      "price_yes_b": 0.055,
-      "liq_b": 68065.0
+      "liq_a": 66507.0,
+      "market_id_b": "7494882",
+      "question_b": "Will Bitcoin reach $67,500 in December?",
+      "price_yes_b": 0.265,
+      "liq_b": 69478.0
     },
     {
       "market_id_a": "7494882",
       "question_a": "Will Bitcoin reach $67,500 in December?",
-      "price_yes_a": 0.275,
-      "liq_a": 68040.0,
-      "market_id_b": "7494891",
-      "question_b": "Will Bitcoin dip to $45,000 in December?",
-      "price_yes_b": 0.095,
-      "liq_b": 66980.0
+      "price_yes_a": 0.265,
+      "liq_a": 69478.0,
+      "market_id_b": "7494890",
+      "question_b": "Will Bitcoin dip to $47,500 in December?",
+      "price_yes_b": 0.145,
+      "liq_b": 66326.0
     }
   ]
 }
