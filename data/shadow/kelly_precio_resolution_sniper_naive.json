@@ -1,5 +1,5 @@
 {
-  "generado_utc": "2026-12-02T07:00:57.318840+00:00",
+  "generado_utc": "2026-12-03T07:00:56.936431+00:00",
   "step": 0.1,
   "n_min": 15,
   "p_max": 0.05,
@@ -21,8 +21,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            3.1543,
-            1.9401
+            3.1554,
+            1.9413
           ],
           "veredicto": "confirmado"
         },
@@ -40,8 +40,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            2.5037,
-            1.9768
+            2.5048,
+            1.9779
           ],
           "veredicto": "confirmado"
         },
@@ -59,8 +59,8 @@
           ],
           "shuffle_p": 0.001,
           "split_half_diff": [
-            0.4912,
-            1.4125
+            0.4923,
+            1.4137
           ],
           "veredicto": "confirmado"
         },
@@ -78,8 +78,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.5559,
-            1.2903
+            1.5571,
+            1.2915
           ],
           "veredicto": "confirmado"
         },
@@ -97,8 +97,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6536,
-            1.6253
+            1.654,
+            1.6258
           ],
           "veredicto": "confirmado"
         },
@@ -114,10 +114,10 @@
             0.665,
             0.907
           ],
-          "shuffle_p": 0.0,
+          "shuffle_p": 0.001,
           "split_half_diff": [
-            1.0837,
-            0.8402
+            1.0848,
+            0.8413
           ],
           "veredicto": "confirmado"
         },
@@ -133,10 +133,10 @@
             0.725,
             0.949
           ],
-          "shuffle_p": 0.002,
+          "shuffle_p": 0.001,
           "split_half_diff": [
-            1.0576,
-            0.7457
+            1.0587,
+            0.7468
           ],
           "veredicto": "confirmado"
         }
@@ -154,10 +154,10 @@
             0.369,
             0.728
           ],
-          "shuffle_p": 0.011,
+          "shuffle_p": 0.006,
           "split_half_diff": [
-            1.9551,
-            0.6067
+            1.9581,
+            0.6098
           ],
           "veredicto": "confirmado"
         },
@@ -175,8 +175,8 @@
           ],
           "shuffle_p": 0.003,
           "split_half_diff": [
-            1.5378,
-            1.4614
+            1.5401,
+            1.4638
           ],
           "veredicto": "confirmado"
         },
@@ -192,10 +192,10 @@
             0.576,
             0.794
           ],
-          "shuffle_p": 0.021,
+          "shuffle_p": 0.012,
           "split_half_diff": [
-            1.0516,
-            0.5592
+            1.0547,
+            0.5622
           ],
           "veredicto": "confirmado"
         }
@@ -213,10 +213,10 @@
             0.444,
             0.786
           ],
-          "shuffle_p": 0.009,
+          "shuffle_p": 0.003,
           "split_half_diff": [
-            1.1516,
-            1.9328
+            1.1532,
+            1.9343
           ],
           "veredicto": "confirmado"
         },
@@ -232,10 +232,10 @@
             0.466,
             0.798
           ],
-          "shuffle_p": 0.018,
+          "shuffle_p": 0.011,
           "split_half_diff": [
-            1.2972,
-            1.1381
+            1.2987,
+            1.1397
           ],
           "veredicto": "confirmado"
         },
@@ -253,29 +253,29 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6243,
-            1.5951
+            1.6252,
+            1.596
           ],
           "veredicto": "confirmado"
         }
       },
       "BTC#5min": {
         "0.20": {
-          "n": 21,
-          "hit": 0.3333,
-          "pi_medio": 0.2395,
-          "pnl_medio": 0.4342,
-          "f_actual": 0.07609,
-          "f_exacto": 0.06168,
-          "ratio_correccion": 0.811,
+          "n": 22,
+          "hit": 0.3182,
+          "pi_medio": 0.2409,
+          "pnl_medio": 0.369,
+          "f_actual": 0.08333,
+          "f_exacto": 0.0509,
+          "ratio_correccion": 0.611,
           "wilson90": [
-            0.192,
-            0.513
+            0.183,
+            0.494
           ],
-          "shuffle_p": 0.007,
+          "shuffle_p": 0.009,
           "split_half_diff": [
-            0.5985,
-            1.8872
+            0.8624,
+            1.557
           ],
           "veredicto": "confirmado"
         },
@@ -291,10 +291,10 @@
             0.436,
             0.733
           ],
-          "shuffle_p": 0.009,
+          "shuffle_p": 0.017,
           "split_half_diff": [
-            1.3883,
-            0.8882
+            1.3897,
+            0.8896
           ],
           "veredicto": "confirmado"
         },
@@ -312,8 +312,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6799,
-            1.6718
+            1.6803,
+            1.6722
           ],
           "veredicto": "confirmado"
         },
@@ -331,8 +331,8 @@
           ],
           "shuffle_p": 0.009,
           "split_half_diff": [
-            1.2352,
-            1.0779
+            1.2366,
+            1.0793
           ],
           "veredicto": "confirmado"
         },
@@ -348,10 +348,10 @@
             0.854,
             0.975
           ],
-          "shuffle_p": 0.014,
+          "shuffle_p": 0.011,
           "split_half_diff": [
-            0.9337,
-            0.9034
+            0.9351,
+            0.9047
           ],
           "veredicto": "confirmado"
         }
@@ -369,10 +369,10 @@
             0.29,
             0.66
           ],
-          "shuffle_p": 0.0,
+          "shuffle_p": 0.002,
           "split_half_diff": [
-            5.8363,
-            1.9641
+            5.8375,
+            1.9653
           ],
           "veredicto": "confirmado"
         },
@@ -388,10 +388,10 @@
             0.272,
             0.631
           ],
-          "shuffle_p": 0.002,
+          "shuffle_p": 0.0,
           "split_half_diff": [
-            2.3566,
-            1.3121
+            2.3578,
+            1.3134
           ],
           "veredicto": "confirmado"
         },
@@ -409,8 +409,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6527,
-            1.6458
+            1.6533,
+            1.6463
           ],
           "veredicto": "confirmado"
         },
@@ -426,10 +426,10 @@
             0.506,
             0.849
           ],
-          "shuffle_p": 0.0,
+          "shuffle_p": 0.002,
           "split_half_diff": [
-            1.1834,
-            0.7678
+            1.1846,
+            0.7691
           ],
           "veredicto": "confirmado"
         }
@@ -449,8 +449,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.3184,
-            1.1989
+            1.3194,
+            1.1999
           ],
           "veredicto": "confirmado"
         },
@@ -468,27 +468,27 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.8919,
-            0.9769
+            1.8929,
+            0.9779
           ],
           "veredicto": "confirmado"
         },
         "0.50": {
-          "n": 654,
-          "hit": 0.8777,
+          "n": 655,
+          "hit": 0.8763,
           "pi_medio": 0.5104,
-          "pnl_medio": 0.662,
-          "f_actual": 0.18826,
-          "f_exacto": 0.37507,
+          "pnl_medio": 0.6595,
+          "f_actual": 0.1876,
+          "f_exacto": 0.37371,
           "ratio_correccion": 1.992,
           "wilson90": [
-            0.855,
-            0.897
+            0.854,
+            0.896
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.6317,
-            1.598
+            1.6321,
+            1.5934
           ],
           "veredicto": "confirmado"
         },
@@ -506,8 +506,8 @@
           ],
           "shuffle_p": 0.0,
           "split_half_diff": [
-            1.3017,
-            1.3457
+            1.3027,
+            1.3467
           ],
           "veredicto": "confirmado"
         }
@@ -525,11 +525,11 @@
           "hi": 0.51,
           "n": 227,
           "pnl_medio": 0.7538,
-          "diff_vs_resto": 1.6552,
+          "diff_vs_resto": 1.6561,
           "p_valor": 0.0,
           "split_half_diff": [
-            1.5596,
-            1.7499
+            1.5605,
+            1.7509
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7615,
@@ -554,11 +554,11 @@
           "hi": 0.53,
           "n": 667,
           "pnl_medio": 0.728,
-          "diff_vs_resto": 1.6281,
-          "p_valor": 0.0485,
+          "diff_vs_resto": 1.6291,
+          "p_valor": 0.0425,
           "split_half_diff": [
-            1.62,
-            1.6362
+            1.6209,
+            1.6372
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7306,
@@ -583,11 +583,11 @@
           "hi": 0.53,
           "n": 918,
           "pnl_medio": 0.7471,
-          "diff_vs_resto": 1.6902,
-          "p_valor": 0.0085,
+          "diff_vs_resto": 1.6906,
+          "p_valor": 0.006,
           "split_half_diff": [
-            1.6971,
-            1.6834
+            1.6975,
+            1.6838
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.749,
@@ -612,11 +612,11 @@
           "hi": 0.55,
           "n": 649,
           "pnl_medio": 0.7046,
-          "diff_vs_resto": 1.6543,
-          "p_valor": 0.0075,
+          "diff_vs_resto": 1.6549,
+          "p_valor": 0.008,
           "split_half_diff": [
-            1.6514,
-            1.6572
+            1.652,
+            1.6578
           ],
           "split_half_ok": true,
           "pnl_medio_loo": 0.7073,
@@ -634,29 +634,29 @@
       ],
       "BNB#5min": [
         {
-          "n_dias": 19,
-          "pnl_sin_mejores_dias": 0.594,
+          "n_dias": 20,
+          "pnl_sin_mejores_dias": 0.5877,
           "robusto_dias": true,
           "lo": 0.48,
           "hi": 0.53,
-          "n": 616,
-          "pnl_medio": 0.6879,
-          "diff_vs_resto": 1.6376,
+          "n": 617,
+          "pnl_medio": 0.6852,
+          "diff_vs_resto": 1.6353,
           "p_valor": 0.0,
           "split_half_diff": [
-            1.6347,
-            1.6404
+            1.6351,
+            1.6354
           ],
           "split_half_ok": true,
-          "pnl_medio_loo": 0.6907,
+          "pnl_medio_loo": 0.6879,
           "robusto_loo": true,
           "ci90_bootstrap": [
-            0.6474,
-            0.728
+            0.6448,
+            0.7244
           ],
           "robusto_bootstrap": true,
           "n_posiciones_buscadas": 19,
-          "hit": 0.888,
+          "hit": 0.8865,
           "pi_medio": 0.5078,
           "ratio_correccion": 1.997
         }
