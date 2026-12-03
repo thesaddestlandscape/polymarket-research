@@ -3,178 +3,179 @@
   "precierre_T-45|5min|TODOS": {
    "base_pct": 98.99,
    "n_base": 91566,
-   "reciente_pct": 98.91,
-   "n_reciente": 2943
+   "reciente_pct": 98.93,
+   "n_reciente": 4399
   },
   "precierre_T-45|5min|ETH": {
    "base_pct": 98.97,
    "n_base": 15103,
-   "reciente_pct": 99.59,
-   "n_reciente": 491
+   "reciente_pct": 99.45,
+   "n_reciente": 729
   },
   "naive_T+0|5min|TODOS": {
    "base_pct": 99.99,
    "n_base": 92246,
    "reciente_pct": 100.0,
-   "n_reciente": 2982
+   "n_reciente": 4439
   },
   "naive_T+0|5min|ETH": {
    "base_pct": 99.99,
    "n_base": 15200,
    "reciente_pct": 100.0,
-   "n_reciente": 507
+   "n_reciente": 746
   },
   "precierre_T-45|5min|BTC": {
    "base_pct": 99.34,
    "n_base": 14080,
-   "reciente_pct": 99.39,
-   "n_reciente": 489
+   "reciente_pct": 99.04,
+   "n_reciente": 728
   },
   "naive_T+0|5min|BTC": {
    "base_pct": 100.0,
    "n_base": 14212,
    "reciente_pct": 100.0,
-   "n_reciente": 504
+   "n_reciente": 742
   },
   "precierre_T-45|5min|DOGE": {
    "base_pct": 98.86,
    "n_base": 16011,
-   "reciente_pct": 98.81,
-   "n_reciente": 504
+   "reciente_pct": 98.8,
+   "n_reciente": 751
   },
   "naive_T+0|5min|DOGE": {
    "base_pct": 99.99,
    "n_base": 16122,
    "reciente_pct": 100.0,
-   "n_reciente": 502
+   "n_reciente": 743
   },
   "precierre_T-45|5min|BNB": {
    "base_pct": 99.4,
    "n_base": 14515,
-   "reciente_pct": 98.73,
-   "n_reciente": 471
+   "reciente_pct": 99.02,
+   "n_reciente": 711
   },
   "naive_T+0|5min|BNB": {
    "base_pct": 99.99,
    "n_base": 14602,
    "reciente_pct": 100.0,
-   "n_reciente": 481
+   "n_reciente": 724
   },
   "precierre_T-45|5min|SOL": {
    "base_pct": 98.77,
    "n_base": 15978,
-   "reciente_pct": 98.58,
-   "n_reciente": 494
+   "reciente_pct": 98.64,
+   "n_reciente": 737
   },
   "naive_T+0|5min|SOL": {
    "base_pct": 99.99,
    "n_base": 16069,
    "reciente_pct": 100.0,
-   "n_reciente": 501
+   "n_reciente": 747
   },
   "precierre_T-45|5min|XRP": {
    "base_pct": 98.65,
    "n_base": 15879,
-   "reciente_pct": 98.38,
-   "n_reciente": 494
+   "reciente_pct": 98.65,
+   "n_reciente": 743
   },
   "naive_T+0|5min|XRP": {
    "base_pct": 100.0,
    "n_base": 16041,
    "reciente_pct": 100.0,
-   "n_reciente": 487
+   "n_reciente": 737
   },
   "precierre_T-45|15min|TODOS": {
    "base_pct": 99.46,
    "n_base": 32698,
-   "reciente_pct": 99.42,
-   "n_reciente": 1029
+   "reciente_pct": 99.35,
+   "n_reciente": 1546
   },
   "precierre_T-45|15min|BTC": {
    "base_pct": 99.69,
    "n_base": 5200,
-   "reciente_pct": 99.43,
-   "n_reciente": 174
+   "reciente_pct": 98.85,
+   "n_reciente": 260
   },
   "naive_T+0|15min|TODOS": {
    "base_pct": 99.99,
    "n_base": 32905,
    "reciente_pct": 100.0,
-   "n_reciente": 1021
+   "n_reciente": 1532
   },
   "naive_T+0|15min|BTC": {
    "base_pct": 100.0,
    "n_base": 5228,
    "reciente_pct": 100.0,
-   "n_reciente": 169
+   "n_reciente": 254
   },
   "precierre_T-45|15min|ETH": {
    "base_pct": 99.52,
    "n_base": 5390,
    "reciente_pct": 98.85,
-   "n_reciente": 174
+   "n_reciente": 262
   },
   "naive_T+0|15min|ETH": {
    "base_pct": 100.0,
    "n_base": 5450,
    "reciente_pct": 100.0,
-   "n_reciente": 170
+   "n_reciente": 256
   },
   "precierre_T-45|15min|SOL": {
    "base_pct": 99.3,
    "n_base": 5605,
-   "reciente_pct": 99.43,
-   "n_reciente": 174
+   "reciente_pct": 99.62,
+   "n_reciente": 260
   },
   "naive_T+0|15min|SOL": {
    "base_pct": 99.95,
    "n_base": 5635,
    "reciente_pct": 100.0,
-   "n_reciente": 177
+   "n_reciente": 262
   },
   "precierre_T-45|15min|BNB": {
    "base_pct": 99.72,
    "n_base": 5297,
-   "reciente_pct": 99.41,
-   "n_reciente": 169
+   "reciente_pct": 99.22,
+   "n_reciente": 258
   },
   "naive_T+0|15min|BNB": {
    "base_pct": 100.0,
    "n_base": 5343,
    "reciente_pct": 100.0,
-   "n_reciente": 169
+   "n_reciente": 255
   },
   "precierre_T-45|15min|DOGE": {
    "base_pct": 99.29,
    "n_base": 5620,
-   "reciente_pct": 99.42,
-   "n_reciente": 172
+   "reciente_pct": 99.61,
+   "n_reciente": 258
   },
   "naive_T+0|15min|DOGE": {
    "base_pct": 100.0,
    "n_base": 5642,
    "reciente_pct": 100.0,
-   "n_reciente": 166
+   "n_reciente": 251
   },
   "precierre_T-45|15min|XRP": {
    "base_pct": 99.3,
    "n_base": 5586,
    "reciente_pct": 100.0,
-   "n_reciente": 166
+   "n_reciente": 248
   },
   "naive_T+0|15min|XRP": {
    "base_pct": 100.0,
    "n_base": 5607,
    "reciente_pct": 100.0,
-   "n_reciente": 170
+   "n_reciente": 254
   }
  },
  "avisos_desenlace": [],
  "cobertura_desenlace_por_dia": {
   "2026-11-30": 1.0,
-  "2026-12-01": 1.0
+  "2026-12-01": 1.0,
+  "2026-12-02": 1.0
  },
- "generado_utc": "2026-12-02T11:36:08+00:00",
+ "generado_utc": "2026-12-03T09:20:13+00:00",
  "dias": [
   "2026-09-24",
   "2026-09-25",
@@ -244,86 +245,87 @@
   "2026-11-28",
   "2026-11-29",
   "2026-11-30",
-  "2026-12-01"
+  "2026-12-01",
+  "2026-12-02"
  ],
  "resumen": {
   "precierre_T-45|5min": {
    "hoy_>=0bps": {
-    "n": 113350,
+    "n": 115045,
     "acierto_pct": 95.68
    },
    "hoy_>=1bps": {
-    "n": 103749,
+    "n": 105330,
     "acierto_pct": 97.98
    },
    "hoy_>=2bps": {
-    "n": 94509,
+    "n": 95965,
     "acierto_pct": 98.98
    },
    "hoy_>=4bps": {
-    "n": 78023,
+    "n": 79255,
     "acierto_pct": 99.66
    },
    "polybolt_>=0bps": {
-    "n": 113788,
-    "acierto_pct": 95.61
+    "n": 115489,
+    "acierto_pct": 95.6
    },
    "polybolt_>=1bps": {
-    "n": 104124,
+    "n": 105710,
     "acierto_pct": 97.98
    },
    "polybolt_>=2bps": {
-    "n": 94758,
+    "n": 96213,
     "acierto_pct": 99.0
    },
    "polybolt_>=4bps": {
-    "n": 78022,
+    "n": 79259,
     "acierto_pct": 99.68
    },
    "polybolt_t60a_>=0bps": {
-    "n": 113782,
+    "n": 115483,
     "acierto_pct": 95.63
    },
    "polybolt_t60a_>=1bps": {
-    "n": 104219,
-    "acierto_pct": 97.98
+    "n": 105806,
+    "acierto_pct": 97.97
    },
    "polybolt_t60a_>=2bps": {
-    "n": 94844,
+    "n": 96308,
     "acierto_pct": 99.02
    },
    "polybolt_t60a_>=4bps": {
-    "n": 78274,
-    "acierto_pct": 99.68
+    "n": 79504,
+    "acierto_pct": 99.69
    },
    "polybolt_s30_>=0bps": {
-    "n": 101350,
+    "n": 103051,
     "acierto_pct": 95.05
    },
    "polybolt_s30_>=1bps": {
-    "n": 93266,
+    "n": 94845,
     "acierto_pct": 97.52
    },
    "polybolt_s30_>=2bps": {
-    "n": 85333,
-    "acierto_pct": 98.63
+    "n": 86798,
+    "acierto_pct": 98.64
    },
    "polybolt_s30_>=4bps": {
-    "n": 71276,
-    "acierto_pct": 99.51
+    "n": 72529,
+    "acierto_pct": 99.52
    },
    "pareado_>=2bps": {
-    "n": 91641,
+    "n": 93080,
     "solo_hoy_acierta": 1,
     "solo_polybolt_acierta": 0
    },
    "pareado_>=2bps|polybolt_t60a": {
-    "n": 91793,
+    "n": 93240,
     "solo_hoy_acierta": 1,
     "solo_polybolt_t60a_acierta": 0
    },
    "pareado_>=2bps|polybolt_s30": {
-    "n": 80621,
+    "n": 82040,
     "solo_hoy_acierta": 20,
     "solo_polybolt_s30_acierta": 8
    },
@@ -333,90 +335,90 @@
    ],
    "ic90_dif_pp_polybolt_t60a_menos_hoy_>=2bps": [
     0.0,
-    0.06
+    0.07
    ],
    "ic90_dif_pp_polybolt_s30_menos_hoy_>=2bps": [
-    -0.43,
-    -0.31
+    -0.42,
+    -0.3
    ]
   },
   "precierre_T-45|15min": {
    "hoy_>=0bps": {
-    "n": 37292,
+    "n": 37852,
     "acierto_pct": 97.59
    },
    "hoy_>=1bps": {
-    "n": 35467,
-    "acierto_pct": 98.95
+    "n": 36004,
+    "acierto_pct": 98.94
    },
    "hoy_>=2bps": {
-    "n": 33727,
+    "n": 34244,
     "acierto_pct": 99.46
    },
    "hoy_>=4bps": {
-    "n": 30239,
-    "acierto_pct": 99.81
+    "n": 30707,
+    "acierto_pct": 99.82
    },
    "polybolt_>=0bps": {
-    "n": 37842,
-    "acierto_pct": 97.64
+    "n": 38408,
+    "acierto_pct": 97.63
    },
    "polybolt_>=1bps": {
-    "n": 36004,
-    "acierto_pct": 98.96
+    "n": 36545,
+    "acierto_pct": 98.95
    },
    "polybolt_>=2bps": {
-    "n": 34199,
+    "n": 34722,
     "acierto_pct": 99.48
    },
    "polybolt_>=4bps": {
-    "n": 30669,
+    "n": 31142,
     "acierto_pct": 99.8
    },
    "polybolt_t60a_>=0bps": {
-    "n": 37842,
-    "acierto_pct": 97.63
+    "n": 38408,
+    "acierto_pct": 97.62
    },
    "polybolt_t60a_>=1bps": {
-    "n": 36026,
+    "n": 36569,
     "acierto_pct": 98.97
    },
    "polybolt_t60a_>=2bps": {
-    "n": 34212,
-    "acierto_pct": 99.5
+    "n": 34733,
+    "acierto_pct": 99.49
    },
    "polybolt_t60a_>=4bps": {
-    "n": 30679,
+    "n": 31151,
     "acierto_pct": 99.81
    },
    "polybolt_s30_>=0bps": {
-    "n": 33642,
-    "acierto_pct": 97.11
+    "n": 34208,
+    "acierto_pct": 97.1
    },
    "polybolt_s30_>=1bps": {
-    "n": 32036,
-    "acierto_pct": 98.55
+    "n": 32581,
+    "acierto_pct": 98.54
    },
    "polybolt_s30_>=2bps": {
-    "n": 30465,
+    "n": 30988,
     "acierto_pct": 99.27
    },
    "polybolt_s30_>=4bps": {
-    "n": 27427,
+    "n": 27905,
     "acierto_pct": 99.74
    },
    "pareado_>=2bps": {
-    "n": 32967,
+    "n": 33483,
     "solo_hoy_acierta": 0,
     "solo_polybolt_acierta": 0
    },
    "pareado_>=2bps|polybolt_t60a": {
-    "n": 33003,
+    "n": 33517,
     "solo_hoy_acierta": 0,
     "solo_polybolt_t60a_acierta": 0
    },
    "pareado_>=2bps|polybolt_s30": {
-    "n": 29011,
+    "n": 29521,
     "solo_hoy_acierta": 4,
     "solo_polybolt_s30_acierta": 1
    },
@@ -425,7 +427,7 @@
     0.06
    ],
    "ic90_dif_pp_polybolt_t60a_menos_hoy_>=2bps": [
-    0.0,
+    -0.0,
     0.07
    ],
    "ic90_dif_pp_polybolt_s30_menos_hoy_>=2bps": [
@@ -435,81 +437,81 @@
   },
   "naive_T+0|5min": {
    "hoy_>=0bps": {
-    "n": 114019,
+    "n": 115714,
     "acierto_pct": 99.77
    },
    "hoy_>=1bps": {
-    "n": 104430,
+    "n": 106008,
     "acierto_pct": 99.99
    },
    "hoy_>=2bps": {
-    "n": 95228,
+    "n": 96685,
     "acierto_pct": 99.99
    },
    "hoy_>=4bps": {
-    "n": 78731,
+    "n": 79981,
     "acierto_pct": 100.0
    },
    "polybolt_>=0bps": {
-    "n": 113671,
+    "n": 115372,
     "acierto_pct": 99.46
    },
    "polybolt_>=1bps": {
-    "n": 104054,
+    "n": 105630,
     "acierto_pct": 100.0
    },
    "polybolt_>=2bps": {
-    "n": 94877,
+    "n": 96336,
     "acierto_pct": 100.0
    },
    "polybolt_>=4bps": {
-    "n": 78334,
+    "n": 79590,
     "acierto_pct": 100.0
    },
    "polybolt_t60a_>=0bps": {
-    "n": 113665,
+    "n": 115366,
     "acierto_pct": 99.88
    },
    "polybolt_t60a_>=1bps": {
-    "n": 104120,
+    "n": 105700,
     "acierto_pct": 100.0
    },
    "polybolt_t60a_>=2bps": {
-    "n": 94898,
+    "n": 96361,
     "acierto_pct": 100.0
    },
    "polybolt_t60a_>=4bps": {
-    "n": 78433,
+    "n": 79687,
     "acierto_pct": 100.0
    },
    "polybolt_s30_>=0bps": {
-    "n": 101362,
-    "acierto_pct": 97.65
+    "n": 103063,
+    "acierto_pct": 97.64
    },
    "polybolt_s30_>=1bps": {
-    "n": 93080,
-    "acierto_pct": 99.41
+    "n": 94674,
+    "acierto_pct": 99.4
    },
    "polybolt_s30_>=2bps": {
-    "n": 85229,
-    "acierto_pct": 99.83
+    "n": 86710,
+    "acierto_pct": 99.82
    },
    "polybolt_s30_>=4bps": {
-    "n": 70959,
+    "n": 72231,
     "acierto_pct": 99.97
    },
    "pareado_>=2bps": {
-    "n": 92741,
+    "n": 94188,
     "solo_hoy_acierta": 0,
     "solo_polybolt_acierta": 0
    },
    "pareado_>=2bps|polybolt_t60a": {
-    "n": 93058,
+    "n": 94514,
     "solo_hoy_acierta": 0,
     "solo_polybolt_t60a_acierta": 1
    },
    "pareado_>=2bps|polybolt_s30": {
-    "n": 81155,
+    "n": 82571,
     "solo_hoy_acierta": 22,
     "solo_polybolt_s30_acierta": 2
    },
@@ -528,81 +530,81 @@
   },
   "naive_T+0|15min": {
    "hoy_>=0bps": {
-    "n": 37517,
+    "n": 38077,
     "acierto_pct": 99.85
    },
    "hoy_>=1bps": {
-    "n": 35686,
+    "n": 36218,
     "acierto_pct": 99.98
    },
    "hoy_>=2bps": {
-    "n": 33926,
+    "n": 34437,
     "acierto_pct": 99.99
    },
    "hoy_>=4bps": {
-    "n": 30411,
+    "n": 30877,
     "acierto_pct": 99.99
    },
    "polybolt_>=0bps": {
-    "n": 37712,
+    "n": 38278,
     "acierto_pct": 99.72
    },
    "polybolt_>=1bps": {
-    "n": 35848,
+    "n": 36385,
     "acierto_pct": 99.99
    },
    "polybolt_>=2bps": {
-    "n": 34082,
+    "n": 34601,
     "acierto_pct": 100.0
    },
    "polybolt_>=4bps": {
-    "n": 30582,
+    "n": 31055,
     "acierto_pct": 100.0
    },
    "polybolt_t60a_>=0bps": {
-    "n": 37712,
+    "n": 38278,
     "acierto_pct": 99.93
    },
    "polybolt_t60a_>=1bps": {
-    "n": 35864,
+    "n": 36403,
     "acierto_pct": 100.0
    },
    "polybolt_t60a_>=2bps": {
-    "n": 34089,
+    "n": 34607,
     "acierto_pct": 100.0
    },
    "polybolt_t60a_>=4bps": {
-    "n": 30588,
+    "n": 31061,
     "acierto_pct": 100.0
    },
    "polybolt_s30_>=0bps": {
-    "n": 33642,
-    "acierto_pct": 98.5
+    "n": 34208,
+    "acierto_pct": 98.49
    },
    "polybolt_s30_>=1bps": {
-    "n": 32041,
-    "acierto_pct": 99.6
+    "n": 32583,
+    "acierto_pct": 99.59
    },
    "polybolt_s30_>=2bps": {
-    "n": 30456,
+    "n": 30978,
     "acierto_pct": 99.86
    },
    "polybolt_s30_>=4bps": {
-    "n": 27368,
+    "n": 27842,
     "acierto_pct": 99.96
    },
    "pareado_>=2bps": {
-    "n": 33159,
+    "n": 33669,
     "solo_hoy_acierta": 0,
     "solo_polybolt_acierta": 0
    },
    "pareado_>=2bps|polybolt_t60a": {
-    "n": 33216,
+    "n": 33727,
     "solo_hoy_acierta": 0,
     "solo_polybolt_t60a_acierta": 0
    },
    "pareado_>=2bps|polybolt_s30": {
-    "n": 29169,
+    "n": 29672,
     "solo_hoy_acierta": 6,
     "solo_polybolt_s30_acierta": 1
    },
@@ -622,388 +624,388 @@
  },
  "por_activo_margen>=2bps": {
   "precierre_T-45|5min|DOGE|hoy": {
-   "n": 16515,
-   "acierto_pct": 98.86
+   "n": 16762,
+   "acierto_pct": 98.85
   },
   "naive_T+0|5min|DOGE|hoy": {
-   "n": 16624,
+   "n": 16865,
    "acierto_pct": 99.99
   },
   "precierre_T-45|5min|BNB|hoy": {
-   "n": 14986,
+   "n": 15226,
    "acierto_pct": 99.38
   },
   "naive_T+0|5min|BNB|hoy": {
-   "n": 15083,
+   "n": 15326,
    "acierto_pct": 99.99
   },
   "precierre_T-45|5min|BTC|hoy": {
-   "n": 14569,
-   "acierto_pct": 99.34
+   "n": 14808,
+   "acierto_pct": 99.32
   },
   "naive_T+0|5min|BTC|hoy": {
-   "n": 14716,
+   "n": 14954,
    "acierto_pct": 100.0
   },
   "precierre_T-45|5min|XRP|hoy": {
-   "n": 16373,
-   "acierto_pct": 98.64
+   "n": 16622,
+   "acierto_pct": 98.65
   },
   "naive_T+0|5min|XRP|hoy": {
-   "n": 16528,
+   "n": 16778,
    "acierto_pct": 100.0
   },
   "naive_T+0|5min|SOL|hoy": {
-   "n": 16570,
+   "n": 16816,
    "acierto_pct": 99.99
   },
   "precierre_T-45|5min|ETH|hoy": {
-   "n": 15594,
-   "acierto_pct": 98.99
+   "n": 15832,
+   "acierto_pct": 99.0
   },
   "naive_T+0|5min|ETH|hoy": {
-   "n": 15707,
+   "n": 15946,
    "acierto_pct": 99.99
   },
   "precierre_T-45|5min|SOL|hoy": {
-   "n": 16472,
+   "n": 16715,
    "acierto_pct": 98.77
   },
   "precierre_T-45|15min|BNB|hoy": {
-   "n": 5466,
-   "acierto_pct": 99.71
+   "n": 5555,
+   "acierto_pct": 99.69
   },
   "naive_T+0|15min|BNB|hoy": {
-   "n": 5512,
+   "n": 5598,
    "acierto_pct": 100.0
   },
   "precierre_T-45|15min|XRP|hoy": {
-   "n": 5752,
-   "acierto_pct": 99.32
-  },
-  "naive_T+0|15min|XRP|hoy": {
-   "n": 5777,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|15min|SOL|hoy": {
-   "n": 5779,
-   "acierto_pct": 99.31
-  },
-  "naive_T+0|15min|SOL|hoy": {
-   "n": 5812,
-   "acierto_pct": 99.95
-  },
-  "precierre_T-45|15min|DOGE|hoy": {
-   "n": 5792,
-   "acierto_pct": 99.29
-  },
-  "naive_T+0|15min|DOGE|hoy": {
-   "n": 5808,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|15min|ETH|hoy": {
-   "n": 5564,
-   "acierto_pct": 99.5
-  },
-  "naive_T+0|15min|ETH|hoy": {
-   "n": 5620,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|15min|BTC|hoy": {
-   "n": 5374,
-   "acierto_pct": 99.68
-  },
-  "naive_T+0|15min|BTC|hoy": {
-   "n": 5397,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|5min|DOGE|polybolt": {
-   "n": 16564,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|5min|DOGE|polybolt_t60a": {
-   "n": 16568,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|5min|XRP|polybolt": {
-   "n": 16422,
-   "acierto_pct": 98.65
-  },
-  "precierre_T-45|5min|XRP|polybolt_t60a": {
-   "n": 16422,
-   "acierto_pct": 98.71
-  },
-  "naive_T+0|5min|XRP|polybolt": {
-   "n": 16462,
-   "acierto_pct": 99.99
-  },
-  "naive_T+0|5min|XRP|polybolt_t60a": {
-   "n": 16474,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|5min|BTC|polybolt": {
-   "n": 14623,
-   "acierto_pct": 99.38
-  },
-  "precierre_T-45|5min|BTC|polybolt_t60a": {
-   "n": 14641,
-   "acierto_pct": 99.39
-  },
-  "naive_T+0|5min|BTC|polybolt": {
-   "n": 14661,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|5min|BTC|polybolt_t60a": {
-   "n": 14654,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|5min|ETH|polybolt": {
-   "n": 15636,
-   "acierto_pct": 98.98
-  },
-  "precierre_T-45|5min|ETH|polybolt_t60a": {
-   "n": 15657,
-   "acierto_pct": 99.04
-  },
-  "naive_T+0|5min|ETH|polybolt": {
-   "n": 15660,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|5min|ETH|polybolt_t60a": {
-   "n": 15664,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|5min|BNB|polybolt": {
-   "n": 15011,
-   "acierto_pct": 99.36
-  },
-  "precierre_T-45|5min|BNB|polybolt_t60a": {
-   "n": 15014,
-   "acierto_pct": 99.43
-  },
-  "naive_T+0|5min|BNB|polybolt": {
-   "n": 15030,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|5min|BNB|polybolt_t60a": {
-   "n": 15021,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|5min|DOGE|polybolt": {
-   "n": 16538,
-   "acierto_pct": 98.89
-  },
-  "precierre_T-45|5min|DOGE|polybolt_t60a": {
-   "n": 16554,
-   "acierto_pct": 98.85
-  },
-  "precierre_T-45|5min|SOL|polybolt": {
-   "n": 16528,
-   "acierto_pct": 98.81
-  },
-  "precierre_T-45|5min|SOL|polybolt_t60a": {
-   "n": 16556,
-   "acierto_pct": 98.77
-  },
-  "naive_T+0|5min|SOL|polybolt": {
-   "n": 16500,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|5min|SOL|polybolt_t60a": {
-   "n": 16517,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|15min|BNB|polybolt": {
-   "n": 5543,
-   "acierto_pct": 99.69
-  },
-  "precierre_T-45|15min|BNB|polybolt_t60a": {
-   "n": 5550,
-   "acierto_pct": 99.69
-  },
-  "naive_T+0|15min|BNB|polybolt": {
-   "n": 5526,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|15min|BNB|polybolt_t60a": {
-   "n": 5532,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|15min|DOGE|polybolt": {
-   "n": 5875,
-   "acierto_pct": 99.35
-  },
-  "precierre_T-45|15min|DOGE|polybolt_t60a": {
-   "n": 5862,
-   "acierto_pct": 99.44
-  },
-  "naive_T+0|15min|DOGE|polybolt": {
-   "n": 5846,
-   "acierto_pct": 100.0
-  },
-  "naive_T+0|15min|DOGE|polybolt_t60a": {
-   "n": 5840,
-   "acierto_pct": 100.0
-  },
-  "precierre_T-45|15min|XRP|polybolt": {
    "n": 5834,
    "acierto_pct": 99.33
   },
+  "naive_T+0|15min|XRP|hoy": {
+   "n": 5861,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|15min|SOL|hoy": {
+   "n": 5865,
+   "acierto_pct": 99.32
+  },
+  "naive_T+0|15min|SOL|hoy": {
+   "n": 5897,
+   "acierto_pct": 99.95
+  },
+  "precierre_T-45|15min|DOGE|hoy": {
+   "n": 5878,
+   "acierto_pct": 99.3
+  },
+  "naive_T+0|15min|DOGE|hoy": {
+   "n": 5893,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|15min|ETH|hoy": {
+   "n": 5652,
+   "acierto_pct": 99.49
+  },
+  "naive_T+0|15min|ETH|hoy": {
+   "n": 5706,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|15min|BTC|hoy": {
+   "n": 5460,
+   "acierto_pct": 99.65
+  },
+  "naive_T+0|15min|BTC|hoy": {
+   "n": 5482,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|5min|DOGE|polybolt": {
+   "n": 16807,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|5min|DOGE|polybolt_t60a": {
+   "n": 16812,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|5min|XRP|polybolt": {
+   "n": 16669,
+   "acierto_pct": 98.66
+  },
+  "precierre_T-45|5min|XRP|polybolt_t60a": {
+   "n": 16671,
+   "acierto_pct": 98.72
+  },
+  "naive_T+0|5min|XRP|polybolt": {
+   "n": 16712,
+   "acierto_pct": 99.99
+  },
+  "naive_T+0|5min|XRP|polybolt_t60a": {
+   "n": 16724,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|5min|BTC|polybolt": {
+   "n": 14862,
+   "acierto_pct": 99.37
+  },
+  "precierre_T-45|5min|BTC|polybolt_t60a": {
+   "n": 14880,
+   "acierto_pct": 99.38
+  },
+  "naive_T+0|5min|BTC|polybolt": {
+   "n": 14901,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|5min|BTC|polybolt_t60a": {
+   "n": 14892,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|5min|ETH|polybolt": {
+   "n": 15876,
+   "acierto_pct": 98.99
+  },
+  "precierre_T-45|5min|ETH|polybolt_t60a": {
+   "n": 15895,
+   "acierto_pct": 99.04
+  },
+  "naive_T+0|5min|ETH|polybolt": {
+   "n": 15897,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|5min|ETH|polybolt_t60a": {
+   "n": 15904,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|5min|BNB|polybolt": {
+   "n": 15250,
+   "acierto_pct": 99.36
+  },
+  "precierre_T-45|5min|BNB|polybolt_t60a": {
+   "n": 15257,
+   "acierto_pct": 99.44
+  },
+  "naive_T+0|5min|BNB|polybolt": {
+   "n": 15273,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|5min|BNB|polybolt_t60a": {
+   "n": 15265,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|5min|DOGE|polybolt": {
+   "n": 16785,
+   "acierto_pct": 98.9
+  },
+  "precierre_T-45|5min|DOGE|polybolt_t60a": {
+   "n": 16804,
+   "acierto_pct": 98.85
+  },
+  "precierre_T-45|5min|SOL|polybolt": {
+   "n": 16771,
+   "acierto_pct": 98.81
+  },
+  "precierre_T-45|5min|SOL|polybolt_t60a": {
+   "n": 16801,
+   "acierto_pct": 98.77
+  },
+  "naive_T+0|5min|SOL|polybolt": {
+   "n": 16746,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|5min|SOL|polybolt_t60a": {
+   "n": 16764,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|15min|BNB|polybolt": {
+   "n": 5633,
+   "acierto_pct": 99.68
+  },
+  "precierre_T-45|15min|BNB|polybolt_t60a": {
+   "n": 5640,
+   "acierto_pct": 99.68
+  },
+  "naive_T+0|15min|BNB|polybolt": {
+   "n": 5614,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|15min|BNB|polybolt_t60a": {
+   "n": 5619,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|15min|DOGE|polybolt": {
+   "n": 5962,
+   "acierto_pct": 99.36
+  },
+  "precierre_T-45|15min|DOGE|polybolt_t60a": {
+   "n": 5948,
+   "acierto_pct": 99.45
+  },
+  "naive_T+0|15min|DOGE|polybolt": {
+   "n": 5932,
+   "acierto_pct": 100.0
+  },
+  "naive_T+0|15min|DOGE|polybolt_t60a": {
+   "n": 5926,
+   "acierto_pct": 100.0
+  },
+  "precierre_T-45|15min|XRP|polybolt": {
+   "n": 5917,
+   "acierto_pct": 99.34
+  },
   "precierre_T-45|15min|XRP|polybolt_t60a": {
-   "n": 5835,
-   "acierto_pct": 99.33
+   "n": 5918,
+   "acierto_pct": 99.34
   },
   "naive_T+0|15min|XRP|polybolt": {
-   "n": 5802,
+   "n": 5888,
    "acierto_pct": 100.0
   },
   "naive_T+0|15min|XRP|polybolt_t60a": {
-   "n": 5808,
+   "n": 5893,
    "acierto_pct": 100.0
   },
   "precierre_T-45|15min|BTC|polybolt": {
-   "n": 5445,
-   "acierto_pct": 99.71
+   "n": 5531,
+   "acierto_pct": 99.67
   },
   "precierre_T-45|15min|BTC|polybolt_t60a": {
-   "n": 5464,
-   "acierto_pct": 99.63
+   "n": 5549,
+   "acierto_pct": 99.6
   },
   "naive_T+0|15min|BTC|polybolt": {
-   "n": 5425,
+   "n": 5510,
    "acierto_pct": 100.0
   },
   "naive_T+0|15min|BTC|polybolt_t60a": {
-   "n": 5418,
+   "n": 5504,
    "acierto_pct": 100.0
   },
   "precierre_T-45|15min|SOL|polybolt": {
-   "n": 5864,
-   "acierto_pct": 99.32
+   "n": 5952,
+   "acierto_pct": 99.31
   },
   "precierre_T-45|15min|SOL|polybolt_t60a": {
-   "n": 5859,
-   "acierto_pct": 99.37
+   "n": 5947,
+   "acierto_pct": 99.36
   },
   "naive_T+0|15min|SOL|polybolt": {
-   "n": 5835,
+   "n": 5921,
    "acierto_pct": 99.98
   },
   "naive_T+0|15min|SOL|polybolt_t60a": {
-   "n": 5843,
+   "n": 5929,
    "acierto_pct": 99.98
   },
   "precierre_T-45|15min|ETH|polybolt": {
-   "n": 5638,
-   "acierto_pct": 99.52
+   "n": 5727,
+   "acierto_pct": 99.51
   },
   "precierre_T-45|15min|ETH|polybolt_t60a": {
-   "n": 5642,
-   "acierto_pct": 99.56
+   "n": 5731,
+   "acierto_pct": 99.55
   },
   "naive_T+0|15min|ETH|polybolt": {
-   "n": 5648,
+   "n": 5736,
    "acierto_pct": 100.0
   },
   "naive_T+0|15min|ETH|polybolt_t60a": {
-   "n": 5648,
+   "n": 5736,
    "acierto_pct": 100.0
   },
   "naive_T+0|5min|BNB|polybolt_s30": {
-   "n": 13526,
+   "n": 13777,
    "acierto_pct": 99.92
   },
   "precierre_T-45|5min|ETH|polybolt_s30": {
-   "n": 14116,
+   "n": 14358,
    "acierto_pct": 98.57
   },
   "precierre_T-45|5min|SOL|polybolt_s30": {
-   "n": 14811,
-   "acierto_pct": 98.41
+   "n": 15053,
+   "acierto_pct": 98.42
   },
   "naive_T+0|5min|SOL|polybolt_s30": {
-   "n": 14770,
-   "acierto_pct": 99.72
+   "n": 15020,
+   "acierto_pct": 99.73
   },
   "naive_T+0|5min|ETH|polybolt_s30": {
-   "n": 14148,
-   "acierto_pct": 99.84
+   "n": 14393,
+   "acierto_pct": 99.83
   },
   "precierre_T-45|5min|DOGE|polybolt_s30": {
-   "n": 14806,
-   "acierto_pct": 98.43
+   "n": 15055,
+   "acierto_pct": 98.45
   },
   "naive_T+0|5min|DOGE|polybolt_s30": {
-   "n": 14777,
+   "n": 15027,
    "acierto_pct": 99.78
   },
   "precierre_T-45|15min|DOGE|polybolt_s30": {
-   "n": 5196,
-   "acierto_pct": 99.13
+   "n": 5284,
+   "acierto_pct": 99.15
   },
   "naive_T+0|15min|DOGE|polybolt_s30": {
-   "n": 5193,
+   "n": 5279,
    "acierto_pct": 99.87
   },
   "precierre_T-45|15min|ETH|polybolt_s30": {
-   "n": 5025,
-   "acierto_pct": 99.28
+   "n": 5112,
+   "acierto_pct": 99.26
   },
   "naive_T+0|15min|ETH|polybolt_s30": {
-   "n": 5071,
+   "n": 5158,
    "acierto_pct": 99.9
   },
   "precierre_T-45|15min|SOL|polybolt_s30": {
-   "n": 5237,
-   "acierto_pct": 99.2
+   "n": 5325,
+   "acierto_pct": 99.21
   },
   "naive_T+0|15min|SOL|polybolt_s30": {
-   "n": 5223,
-   "acierto_pct": 99.81
+   "n": 5311,
+   "acierto_pct": 99.79
   },
   "precierre_T-45|15min|XRP|polybolt_s30": {
-   "n": 5175,
-   "acierto_pct": 99.05
+   "n": 5259,
+   "acierto_pct": 99.07
   },
   "naive_T+0|15min|XRP|polybolt_s30": {
-   "n": 5159,
+   "n": 5244,
    "acierto_pct": 99.81
   },
   "precierre_T-45|5min|XRP|polybolt_s30": {
-   "n": 14721,
-   "acierto_pct": 98.29
+   "n": 14971,
+   "acierto_pct": 98.31
   },
   "naive_T+0|5min|XRP|polybolt_s30": {
-   "n": 14730,
+   "n": 14979,
    "acierto_pct": 99.79
   },
   "naive_T+0|15min|BNB|polybolt_s30": {
-   "n": 4947,
+   "n": 5035,
    "acierto_pct": 99.92
   },
   "precierre_T-45|5min|BTC|polybolt_s30": {
-   "n": 13275,
+   "n": 13517,
    "acierto_pct": 99.08
   },
   "naive_T+0|5min|BTC|polybolt_s30": {
-   "n": 13278,
-   "acierto_pct": 99.92
+   "n": 13514,
+   "acierto_pct": 99.9
   },
   "precierre_T-45|15min|BTC|polybolt_s30": {
-   "n": 4888,
-   "acierto_pct": 99.39
+   "n": 4974,
+   "acierto_pct": 99.38
   },
   "naive_T+0|15min|BTC|polybolt_s30": {
-   "n": 4863,
-   "acierto_pct": 99.88
+   "n": 4951,
+   "acierto_pct": 99.86
   },
   "precierre_T-45|15min|BNB|polybolt_s30": {
-   "n": 4944,
-   "acierto_pct": 99.58
+   "n": 5034,
+   "acierto_pct": 99.56
   },
   "precierre_T-45|5min|BNB|polybolt_s30": {
-   "n": 13604,
-   "acierto_pct": 99.06
+   "n": 13844,
+   "acierto_pct": 99.07
   }
  },
  "por_dia": {
@@ -125395,6 +125397,1864 @@
     "naive_T+0|15min|BNB|hoy|4": [
      76,
      76
+    ]
+   }
+  },
+  "2026-12-02": {
+   "n_mercados": 2279,
+   "n_mercados_obs": 2279,
+   "celdas": {
+    "precierre_T-45|5min|TODOS|polybolt|0": [
+     1701,
+     1620
+    ],
+    "precierre_T-45|5min|DOGE|polybolt|0": [
+     283,
+     275
+    ],
+    "precierre_T-45|5min|TODOS|polybolt|1": [
+     1586,
+     1548
+    ],
+    "precierre_T-45|5min|DOGE|polybolt|1": [
+     269,
+     264
+    ],
+    "precierre_T-45|5min|TODOS|polybolt|2": [
+     1455,
+     1443
+    ],
+    "precierre_T-45|5min|DOGE|polybolt|2": [
+     247,
+     245
+    ],
+    "precierre_T-45|5min|TODOS|polybolt|4": [
+     1237,
+     1236
+    ],
+    "precierre_T-45|5min|DOGE|polybolt|4": [
+     212,
+     212
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_t60a|0": [
+     1701,
+     1624
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_t60a|0": [
+     283,
+     275
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_t60a|1": [
+     1587,
+     1549
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_t60a|1": [
+     271,
+     266
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_t60a|2": [
+     1464,
+     1451
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_t60a|2": [
+     250,
+     247
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_t60a|4": [
+     1230,
+     1230
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_t60a|4": [
+     213,
+     213
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_s30|0": [
+     1701,
+     1617
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_s30|0": [
+     283,
+     271
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_s30|1": [
+     1579,
+     1540
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_s30|1": [
+     264,
+     259
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_s30|2": [
+     1465,
+     1452
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_s30|2": [
+     249,
+     247
+    ],
+    "precierre_T-45|5min|TODOS|polybolt_s30|4": [
+     1253,
+     1252
+    ],
+    "precierre_T-45|5min|DOGE|polybolt_s30|4": [
+     220,
+     220
+    ],
+    "naive_T+0|5min|TODOS|polybolt|0": [
+     1701,
+     1688
+    ],
+    "naive_T+0|5min|DOGE|polybolt|0": [
+     283,
+     281
+    ],
+    "naive_T+0|5min|TODOS|polybolt|1": [
+     1576,
+     1576
+    ],
+    "naive_T+0|5min|DOGE|polybolt|1": [
+     264,
+     264
+    ],
+    "naive_T+0|5min|TODOS|polybolt|2": [
+     1459,
+     1459
+    ],
+    "naive_T+0|5min|DOGE|polybolt|2": [
+     243,
+     243
+    ],
+    "naive_T+0|5min|TODOS|polybolt|4": [
+     1256,
+     1256
+    ],
+    "naive_T+0|5min|DOGE|polybolt|4": [
+     218,
+     218
+    ],
+    "naive_T+0|5min|TODOS|polybolt_t60a|0": [
+     1701,
+     1700
+    ],
+    "naive_T+0|5min|DOGE|polybolt_t60a|0": [
+     283,
+     283
+    ],
+    "naive_T+0|5min|TODOS|polybolt_t60a|1": [
+     1580,
+     1580
+    ],
+    "naive_T+0|5min|DOGE|polybolt_t60a|1": [
+     263,
+     263
+    ],
+    "naive_T+0|5min|TODOS|polybolt_t60a|2": [
+     1463,
+     1463
+    ],
+    "naive_T+0|5min|DOGE|polybolt_t60a|2": [
+     244,
+     244
+    ],
+    "naive_T+0|5min|TODOS|polybolt_t60a|4": [
+     1254,
+     1254
+    ],
+    "naive_T+0|5min|DOGE|polybolt_t60a|4": [
+     218,
+     218
+    ],
+    "naive_T+0|5min|TODOS|polybolt_s30|0": [
+     1701,
+     1653
+    ],
+    "naive_T+0|5min|DOGE|polybolt_s30|0": [
+     283,
+     272
+    ],
+    "naive_T+0|5min|TODOS|polybolt_s30|1": [
+     1594,
+     1578
+    ],
+    "naive_T+0|5min|DOGE|polybolt_s30|1": [
+     263,
+     261
+    ],
+    "naive_T+0|5min|TODOS|polybolt_s30|2": [
+     1481,
+     1476
+    ],
+    "naive_T+0|5min|DOGE|polybolt_s30|2": [
+     250,
+     249
+    ],
+    "naive_T+0|5min|TODOS|polybolt_s30|4": [
+     1272,
+     1272
+    ],
+    "naive_T+0|5min|DOGE|polybolt_s30|4": [
+     218,
+     218
+    ],
+    "precierre_T-45|5min|BNB|polybolt|0": [
+     283,
+     273
+    ],
+    "precierre_T-45|5min|BNB|polybolt|1": [
+     266,
+     261
+    ],
+    "precierre_T-45|5min|BNB|polybolt|2": [
+     239,
+     238
+    ],
+    "precierre_T-45|5min|BNB|polybolt|4": [
+     198,
+     197
+    ],
+    "precierre_T-45|5min|BNB|polybolt_t60a|0": [
+     283,
+     274
+    ],
+    "precierre_T-45|5min|BNB|polybolt_t60a|1": [
+     265,
+     261
+    ],
+    "precierre_T-45|5min|BNB|polybolt_t60a|2": [
+     243,
+     242
+    ],
+    "precierre_T-45|5min|BNB|polybolt_t60a|4": [
+     197,
+     197
+    ],
+    "precierre_T-45|5min|BNB|polybolt_s30|0": [
+     283,
+     275
+    ],
+    "precierre_T-45|5min|BNB|polybolt_s30|1": [
+     259,
+     257
+    ],
+    "precierre_T-45|5min|BNB|polybolt_s30|2": [
+     240,
+     239
+    ],
+    "precierre_T-45|5min|BNB|polybolt_s30|4": [
+     204,
+     204
+    ],
+    "naive_T+0|5min|BNB|polybolt|0": [
+     283,
+     281
+    ],
+    "naive_T+0|5min|BNB|polybolt|1": [
+     265,
+     265
+    ],
+    "naive_T+0|5min|BNB|polybolt|2": [
+     243,
+     243
+    ],
+    "naive_T+0|5min|BNB|polybolt|4": [
+     199,
+     199
+    ],
+    "naive_T+0|5min|BNB|polybolt_t60a|0": [
+     283,
+     283
+    ],
+    "naive_T+0|5min|BNB|polybolt_t60a|1": [
+     268,
+     268
+    ],
+    "naive_T+0|5min|BNB|polybolt_t60a|2": [
+     244,
+     244
+    ],
+    "naive_T+0|5min|BNB|polybolt_t60a|4": [
+     197,
+     197
+    ],
+    "naive_T+0|5min|BNB|polybolt_s30|0": [
+     283,
+     277
+    ],
+    "naive_T+0|5min|BNB|polybolt_s30|1": [
+     270,
+     267
+    ],
+    "naive_T+0|5min|BNB|polybolt_s30|2": [
+     251,
+     251
+    ],
+    "naive_T+0|5min|BNB|polybolt_s30|4": [
+     204,
+     204
+    ],
+    "precierre_T-45|5min|SOL|polybolt|0": [
+     284,
+     264
+    ],
+    "precierre_T-45|5min|SOL|polybolt|1": [
+     265,
+     254
+    ],
+    "precierre_T-45|5min|SOL|polybolt|2": [
+     243,
+     240
+    ],
+    "precierre_T-45|5min|SOL|polybolt|4": [
+     216,
+     216
+    ],
+    "precierre_T-45|5min|SOL|polybolt_t60a|0": [
+     284,
+     265
+    ],
+    "precierre_T-45|5min|SOL|polybolt_t60a|1": [
+     267,
+     256
+    ],
+    "precierre_T-45|5min|SOL|polybolt_t60a|2": [
+     245,
+     242
+    ],
+    "precierre_T-45|5min|SOL|polybolt_t60a|4": [
+     212,
+     212
+    ],
+    "precierre_T-45|5min|SOL|polybolt_s30|0": [
+     284,
+     265
+    ],
+    "precierre_T-45|5min|SOL|polybolt_s30|1": [
+     262,
+     253
+    ],
+    "precierre_T-45|5min|SOL|polybolt_s30|2": [
+     242,
+     239
+    ],
+    "precierre_T-45|5min|SOL|polybolt_s30|4": [
+     211,
+     211
+    ],
+    "naive_T+0|5min|SOL|polybolt|0": [
+     284,
+     282
+    ],
+    "naive_T+0|5min|SOL|polybolt|1": [
+     261,
+     261
+    ],
+    "naive_T+0|5min|SOL|polybolt|2": [
+     246,
+     246
+    ],
+    "naive_T+0|5min|SOL|polybolt|4": [
+     215,
+     215
+    ],
+    "naive_T+0|5min|SOL|polybolt_t60a|0": [
+     284,
+     284
+    ],
+    "naive_T+0|5min|SOL|polybolt_t60a|1": [
+     263,
+     263
+    ],
+    "naive_T+0|5min|SOL|polybolt_t60a|2": [
+     247,
+     247
+    ],
+    "naive_T+0|5min|SOL|polybolt_t60a|4": [
+     218,
+     218
+    ],
+    "naive_T+0|5min|SOL|polybolt_s30|0": [
+     284,
+     278
+    ],
+    "naive_T+0|5min|SOL|polybolt_s30|1": [
+     266,
+     265
+    ],
+    "naive_T+0|5min|SOL|polybolt_s30|2": [
+     250,
+     250
+    ],
+    "naive_T+0|5min|SOL|polybolt_s30|4": [
+     221,
+     221
+    ],
+    "precierre_T-45|5min|BTC|polybolt|0": [
+     284,
+     271
+    ],
+    "precierre_T-45|5min|BTC|polybolt|1": [
+     261,
+     255
+    ],
+    "precierre_T-45|5min|BTC|polybolt|2": [
+     239,
+     236
+    ],
+    "precierre_T-45|5min|BTC|polybolt|4": [
+     201,
+     201
+    ],
+    "precierre_T-45|5min|BTC|polybolt_t60a|0": [
+     284,
+     272
+    ],
+    "precierre_T-45|5min|BTC|polybolt_t60a|1": [
+     259,
+     253
+    ],
+    "precierre_T-45|5min|BTC|polybolt_t60a|2": [
+     239,
+     236
+    ],
+    "precierre_T-45|5min|BTC|polybolt_t60a|4": [
+     202,
+     202
+    ],
+    "precierre_T-45|5min|BTC|polybolt_s30|0": [
+     284,
+     268
+    ],
+    "precierre_T-45|5min|BTC|polybolt_s30|1": [
+     263,
+     256
+    ],
+    "precierre_T-45|5min|BTC|polybolt_s30|2": [
+     242,
+     240
+    ],
+    "precierre_T-45|5min|BTC|polybolt_s30|4": [
+     202,
+     202
+    ],
+    "naive_T+0|5min|BTC|polybolt|0": [
+     284,
+     281
+    ],
+    "naive_T+0|5min|BTC|polybolt|1": [
+     259,
+     259
+    ],
+    "naive_T+0|5min|BTC|polybolt|2": [
+     240,
+     240
+    ],
+    "naive_T+0|5min|BTC|polybolt|4": [
+     206,
+     206
+    ],
+    "naive_T+0|5min|BTC|polybolt_t60a|0": [
+     284,
+     283
+    ],
+    "naive_T+0|5min|BTC|polybolt_t60a|1": [
+     260,
+     260
+    ],
+    "naive_T+0|5min|BTC|polybolt_t60a|2": [
+     238,
+     238
+    ],
+    "naive_T+0|5min|BTC|polybolt_t60a|4": [
+     208,
+     208
+    ],
+    "naive_T+0|5min|BTC|polybolt_s30|0": [
+     284,
+     276
+    ],
+    "naive_T+0|5min|BTC|polybolt_s30|1": [
+     263,
+     259
+    ],
+    "naive_T+0|5min|BTC|polybolt_s30|2": [
+     236,
+     234
+    ],
+    "naive_T+0|5min|BTC|polybolt_s30|4": [
+     209,
+     209
+    ],
+    "precierre_T-45|5min|ETH|polybolt|0": [
+     284,
+     269
+    ],
+    "precierre_T-45|5min|ETH|polybolt|1": [
+     260,
+     253
+    ],
+    "precierre_T-45|5min|ETH|polybolt|2": [
+     240,
+     238
+    ],
+    "precierre_T-45|5min|ETH|polybolt|4": [
+     202,
+     202
+    ],
+    "precierre_T-45|5min|ETH|polybolt_t60a|0": [
+     284,
+     268
+    ],
+    "precierre_T-45|5min|ETH|polybolt_t60a|1": [
+     260,
+     252
+    ],
+    "precierre_T-45|5min|ETH|polybolt_t60a|2": [
+     238,
+     236
+    ],
+    "precierre_T-45|5min|ETH|polybolt_t60a|4": [
+     203,
+     203
+    ],
+    "precierre_T-45|5min|ETH|polybolt_s30|0": [
+     284,
+     269
+    ],
+    "precierre_T-45|5min|ETH|polybolt_s30|1": [
+     266,
+     256
+    ],
+    "precierre_T-45|5min|ETH|polybolt_s30|2": [
+     242,
+     239
+    ],
+    "precierre_T-45|5min|ETH|polybolt_s30|4": [
+     204,
+     204
+    ],
+    "naive_T+0|5min|ETH|polybolt|0": [
+     284,
+     282
+    ],
+    "naive_T+0|5min|ETH|polybolt|1": [
+     263,
+     263
+    ],
+    "naive_T+0|5min|ETH|polybolt|2": [
+     237,
+     237
+    ],
+    "naive_T+0|5min|ETH|polybolt|4": [
+     206,
+     206
+    ],
+    "naive_T+0|5min|ETH|polybolt_t60a|0": [
+     284,
+     284
+    ],
+    "naive_T+0|5min|ETH|polybolt_t60a|1": [
+     262,
+     262
+    ],
+    "naive_T+0|5min|ETH|polybolt_t60a|2": [
+     240,
+     240
+    ],
+    "naive_T+0|5min|ETH|polybolt_t60a|4": [
+     202,
+     202
+    ],
+    "naive_T+0|5min|ETH|polybolt_s30|0": [
+     284,
+     275
+    ],
+    "naive_T+0|5min|ETH|polybolt_s30|1": [
+     264,
+     260
+    ],
+    "naive_T+0|5min|ETH|polybolt_s30|2": [
+     245,
+     244
+    ],
+    "naive_T+0|5min|ETH|polybolt_s30|4": [
+     206,
+     206
+    ],
+    "precierre_T-45|5min|XRP|polybolt|0": [
+     283,
+     268
+    ],
+    "precierre_T-45|5min|XRP|polybolt_t60a|0": [
+     283,
+     270
+    ],
+    "precierre_T-45|5min|XRP|polybolt_s30|0": [
+     283,
+     269
+    ],
+    "naive_T+0|5min|XRP|polybolt|0": [
+     283,
+     281
+    ],
+    "naive_T+0|5min|XRP|polybolt|1": [
+     264,
+     264
+    ],
+    "naive_T+0|5min|XRP|polybolt_t60a|0": [
+     283,
+     283
+    ],
+    "naive_T+0|5min|XRP|polybolt_t60a|1": [
+     264,
+     264
+    ],
+    "naive_T+0|5min|XRP|polybolt_s30|0": [
+     283,
+     275
+    ],
+    "naive_T+0|5min|XRP|polybolt_s30|1": [
+     268,
+     266
+    ],
+    "precierre_T-45|5min|TODOS|hoy|0": [
+     1695,
+     1621
+    ],
+    "precierre_T-45|5min|SOL|hoy|0": [
+     283,
+     265
+    ],
+    "precierre_T-45|5min|TODOS|hoy|1": [
+     1581,
+     1545
+    ],
+    "precierre_T-45|5min|SOL|hoy|1": [
+     261,
+     253
+    ],
+    "precierre_T-45|5min|TODOS|hoy|2": [
+     1456,
+     1441
+    ],
+    "precierre_T-45|5min|SOL|hoy|2": [
+     243,
+     240
+    ],
+    "precierre_T-45|5min|TODOS|hoy|4": [
+     1232,
+     1230
+    ],
+    "precierre_T-45|5min|SOL|hoy|4": [
+     212,
+     212
+    ],
+    "precierre_T-45|5min|TODOS|pareado>=2bps": [
+     1439,
+     0,
+     0
+    ],
+    "precierre_T-45|5min|TODOS|pareado>=2bps|polybolt_t60a": [
+     1447,
+     0,
+     0
+    ],
+    "precierre_T-45|5min|TODOS|pareado>=2bps|polybolt_s30": [
+     1419,
+     0,
+     0
+    ],
+    "naive_T+0|5min|TODOS|hoy|0": [
+     1695,
+     1692
+    ],
+    "naive_T+0|5min|SOL|hoy|0": [
+     283,
+     283
+    ],
+    "naive_T+0|5min|TODOS|hoy|1": [
+     1578,
+     1578
+    ],
+    "naive_T+0|5min|SOL|hoy|1": [
+     263,
+     263
+    ],
+    "naive_T+0|5min|TODOS|hoy|2": [
+     1457,
+     1457
+    ],
+    "naive_T+0|5min|SOL|hoy|2": [
+     246,
+     246
+    ],
+    "naive_T+0|5min|TODOS|hoy|4": [
+     1250,
+     1250
+    ],
+    "naive_T+0|5min|SOL|hoy|4": [
+     216,
+     216
+    ],
+    "naive_T+0|5min|TODOS|pareado>=2bps": [
+     1447,
+     0,
+     0
+    ],
+    "naive_T+0|5min|TODOS|pareado>=2bps|polybolt_t60a": [
+     1456,
+     0,
+     0
+    ],
+    "naive_T+0|5min|TODOS|pareado>=2bps|polybolt_s30": [
+     1416,
+     0,
+     0
+    ],
+    "precierre_T-45|5min|BNB|hoy|0": [
+     282,
+     275
+    ],
+    "precierre_T-45|5min|BNB|hoy|1": [
+     265,
+     261
+    ],
+    "precierre_T-45|5min|BNB|hoy|2": [
+     240,
+     239
+    ],
+    "precierre_T-45|5min|BNB|hoy|4": [
+     199,
+     198
+    ],
+    "naive_T+0|5min|BNB|hoy|0": [
+     282,
+     282
+    ],
+    "naive_T+0|5min|BNB|hoy|1": [
+     268,
+     268
+    ],
+    "naive_T+0|5min|BNB|hoy|2": [
+     243,
+     243
+    ],
+    "naive_T+0|5min|BNB|hoy|4": [
+     197,
+     197
+    ],
+    "precierre_T-45|5min|DOGE|hoy|0": [
+     282,
+     274
+    ],
+    "precierre_T-45|5min|DOGE|hoy|1": [
+     269,
+     264
+    ],
+    "precierre_T-45|5min|DOGE|hoy|2": [
+     247,
+     244
+    ],
+    "naive_T+0|5min|DOGE|hoy|0": [
+     282,
+     281
+    ],
+    "naive_T+0|5min|DOGE|hoy|1": [
+     262,
+     262
+    ],
+    "precierre_T-45|5min|ETH|hoy|0": [
+     283,
+     269
+    ],
+    "precierre_T-45|5min|ETH|hoy|1": [
+     258,
+     252
+    ],
+    "precierre_T-45|5min|ETH|hoy|2": [
+     238,
+     236
+    ],
+    "precierre_T-45|5min|ETH|hoy|4": [
+     201,
+     201
+    ],
+    "naive_T+0|5min|ETH|hoy|0": [
+     283,
+     283
+    ],
+    "naive_T+0|5min|ETH|hoy|1": [
+     262,
+     262
+    ],
+    "naive_T+0|5min|ETH|hoy|2": [
+     239,
+     239
+    ],
+    "naive_T+0|5min|ETH|hoy|4": [
+     201,
+     201
+    ],
+    "precierre_T-45|5min|BTC|hoy|0": [
+     283,
+     271
+    ],
+    "precierre_T-45|5min|BTC|hoy|1": [
+     263,
+     255
+    ],
+    "precierre_T-45|5min|BTC|hoy|2": [
+     239,
+     235
+    ],
+    "precierre_T-45|5min|BTC|hoy|4": [
+     201,
+     201
+    ],
+    "naive_T+0|5min|BTC|hoy|0": [
+     283,
+     282
+    ],
+    "naive_T+0|5min|BTC|hoy|1": [
+     260,
+     260
+    ],
+    "naive_T+0|5min|BTC|hoy|2": [
+     238,
+     238
+    ],
+    "naive_T+0|5min|BTC|hoy|4": [
+     207,
+     207
+    ],
+    "precierre_T-45|5min|XRP|hoy|0": [
+     282,
+     267
+    ],
+    "precierre_T-45|5min|XRP|hoy|1": [
+     265,
+     260
+    ],
+    "precierre_T-45|5min|XRP|hoy|2": [
+     249,
+     247
+    ],
+    "precierre_T-45|5min|XRP|hoy|4": [
+     208,
+     207
+    ],
+    "precierre_T-45|5min|XRP|polybolt|1": [
+     265,
+     261
+    ],
+    "precierre_T-45|5min|XRP|polybolt|2": [
+     247,
+     246
+    ],
+    "precierre_T-45|5min|XRP|polybolt|4": [
+     208,
+     208
+    ],
+    "precierre_T-45|5min|XRP|polybolt_t60a|1": [
+     265,
+     261
+    ],
+    "precierre_T-45|5min|XRP|polybolt_t60a|2": [
+     249,
+     248
+    ],
+    "precierre_T-45|5min|XRP|polybolt_t60a|4": [
+     203,
+     203
+    ],
+    "precierre_T-45|5min|XRP|polybolt_s30|1": [
+     265,
+     259
+    ],
+    "precierre_T-45|5min|XRP|polybolt_s30|2": [
+     250,
+     248
+    ],
+    "precierre_T-45|5min|XRP|polybolt_s30|4": [
+     212,
+     211
+    ],
+    "naive_T+0|5min|XRP|hoy|0": [
+     282,
+     281
+    ],
+    "naive_T+0|5min|XRP|hoy|1": [
+     263,
+     263
+    ],
+    "naive_T+0|5min|XRP|hoy|2": [
+     250,
+     250
+    ],
+    "naive_T+0|5min|XRP|hoy|4": [
+     212,
+     212
+    ],
+    "naive_T+0|5min|XRP|polybolt|2": [
+     250,
+     250
+    ],
+    "naive_T+0|5min|XRP|polybolt|4": [
+     212,
+     212
+    ],
+    "naive_T+0|5min|XRP|polybolt_t60a|2": [
+     250,
+     250
+    ],
+    "naive_T+0|5min|XRP|polybolt_t60a|4": [
+     211,
+     211
+    ],
+    "naive_T+0|5min|XRP|polybolt_s30|2": [
+     249,
+     248
+    ],
+    "naive_T+0|5min|XRP|polybolt_s30|4": [
+     214,
+     214
+    ],
+    "precierre_T-45|5min|DOGE|hoy|4": [
+     211,
+     211
+    ],
+    "naive_T+0|5min|DOGE|hoy|2": [
+     241,
+     241
+    ],
+    "naive_T+0|5min|DOGE|hoy|4": [
+     217,
+     217
+    ],
+    "precierre_T-45|15min|TODOS|polybolt|0": [
+     566,
+     548
+    ],
+    "precierre_T-45|15min|SOL|polybolt|0": [
+     94,
+     92
+    ],
+    "precierre_T-45|15min|TODOS|polybolt|1": [
+     541,
+     533
+    ],
+    "precierre_T-45|15min|SOL|polybolt|1": [
+     89,
+     88
+    ],
+    "precierre_T-45|15min|TODOS|polybolt|2": [
+     523,
+     518
+    ],
+    "precierre_T-45|15min|SOL|polybolt|2": [
+     88,
+     87
+    ],
+    "precierre_T-45|15min|TODOS|polybolt|4": [
+     473,
+     473
+    ],
+    "precierre_T-45|15min|SOL|polybolt|4": [
+     81,
+     81
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_t60a|0": [
+     566,
+     549
+    ],
+    "precierre_T-45|15min|SOL|polybolt_t60a|0": [
+     94,
+     92
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_t60a|1": [
+     543,
+     535
+    ],
+    "precierre_T-45|15min|SOL|polybolt_t60a|1": [
+     89,
+     88
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_t60a|2": [
+     521,
+     516
+    ],
+    "precierre_T-45|15min|SOL|polybolt_t60a|2": [
+     88,
+     87
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_t60a|4": [
+     472,
+     472
+    ],
+    "precierre_T-45|15min|SOL|polybolt_t60a|4": [
+     81,
+     81
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_s30|0": [
+     566,
+     545
+    ],
+    "precierre_T-45|15min|SOL|polybolt_s30|0": [
+     94,
+     92
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_s30|1": [
+     545,
+     533
+    ],
+    "precierre_T-45|15min|SOL|polybolt_s30|1": [
+     93,
+     92
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_s30|2": [
+     523,
+     519
+    ],
+    "precierre_T-45|15min|SOL|polybolt_s30|2": [
+     88,
+     88
+    ],
+    "precierre_T-45|15min|TODOS|polybolt_s30|4": [
+     478,
+     476
+    ],
+    "precierre_T-45|15min|SOL|polybolt_s30|4": [
+     81,
+     81
+    ],
+    "naive_T+0|15min|TODOS|polybolt|0": [
+     566,
+     563
+    ],
+    "naive_T+0|15min|SOL|polybolt|0": [
+     94,
+     93
+    ],
+    "naive_T+0|15min|TODOS|polybolt|1": [
+     537,
+     537
+    ],
+    "naive_T+0|15min|SOL|polybolt|1": [
+     89,
+     89
+    ],
+    "naive_T+0|15min|TODOS|polybolt|2": [
+     519,
+     519
+    ],
+    "naive_T+0|15min|SOL|polybolt|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|TODOS|polybolt|4": [
+     473,
+     473
+    ],
+    "naive_T+0|15min|SOL|polybolt|4": [
+     79,
+     79
+    ],
+    "naive_T+0|15min|TODOS|polybolt_t60a|0": [
+     566,
+     564
+    ],
+    "naive_T+0|15min|SOL|polybolt_t60a|0": [
+     94,
+     93
+    ],
+    "naive_T+0|15min|TODOS|polybolt_t60a|1": [
+     539,
+     539
+    ],
+    "naive_T+0|15min|SOL|polybolt_t60a|1": [
+     90,
+     90
+    ],
+    "naive_T+0|15min|TODOS|polybolt_t60a|2": [
+     518,
+     518
+    ],
+    "naive_T+0|15min|SOL|polybolt_t60a|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|TODOS|polybolt_t60a|4": [
+     473,
+     473
+    ],
+    "naive_T+0|15min|SOL|polybolt_t60a|4": [
+     79,
+     79
+    ],
+    "naive_T+0|15min|TODOS|polybolt_s30|0": [
+     566,
+     554
+    ],
+    "naive_T+0|15min|SOL|polybolt_s30|0": [
+     94,
+     93
+    ],
+    "naive_T+0|15min|TODOS|polybolt_s30|1": [
+     542,
+     538
+    ],
+    "naive_T+0|15min|SOL|polybolt_s30|1": [
+     90,
+     89
+    ],
+    "naive_T+0|15min|TODOS|polybolt_s30|2": [
+     522,
+     520
+    ],
+    "naive_T+0|15min|SOL|polybolt_s30|2": [
+     88,
+     87
+    ],
+    "naive_T+0|15min|TODOS|polybolt_s30|4": [
+     474,
+     473
+    ],
+    "naive_T+0|15min|SOL|polybolt_s30|4": [
+     80,
+     80
+    ],
+    "precierre_T-45|15min|BNB|polybolt|0": [
+     95,
+     94
+    ],
+    "precierre_T-45|15min|BNB|polybolt|1": [
+     94,
+     93
+    ],
+    "precierre_T-45|15min|BNB|polybolt|2": [
+     90,
+     89
+    ],
+    "precierre_T-45|15min|BNB|polybolt|4": [
+     81,
+     81
+    ],
+    "precierre_T-45|15min|BNB|polybolt_t60a|0": [
+     95,
+     94
+    ],
+    "precierre_T-45|15min|BNB|polybolt_t60a|1": [
+     94,
+     93
+    ],
+    "precierre_T-45|15min|BNB|polybolt_t60a|2": [
+     90,
+     89
+    ],
+    "precierre_T-45|15min|BNB|polybolt_t60a|4": [
+     81,
+     81
+    ],
+    "precierre_T-45|15min|BNB|polybolt_s30|0": [
+     95,
+     94
+    ],
+    "precierre_T-45|15min|BNB|polybolt_s30|1": [
+     93,
+     92
+    ],
+    "precierre_T-45|15min|BNB|polybolt_s30|2": [
+     90,
+     89
+    ],
+    "precierre_T-45|15min|BNB|polybolt_s30|4": [
+     83,
+     82
+    ],
+    "naive_T+0|15min|BNB|polybolt|0": [
+     95,
+     95
+    ],
+    "naive_T+0|15min|BNB|polybolt|1": [
+     91,
+     91
+    ],
+    "naive_T+0|15min|BNB|polybolt|2": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|BNB|polybolt|4": [
+     82,
+     82
+    ],
+    "naive_T+0|15min|BNB|polybolt_t60a|0": [
+     95,
+     95
+    ],
+    "naive_T+0|15min|BNB|polybolt_t60a|1": [
+     91,
+     91
+    ],
+    "naive_T+0|15min|BNB|polybolt_t60a|2": [
+     87,
+     87
+    ],
+    "naive_T+0|15min|BNB|polybolt_t60a|4": [
+     82,
+     82
+    ],
+    "naive_T+0|15min|BNB|polybolt_s30|0": [
+     95,
+     92
+    ],
+    "naive_T+0|15min|BNB|polybolt_s30|1": [
+     91,
+     91
+    ],
+    "naive_T+0|15min|BNB|polybolt_s30|2": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|BNB|polybolt_s30|4": [
+     81,
+     81
+    ],
+    "precierre_T-45|15min|DOGE|polybolt|0": [
+     94,
+     92
+    ],
+    "precierre_T-45|15min|DOGE|polybolt|1": [
+     88,
+     88
+    ],
+    "precierre_T-45|15min|DOGE|polybolt|2": [
+     87,
+     87
+    ],
+    "precierre_T-45|15min|DOGE|polybolt|4": [
+     80,
+     80
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_t60a|0": [
+     94,
+     93
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_t60a|1": [
+     89,
+     89
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_t60a|2": [
+     86,
+     86
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_t60a|4": [
+     80,
+     80
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_s30|0": [
+     94,
+     92
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_s30|1": [
+     90,
+     88
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_s30|2": [
+     88,
+     88
+    ],
+    "precierre_T-45|15min|DOGE|polybolt_s30|4": [
+     80,
+     80
+    ],
+    "naive_T+0|15min|DOGE|polybolt|0": [
+     94,
+     94
+    ],
+    "naive_T+0|15min|DOGE|polybolt|1": [
+     89,
+     89
+    ],
+    "naive_T+0|15min|DOGE|polybolt|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|DOGE|polybolt|4": [
+     78,
+     78
+    ],
+    "naive_T+0|15min|DOGE|polybolt_t60a|0": [
+     94,
+     94
+    ],
+    "naive_T+0|15min|DOGE|polybolt_t60a|1": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|DOGE|polybolt_t60a|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|DOGE|polybolt_t60a|4": [
+     78,
+     78
+    ],
+    "naive_T+0|15min|DOGE|polybolt_s30|0": [
+     94,
+     93
+    ],
+    "naive_T+0|15min|DOGE|polybolt_s30|1": [
+     91,
+     90
+    ],
+    "naive_T+0|15min|DOGE|polybolt_s30|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|DOGE|polybolt_s30|4": [
+     77,
+     77
+    ],
+    "precierre_T-45|15min|ETH|polybolt|0": [
+     94,
+     90
+    ],
+    "precierre_T-45|15min|ETH|polybolt|1": [
+     93,
+     90
+    ],
+    "precierre_T-45|15min|ETH|polybolt|2": [
+     89,
+     88
+    ],
+    "precierre_T-45|15min|ETH|polybolt|4": [
+     78,
+     78
+    ],
+    "precierre_T-45|15min|ETH|polybolt_t60a|0": [
+     94,
+     90
+    ],
+    "precierre_T-45|15min|ETH|polybolt_t60a|1": [
+     92,
+     90
+    ],
+    "precierre_T-45|15min|ETH|polybolt_t60a|2": [
+     89,
+     88
+    ],
+    "precierre_T-45|15min|ETH|polybolt_t60a|4": [
+     77,
+     77
+    ],
+    "precierre_T-45|15min|ETH|polybolt_s30|0": [
+     94,
+     90
+    ],
+    "precierre_T-45|15min|ETH|polybolt_s30|1": [
+     91,
+     88
+    ],
+    "precierre_T-45|15min|ETH|polybolt_s30|2": [
+     87,
+     85
+    ],
+    "precierre_T-45|15min|ETH|polybolt_s30|4": [
+     77,
+     77
+    ],
+    "naive_T+0|15min|ETH|polybolt|0": [
+     94,
+     94
+    ],
+    "naive_T+0|15min|ETH|polybolt|1": [
+     92,
+     92
+    ],
+    "naive_T+0|15min|ETH|polybolt|2": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|ETH|polybolt|4": [
+     78,
+     78
+    ],
+    "naive_T+0|15min|ETH|polybolt_t60a|0": [
+     94,
+     94
+    ],
+    "naive_T+0|15min|ETH|polybolt_t60a|1": [
+     92,
+     92
+    ],
+    "naive_T+0|15min|ETH|polybolt_t60a|2": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|ETH|polybolt_t60a|4": [
+     78,
+     78
+    ],
+    "naive_T+0|15min|ETH|polybolt_s30|0": [
+     94,
+     93
+    ],
+    "naive_T+0|15min|ETH|polybolt_s30|1": [
+     90,
+     90
+    ],
+    "naive_T+0|15min|ETH|polybolt_s30|2": [
+     87,
+     87
+    ],
+    "naive_T+0|15min|ETH|polybolt_s30|4": [
+     78,
+     78
+    ],
+    "precierre_T-45|15min|BTC|polybolt|0": [
+     95,
+     89
+    ],
+    "precierre_T-45|15min|BTC|polybolt|1": [
+     89,
+     87
+    ],
+    "precierre_T-45|15min|BTC|polybolt|2": [
+     86,
+     84
+    ],
+    "precierre_T-45|15min|BTC|polybolt|4": [
+     75,
+     75
+    ],
+    "precierre_T-45|15min|BTC|polybolt_t60a|0": [
+     95,
+     89
+    ],
+    "precierre_T-45|15min|BTC|polybolt_t60a|1": [
+     90,
+     88
+    ],
+    "precierre_T-45|15min|BTC|polybolt_t60a|2": [
+     85,
+     83
+    ],
+    "precierre_T-45|15min|BTC|polybolt_t60a|4": [
+     75,
+     75
+    ],
+    "precierre_T-45|15min|BTC|polybolt_s30|0": [
+     95,
+     89
+    ],
+    "precierre_T-45|15min|BTC|polybolt_s30|1": [
+     90,
+     87
+    ],
+    "precierre_T-45|15min|BTC|polybolt_s30|2": [
+     86,
+     85
+    ],
+    "precierre_T-45|15min|BTC|polybolt_s30|4": [
+     77,
+     76
+    ],
+    "naive_T+0|15min|BTC|polybolt|0": [
+     95,
+     93
+    ],
+    "naive_T+0|15min|BTC|polybolt|1": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|BTC|polybolt|2": [
+     85,
+     85
+    ],
+    "naive_T+0|15min|BTC|polybolt|4": [
+     75,
+     75
+    ],
+    "naive_T+0|15min|BTC|polybolt_t60a|0": [
+     95,
+     94
+    ],
+    "naive_T+0|15min|BTC|polybolt_t60a|1": [
+     89,
+     89
+    ],
+    "naive_T+0|15min|BTC|polybolt_t60a|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|BTC|polybolt_t60a|4": [
+     75,
+     75
+    ],
+    "naive_T+0|15min|BTC|polybolt_s30|0": [
+     95,
+     92
+    ],
+    "naive_T+0|15min|BTC|polybolt_s30|1": [
+     91,
+     90
+    ],
+    "naive_T+0|15min|BTC|polybolt_s30|2": [
+     88,
+     87
+    ],
+    "naive_T+0|15min|BTC|polybolt_s30|4": [
+     77,
+     76
+    ],
+    "precierre_T-45|15min|XRP|polybolt|0": [
+     94,
+     91
+    ],
+    "precierre_T-45|15min|XRP|polybolt|1": [
+     88,
+     87
+    ],
+    "precierre_T-45|15min|XRP|polybolt|2": [
+     83,
+     83
+    ],
+    "precierre_T-45|15min|XRP|polybolt|4": [
+     78,
+     78
+    ],
+    "precierre_T-45|15min|XRP|polybolt_t60a|0": [
+     94,
+     91
+    ],
+    "precierre_T-45|15min|XRP|polybolt_t60a|1": [
+     89,
+     87
+    ],
+    "precierre_T-45|15min|XRP|polybolt_t60a|2": [
+     83,
+     83
+    ],
+    "precierre_T-45|15min|XRP|polybolt_t60a|4": [
+     78,
+     78
+    ],
+    "precierre_T-45|15min|XRP|polybolt_s30|0": [
+     94,
+     88
+    ],
+    "precierre_T-45|15min|XRP|polybolt_s30|1": [
+     88,
+     86
+    ],
+    "precierre_T-45|15min|XRP|polybolt_s30|2": [
+     84,
+     84
+    ],
+    "precierre_T-45|15min|XRP|polybolt_s30|4": [
+     80,
+     80
+    ],
+    "naive_T+0|15min|XRP|polybolt|0": [
+     94,
+     94
+    ],
+    "naive_T+0|15min|XRP|polybolt|1": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|XRP|polybolt|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|XRP|polybolt|4": [
+     81,
+     81
+    ],
+    "naive_T+0|15min|XRP|polybolt_t60a|0": [
+     94,
+     94
+    ],
+    "naive_T+0|15min|XRP|polybolt_t60a|1": [
+     89,
+     89
+    ],
+    "naive_T+0|15min|XRP|polybolt_t60a|2": [
+     85,
+     85
+    ],
+    "naive_T+0|15min|XRP|polybolt_t60a|4": [
+     81,
+     81
+    ],
+    "naive_T+0|15min|XRP|polybolt_s30|0": [
+     94,
+     91
+    ],
+    "naive_T+0|15min|XRP|polybolt_s30|1": [
+     89,
+     88
+    ],
+    "naive_T+0|15min|XRP|polybolt_s30|2": [
+     85,
+     85
+    ],
+    "naive_T+0|15min|XRP|polybolt_s30|4": [
+     81,
+     81
+    ],
+    "precierre_T-45|15min|TODOS|hoy|0": [
+     560,
+     543
+    ],
+    "precierre_T-45|15min|BNB|hoy|0": [
+     94,
+     93
+    ],
+    "precierre_T-45|15min|TODOS|hoy|1": [
+     537,
+     529
+    ],
+    "precierre_T-45|15min|BNB|hoy|1": [
+     93,
+     92
+    ],
+    "precierre_T-45|15min|TODOS|hoy|2": [
+     517,
+     513
+    ],
+    "precierre_T-45|15min|BNB|hoy|2": [
+     89,
+     88
+    ],
+    "precierre_T-45|15min|TODOS|hoy|4": [
+     468,
+     468
+    ],
+    "precierre_T-45|15min|BNB|hoy|4": [
+     80,
+     80
+    ],
+    "precierre_T-45|15min|TODOS|pareado>=2bps": [
+     516,
+     0,
+     0
+    ],
+    "precierre_T-45|15min|TODOS|pareado>=2bps|polybolt_t60a": [
+     514,
+     0,
+     0
+    ],
+    "precierre_T-45|15min|TODOS|pareado>=2bps|polybolt_s30": [
+     510,
+     0,
+     0
+    ],
+    "naive_T+0|15min|TODOS|hoy|0": [
+     560,
+     559
+    ],
+    "naive_T+0|15min|BNB|hoy|0": [
+     94,
+     94
+    ],
+    "naive_T+0|15min|TODOS|hoy|1": [
+     532,
+     532
+    ],
+    "naive_T+0|15min|BNB|hoy|1": [
+     90,
+     90
+    ],
+    "naive_T+0|15min|TODOS|hoy|2": [
+     511,
+     511
+    ],
+    "naive_T+0|15min|BNB|hoy|2": [
+     86,
+     86
+    ],
+    "naive_T+0|15min|TODOS|hoy|4": [
+     466,
+     466
+    ],
+    "naive_T+0|15min|BNB|hoy|4": [
+     81,
+     81
+    ],
+    "naive_T+0|15min|TODOS|pareado>=2bps": [
+     510,
+     0,
+     0
+    ],
+    "naive_T+0|15min|TODOS|pareado>=2bps|polybolt_t60a": [
+     511,
+     0,
+     0
+    ],
+    "naive_T+0|15min|TODOS|pareado>=2bps|polybolt_s30": [
+     503,
+     0,
+     0
+    ],
+    "precierre_T-45|15min|BTC|hoy|0": [
+     94,
+     88
+    ],
+    "precierre_T-45|15min|BTC|hoy|1": [
+     89,
+     87
+    ],
+    "precierre_T-45|15min|BTC|hoy|2": [
+     86,
+     84
+    ],
+    "precierre_T-45|15min|BTC|hoy|4": [
+     75,
+     75
+    ],
+    "naive_T+0|15min|BTC|hoy|0": [
+     94,
+     93
+    ],
+    "naive_T+0|15min|BTC|hoy|1": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|BTC|hoy|2": [
+     85,
+     85
+    ],
+    "naive_T+0|15min|BTC|hoy|4": [
+     74,
+     74
+    ],
+    "precierre_T-45|15min|XRP|hoy|0": [
+     93,
+     90
+    ],
+    "precierre_T-45|15min|XRP|hoy|1": [
+     88,
+     86
+    ],
+    "precierre_T-45|15min|XRP|hoy|2": [
+     82,
+     82
+    ],
+    "naive_T+0|15min|XRP|hoy|0": [
+     93,
+     93
+    ],
+    "naive_T+0|15min|XRP|hoy|1": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|XRP|hoy|2": [
+     84,
+     84
+    ],
+    "naive_T+0|15min|XRP|hoy|4": [
+     80,
+     80
+    ],
+    "precierre_T-45|15min|SOL|hoy|0": [
+     93,
+     91
+    ],
+    "precierre_T-45|15min|SOL|hoy|1": [
+     88,
+     87
+    ],
+    "precierre_T-45|15min|SOL|hoy|2": [
+     86,
+     86
+    ],
+    "precierre_T-45|15min|SOL|hoy|4": [
+     81,
+     81
+    ],
+    "naive_T+0|15min|SOL|hoy|0": [
+     93,
+     93
+    ],
+    "naive_T+0|15min|SOL|hoy|1": [
+     88,
+     88
+    ],
+    "naive_T+0|15min|SOL|hoy|2": [
+     85,
+     85
+    ],
+    "naive_T+0|15min|SOL|hoy|4": [
+     78,
+     78
+    ],
+    "precierre_T-45|15min|DOGE|hoy|0": [
+     93,
+     92
+    ],
+    "precierre_T-45|15min|DOGE|hoy|1": [
+     88,
+     88
+    ],
+    "precierre_T-45|15min|DOGE|hoy|2": [
+     86,
+     86
+    ],
+    "precierre_T-45|15min|DOGE|hoy|4": [
+     79,
+     79
+    ],
+    "naive_T+0|15min|DOGE|hoy|0": [
+     93,
+     93
+    ],
+    "naive_T+0|15min|DOGE|hoy|1": [
+     87,
+     87
+    ],
+    "naive_T+0|15min|DOGE|hoy|2": [
+     85,
+     85
+    ],
+    "naive_T+0|15min|DOGE|hoy|4": [
+     76,
+     76
+    ],
+    "precierre_T-45|15min|ETH|hoy|0": [
+     93,
+     89
+    ],
+    "precierre_T-45|15min|ETH|hoy|1": [
+     91,
+     89
+    ],
+    "naive_T+0|15min|ETH|hoy|0": [
+     93,
+     93
+    ],
+    "naive_T+0|15min|ETH|hoy|1": [
+     91,
+     91
+    ],
+    "naive_T+0|15min|ETH|hoy|2": [
+     86,
+     86
+    ],
+    "precierre_T-45|15min|ETH|hoy|2": [
+     88,
+     87
+    ],
+    "precierre_T-45|15min|ETH|hoy|4": [
+     76,
+     76
+    ],
+    "naive_T+0|15min|ETH|hoy|4": [
+     77,
+     77
+    ],
+    "precierre_T-45|15min|XRP|hoy|4": [
+     77,
+     77
     ]
    }
   }
