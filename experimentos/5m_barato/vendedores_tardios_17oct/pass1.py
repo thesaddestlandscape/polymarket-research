@@ -6,6 +6,7 @@ import csv, gzip, sys, json
 from collections import defaultdict, deque
 VOL = "/mnt/HC_Volume_106538179"
 EXCH = "0xe111180000d2663c0091e4f400237545b87b996b"
+EXCHS = {EXCH, "0xe3333700ca9d93003f00f0f71f8515005f6c00aa"}   # 3-Dic: + ExchangeV3 (Protocol V2; m5_onchain trae V1+V3)
 d = sys.argv[1]
 OUT = sys.argv[2]
 tok = {}
@@ -78,8 +79,8 @@ cur_tx = None
 last_prune = 0
 def procesar_tx(rows):
     # rows: lista de (tipo, ts, tx, li, maker, taker, side, token, ma, ta)
-    mk = [r for r in rows if r[5] != EXCH]
-    tkr = [r for r in rows if r[5] == EXCH]
+    mk = [r for r in rows if r[5].lower() not in EXCHS]
+    tkr = [r for r in rows if r[5].lower() in EXCHS]
     # mapa taker wallet -> su fila EXCH (puede haber varias match en una tx)
     tkmap = {}
     for r in tkr:
