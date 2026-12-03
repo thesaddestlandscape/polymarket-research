@@ -131,6 +131,39 @@ def test_run_scripts_v3_exigen_modulos_y_apuntan_a_v7():
     b = _txt('run_f7_btc_dia_v7.sh'); assert 'v7_btc' in b and 'run_f7_dia_v3.sh' in b and 'v6' not in b.replace('VALIDO', '')
     l = _txt('lanza_f7_btc_v7.sh'); assert 'run_f7_btc_dia_v7.sh' in l and 'f7_g1_sello.py verifica' in l and '--runner $F7C/run_f7_btc_dia.sh' not in l
 
+def test_sellados_g1b_fail_closed_registra_y_comparan():
+    """G-1b: engine_v5_ms2/lv_a_siml/... cargados con sha != sellado => SystemExit; coinciden => manifiesto con sello_coincide; modulos de /root/polymarket-research-dev/ se registran."""
+    import hashlib
+    assert {'engine_v5_ms2', 'lv_a_siml', 'engine_v4', 'passT_v4', 'engine', 'capt', 'engine_v3', 'engine_clock', 'relojes'} <= set(G1.SELLADOS)
+    assert G1.DEVR.endswith('/') and not G1.DEVBK.startswith(G1.DEVR) and not G1.F4.startswith(G1.DEVR)
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, 'engine_v5_ms2.py'); open(p, 'w').write('x=1\n'); sha = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+        try:
+            G1.verifica({'engine_v5_ms2': _m(p)})
+        except SystemExit as e:
+            assert 'sellado' in str(e) and 'engine_v5_ms2' in str(e)
+        else:
+            raise AssertionError('sha distinto del sellado no fallo')
+        orig = dict(G1.SELLADOS)
+        try:
+            G1.SELLADOS['engine_v5_ms2'] = (sha[:16], p, 'test')
+            assert 'engine_v5_ms2' in G1.verifica({'engine_v5_ms2': _m(p)})
+            m = G1.registra(d, '2026-11-25', {'engine_v5_ms2': _m(p)})
+        finally:
+            G1.SELLADOS.clear(); G1.SELLADOS.update(orig)
+        j = json.load(open(os.path.join(d, 'f7_modulos_2026-11-25.json')))['modulos']
+        assert j['engine_v5_ms2']['cargado'] and j['engine_v5_ms2']['sello_coincide'] is True and j['engine_v5_ms2']['sha256'] == sha
+        assert j['lv_a_siml']['sello_esperado'] == '2466a2f83b46cd6b' and 'sello_coincide' in j['lv_a_siml']
+    rel = G1.modulos_relevantes({'capt': _m(G1.DEVR + 'misiones/otro/capt.py'), 'zzz': _m(G1.DEVR + 'x/zzz.py'), 'os': _m('/usr/lib/python3/os.py')})
+    assert set(rel) == {'capt', 'zzz'}, rel                          # lo que cuelga de /root/polymarket-research-dev/ se registra aunque no sea bk_*
+
+def test_sellados_g1b_ficheros_reales_coinciden_con_el_sello():
+    """Los ficheros canonicos AHORA en disco coinciden con los sha sellados (si alguien edita engine_v5_ms2/lv_a_siml/passT_v4... este test y la sim fallan)."""
+    import hashlib
+    for n, (esp, ruta, fuente) in G1.SELLADOS.items():
+        assert os.path.isfile(ruta), (n, ruta)
+        assert hashlib.sha256(open(ruta, 'rb').read()).hexdigest().startswith(esp), (n, fuente)
+
 if __name__ == '__main__':
     for k, v in sorted(globals().items()):
         if k.startswith('test_'):
