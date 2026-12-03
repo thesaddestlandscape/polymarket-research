@@ -1,6 +1,6 @@
 {
  "cutoff_utc": "2026-09-29T09:29:27+00:00",
- "generado_utc": "2026-12-02T08:50:27+00:00",
+ "generado_utc": "2026-12-03T08:50:21+00:00",
  "items": [
   {
    "tupla": "GBM_LATE_15M_MULTIHORIZONTE#ETH#15min#BUY_NO",
@@ -8,10 +8,10 @@
    "n_hist": 41,
    "ev_hist": 0.6267,
    "fill_libro_real": 0.42,
-   "n_fwd": 41,
-   "dias_fwd": 18,
-   "ev_fwd": 0.1364,
-   "ic_lo_fwd": -0.1827,
+   "n_fwd": 38,
+   "dias_fwd": 17,
+   "ev_fwd": 0.1646,
+   "ic_lo_fwd": -0.17,
    "veredicto": "sin_concluir"
   },
   {
@@ -20,10 +20,10 @@
    "n_hist": 45,
    "ev_hist": 0.4318,
    "fill_libro_real": 0.35,
-   "n_fwd": 31,
-   "dias_fwd": 13,
-   "ev_fwd": 0.1695,
-   "ic_lo_fwd": -0.0571,
+   "n_fwd": 28,
+   "dias_fwd": 12,
+   "ev_fwd": 0.1633,
+   "ic_lo_fwd": -0.1102,
    "veredicto": "sin_concluir"
   },
   {
@@ -35,7 +35,7 @@
    "n_fwd": 100,
    "dias_fwd": 19,
    "ev_fwd": -0.0474,
-   "ic_lo_fwd": -0.2089,
+   "ic_lo_fwd": -0.2118,
    "veredicto": "refutado_forward"
   },
   {
@@ -44,10 +44,10 @@
    "n_hist": 40,
    "ev_hist": 0.3379,
    "fill_libro_real": 0.307,
-   "n_fwd": 39,
-   "dias_fwd": 19,
-   "ev_fwd": -0.1909,
-   "ic_lo_fwd": -0.43,
+   "n_fwd": 38,
+   "dias_fwd": 18,
+   "ev_fwd": -0.1696,
+   "ic_lo_fwd": -0.4085,
    "veredicto": "refutado_forward"
   },
   {
@@ -56,10 +56,10 @@
    "n_hist": 58,
    "ev_hist": 0.2717,
    "fill_libro_real": 0.218,
-   "n_fwd": 62,
-   "dias_fwd": 21,
-   "ev_fwd": 0.0324,
-   "ic_lo_fwd": -0.1552,
+   "n_fwd": 59,
+   "dias_fwd": 20,
+   "ev_fwd": 0.0121,
+   "ic_lo_fwd": -0.195,
    "veredicto": "sin_concluir"
   },
   {
@@ -80,10 +80,10 @@
    "n_hist": 114,
    "ev_hist": 0.2597,
    "fill_libro_real": 0.338,
-   "n_fwd": 79,
-   "dias_fwd": 12,
-   "ev_fwd": -0.0821,
-   "ic_lo_fwd": -0.3044,
+   "n_fwd": 71,
+   "dias_fwd": 11,
+   "ev_fwd": -0.1122,
+   "ic_lo_fwd": -0.3508,
    "veredicto": "refutado_forward"
   },
   {
@@ -92,10 +92,10 @@
    "n_hist": 121,
    "ev_hist": 0.2135,
    "fill_libro_real": 0.413,
-   "n_fwd": 63,
-   "dias_fwd": 12,
-   "ev_fwd": 0.1548,
-   "ic_lo_fwd": -0.1389,
+   "n_fwd": 58,
+   "dias_fwd": 11,
+   "ev_fwd": 0.1464,
+   "ic_lo_fwd": -0.1475,
    "veredicto": "sin_concluir"
   },
   {
@@ -104,10 +104,10 @@
    "n_hist": 76,
    "ev_hist": 0.2029,
    "fill_libro_real": 0.274,
-   "n_fwd": 84,
+   "n_fwd": 80,
    "dias_fwd": 21,
-   "ev_fwd": 0.1085,
-   "ic_lo_fwd": -0.0334,
+   "ev_fwd": 0.1088,
+   "ic_lo_fwd": -0.0479,
    "veredicto": "sin_concluir"
   },
   {
@@ -116,10 +116,10 @@
    "n_hist": 62,
    "ev_hist": 0.1559,
    "fill_libro_real": 0.107,
-   "n_fwd": 35,
-   "dias_fwd": 16,
-   "ev_fwd": -0.1214,
-   "ic_lo_fwd": -0.2603,
+   "n_fwd": 34,
+   "dias_fwd": 15,
+   "ev_fwd": -0.0955,
+   "ic_lo_fwd": -0.2275,
    "veredicto": "refutado_forward"
   },
   {
@@ -128,10 +128,10 @@
    "n_hist": 89,
    "ev_hist": 0.1531,
    "fill_libro_real": 0.175,
-   "n_fwd": 61,
-   "dias_fwd": 5,
-   "ev_fwd": -0.1311,
-   "ic_lo_fwd": -0.2141,
+   "n_fwd": 73,
+   "dias_fwd": 6,
+   "ev_fwd": -0.1286,
+   "ic_lo_fwd": -0.2372,
    "veredicto": "refutado_forward"
   },
   {
@@ -140,10 +140,10 @@
    "n_hist": 94,
    "ev_hist": 0.1357,
    "fill_libro_real": null,
-   "n_fwd": 111,
-   "dias_fwd": 20,
-   "ev_fwd": -0.0283,
-   "ic_lo_fwd": -0.1243,
+   "n_fwd": 105,
+   "dias_fwd": 19,
+   "ev_fwd": -0.0115,
+   "ic_lo_fwd": -0.1111,
    "veredicto": "refutado_forward"
   },
   {
@@ -152,10 +152,10 @@
    "n_hist": 138,
    "ev_hist": 0.1217,
    "fill_libro_real": 0.607,
-   "n_fwd": 157,
-   "dias_fwd": 20,
-   "ev_fwd": 0.0552,
-   "ic_lo_fwd": -0.0409,
+   "n_fwd": 156,
+   "dias_fwd": 21,
+   "ev_fwd": 0.0522,
+   "ic_lo_fwd": -0.0541,
    "veredicto": "sin_concluir"
   },
   {
@@ -164,10 +164,10 @@
    "n_hist": 115,
    "ev_hist": 0.1131,
    "fill_libro_real": 0.186,
-   "n_fwd": 215,
-   "dias_fwd": 20,
-   "ev_fwd": 0.0346,
-   "ic_lo_fwd": -0.0422,
+   "n_fwd": 212,
+   "dias_fwd": 19,
+   "ev_fwd": 0.0159,
+   "ic_lo_fwd": -0.0586,
    "veredicto": "sin_concluir"
   },
   {
@@ -176,10 +176,10 @@
    "n_hist": 116,
    "ev_hist": 0.1042,
    "fill_libro_real": 0.628,
-   "n_fwd": 148,
-   "dias_fwd": 21,
-   "ev_fwd": 0.1132,
-   "ic_lo_fwd": 0.0197,
+   "n_fwd": 140,
+   "dias_fwd": 20,
+   "ev_fwd": 0.135,
+   "ic_lo_fwd": 0.0288,
    "veredicto": "confirmado_forward"
   }
  ]
