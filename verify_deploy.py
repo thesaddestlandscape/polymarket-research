@@ -280,6 +280,16 @@ def probe_ok(spec: str | None, desde_epoch: float) -> tuple[bool, str]:
     return False, f"probe desconocido: {spec}"
 
 
+# 3-Dic: screens paradas A PROPOSITO por decision de Javi (sin proceso = PAUSADA, no CAIDO).
+# Reactivar: quitar de aqui y reponer en pipeline_watchdog.check_screens().
+PAUSADAS = {
+    "freezeestado": "PAUSADO-27NOV-RAM (OK Javi 27-Nov, misiones/5m_barato/docs/PAUSA_RAM_27nov.md)",
+    "curvacierre": "PAUSADO-27NOV-RAM (OK Javi 27-Nov, misiones/5m_barato/docs/PAUSA_RAM_27nov.md)",
+    "walletmirror": "pausa voluntaria 17-Nov (Javi): walletmirror/sports/weather",
+    "sportsfase0": "pausa voluntaria 17-Nov (Javi): walletmirror/sports/weather",
+}
+
+
 def estado() -> dict[str, dict]:
     res = {}
     for nombre, cfg in SCREENS.items():
@@ -289,7 +299,7 @@ def estado() -> dict[str, dict]:
         mas_nuevo = max(ficheros, key=lambda f: f.stat().st_mtime)
         mtime = mas_nuevo.stat().st_mtime
         if proc is None:
-            veredicto = "CAIDO"
+            veredicto = "PAUSADA" if nombre in PAUSADAS else "CAIDO"
         elif proc[1] < mtime:
             veredicto = "STALE"
         else:
@@ -306,11 +316,14 @@ def informe(est: dict) -> int:
         p = d["proc"]
         proc_str = (f"pid={p[0]} arrancado {time.strftime('%m-%d %H:%M', time.localtime(p[1]))}"
                     if p else "SIN PROCESO")
-        print(f"{'✅' if d['veredicto']=='FRESH' else '🚨'} {nombre:<8} {d['veredicto']:<6} "
+        icono = {"FRESH": "✅", "PAUSADA": "⏸"}.get(d["veredicto"], "🚨")
+        print(f"{icono} {nombre:<8} {d['veredicto']:<6} "
               f"{proc_str} | disco: {d['fichero_nuevo']} "
               f"{time.strftime('%m-%d %H:%M', time.localtime(d['mtime']))} "
               f"({d['n_modulos']} módulos vigilados)")
-        if d["veredicto"] != "FRESH":
+        if d["veredicto"] == "PAUSADA":
+            print(f"   ⏸ {PAUSADAS[nombre]}")
+        elif d["veredicto"] != "FRESH":
             peor = 1
     return peor
 

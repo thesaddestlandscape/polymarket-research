@@ -222,7 +222,7 @@ def medir_deploy_stale() -> dict:
     try:
         import verify_deploy
         est = verify_deploy.estado()
-        stale = [n for n, d in est.items() if d["veredicto"] != "FRESH"]
+        stale = [n for n, d in est.items() if d["veredicto"] not in ("FRESH", "PAUSADA")]
         return {"n_screens": len(est), "stale": stale}
     except Exception as e:
         return {"error": str(e)}
