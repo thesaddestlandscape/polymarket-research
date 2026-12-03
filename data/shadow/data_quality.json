@@ -1,17 +1,19 @@
 {
-  "timestamp_utc": "2026-12-03T13:02:21+00:00",
+  "timestamp_utc": "2026-12-03T13:07:44+00:00",
   "estado_global": "DEGRADED",
   "alertas": [
-    "rechazos_1h:21 (rango=0, spike=0)"
+    "rechazos_1h:24 (rango=0, spike=0)",
+    "BTC:divergencia_0.51%",
+    "ETH:divergencia_0.53%"
   ],
   "rechazos_1h": {
     "rango": 0,
     "spike": 0,
-    "total": 21,
+    "total": 24,
     "cambio_fuente": 56,
     "por_sym": {
-      "BTC": 7,
-      "ETH": 4,
+      "BTC": 8,
+      "ETH": 6,
       "SOL": 5,
       "XRP": 5
     }
@@ -19,51 +21,74 @@
   "assets": {
     "BTC": {
       "estado": "OK",
-      "n": 3213,
-      "age_seconds": 10.3,
-      "ultimo_precio": 51210.41,
+      "n": 3221,
+      "age_seconds": 12.3,
+      "ultimo_precio": 51504.455,
       "gaps": [],
       "alertas": []
     },
     "ETH": {
       "estado": "OK",
-      "n": 3213,
-      "age_seconds": 10.3,
-      "ultimo_precio": 1505.725,
+      "n": 3221,
+      "age_seconds": 12.3,
+      "ultimo_precio": 1513.79,
       "gaps": [],
       "alertas": []
     },
     "SOL": {
       "estado": "OK",
-      "n": 3213,
-      "age_seconds": 10.3,
-      "ultimo_precio": 63.75,
+      "n": 3221,
+      "age_seconds": 12.3,
+      "ultimo_precio": 63.64,
       "gaps": [],
       "alertas": []
     },
     "XRP": {
       "estado": "OK",
-      "n": 3213,
-      "age_seconds": 10.3,
-      "ultimo_precio": 0.8615,
+      "n": 3221,
+      "age_seconds": 12.3,
+      "ultimo_precio": 0.8611,
       "gaps": [],
       "alertas": []
     }
   },
   "cross_source": {
-    "timestamp_utc": "2026-12-03T12:58:24+00:00",
+    "timestamp_utc": "2026-12-03T13:04:03+00:00",
     "fuentes_activas": [
       "binance",
       "coinbase",
       "kraken"
     ],
     "consenso": {
-      "BTC": 51300.0,
-      "ETH": 1508.33,
-      "SOL": 63.24,
-      "XRP": 0.85606
+      "BTC": 51669.3,
+      "ETH": 1519.31,
+      "SOL": 63.74,
+      "XRP": 0.86184
     },
-    "alertas": [],
+    "alertas": [
+      {
+        "sym": "BTC",
+        "max_div_pct": 0.508,
+        "fuentes": {
+          "binance": 51766.04,
+          "coinbase": 51504.455,
+          "kraken": 51669.3
+        },
+        "consenso": 51669.3,
+        "accion": "ALERTA"
+      },
+      {
+        "sym": "ETH",
+        "max_div_pct": 0.528,
+        "fuentes": {
+          "binance": 1521.78,
+          "coinbase": 1513.79,
+          "kraken": 1519.31
+        },
+        "consenso": 1519.31,
+        "accion": "ALERTA"
+      }
+    ],
     "bloqueados": []
   }
 }
