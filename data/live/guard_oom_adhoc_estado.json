@@ -39,6 +39,11 @@
    "ts": "2026-12-02T21:04:49+00:00",
    "rss_mb": 1544,
    "cmd": "python3 -I -B -"
+  },
+  "1567362:362398273": {
+   "ts": "2026-12-03T08:38:19+00:00",
+   "rss_mb": 1524,
+   "cmd": ".venv/bin/python -c import sys; sys.path.insert(0,'/tmp/claude-0/-root-polymarket-research/dc85ef1e-492a-4794-8d93-2faacfdc6443/scratchpad/stub'); import runpy; sys.argv=['x']; runpy.run_path('vigia_y"
   }
  }
 }
