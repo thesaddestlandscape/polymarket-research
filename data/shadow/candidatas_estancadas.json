@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-02T07:43:58.795973+00:00",
+  "generado": "2026-12-03T07:47:33.137039+00:00",
   "cementerio": [
     {
       "clave": "FAVORITO_CONFIRMADO#BNB#240min",
@@ -59,9 +59,9 @@
     },
     {
       "clave": "FAVORITO_CONFIRMADO#DOGE#15min",
-      "n": 123,
-      "ic_bayes": -0.108,
-      "motivo": "IC_bayes=-0.108 n=123 conf=1.00 → edge_minimo=0.04",
+      "n": 124,
+      "ic_bayes": -0.1032,
+      "motivo": "IC_bayes=-0.103 n=124 conf=1.00 → edge_minimo=0.04",
       "viola_n_minimo": false
     },
     {
@@ -73,9 +73,9 @@
     },
     {
       "clave": "GBM_LATE_60M_FADE#SOL#60min",
-      "n": 238,
-      "ic_bayes": -0.2458,
-      "motivo": "IC_bayes=-0.246 n=238 conf=1.00 → DESACTIVADA",
+      "n": 239,
+      "ic_bayes": -0.2469,
+      "motivo": "IC_bayes=-0.247 n=239 conf=1.00 → DESACTIVADA",
       "viola_n_minimo": false
     },
     {
@@ -87,9 +87,9 @@
     },
     {
       "clave": "GBM_LATE_60M_FADE#BTC#60min",
-      "n": 302,
-      "ic_bayes": -0.25,
-      "motivo": "IC_bayes=-0.250 n=302 conf=1.00 → DESACTIVADA",
+      "n": 303,
+      "ic_bayes": -0.2508,
+      "motivo": "IC_bayes=-0.251 n=303 conf=1.00 → DESACTIVADA",
       "viola_n_minimo": false
     },
     {
@@ -101,135 +101,135 @@
     },
     {
       "clave": "PRICE_TARGET_GBM_FADE#SOL#atexpiry",
-      "n": 455,
-      "ic_bayes": -0.1915,
-      "motivo": "IC_bayes=-0.191 n=455 conf=1.00 → edge_minimo=0.04",
+      "n": 458,
+      "ic_bayes": -0.1935,
+      "motivo": "IC_bayes=-0.193 n=458 conf=1.00 → edge_minimo=0.04",
       "viola_n_minimo": false
     },
     {
       "clave": "PRICE_TARGET_GBM#BTC#atexpiry",
-      "n": 530,
-      "ic_bayes": -0.0677,
-      "motivo": "IC_bayes=-0.068 n=530 conf=1.00",
-      "viola_n_minimo": false
-    },
-    {
-      "clave": "LIQUIDACIONES_15M#XRP#15min",
-      "n": 533,
-      "ic_bayes": 0.0196,
-      "motivo": "IC_bayes=+0.020 n=533 conf=1.00",
+      "n": 535,
+      "ic_bayes": -0.0661,
+      "motivo": "IC_bayes=-0.066 n=535 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "PRICE_TARGET_GBM_FADE#ETH#atexpiry",
-      "n": 551,
-      "ic_bayes": -0.2034,
-      "motivo": "IC_bayes=-0.203 n=551 conf=1.00 → DESACTIVADA",
+      "n": 555,
+      "ic_bayes": -0.2038,
+      "motivo": "IC_bayes=-0.204 n=555 conf=1.00 → DESACTIVADA",
+      "viola_n_minimo": false
+    },
+    {
+      "clave": "LIQUIDACIONES_15M#XRP#15min",
+      "n": 557,
+      "ic_bayes": 0.0259,
+      "motivo": "IC_bayes=+0.026 n=557 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "PRICE_TARGET_GBM_FADE#BTC#atexpiry",
-      "n": 653,
-      "ic_bayes": -0.1733,
-      "motivo": "IC_bayes=-0.173 n=653 conf=1.00 → edge_minimo=0.04",
+      "n": 659,
+      "ic_bayes": -0.1732,
+      "motivo": "IC_bayes=-0.173 n=659 conf=1.00 → edge_minimo=0.04",
       "viola_n_minimo": false
     },
     {
       "clave": "LIQUIDACIONES_5M#SOL#5min",
-      "n": 839,
-      "ic_bayes": 0.0113,
-      "motivo": "IC_bayes=+0.011 n=839 conf=1.00",
+      "n": 840,
+      "ic_bayes": 0.0107,
+      "motivo": "IC_bayes=+0.011 n=840 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "GBM_LATE_60M_FADE#60min",
-      "n": 852,
-      "ic_bayes": -0.2424,
-      "motivo": "IC_bayes=-0.242 n=852 conf=1.00 → DESACTIVADA",
+      "n": 855,
+      "ic_bayes": -0.2433,
+      "motivo": "IC_bayes=-0.243 n=855 conf=1.00 → DESACTIVADA",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL#15min",
-      "n": 997,
-      "ic_bayes": 0.1547,
-      "motivo": "IC_bayes=+0.155 n=997 conf=1.00",
+      "n": 1006,
+      "ic_bayes": 0.1518,
+      "motivo": "IC_bayes=+0.152 n=1006 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#15min",
-      "n": 997,
-      "ic_bayes": 0.1547,
-      "motivo": "IC_bayes=+0.155 n=997 conf=1.00",
+      "n": 1006,
+      "ic_bayes": 0.1518,
+      "motivo": "IC_bayes=+0.152 n=1006 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "PRICE_TARGET_GBM_FADE#atexpiry",
-      "n": 1659,
-      "ic_bayes": -0.1887,
-      "motivo": "IC_bayes=-0.189 n=1659 conf=1.00 → edge_minimo=0.04",
+      "n": 1672,
+      "ic_bayes": -0.1894,
+      "motivo": "IC_bayes=-0.189 n=1672 conf=1.00 → edge_minimo=0.04",
       "viola_n_minimo": false
     },
     {
       "clave": "LIQUIDACIONES_5M#ETH#5min",
-      "n": 1859,
-      "ic_bayes": 0.025,
-      "motivo": "IC_bayes=+0.025 n=1859 conf=1.00",
+      "n": 1870,
+      "ic_bayes": 0.0262,
+      "motivo": "IC_bayes=+0.026 n=1870 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min",
-      "n": 5736,
-      "ic_bayes": 0.1931,
-      "motivo": "IC_bayes=+0.193 n=5736 conf=1.00",
+      "n": 5801,
+      "ic_bayes": 0.1921,
+      "motivo": "IC_bayes=+0.192 n=5801 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#XRP#15min",
-      "n": 8050,
-      "ic_bayes": 0.1819,
-      "motivo": "IC_bayes=+0.182 n=8050 conf=1.00",
+      "n": 8116,
+      "ic_bayes": 0.1812,
+      "motivo": "IC_bayes=+0.181 n=8116 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "UPDOWN_GBM_15M_TARDIO#XRP#15min",
-      "n": 8759,
-      "ic_bayes": -0.0516,
-      "motivo": "IC_bayes=-0.052 n=8759 conf=1.00",
+      "n": 8830,
+      "ic_bayes": -0.0512,
+      "motivo": "IC_bayes=-0.051 n=8830 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "UPDOWN_GBM_15M_TARDIO#SOL#15min",
-      "n": 8967,
-      "ic_bayes": -0.0569,
-      "motivo": "IC_bayes=-0.057 n=8967 conf=1.00",
+      "n": 9041,
+      "ic_bayes": -0.0562,
+      "motivo": "IC_bayes=-0.056 n=9041 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min",
-      "n": 21397,
-      "ic_bayes": 0.2177,
-      "motivo": "IC_bayes=+0.218 n=21397 conf=1.00",
+      "n": 21583,
+      "ic_bayes": 0.2174,
+      "motivo": "IC_bayes=+0.217 n=21583 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min",
-      "n": 21707,
-      "ic_bayes": 0.2054,
-      "motivo": "IC_bayes=+0.205 n=21707 conf=1.00",
+      "n": 21887,
+      "ic_bayes": 0.2049,
+      "motivo": "IC_bayes=+0.205 n=21887 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#15min",
-      "n": 37325,
-      "ic_bayes": 0.1869,
-      "motivo": "IC_bayes=+0.187 n=37325 conf=1.00",
+      "n": 37595,
+      "ic_bayes": 0.1862,
+      "motivo": "IC_bayes=+0.186 n=37595 conf=1.00",
       "viola_n_minimo": false
     },
     {
       "clave": "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#5min",
-      "n": 131646,
-      "ic_bayes": 0.199,
-      "motivo": "IC_bayes=+0.199 n=131646 conf=1.00",
+      "n": 132774,
+      "ic_bayes": 0.1988,
+      "motivo": "IC_bayes=+0.199 n=132774 conf=1.00",
       "viola_n_minimo": false
     }
   ],
@@ -238,559 +238,547 @@
       "clave": "BALLENAS_CONFIRMADAS_15M#DOGE#15min#BUY_NO",
       "n_hace_dias": 24,
       "n_hoy": 24,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_CONFIRMADAS_15M#DOGE#15min#BUY_YES",
       "n_hace_dias": 7,
       "n_hoy": 7,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_CONFIRMADAS_15M#SOL#15min#BUY_NO",
       "n_hace_dias": 141,
       "n_hoy": 141,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_CONFIRMADAS_15M#SOL#15min#BUY_YES",
       "n_hace_dias": 144,
       "n_hoy": 144,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_CONFIRMADAS_15M#XRP#15min#BUY_NO",
       "n_hace_dias": 70,
       "n_hoy": 70,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_CONFIRMADAS_15M#XRP#15min#BUY_YES",
       "n_hace_dias": 26,
       "n_hoy": 26,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_TARDIAS#DOGE#5min#BUY_YES",
       "n_hace_dias": 5129,
       "n_hoy": 5129,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO#BTC#240min#BUY_NO",
       "n_hace_dias": 28,
       "n_hoy": 28,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO#BTC#240min#BUY_YES",
       "n_hace_dias": 14,
       "n_hoy": 14,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO#DOGE#240min#BUY_NO",
       "n_hace_dias": 15,
       "n_hoy": 15,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO#ETH#240min#BUY_NO",
       "n_hace_dias": 10,
       "n_hoy": 10,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO#ETH#240min#BUY_YES",
       "n_hace_dias": 2,
       "n_hoy": 2,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO#XRP#15min#BUY_YES",
       "n_hace_dias": 28,
       "n_hoy": 28,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#SOL#15min#BUY_YES",
       "n_hace_dias": 1,
       "n_hoy": 1,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_EXTREMO#BNB#15min#BUY_YES",
       "n_hace_dias": 4,
       "n_hoy": 4,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_EXTREMO#DOGE#15min#BUY_YES",
       "n_hace_dias": 5,
       "n_hoy": 5,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_EXTREMO#ETH#15min#BUY_YES",
       "n_hace_dias": 528,
       "n_hoy": 528,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_EXTREMO#XRP#15min#BUY_YES",
       "n_hace_dias": 5,
       "n_hoy": 5,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#BTC#60min#BUY_YES",
       "n_hace_dias": 1243,
       "n_hoy": 1243,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#ETH#60min#BUY_YES",
       "n_hace_dias": 1332,
       "n_hoy": 1332,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#SOL#60min#BUY_YES",
       "n_hace_dias": 142,
       "n_hoy": 142,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_60MIN_EXTREMO#BTC#60min#BUY_YES",
       "n_hace_dias": 600,
       "n_hoy": 600,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_60MIN_EXTREMO#ETH#60min#BUY_YES",
       "n_hace_dias": 606,
       "n_hoy": 606,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_60MIN_EXTREMO#SOL#60min#BUY_YES",
       "n_hace_dias": 52,
       "n_hoy": 52,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL#15min#BUY_YES",
       "n_hace_dias": 781,
       "n_hoy": 781,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "PRICE_TARGET_GBM#BTC#atexpiry#BUY_YES",
       "n_hace_dias": 25,
       "n_hoy": 25,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "PRICE_TARGET_GBM#ETH#atexpiry#BUY_YES",
       "n_hace_dias": 19,
       "n_hoy": 19,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "PRICE_TARGET_GBM#SOL#atexpiry#BUY_YES",
       "n_hace_dias": 12,
       "n_hoy": 12,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "SMART_FLOW_1H#BTC#BUY_YES",
       "n_hace_dias": 12,
       "n_hoy": 12,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "SMART_FLOW_1H#ETH#BUY_YES",
       "n_hace_dias": 2,
       "n_hoy": 2,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "SMART_FLOW_1H#SOL#BUY_YES",
       "n_hace_dias": 1,
       "n_hoy": 1,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "SMART_FLOW_1H#XRP#BUY_YES",
       "n_hace_dias": 1,
       "n_hoy": 1,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "STREAK_FADE_15M#ETH#15min#BUY_YES",
       "n_hace_dias": 32,
       "n_hoy": 32,
-      "dias": 8
-    },
-    {
-      "clave": "STREAK_FADE_15M#SOL#15min#BUY_YES",
-      "n_hace_dias": 45,
-      "n_hoy": 45,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "STREAK_FADE_5M#DOGE#5min#BUY_YES",
       "n_hace_dias": 605,
       "n_hoy": 605,
-      "dias": 8
-    },
-    {
-      "clave": "STREAK_FADE_5M#SOL#5min#BUY_YES",
-      "n_hace_dias": 104,
-      "n_hoy": 104,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "STREAK_FADE_5M#XRP#5min#BUY_YES",
       "n_hace_dias": 847,
       "n_hoy": 847,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "STREAK_MOM_5M#XRP#5min#BUY_YES",
       "n_hace_dias": 1271,
       "n_hoy": 1271,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "UPDOWN_GBM_15M_TARDIO#DOGE#15min#BUY_YES",
       "n_hace_dias": 80,
       "n_hoy": 80,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "UPDOWN_OU_5M#BNB#5min#BUY_NO",
       "n_hace_dias": 289,
       "n_hoy": 289,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "UPDOWN_OU_5M#DOGE#5min#BUY_NO",
       "n_hace_dias": 26,
       "n_hoy": 26,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "UPDOWN_OU_5M#ETH#5min#BUY_NO",
       "n_hace_dias": 38,
       "n_hoy": 38,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "UPDOWN_OU_5M#ETH#5min#BUY_YES",
       "n_hace_dias": 67,
       "n_hoy": 67,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "UPDOWN_OU_5M#XRP#5min#BUY_NO",
       "n_hace_dias": 27,
       "n_hoy": 27,
-      "dias": 8
+      "dias": 7
     },
     {
-      "clave": "UPDOWN_OU_5M#XRP#5min#BUY_YES",
-      "n_hace_dias": 11,
-      "n_hoy": 11,
-      "dias": 8
-    },
-    {
-      "clave": "WEEKLY_PRICE#BTC#BUY_YES",
-      "n_hace_dias": 476,
-      "n_hoy": 476,
-      "dias": 8
+      "clave": "WEEKLY_PRICE#ETH#BUY_YES",
+      "n_hace_dias": 472,
+      "n_hoy": 472,
+      "dias": 7
     },
     {
       "clave": "WEEKLY_PRICE#SOL#BUY_YES",
       "n_hace_dias": 32,
       "n_hoy": 32,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_5M#BTC#5min#BUY_NO",
       "n_hace_dias": 37,
       "n_hoy": 37,
-      "dias": 8
+      "dias": 7
     },
     {
-      "clave": "LIQUIDACIONES_5M#SOL#5min#BUY_NO",
-      "n_hace_dias": 26,
-      "n_hoy": 26,
-      "dias": 8
+      "clave": "LIQUIDACIONES_5M#XRP#5min#BUY_YES",
+      "n_hace_dias": 607,
+      "n_hoy": 607,
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_5M#DOGE#5min#BUY_YES",
       "n_hace_dias": 197,
       "n_hoy": 197,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_5M#BNB#5min#BUY_YES",
       "n_hace_dias": 235,
       "n_hoy": 235,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_5M#BNB#5min#BUY_NO",
       "n_hace_dias": 6,
       "n_hoy": 6,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_15M#ETH#15min#BUY_YES",
       "n_hace_dias": 61,
       "n_hoy": 61,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_15M#XRP#15min#BUY_YES",
       "n_hace_dias": 27,
       "n_hoy": 27,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_15M#DOGE#15min#BUY_YES",
       "n_hace_dias": 10,
       "n_hoy": 10,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "LIQUIDACIONES_15M#BNB#15min#BUY_YES",
       "n_hace_dias": 1,
       "n_hoy": 1,
-      "dias": 8
-    },
-    {
-      "clave": "LIQUIDACIONES_60M#BNB#60min#BUY_NO",
-      "n_hace_dias": 3,
-      "n_hoy": 3,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#SOL#15min#BUY_NO",
       "n_hace_dias": 78,
       "n_hoy": 78,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_FADE#ETH#5min#BUY_YES",
       "n_hace_dias": 1491,
       "n_hoy": 1491,
-      "dias": 8
+      "dias": 7
+    },
+    {
+      "clave": "MOMENTUM_IBS_5M_FADE#BNB#5min#BUY_YES",
+      "n_hace_dias": 183,
+      "n_hoy": 183,
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_FADE#BTC#15min#BUY_YES",
       "n_hace_dias": 572,
       "n_hoy": 572,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_FADE#ETH#15min#BUY_YES",
       "n_hace_dias": 334,
       "n_hoy": 334,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_FADE#SOL#15min#BUY_YES",
       "n_hace_dias": 1007,
       "n_hoy": 1007,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_FADE#XRP#15min#BUY_YES",
       "n_hace_dias": 565,
       "n_hoy": 565,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_FADE#DOGE#15min#BUY_YES",
       "n_hace_dias": 30,
       "n_hoy": 30,
-      "dias": 8
+      "dias": 7
+    },
+    {
+      "clave": "MOMENTUM_IBS_15M_FADE#BNB#15min#BUY_NO",
+      "n_hace_dias": 630,
+      "n_hoy": 630,
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_FADE#BNB#15min#BUY_YES",
       "n_hace_dias": 641,
       "n_hoy": 641,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#SOL#5min#BUY_NO",
       "n_hace_dias": 20400,
       "n_hoy": 20400,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#SOL#5min#BUY_YES",
       "n_hace_dias": 13402,
       "n_hoy": 13402,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#XRP#5min#BUY_NO",
       "n_hace_dias": 19156,
       "n_hoy": 19156,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#XRP#5min#BUY_YES",
       "n_hace_dias": 13619,
       "n_hoy": 13619,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#DOGE#5min#BUY_NO",
       "n_hace_dias": 19309,
       "n_hoy": 19309,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#DOGE#5min#BUY_YES",
       "n_hace_dias": 14585,
       "n_hoy": 14585,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#BNB#5min#BUY_NO",
       "n_hace_dias": 18270,
       "n_hoy": 18270,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_5M_BALLENA#BNB#5min#BUY_YES",
       "n_hace_dias": 15220,
       "n_hoy": 15220,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#SOL#15min#BUY_NO",
       "n_hace_dias": 6750,
       "n_hoy": 6750,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#SOL#15min#BUY_YES",
       "n_hace_dias": 6487,
       "n_hoy": 6487,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#XRP#15min#BUY_NO",
       "n_hace_dias": 7372,
       "n_hoy": 7372,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#XRP#15min#BUY_YES",
       "n_hace_dias": 7139,
       "n_hoy": 7139,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#DOGE#15min#BUY_NO",
       "n_hace_dias": 7178,
       "n_hoy": 7178,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#DOGE#15min#BUY_YES",
       "n_hace_dias": 7089,
       "n_hoy": 7089,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#BNB#15min#BUY_NO",
       "n_hace_dias": 6999,
       "n_hoy": 6999,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M_BALLENA#BNB#15min#BUY_YES",
       "n_hace_dias": 7120,
       "n_hoy": 7120,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M#BTC#15min#BUY_NO",
       "n_hace_dias": 2306,
       "n_hoy": 2306,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M#XRP#15min#BUY_NO",
       "n_hace_dias": 834,
       "n_hoy": 834,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M#ETH#15min#BUY_NO",
       "n_hace_dias": 1635,
       "n_hoy": 1635,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "GBM_LATE_60M_PYCONFIRMADO#ETH#60min#BUY_NO",
       "n_hace_dias": 474,
       "n_hoy": 474,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M#BNB#15min#BUY_NO",
       "n_hace_dias": 388,
       "n_hoy": 388,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M#DOGE#15min#BUY_NO",
       "n_hace_dias": 1313,
       "n_hoy": 1313,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "MOMENTUM_IBS_15M#BTC#15min#BUY_YES",
       "n_hace_dias": 1073,
       "n_hoy": 1073,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_TARDIAS#BNB#5min#BUY_YES",
       "n_hace_dias": 5088,
       "n_hoy": 5088,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_TARDIAS#SOL#5min#BUY_YES",
       "n_hace_dias": 14135,
       "n_hoy": 14135,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "BALLENAS_TARDIAS#XRP#5min#BUY_YES",
       "n_hace_dias": 9437,
       "n_hoy": 9437,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "CANDIDATA9_BOT_CONSENSO#BTC#5min#BUY_YES",
       "n_hace_dias": 333,
       "n_hoy": 333,
-      "dias": 8
+      "dias": 7
     },
     {
       "clave": "CANDIDATA9_BOT_CONSENSO#BTC#5min#BUY_NO",
       "n_hace_dias": 303,
       "n_hoy": 303,
-      "dias": 8
+      "dias": 7
     }
   ],
   "candidatos_nunca_genero": [
@@ -848,7 +836,7 @@
       "clave": "H-CUSTOM-OF-02H-BTCSOL",
       "n_hace_dias": 7,
       "n_hoy": 7,
-      "dias": 8
+      "dias": 7
     }
   ],
   "hipotesis_nunca_genero": [
