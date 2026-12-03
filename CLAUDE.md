@@ -146,7 +146,7 @@ Cada error va con la regla que lo previene. Si dudas entre dos interpretaciones,
 8. **Reiniciar screens/loops como primer reflejo**. Regla: primero diagnostica (`logs/fast.log` — los tracebacks live van ahí, NO a live.log; `data_quality.json`; `screen -ls`). El watchdog ya reinicia solo; si reinicia él y tú, duplicas procesos.
 9. **Tocar el weather bot**. `/root/polymarket-weather` es independiente, con su propio CLAUDE.md. No mezclar datos, código ni params.
 
-**Escalación (cuándo preguntar al usuario):**
+**Escalación (cuándo preguntar):**
 - **Preguntar SIEMPRE**: cambios que afectan dinero real (params de riesgo live, stakes, frenos, whitelist, switch on/off), borrar datos históricos, `git push --force`.
 - **Autonomía plena**: params shadow, hipótesis custom, análisis, notas, código en dev.
 - **Parar y surfacear** (no adivinar): columna/clave que no existe, JSON corrupto, PnL que no cuadra entre ficheros, cualquier número que contradiga a otro.
