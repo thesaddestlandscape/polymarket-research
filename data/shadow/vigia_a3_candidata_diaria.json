@@ -1,19 +1,19 @@
 {
- "actualizado_utc": "2026-12-02T08:06:53+00:00",
+ "actualizado_utc": "2026-12-03T08:07:42+00:00",
  "candidata": "segundo_salto_BTC_Up",
  "resumen": {
-  "n": 9511,
-  "dias": 65,
-  "acierto": 0.629,
+  "n": 9682,
+  "dias": 66,
+  "acierto": 0.63,
   "precio_medio": 0.621,
-  "ev": -0.01,
+  "ev": -0.007,
   "mitades": [
-   -0.023,
-   0.003
+   -0.025,
+   0.011
   ],
   "ic90_dias": [
-   -0.035,
-   0.014
+   -0.031,
+   0.017
   ]
  }
 }
