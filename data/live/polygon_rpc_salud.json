@@ -1,10 +1,10 @@
 {
  "https://polygon-bor-rpc.publicnode.com": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796041383.5367994,
-   "ultimo_aviso": 1796041383.5367994
+   "ok": false,
+   "detalle": "retrasado 57 bloques",
+   "desde": 1796257466.8260698,
+   "ultimo_aviso": 1796257466.8260698
   },
   "archivo": {
    "ok": true,
@@ -21,10 +21,10 @@
  },
  "https://polygon.drpc.org": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796041383.5367994,
-   "ultimo_aviso": 1796041383.5367994
+   "ok": false,
+   "detalle": "retrasado 57 bloques",
+   "desde": 1796257466.8260698,
+   "ultimo_aviso": 1796257466.8260698
   },
   "archivo": {
    "ok": true,
@@ -41,10 +41,10 @@
  },
  "https://1rpc.io/matic": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796041383.5367994,
-   "ultimo_aviso": 1796041383.5367994
+   "ok": false,
+   "detalle": "retrasado 53 bloques",
+   "desde": 1796257466.8260698,
+   "ultimo_aviso": 1796257466.8260698
   },
   "archivo": {
    "ok": true,
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-02T23:23:27+00:00"
+ "_actualizado_utc": "2026-12-03T00:24:26+00:00"
 }
