@@ -1,249 +1,5 @@
 [
   {
-    "timestamp_utc": "2026-09-08T07:08:01+00:00",
-    "pipeline": {
-      "n_ciclos_resolve_postmortem": 581,
-      "resolve_postmortem_p50_s": 231.0,
-      "resolve_postmortem_p95_s": 503.0,
-      "resolve_postmortem_max_s": 622.0,
-      "n_ciclos_live_trade": 4283,
-      "hueco_live_trade_max_s": 134.0
-    },
-    "procesos_colgados": [],
-    "deploy": {
-      "n_screens": 14,
-      "stale": []
-    },
-    "disco": {
-      "pct_usado": 94.0,
-      "gb_libres": 4.67,
-      "git_gb": 0.0,
-      "data_gb": 33.61,
-      "datalogs_gb": 8.07
-    },
-    "ram": {
-      "ram_total_gb": 7.56,
-      "ram_disponible_gb": 2.52,
-      "ram_pct_libre": 33.4
-    },
-    "integridad_datos": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 553,
-      "n_results_total": 445236
-    },
-    "integridad_datos_sports": {
-      "trades_abiertos_atascados": [],
-      "n_trades_total": 5
-    },
-    "carga_sistema": {
-      "load1": 6.66,
-      "load5": 11.17,
-      "load15": 12.54,
-      "nproc": 4,
-      "ratio5": 2.79,
-      "n_procesos_total": 230
-    },
-    "oom_kills": {
-      "n_oom_kills_24h": 27,
-      "eventos": [
-        {
-          "ts": "Sep 07 20:10:40",
-          "pid": "3710570",
-          "nombre": "python",
-          "rss_mb": 6.7
-        },
-        {
-          "ts": "Sep 07 21:15:07",
-          "pid": "3786898",
-          "nombre": "python",
-          "rss_mb": 3695.0
-        },
-        {
-          "ts": "Sep 07 21:16:44",
-          "pid": "3787618",
-          "nombre": "python",
-          "rss_mb": 2263.0
-        },
-        {
-          "ts": "Sep 07 21:17:08",
-          "pid": "3787567",
-          "nombre": "python",
-          "rss_mb": 4902.1
-        },
-        {
-          "ts": "Sep 07 21:18:18",
-          "pid": "3787882",
-          "nombre": "python",
-          "rss_mb": 4928.8
-        },
-        {
-          "ts": "Sep 07 21:18:53",
-          "pid": "3788093",
-          "nombre": "python",
-          "rss_mb": 4704.0
-        },
-        {
-          "ts": "Sep 07 21:20:14",
-          "pid": "3788298",
-          "nombre": "python",
-          "rss_mb": 5674.6
-        },
-        {
-          "ts": "Sep 07 21:21:01",
-          "pid": "3788684",
-          "nombre": "python",
-          "rss_mb": 5003.4
-        },
-        {
-          "ts": "Sep 07 21:23:03",
-          "pid": "3789373",
-          "nombre": "python",
-          "rss_mb": 5872.8
-        },
-        {
-          "ts": "Sep 07 21:25:29",
-          "pid": "3789927",
-          "nombre": "python",
-          "rss_mb": 4721.6
-        },
-        {
-          "ts": "Sep 07 21:26:58",
-          "pid": "3790484",
-          "nombre": "python",
-          "rss_mb": 4476.3
-        },
-        {
-          "ts": "Sep 07 21:28:55",
-          "pid": "3791037",
-          "nombre": "python",
-          "rss_mb": 4182.7
-        },
-        {
-          "ts": "Sep 07 21:31:03",
-          "pid": "3791625",
-          "nombre": "python",
-          "rss_mb": 3242.3
-        },
-        {
-          "ts": "Sep 07 21:32:10",
-          "pid": "3791650",
-          "nombre": "python",
-          "rss_mb": 5884.6
-        },
-        {
-          "ts": "Sep 07 21:33:05",
-          "pid": "3792156",
-          "nombre": "python",
-          "rss_mb": 3411.6
-        },
-        {
-          "ts": "Sep 07 21:33:59",
-          "pid": "3792159",
-          "nombre": "python",
-          "rss_mb": 5332.3
-        },
-        {
-          "ts": "Sep 07 21:35:06",
-          "pid": "3792584",
-          "nombre": "python",
-          "rss_mb": 3643.7
-        },
-        {
-          "ts": "Sep 07 21:35:19",
-          "pid": "3792581",
-          "nombre": "python",
-          "rss_mb": 5324.8
-        },
-        {
-          "ts": "Sep 07 21:37:49",
-          "pid": "3793210",
-          "nombre": "python",
-          "rss_mb": 4984.2
-        },
-        {
-          "ts": "Sep 07 21:38:59",
-          "pid": "3793615",
-          "nombre": "python",
-          "rss_mb": 4311.3
-        },
-        {
-          "ts": "Sep 07 21:41:32",
-          "pid": "3793889",
-          "nombre": "python",
-          "rss_mb": 2646.1
-        },
-        {
-          "ts": "Sep 07 21:41:54",
-          "pid": "3794339",
-          "nombre": "python",
-          "rss_mb": 6473.6
-        },
-        {
-          "ts": "Sep 07 21:43:38",
-          "pid": "3794766",
-          "nombre": "python",
-          "rss_mb": 4526.9
-        },
-        {
-          "ts": "Sep 07 21:44:31",
-          "pid": "3794769",
-          "nombre": "python",
-          "rss_mb": 6396.6
-        },
-        {
-          "ts": "Sep 07 21:45:47",
-          "pid": "3795258",
-          "nombre": "python",
-          "rss_mb": 3939.9
-        },
-        {
-          "ts": "Sep 07 21:46:27",
-          "pid": "3795259",
-          "nombre": "python",
-          "rss_mb": 5324.4
-        },
-        {
-          "ts": "Sep 08 06:29:05",
-          "pid": "3900586",
-          "nombre": "python",
-          "rss_mb": 18.3
-        }
-      ]
-    },
-    "git_push": {
-      "commits_sin_pushear": 0
-    },
-    "vigias_rotos": {
-      "n_vigias_rotos": 3,
-      "vigias": [
-        {
-          "log": "vigia_fade_regimen_arquetipoA.log",
-          "mtime_utc": "2026-09-08T07:02:20+00:00",
-          "ultima_linea_fallo": "ERROR ejecutando analisis_fade_regimen_arquetipoA.py: Traceback (most recent call last):"
-        },
-        {
-          "log": "vigia_gate_calibracion.log",
-          "mtime_utc": "2026-09-08T07:01:49+00:00",
-          "ultima_linea_fallo": "[vigia_gate_calibracion] ERROR TimeoutExpired: Command '['/usr/bin/python3', '/root/polymarket-research/analisis_gate_calibracion.py']' timed out after 120 seconds"
-        },
-        {
-          "log": "vigia_robustez.log",
-          "mtime_utc": "2026-09-07T22:28:54+00:00",
-          "ultima_linea_fallo": "Traceback (most recent call last):"
-        }
-      ]
-    },
-    "anomalias": [
-      "⏱️ ciclo resolve+postmortem tardó 622s (umbral 120s)",
-      "💾 disco al 94% (4.67GB libres)",
-      "💀 27 OOM-kill(s) del kernel en 24h: python(pid 3710570, 6.7MB), python(pid 3786898, 3695.0MB), python(pid 3787618, 2263.0MB), python(pid 3787567, 4902.1MB), python(pid 3787882, 4928.8MB), python(pid 3788093, 4704.0MB), python(pid 3788298, 5674.6MB), python(pid 3788684, 5003.4MB), python(pid 3789373, 5872.8MB), python(pid 3789927, 4721.6MB), python(pid 3790484, 4476.3MB), python(pid 3791037, 4182.7MB), python(pid 3791625, 3242.3MB), python(pid 3791650, 5884.6MB), python(pid 3792156, 3411.6MB), python(pid 3792159, 5332.3MB), python(pid 3792584, 3643.7MB), python(pid 3792581, 5324.8MB), python(pid 3793210, 4984.2MB), python(pid 3793615, 4311.3MB), python(pid 3793889, 2646.1MB), python(pid 3794339, 6473.6MB), python(pid 3794766, 4526.9MB), python(pid 3794769, 6396.6MB), python(pid 3795258, 3939.9MB), python(pid 3795259, 5324.4MB), python(pid 3900586, 18.3MB)",
-      "🚨 vigía roto: vigia_fade_regimen_arquetipoA.log (última ejecución falló, mtime 2026-09-08T07:02:20+00:00) -- ERROR ejecutando analisis_fade_regimen_arquetipoA.py: Traceback (most recent call last):",
-      "🚨 vigía roto: vigia_gate_calibracion.log (última ejecución falló, mtime 2026-09-08T07:01:49+00:00) -- [vigia_gate_calibracion] ERROR TimeoutExpired: Command '['/usr/bin/python3', '/root/polymarket-research/analisis_gate_calibracion.py']' timed out after 120 seconds",
-      "🚨 vigía roto: vigia_robustez.log (última ejecución falló, mtime 2026-09-07T22:28:54+00:00) -- Traceback (most recent call last):"
-    ],
-    "estado": "ANOMALIA"
-  },
-  {
     "timestamp_utc": "2026-09-09T07:08:01+00:00",
     "pipeline": {
       "n_ciclos_resolve_postmortem": 119,
@@ -19360,6 +19116,233 @@
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 353.5h (máx 2.25h)",
       "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 353.3h (máx 2.25h)",
       "🚨 vigía roto: vigia_ya_decidido_diario.log (última ejecución falló, mtime 2026-12-01T09:00:20+00:00) -- Traceback (most recent call last):"
+    ],
+    "estado": "ANOMALIA"
+  },
+  {
+    "timestamp_utc": "2026-12-03T07:57:01+00:00",
+    "pipeline": {
+      "n_ciclos_resolve_postmortem": 137,
+      "resolve_postmortem_p50_s": 157.4,
+      "resolve_postmortem_p95_s": 286.4,
+      "resolve_postmortem_max_s": 891.5,
+      "resolve_postmortem_duraciones_s": [
+        891.5,
+        111.8,
+        113.2,
+        108.3,
+        109.0,
+        161.7,
+        286.4,
+        174.3,
+        207.7,
+        143.1,
+        104.8,
+        177.5,
+        184.0,
+        159.9,
+        122.0,
+        116.0,
+        211.4,
+        122.8,
+        121.0,
+        157.4,
+        124.3,
+        111.7,
+        111.0,
+        128.2,
+        215.6,
+        162.8,
+        202.6,
+        226.4,
+        218.5,
+        243.2,
+        226.3,
+        265.1,
+        108.7,
+        145.6,
+        195.3,
+        173.0,
+        211.2,
+        178.1,
+        186.7,
+        142.5,
+        232.4,
+        141.3,
+        239.7,
+        162.3,
+        360.7,
+        357.0,
+        109.5,
+        118.6,
+        107.3,
+        224.2,
+        121.2,
+        103.1,
+        200.2,
+        97.0,
+        102.2,
+        180.3,
+        109.8,
+        143.8,
+        146.5,
+        180.3,
+        138.5,
+        164.5,
+        191.5,
+        127.8,
+        118.6,
+        124.3,
+        140.9,
+        268.0,
+        135.3,
+        178.9,
+        217.3,
+        119.6,
+        116.4,
+        187.2,
+        162.4,
+        144.8,
+        130.7,
+        106.6,
+        118.1,
+        181.9,
+        202.6,
+        221.8,
+        126.4,
+        188.7,
+        226.1,
+        282.0,
+        123.3,
+        105.3,
+        312.3,
+        144.4,
+        214.5,
+        267.8,
+        110.7,
+        124.2,
+        88.0,
+        106.0,
+        239.0,
+        224.7,
+        117.0,
+        178.5,
+        165.8,
+        110.3,
+        157.4,
+        264.9,
+        176.2,
+        177.7,
+        199.3,
+        214.7,
+        129.3,
+        106.4,
+        263.2,
+        93.6,
+        110.2,
+        168.3,
+        100.1,
+        95.1,
+        149.8,
+        100.2,
+        93.0,
+        126.8,
+        126.6,
+        168.2,
+        159.3,
+        111.8,
+        362.8,
+        115.2,
+        125.5,
+        175.3,
+        182.3,
+        112.1,
+        118.9,
+        291.9,
+        187.2,
+        109.3,
+        200.1,
+        208.7,
+        199.1
+      ],
+      "n_ciclos_live_trade": 3774,
+      "hueco_live_trade_max_s": 81.0
+    },
+    "procesos_colgados": [],
+    "deploy": {
+      "n_screens": 25,
+      "stale": [
+        "ejeclive"
+      ]
+    },
+    "disco": {
+      "pct_usado": 93.0,
+      "gb_libres": 5.71,
+      "git_gb": 0.0,
+      "data_gb": 14.79,
+      "datalogs_gb": 8.45
+    },
+    "ram": {
+      "ram_total_gb": 15.24,
+      "ram_disponible_gb": 7.96,
+      "ram_pct_libre": 52.2
+    },
+    "integridad_datos": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 796,
+      "n_results_total": 1693382
+    },
+    "integridad_datos_sports": {
+      "trades_abiertos_atascados": [],
+      "n_trades_total": 56
+    },
+    "carga_sistema": {
+      "load1": 4.52,
+      "load5": 5.43,
+      "load15": 6.99,
+      "nproc": 8,
+      "ratio5": 0.68,
+      "n_procesos_total": 321
+    },
+    "oom_kills": {
+      "n_oom_kills_24h": 0,
+      "eventos": []
+    },
+    "git_push": {
+      "commits_sin_pushear": 0
+    },
+    "vigias_rotos": {
+      "n_vigias_rotos": 1,
+      "vigias": [
+        {
+          "log": "vigia_ya_decidido_diario.log",
+          "mtime_utc": "2026-12-02T09:00:19+00:00",
+          "ultima_linea_fallo": "Traceback (most recent call last):"
+        }
+      ]
+    },
+    "gates_obsoletos": {
+      "n_gates_obsoletos": 2,
+      "gates": [
+        {
+          "gate": "wallet_mirror_gate_bucket.json",
+          "antiguedad_h": 377.5,
+          "maximo_h": 2.25
+        },
+        {
+          "gate": "wallet_mirror_gate_bucket_fino.json",
+          "antiguedad_h": 377.3,
+          "maximo_h": 2.25
+        }
+      ]
+    },
+    "anomalias": [
+      "⏱️ ciclo resolve+postmortem tardó 892s (umbral 400s)",
+      "⚠️ screens STALE (código en disco != código cargado): ejeclive",
+      "💾 disco al 93% (5.71GB libres)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket.json 377.5h (máx 2.25h)",
+      "⛔ gate OBSOLETO (el ejecutor real NO opera con él): wallet_mirror_gate_bucket_fino.json 377.3h (máx 2.25h)",
+      "🚨 vigía roto: vigia_ya_decidido_diario.log (última ejecución falló, mtime 2026-12-02T09:00:19+00:00) -- Traceback (most recent call last):"
     ],
     "estado": "ANOMALIA"
   }
