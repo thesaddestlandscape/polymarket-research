@@ -37,11 +37,12 @@ def dia_completo(dia, cola, hechas, motor, celdas, sha_cartera, codigo=None):
     L = [norm(l) for l in open(cola) if l.strip() and not l.startswith('#') and norm(l).split()[1] == dia]; H = {norm(l) for l in open(hechas)} if os.path.exists(hechas) else set(); mot = []; cmap = {}
     if sorted(l.split()[0] for l in L) != sorted(celdas): mot.append(f'cola del dia {dia} no tiene exactamente las celdas {sorted(celdas)}')
     mot += [f'sin HECHA en hechas.txt: {l.split()[0]}' for l in L if l not in H]
+    jobsha = {l.split()[0]: G.sha_job(l) for l in L}
     for c in celdas:
         val = []
         for pk in sorted(glob.glob(f'{motor}/{c}/*_inf/ordenes_*_base_{dia}.pkl')):
             d = os.path.dirname(pk); fr, mo = os.path.join(d, f'frec_{dia}.json'), os.path.join(d, f'f7_modulos_{dia}.json')
-            if os.path.isfile(fr) and os.path.isfile(mo) and os.path.getmtime(fr) >= os.path.getmtime(pk) and os.path.getmtime(mo) >= os.path.getmtime(pk) and G.frec_cartera_ok(fr, sha_cartera, codigo): val.append(pk)
+            if os.path.isfile(fr) and os.path.isfile(mo) and os.path.getmtime(fr) >= os.path.getmtime(pk) and os.path.getmtime(mo) >= os.path.getmtime(pk) and G.frec_cartera_ok(fr, sha_cartera, codigo, jobsha.get(c, '')): val.append(pk)
         if len(val) != 1: mot.append(f'{c}: {len(val)} carpetas validas para la corrida actual (se exige 1; las viejas/otra cartera/otro codigo se rechazan)')
         else: cmap[c] = val[0]
     return (not mot), mot, cmap

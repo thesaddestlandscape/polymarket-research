@@ -5,8 +5,12 @@
 # Nota: P0C8 NO es expresable en bk_f7_config (PCP es global en el ejecutor): se certifica el MECANISMO con X/F expresables; el pegado de P0C8/BASE ya simulados sigue valido si certifica.
 # Pasos: espera FIN_BC -> SELLO_PW verifica (BLOCKED si no) -> etiquetas -> 3 sims -> f7_cert_pegado.py. Idempotente (cert COMPLETE => sale; run_f7_dia_v3 reutiliza dia-sims hechas).
 set -u
+# Overrides de PRUEBA: rechazados salvo F7_CERT_TEST=1; con el flag es OBLIGATORIO fijar F7_CP, F7_F4_ROOT, F7_PW_Z, F7_CERT_OUT y F7_CIEGA_OUT (un test jamas puede llegar al cron_pesado, al motor ni al sello reales)
+TESTV=""; for v in F7_CERT_OUT F7_FINBC F7_BC_PID F7_CIEGA_OUT F7_BC_PGREP F7_CP F7_F4_ROOT F7_PW_Z F7_LOCK F7_RUNNER F7_FREC F7_EST_MIN ULIM F7_HHMM_FAKE F7_CP_LOG; do [ -n "${!v:-}" ] && TESTV="$TESTV $v"; done
+[ -n "$TESTV" ] && [ "${F7_CERT_TEST:-}" != 1 ] && { echo "overrides de prueba sin F7_CERT_TEST=1:$TESTV: BLOCKED" >&2; exit 3; }
+if [ "${F7_CERT_TEST:-}" = 1 ]; then for v in F7_CP F7_F4_ROOT F7_PW_Z F7_CERT_OUT F7_CIEGA_OUT; do [ -n "${!v:-}" ] || { echo "F7_CERT_TEST=1 exige $v (aislamiento total): BLOCKED" >&2; exit 3; }; done; fi
 F7C=$(cd "$(dirname "$0")" && pwd); DIA=$1; REGLA=$2; PLAZO=${3:-2026-12-05T00:00:00Z}
-Z=/mnt/HC_Volume_106538179/datalogs_auto/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7; F4=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4
+Z=/mnt/HC_Volume_106538179/datalogs_auto/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7; F4=${F7_F4_ROOT:-/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4}; export F7_F4_ROOT=$F4
 BASEJ=/root/polymarket-research-dev-bk-f4/experimentos/5m_barato/b_k_ejecutor/b_k_f7_config_BASE.json
 OUT=${F7_CERT_OUT:-$Z/a_r1ws_3dic/cert_pegado_3dic}; FINBC=${F7_FINBC:-$Z/tanda2/TOTAL/FIN_BC}; mkdir -p $OUT; TAG=${REGLA}_${DIA}; LOG=$OUT/lanza_$TAG.log; echo $$ > $OUT/lanza_$TAG.pid
 log(){ echo "$(date -u +%FT%TZ) $*" >> $LOG; }
@@ -14,7 +18,10 @@ fin(){ log "FIN $1"; python3 -I -c "import json;json.dump(dict(job='cert_pegado'
 [ -s $OUT/cert_$TAG.json ] && grep -q '"estado": "COMPLETE"' $OUT/cert_$TAG.json && { log "ya COMPLETE: no se re-simula"; rm -f $OUT/lanza_$TAG.pid; exit 0; }
 case "$REGLA" in R-T1|R-T3) ;; *) log "regla invalida"; fin FAILED 2;; esac
 case "$DIA" in 2026-11-16|2026-11-17|2026-11-25|2026-11-26|2026-11-27|2026-11-28) ;; *) log "dia $DIA no admitido (rc 4)"; fin BLOCKED 4;; esac
-log "espero FIN_BC"; while [ ! -f $FINBC ]; do [ "$(date -u +%Y%m%d%H%M)" -ge "$(echo $PLAZO | tr -d '\-:TZ' | cut -c1-12)" ] && { log "plazo vencido sin FIN_BC"; fin PARTIAL 5; }; sleep 120; done
+BCPID=${F7_BC_PID:-$Z/tanda2/TOTAL/lanza.pid}; CO=${F7_CIEGA_OUT:-/root/polymarket-research-datalogs/precinto_29nov/f7_ciega}; . "$F7C/f7_bc_vivo.sh"
+# la ciega tiene prioridad: no arranca mientras corra (flock de su lanzador, abierto SOLO LECTURA: no crea nada en el precinto)
+ciega_viva(){ [ -e "$CO/lanza.lock" ] && ! { flock -n 8 || false; } 8<"$CO/lanza.lock"; }
+log "espero FIN_BC, B/C parado y ciega no corriendo"; while [ ! -f $FINBC ] || bc_vivo || ciega_viva; do [ "$(date -u +%Y%m%d%H%M)" -ge "$(echo $PLAZO | tr -d '\-:TZ' | cut -c1-12)" ] && { log "plazo vencido sin FIN_BC / con B/C o la ciega vivos"; fin PARTIAL 5; }; sleep 120; done
 python3 -I -B $F7C/f7_pw_sello.py verifica >> $LOG 2>&1 || { log "BLOCKED: SELLO_PW ausente o roto (lo sella el chief tras /code-review)"; fin BLOCKED 3; }
 python3 -I -B $F7C/f7_pw_labels.py $DIA $REGLA $OUT/labels_$TAG.json >> $LOG 2>&1 || fin FAILED 1
 python3 -I -c "

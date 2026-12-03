@@ -93,11 +93,33 @@ def test_sello_pw_ciclo(tmp_path, monkeypatch):
     d = S.sella(); assert set(d['nuevos']) == set(S.NUEVOS) and S.verifica()[0]
     with pytest.raises(SystemExit): S.sella()                                       # no sobrescribe
     monkeypatch.setattr(S, 'NUEVOS', S.NUEVOS); (tmp_path / 's.json').write_text((tmp_path / 's.json').read_text().replace('"nuevos"', '"nuevos" '));  assert not S.verifica()[0]   # json alterado => sidecar no cuadra
+def cp_falla(tmp_path):
+    f = tmp_path / 'cp_falla.sh'; f.write_text(f'#!/bin/bash\ntouch {tmp_path}/CP_LLAMADO\nexit 99\n'); f.chmod(0o755); return str(f)
 def lanza(tmp_path, *a, **env):
-    e = dict(os.environ, F7_CERT_OUT=str(tmp_path / 'o'), F7_FINBC=str(tmp_path / 'noexiste'), **env)
-    return subprocess.run(['bash', str(AQUI / 'lanza_cert_pegado.sh'), *a], capture_output=True, text=True, env=e, timeout=60)
+    """aislamiento total: stub de cron_pesado que falla si se llama, motor/sello/salida/ciega en tmp_path; el helper comprueba que el stub NO se llamo."""
+    (tmp_path / 'pwz').mkdir(exist_ok=True)
+    e = dict(os.environ, F7_CERT_TEST='1', F7_CP=cp_falla(tmp_path), F7_F4_ROOT=str(tmp_path / 'f4'), F7_PW_Z=str(tmp_path / 'pwz') + '/', F7_CERT_OUT=str(tmp_path / 'o'), F7_CIEGA_OUT=str(tmp_path / 'ciega0'),
+             F7_FINBC=str(tmp_path / 'noexiste'), F7_BC_PID=str(tmp_path / 'bcpid0'), F7_BC_PGREP='[n]o_existe_este_orq_xyz'); e.update(env)
+    r = subprocess.run(['bash', str(AQUI / 'lanza_cert_pegado.sh'), *a], capture_output=True, text=True, env=e, timeout=60)
+    assert not (tmp_path / 'CP_LLAMADO').exists(), 'el stub de cron_pesado fue llamado: un test de lanzador debe pararse antes'; return r
 def test_lanzador_rechaza_dia_regla_y_espera_finbc(tmp_path):
     assert lanza(tmp_path, '2026-12-01', 'R-T1').returncode == 4 and lanza(tmp_path, '2026-11-16', 'R-X').returncode == 2
     r = lanza(tmp_path, '2026-11-16', 'R-T1', '2020-01-01T00:00:00Z'); assert r.returncode == 5                      # sin FIN_BC y plazo vencido => PARTIAL, NO simula
     m = json.load(open(tmp_path / 'o/run_manifest_R-T1_2026-11-16.json')); assert m['estado'] == 'PARTIAL'
     assert not (tmp_path / 'o/labels_R-T1_2026-11-16.json').exists()
+def test_cert_espera_bc_parado_y_ciega_no_corriendo(tmp_path):
+    import time
+    (tmp_path / 'FIN_BC').write_text(''); (tmp_path / 'bcpid').write_text('999999'); co = tmp_path / 'ciega'; co.mkdir(); (co / 'lanza.lock').write_text('')
+    base = dict(F7_FINBC=str(tmp_path / 'FIN_BC'), F7_BC_PID=str(tmp_path / 'bcpid'), F7_CIEGA_OUT=str(co), F7_BC_PGREP='[n]o_existe_este_orq_xyz')
+    h = subprocess.Popen(['flock', '-n', str(co / 'lanza.lock'), 'sleep', '20'], start_new_session=True); time.sleep(0.5)
+    try:
+        r = lanza(tmp_path, '2026-11-16', 'R-T1', '2020-01-01T00:00:00Z', **base); assert r.returncode == 5 and 'ciega' in open(tmp_path / 'o/lanza_R-T1_2026-11-16.log').read()      # ciega corriendo => no arranca
+    finally: os.killpg(h.pid, 9); h.wait()
+    f = tmp_path / 'lanza_total_v2_fake.sh'; f.write_text('#!/bin/bash\nsleep 20\n'); p = subprocess.Popen(['bash', str(f)]); (tmp_path / 'bcpid').write_text(str(p.pid))
+    try: assert lanza(tmp_path, '2026-11-16', 'R-T1', '2020-01-01T00:00:00Z', **base).returncode == 5                                                            # B/C vivo (bc_vivo compartido) => no arranca
+    finally: p.kill(); p.wait()
+    (tmp_path / 'bcpid').write_text('999999'); r = lanza(tmp_path, '2026-11-16', 'R-T1', '2020-01-01T00:00:00Z', **base); assert r.returncode == 3      # libres: pasa la espera y se para en SELLO_PW (F7_PW_Z de tmp, sin sello); el helper garantiza que cron_pesado no se llamo
+def test_cert_overrides_sin_flag_y_modo_test_sin_aislamiento_rc3(tmp_path):
+    assert lanza(tmp_path, '2026-11-16', 'R-T1', F7_CERT_TEST='').returncode == 3                                   # overrides de prueba sin F7_CERT_TEST=1
+    e = {k: v for k, v in os.environ.items() if not k.startswith('F7_')}; e['F7_CERT_TEST'] = '1'; e['F7_CERT_OUT'] = str(tmp_path / 'o')
+    r = subprocess.run(['bash', str(AQUI / 'lanza_cert_pegado.sh'), '2026-11-16', 'R-T1'], capture_output=True, text=True, env=e, timeout=30); assert r.returncode == 3 and 'exige' in r.stderr   # modo test sin F7_CP/F7_F4_ROOT/F7_PW_Z/F7_CIEGA_OUT

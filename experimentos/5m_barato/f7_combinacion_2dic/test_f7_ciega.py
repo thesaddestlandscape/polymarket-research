@@ -34,11 +34,11 @@ def stubs(tmp_path):
         "import os,sys,json\nd=sys.argv[1]; o=os.environ['FREC_OUT_ROOT']+'stub_inf/'; os.makedirs(o,exist_ok=True)\n"
         "json.dump({k:os.environ.get(k) for k in ('FREC_PRECINTO','K6R_SIN_DESENLACE','FREC_FREEZE_V4_FILE','FREC_OUT_ROOT','F7_CFG_POR_MONEDA','F7_KSEM','F7_CARTERA_SHA')},open(o+'env%d.json'%len([x for x in os.listdir(o) if x.startswith('env')]),'w'))\n"
         "sys.path.insert(0,'"+str(AQUI)+"'); import f7_runner_v7_ciega as RC\n"
-        "b={'cartera_sha':os.environ['F7_CARTERA_SHA']}\nif not os.environ.get('STUB_SIN_CODIGO'): b.update(RC.hashes_codigo())\n"
+        "b={'cartera_sha':os.environ['F7_CARTERA_SHA'],'job_sha256':os.environ['F7_JOB_SHA']}\nif not os.environ.get('STUB_SIN_CODIGO'): b.update(RC.hashes_codigo())\n"
         "json.dump({'ciega':b},open(o+'frec_'+d+'.json','w')); open(o+'f7_modulos_'+d+'.json','w').write('{}')\n")
     fz = tmp_path / 'freeze.json'; fz.write_text(open(BASE_JSON).read()); pon_esperado(z, fz); sella_ciega(z)
     e = dict(os.environ, F7_CP=str(cp), F7_RUNNER=str(rn), F7_F4_ROOT=str(prec / 'f7') + '/', F7_PRECINTO_ROOT=str(prec), F7_LOCK=str(tmp_path / 'l.lock'), F7_HHMM_FAKE='1200', F7_FREEZE_FILE=str(fz),
-             F7_CIEGA_Z=str(z) + '/', F7_CP_LOG=str(tmp_path / 'cp.log'))
+             F7_CIEGA_Z=str(z) + '/', F7_CP_LOG=str(tmp_path / 'cp.log'), F7_CIEGA_TEST='1')
     e.pop('F7_FREC', None); return e, tmp_path
 def corre(e, *a): return subprocess.run(['bash', str(AQUI / 'run_f7_dia_ciega.sh'), *a], capture_output=True, text=True, env=e)
 def test_run_rechaza_dias_fuera_y_sin_freeze(stubs):
@@ -51,7 +51,7 @@ def test_run_ciego_precinto_idempotente(stubs):
     d = json.load(open(next((t / 'prec').glob('f7/motor/CELDA/stub_inf/env0.json'))))
     assert d['FREC_PRECINTO'] == '1' and d['K6R_SIN_DESENLACE'] == '1' and d['FREC_FREEZE_V4_FILE'] == e['F7_FREEZE_FILE'] and d['FREC_OUT_ROOT'].startswith(str(t / 'prec')) and d['F7_KSEM'] == 'K6R30'
     assert d['F7_CARTERA_SHA'] == sha_de(e['F7_FREEZE_FILE'])
-    r2 = corre(e, 'CELDA', '2026-11-30', '0'); assert r2.returncode == 0 and 'ya hecho' in r2.stdout
+    r2 = corre(e, 'CELDA', '2026-11-30', '0', 'F7_KSEM=K6R30'); assert r2.returncode == 0 and 'ya hecho' in r2.stdout
 # (2) cartera: re-verificacion antes de CADA job + sha en la clave de HECHO
 def test_run_cartera_manipulada_rc3_incluso_si_ya_hecho(stubs):
     e, t = stubs; assert corre(e, 'CELDA', '2026-11-30', '0').returncode == 0
@@ -183,13 +183,13 @@ def test_preflight_marca_no_bit_a_bit(tmp_path):
     assert inf['coins_dia']['2026-11-29'] == ['eth', 'sol'] and inf['no_bit_a_bit'] == ['2026-11-29'] and inf['coins_dia']['2026-11-30'] == ['eth', 'sol', 'xrp']
 # (4) pares solo con los 3 jobs HECHA y frec/modulos frescos
 import f7_runner_v7_ciega as RC
-def bloque_ok(sha='abc'): return dict(RC.hashes_codigo(), cartera_sha=sha)
+def bloque_ok(sha='abc', linea=''): return dict(RC.hashes_codigo(), cartera_sha=sha, job_sha256=G.sha_job(linea))
 def monta_dia(t, dia, hechas=True, frec_viejo=False, ciega=True, sha='abc', carpeta='x_inf'):
     cel = list(CO.CELDAS); L = [f'{c} {dia} 0 A=1' for c in cel]; (t / 'cola.txt').write_text('# x\n' + '\n'.join(L) + '\n')
     (t / 'hechas.txt').write_text('\n'.join(L if hechas is True else L[:2]) + '\n')
     for c in cel:
         d = t / 'motor' / c / carpeta; d.mkdir(parents=True, exist_ok=True); pk = d / f'ordenes_K_base_{dia}.pkl'; ordenes(range(3)).to_pickle(pk)
-        fr, mo = d / f'frec_{dia}.json', d / f'f7_modulos_{dia}.json'; fr.write_text(json.dumps({'ciega': bloque_ok(sha)} if ciega else {})); mo.write_text('{}')
+        fr, mo = d / f'frec_{dia}.json', d / f'f7_modulos_{dia}.json'; fr.write_text(json.dumps({'ciega': bloque_ok(sha, f'{c} {dia} 0 A=1')} if ciega else {})); mo.write_text('{}')
         if frec_viejo: os.utime(fr, (1, 1))
     return str(t / 'cola.txt'), str(t / 'hechas.txt'), str(t / 'motor')
 def test_pares_dia_completo(tmp_path):
@@ -206,7 +206,7 @@ def test_pares_rehusa_dia_incompleto_y_corrida_no_vigente(tmp_path):
 def test_pares_ignora_carpeta_vieja_si_hay_una_vigente(tmp_path):
     D = '2026-11-29'; cola, h, m = monta_dia(tmp_path, D)
     for c in CO.CELDAS:                                              # carpeta vieja de OTRA corrida (otra cartera) junto a la vigente
-        d = tmp_path / 'motor' / c / 'vieja_inf'; d.mkdir(); ordenes(range(2)).to_pickle(d / f'ordenes_K_base_{D}.pkl'); (d / f'frec_{D}.json').write_text(json.dumps({'ciega': bloque_ok('vieja')})); (d / f'f7_modulos_{D}.json').write_text('{}')
+        d = tmp_path / 'motor' / c / 'vieja_inf'; d.mkdir(); ordenes(range(2)).to_pickle(d / f'ordenes_K_base_{D}.pkl'); (d / f'frec_{D}.json').write_text(json.dumps({'ciega': bloque_ok('vieja', f'{c} {D} 0 A=1')})); (d / f'f7_modulos_{D}.json').write_text('{}')
     ok, mot, cmap = PA.dia_completo(D, cola, h, m, list(CO.CELDAS), 'abc'); assert ok, mot; assert all('x_inf' in p for p in cmap.values())          # la vieja se rechaza, la vigente se usa
 # (7) m5 NaN + runner ciega (guarda, F7_DEEP, bloque, anotacion)
 import f7_frec_k6r_v7_ciega as FC
@@ -218,8 +218,8 @@ def test_runner_ciega_usa_frec_ciega_y_rechaza_F7_DEEP():
     s = RC.fuente(); assert 'f7_frec_k6r_v7_ciega' in s and "runpy.run_path(os.path.join(AQUI, 'f7_frec_k6r_v7.py')" not in s and "os.environ.get('F7_DEEP')" in s and "os.environ.get('F7_DEEP_V2')" in s
 def test_bloque_y_anotacion(tmp_path, monkeypatch):
     c = tmp_path / 'c.json'; c.write_text('{}'); monkeypatch.setenv('FREC_OUT_ROOT', str(tmp_path / 'out') + '/'); d = tmp_path / 'out' / 'tag_inf'; d.mkdir(parents=True)
-    monkeypatch.setenv('F7_CARTERA_SHA', sha_de(c)); b = RC.bloque(str(c), RC.fuente(), FC.fuente())
-    assert b['cartera_sha'] == sha_de(c) and b['wrapper_sha256'] == sha_de(AQUI / 'f7_runner_v7_ciega.py') and len(b['runner_modificado_sha256']) == 64 and len(b['frec_modificado_sha256']) == 64 and b['m5'].startswith('NaN')
+    monkeypatch.setenv('F7_CARTERA_SHA', sha_de(c)); monkeypatch.setenv('F7_JOB_SHA', 'j' * 64); b = RC.bloque(str(c), RC.fuente(), FC.fuente())
+    assert b['cartera_sha'] == sha_de(c) and b['wrapper_sha256'] == sha_de(AQUI / 'f7_runner_v7_ciega.py') and len(b['runner_modificado_sha256']) == 64 and len(b['frec_modificado_sha256']) == 64 and b['job_sha256'] == 'j' * 64 and b['m5'].startswith('NaN')
     import time; t0 = time.time() - 1
     (d / 'frec_2026-11-30.json').write_text('{"a":1}')
     with pytest.raises(SystemExit): RC.anota('2026-11-30', 'inf', b, t0)                                   # falta f4_cfg => fail-closed
@@ -228,11 +228,17 @@ def test_bloque_y_anotacion(tmp_path, monkeypatch):
     monkeypatch.setenv('F7_CARTERA_SHA', '0' * 64)
     with pytest.raises(SystemExit): RC.bloque(str(c), 'x', 'y')                                         # lanzador y runner discrepan
 # (1)(6) lanzador
+def cp_falla(tmp_path):
+    """stub de cron_pesado que FALLA si se llama (y deja marca): un test de lanzador jamas puede llegar al cron_pesado real."""
+    f = tmp_path / 'cp_falla.sh'; f.write_text(f'#!/bin/bash\ntouch {tmp_path}/CP_LLAMADO\nexit 99\n'); f.chmod(0o755); return str(f)
 def lanza(tmp_path, *a, env=None, timeout=60):
     prec = tmp_path / 'prec'; prec.mkdir(exist_ok=True)
-    e = dict(os.environ, F7_PRECINTO_ROOT=str(prec), F7_CIEGA_OUT=str(prec / 'f7'), F7_FINBC=str(tmp_path / 'FIN_BC'), F7_BC_PID=str(tmp_path / 'bc.pid'), F7_ESPERA_S='1', F7_CIEGA_Z=str(tmp_path / 'z') + '/', F7_FREEZE_T='202001010000', F7_CIEGA_TEST='1'); e.update(env or {})
-    return subprocess.run(['bash', str(AQUI / 'lanza_ciega_3dic.sh'), *a], capture_output=True, text=True, env=e, timeout=timeout)
+    e = dict(os.environ, F7_BC_PGREP='[n]o_existe_este_orq_xyz', F7_CP=cp_falla(tmp_path), F7_PRECINTO_ROOT=str(prec), F7_CIEGA_OUT=str(prec / 'f7'), F7_FINBC=str(tmp_path / 'FIN_BC'), F7_BC_PID=str(tmp_path / 'bc.pid'), F7_ESPERA_S='1', F7_CIEGA_Z=str(tmp_path / 'z') + '/', F7_FREEZE_T='202001010000', F7_CIEGA_TEST='1'); e.update(env or {})
+    r = subprocess.run(['bash', str(AQUI / 'lanza_ciega_3dic.sh'), *a], capture_output=True, text=True, env=e, timeout=timeout)
+    assert not (tmp_path / 'CP_LLAMADO').exists(), 'el stub de cron_pesado fue llamado: un test de lanzador debe pararse antes'; return r
 def estado(tmp_path): return json.load(open(tmp_path / 'prec/f7/run_manifest.json'))
+def cart_ok(tmp_path):
+    z = tmp_path / 'z'; z.mkdir(exist_ok=True); fz = tmp_path / 'freeze.json'; fz.write_text(open(BASE_JSON).read()); pon_esperado(z, fz); return str(fz)
 def test_lanzador_sin_FIN_BC_bloquea_al_plazo_y_hay_manifiesto_al_lanzar(tmp_path):
     r = lanza(tmp_path, str(tmp_path / 'c.json'), '2020-01-01T00:00:00Z'); assert r.returncode == 3
     m = estado(tmp_path); assert m['estado'] == 'BLOCKED' and m['inicio'] and 'f7_ciega_guardas.py' in m['codigo']['nuevos'] and not (tmp_path / 'prec/f7/preflight.json').exists()
@@ -241,14 +247,14 @@ def test_lanzador_con_BC_vivo_bloquea_por_cmdline_y_pid_reutilizado_no_cuenta(tm
     try: r = lanza(tmp_path, str(tmp_path / 'c.json'), '2020-01-01T00:00:00Z'); assert r.returncode == 3 and 'B/C vivo' in open(tmp_path / 'prec/f7/lanza_ciega.log').read()
     finally: p.kill(); p.wait()
     q = subprocess.Popen(['sleep', '30']); (tmp_path / 'bc.pid').write_text(str(q.pid))                       # PID vivo pero de OTRO proceso (reutilizado): no es B/C
-    try: r = lanza(tmp_path, str(tmp_path / 'c.json')); assert 'B/C parado' in open(tmp_path / 'prec/f7/lanza_ciega.log').read()
+    try: r = lanza(tmp_path, cart_ok(tmp_path)); assert 'B/C parado' in open(tmp_path / 'prec/f7/lanza_ciega.log').read()
     finally: q.kill(); q.wait()
 def test_lanzador_espera_la_hora_del_FREEZE(tmp_path):
     (tmp_path / 'FIN_BC').write_text(''); (tmp_path / 'bc.pid').write_text('999999')
     r = lanza(tmp_path, str(tmp_path / 'c.json'), '2020-01-01T00:00:00Z', env=dict(F7_FREEZE_T='209912312359')); assert r.returncode == 3 and 'hora < FREEZE' in open(tmp_path / 'prec/f7/lanza_ciega.log').read() and not (tmp_path / 'prec/f7/preflight.json').exists()
 def test_lanzador_rechaza_overrides_sin_flag_y_los_registra_con_flag(tmp_path):
     r = lanza(tmp_path, str(tmp_path / 'c.json'), env=dict(F7_CIEGA_TEST='')); assert r.returncode == 3 and 'F7_CIEGA_TEST=1' in r.stderr and not (tmp_path / 'prec/f7').exists()
-    (tmp_path / 'FIN_BC').write_text(''); (tmp_path / 'bc.pid').write_text('999999'); lanza(tmp_path, str(tmp_path / 'c.json'))
+    (tmp_path / 'FIN_BC').write_text(''); (tmp_path / 'bc.pid').write_text('999999'); lanza(tmp_path, cart_ok(tmp_path))
     assert any(x.startswith('F7_FINBC=') for x in estado(tmp_path)['overrides_prueba'])
 def test_lanzador_manifiesto_no_escribible_bloquea(tmp_path):
     (tmp_path / 'prec/f7/run_manifest.json').mkdir(parents=True)                                              # os.replace sobre un directorio => falla
@@ -258,8 +264,8 @@ def test_lanzador_realpath_symlink_fuera_rc3(tmp_path):
     r = lanza(tmp_path, str(tmp_path / 'c.json'), env=dict(F7_CIEGA_OUT=str(tmp_path / 'prec' / 'enlace' / 'f7'))); assert r.returncode == 3 and not (tmp_path / 'fuera' / 'f7').exists()
 def test_lanzador_con_FIN_BC_y_BC_parado_llega_al_preflight(tmp_path):
     (tmp_path / 'FIN_BC').write_text(''); (tmp_path / 'bc.pid').write_text('999999')                          # pid muerto
-    r = lanza(tmp_path, str(tmp_path / 'c.json')); assert r.returncode == 3 and 'B/C parado' in open(tmp_path / 'prec/f7/lanza_ciega.log').read()
-    pf = json.load(open(tmp_path / 'prec/f7/preflight.json')); assert pf['estado'] == 'BLOCKED' and any('cartera' in m for m in pf['motivos'])
+    r = lanza(tmp_path, cart_ok(tmp_path)); assert r.returncode == 3 and 'B/C parado' in open(tmp_path / 'prec/f7/lanza_ciega.log').read()
+    pf = json.load(open(tmp_path / 'prec/f7/preflight.json')); assert pf['estado'] == 'BLOCKED' and pf['motivos']
 def test_lanzador_flock_exclusivo_sale_sin_tocar_nada(tmp_path):
     o = tmp_path / 'prec/f7'; o.mkdir(parents=True); h = subprocess.Popen(['flock', '-n', str(o / 'lanza.lock'), 'sleep', '20'])
     import time; time.sleep(0.5)
@@ -288,3 +294,33 @@ def test_run_realpath_symlink_fuera_del_precinto_rc3(stubs):
     e, t = stubs; (t / 'fuera').mkdir(); os.symlink(t / 'fuera', t / 'prec' / 'enlace')
     assert corre(dict(e, F7_F4_ROOT=str(t / 'prec' / 'enlace') + '/'), 'C', '2026-11-30', '0').returncode == 3
     assert corre(dict(e, F7_F4_ROOT=str(t / 'prec' / '..' / 'fuera') + '/'), 'C', '2026-11-30', '0').returncode == 3
+def test_lanzador_espera_cartera_valida_antes_del_preflight(tmp_path):
+    (tmp_path / 'FIN_BC').write_text(''); (tmp_path / 'bc.pid').write_text('999999'); fz = cart_ok(tmp_path); (tmp_path / 'z/CARTERA_FREEZE_4dic.sha_esperado').chmod(0o644)      # .sha_esperado con bit de escritura => no valido
+    r = lanza(tmp_path, fz, '2020-01-01T00:00:00Z'); assert r.returncode == 3 and 'cartera no valida' in open(tmp_path / 'prec/f7/lanza_ciega.log').read() and not (tmp_path / 'prec/f7/preflight.json').exists()
+def test_bc_vivo_tambien_por_orquestador_de_tanda2(tmp_path):
+    (tmp_path / 'FIN_BC').write_text(''); (tmp_path / 'bc.pid').write_text('999999'); f = tmp_path / 'f7_orq_v2.py'; f.write_text('import time; time.sleep(30)\n')
+    p = subprocess.Popen([sys.executable, str(f), '--cola', str(tmp_path) + '/tanda2/TOTAL/cola.txt'])
+    try: r = lanza(tmp_path, cart_ok(tmp_path), '2020-01-01T00:00:00Z', env=dict(F7_BC_PGREP='[f]7_orq_v2.py --cola .*tanda2/TOTAL')); assert r.returncode == 3 and 'B/C vivo' in open(tmp_path / 'prec/f7/lanza_ciega.log').read()
+    finally: p.kill(); p.wait()
+def test_overrides_run_script_tambien_rechazados_sin_flag(tmp_path):
+    for v in ('F7_FREC', 'F7_EST_MIN', 'ULIM'):
+        assert lanza(tmp_path, cart_ok(tmp_path), env={v: '1', 'F7_CIEGA_TEST': ''}).returncode == 3
+def test_job_sha_distinta_linea_no_es_hecho_ni_dia_completo(tmp_path):
+    D = '2026-11-29'; cola, h, m = monta_dia(tmp_path, D)
+    assert PA.dia_completo(D, cola, h, m, list(CO.CELDAS), 'abc')[0]
+    l = open(cola).read().replace('A=1', 'A=1 F7_COINS=ETH'); open(cola, 'w').write(l); assert not PA.dia_completo(D, cola, h, m, list(CO.CELDAS), 'abc')[0]          # la linea de job cambio (F7_COINS): no vale el frec viejo
+    assert G.sha_job('X  d 0  A=1') == G.sha_job('X d 0 A=1') != G.sha_job('X d 0 A=2')
+def test_bloque_sin_F7_JOB_SHA_falla(tmp_path, monkeypatch):
+    c = tmp_path / 'c.json'; c.write_text('{}'); monkeypatch.setenv('F7_CARTERA_SHA', sha_de(c)); monkeypatch.delenv('F7_JOB_SHA', raising=False)
+    with pytest.raises(SystemExit): RC.bloque(str(c), 'x', 'y')
+def test_omitido_solo_lineas_posteriores_al_job(stubs):
+    e, t = stubs; rn = t / 'vacio.py'; rn.write_text('pass\n'); e = dict(e, F7_RUNNER=str(rn)); F4 = e['F7_F4_ROOT'].rstrip('/')
+    Path(e['F7_CP_LOG']).write_text(f"2020-01-01T00:00:00Z OMITIDO (cola >55 min): bash -c ... FREC_OUT_ROOT={F4}/motor/CIEGA_X/ F4_SEED=F4-v1 nice python3 -I -B -u {rn} 2026-11-30 inf\n")
+    r = corre(e, 'CIEGA_X', '2026-11-30', '0'); assert r.returncode == 1, r.stdout                                                       # OMITIDO viejo (anterior a este job): no cuenta
+def test_estado_por_defecto_si_falla_la_guarda():
+    t = open(AQUI / 'lanza_ciega_3dic.sh').read(); assert 'EST=${EST:-FAILED}; RCF=${RCF:-2}' in t
+def test_lanzador_modo_test_exige_aislamiento_total(tmp_path):
+    e = {k: v for k, v in os.environ.items() if not k.startswith('F7_')}; e['F7_CIEGA_TEST'] = '1'
+    r = subprocess.run(['bash', str(AQUI / 'lanza_ciega_3dic.sh')], capture_output=True, text=True, env=e, timeout=30); assert r.returncode == 3 and 'exige' in r.stderr          # sin F7_CP/F7_CIEGA_Z/... no arranca (nunca cron_pesado/sello reales)
+def test_run_script_overrides_de_ejecucion_sin_flag_rc3(stubs):
+    e, t = stubs; e = dict(e, F7_CIEGA_TEST=''); r = corre(e, 'CELDA', '2026-11-30', '0'); assert r.returncode == 3 and 'sin F7_CIEGA_TEST=1' in r.stdout and not (t / 'prec/f7/motor').exists()

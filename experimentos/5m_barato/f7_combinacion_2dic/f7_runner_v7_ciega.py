@@ -27,7 +27,9 @@ def bloque(cartera_file, src_runner, src_frec):
     ch = sha(open(cartera_file, 'rb').read()); esp = os.environ.get('F7_CARTERA_SHA')
     if not esp: raise SystemExit('F7-CIEGA: falta F7_CARTERA_SHA (la fija el lanzador/run script): fail-closed')
     if esp != ch: raise SystemExit('F7-CIEGA: sha de la cartera != F7_CARTERA_SHA del lanzador: fail-closed')
-    return dict(cartera_sha=ch, **hashes_codigo(), runner_origen_sha256=sha(open(ORIG, 'rb').read()), frec_origen_sha256=sha(open(os.path.join(AQUI, 'f7_frec_k6r_v7.py'), 'rb').read()), m5='NaN (forzado)')
+    js = os.environ.get('F7_JOB_SHA')
+    if not js: raise SystemExit('F7-CIEGA: falta F7_JOB_SHA (sha de la linea de job normalizada, la fija run_f7_dia_ciega.sh): fail-closed')
+    return dict(cartera_sha=ch, job_sha256=js, **hashes_codigo(), runner_origen_sha256=sha(open(ORIG, 'rb').read()), frec_origen_sha256=sha(open(os.path.join(AQUI, 'f7_frec_k6r_v7.py'), 'rb').read()), m5='NaN (forzado)')
 def anota(dia, modo, b, t0):
     """Estampa SOLO las carpetas escritas por ESTA corrida (frec_DIA.json con mtime >= t0): una carpeta vieja de otra corrida no recibe el bloque de la actual."""
     n = 0

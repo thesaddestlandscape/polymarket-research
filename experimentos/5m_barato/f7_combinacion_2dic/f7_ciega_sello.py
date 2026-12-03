@@ -4,7 +4,7 @@
 import hashlib, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); Z = os.environ.get('F7_CIEGA_Z', '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7/'); SELLO = Z + 'SELLO_CIEGA_3dic.json'
 NUEVOS = ('f7_ciega_guardas.py', 'f7_ciega_cola.py', 'f7_ciega_pares.py', 'f7_k_sin_signo.py', 'f7_runner_v7_ciega.py', 'f7_frec_k6r_v7_ciega.py', 'f7_orq_ciega.py', 'run_f7_dia_ciega.sh', 'lanza_ciega_3dic.sh',
-          'f7_ciega_sello.py', 'test_f7_ciega.py')
+          'f7_ciega_sello.py', 'f7_bc_vivo.sh', 'test_f7_ciega.py')
 CONTROL = ('f7_runner_v7.py', 'f7_frec_k6r_v7.py', 'f7_orq_v2.py', 'run_f7_dia_v3.sh', 'f7_modulos_g1.py', 'f7_ventana.py', 'f7_guarda_y_exec.sh', 'f7_porm.py')
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def hashes(): return dict(nuevos={n: sha(os.path.join(AQUI, n)) for n in NUEVOS}, control_no_cambian={n: sha(os.path.join(AQUI, n)) for n in CONTROL})

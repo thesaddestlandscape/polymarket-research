@@ -2,7 +2,7 @@
 """f7_pw_sello.py [sella|verifica] (engineer 3-Dic, cola 5.7) -- re-sello G-1 de la certificacion por ventana: sha256 de los ficheros PW nuevos + CONTROL de los G-1 v7 de los que derivan (no deben cambiar). Escribe Z/SELLO_PW_3dic.json (+ .sha256). NO sellado todavia: lo sella el chief tras /code-review (`sella` rehusa sobrescribir). verifica rc 0/3 (fail-closed)."""
 import hashlib, json, os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); Z = os.environ.get('F7_PW_Z', '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7/'); SELLO = Z + 'SELLO_PW_3dic.json'
-NUEVOS = ('f7_pw_labels.py', 'f7_porventana.py', 'f7_cert_pegado.py', 'f7_frec_k6r_v7_pw.py', 'f7_runner_v7_pw.py', 'lanza_cert_pegado.sh', 'test_f7_porventana.py', 'test_f7_pw_motor.py', 'f7_pw_sello.py')
+NUEVOS = ('f7_pw_labels.py', 'f7_porventana.py', 'f7_cert_pegado.py', 'f7_frec_k6r_v7_pw.py', 'f7_runner_v7_pw.py', 'lanza_cert_pegado.sh', 'f7_bc_vivo.sh', 'test_f7_porventana.py', 'test_f7_pw_motor.py', 'f7_pw_sello.py')
 CONTROL = ('f7_frec_k6r_v7.py', 'f7_runner_v7.py', 'f7_modulos_g1.py', 'run_f7_dia_v3.sh', 'f7_porm.py')
 def sha(p): return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def sella():

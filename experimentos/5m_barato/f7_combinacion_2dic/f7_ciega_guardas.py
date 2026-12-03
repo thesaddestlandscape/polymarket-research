@@ -30,13 +30,16 @@ def cartera_ok(ruta, esperado=None):
         if falt: return False, f'cartera sin variante efectiva para {falt}', h
         return True, 'cartera OK', h
     except BaseException as e: return False, f'{type(e).__name__}: {e}', None
-def frec_cartera_ok(frec_json, sha_cartera, codigo=None):
-    """clave de HECHO: frec_DIA.json lleva ciega.cartera_sha == la cartera vigente Y los sha del codigo ACTUAL (wrapper, runner y frec modificados; `codigo` por defecto = f7_runner_v7_ciega.hashes_codigo())."""
+def sha_job(linea):
+    """sha256 de la linea de job normalizada (celda, dia, W y env incluido F7_COINS: tokens separados por 1 espacio)."""
+    return hashlib.sha256(' '.join(linea.split()).encode()).hexdigest()
+def frec_cartera_ok(frec_json, sha_cartera, codigo=None, job=None):
+    """clave de HECHO: frec_DIA.json lleva ciega.cartera_sha == la cartera vigente Y el sha de la linea de job (`job`; obligatorio en produccion, ver sha_job) Y los sha del codigo ACTUAL (wrapper, runner y frec modificados; `codigo` por defecto = f7_runner_v7_ciega.hashes_codigo())."""
     try:
         if codigo is None:
             import f7_runner_v7_ciega as RC; codigo = RC.hashes_codigo()
         b = json.load(open(frec_json)).get('ciega', {})
-        return b.get('cartera_sha') == sha_cartera and all(b.get(k) == v for k, v in codigo.items())
+        return b.get('cartera_sha') == sha_cartera and (job is None or b.get('job_sha256') == job) and all(b.get(k) == v for k, v in codigo.items())
     except BaseException: return False
 def estado_final(rc_orq, n_pares_ok, n_dias):
     """Estado del lanzador: los pares fallidos degradan COMPLETE (PARTIAL si algun dia salio, FAILED si ninguno). -> (estado, rc)."""
@@ -98,7 +101,7 @@ if __name__ == '__main__':
         ok, m, h = cartera_ok(a[1]); print(h if ok else m, file=(sys.stdout if ok else sys.stderr)); sys.exit(0 if ok else 3)
     if a and a[0] == 'estado':            # estado RC_ORQ N_OK N_DIAS -> 'ESTADO RC'
         e, r = estado_final(int(a[1]), int(a[2]), int(a[3])); print(e, r); sys.exit(0)
-    if a and a[0] == 'hecho':             # hecho FREC_JSON SHA_CARTERA -> rc 0 si el frec lleva esa cartera
-        sys.exit(0 if frec_cartera_ok(a[1], a[2]) else 3)
+    if a and a[0] == 'hecho':             # hecho FREC_JSON SHA_CARTERA SHA_JOB -> rc 0 si el frec lleva esa cartera, esa linea de job y el codigo actual
+        sys.exit(0 if len(a) == 4 and frec_cartera_ok(a[1], a[2], job=a[3]) else 3)
     cart = a[0] if a else Z + 'CARTERA_FREEZE_4dic.json'; out = a[1] if len(a) > 1 else None
     i = preflight(cart, salida=out); print(i['estado'], i['motivos']); sys.exit(0 if i['estado'] == 'OK' else 3)

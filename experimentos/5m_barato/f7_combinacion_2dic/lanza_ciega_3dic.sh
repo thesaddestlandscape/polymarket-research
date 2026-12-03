@@ -7,8 +7,9 @@
 #   -> pares por dia SOLO con los 3 jobs HECHA. Dias con moneda invalida: se simulan solo con las validas (F7_COINS) y quedan marcados NO BIT A BIT. Estado final COMPLETE/PARTIAL/FAILED/BLOCKED + run_manifest.json.
 set -u
 # Overrides de PRUEBA: rechazadas salvo F7_CIEGA_TEST=1 (y entonces quedan registradas en el manifiesto)
-TESTV=""; for v in F7_CIEGA_Z F7_FINBC F7_BC_PID F7_CIEGA_OUT F7_PRECINTO_ROOT F7_FREEZE_T F7_F4_ROOT F7_RUNNER F7_CP F7_CP_LOG F7_LOCK F7_ESPERA_S F7_HHMM_FAKE; do [ -n "${!v:-}" ] && TESTV="$TESTV $v=${!v}"; done
+TESTV=""; for v in F7_CIEGA_Z F7_FINBC F7_BC_PID F7_CIEGA_OUT F7_PRECINTO_ROOT F7_FREEZE_T F7_F4_ROOT F7_RUNNER F7_CP F7_CP_LOG F7_LOCK F7_ESPERA_S F7_HHMM_FAKE F7_FREC F7_EST_MIN ULIM F7_BC_PGREP; do [ -n "${!v:-}" ] && TESTV="$TESTV $v=${!v}"; done
 [ -n "$TESTV" ] && [ "${F7_CIEGA_TEST:-}" != 1 ] && { echo "overrides de prueba sin F7_CIEGA_TEST=1:$TESTV: BLOCKED" >&2; exit 3; }
+if [ "${F7_CIEGA_TEST:-}" = 1 ]; then for v in F7_CP F7_CIEGA_Z F7_CIEGA_OUT F7_PRECINTO_ROOT; do [ -n "${!v:-}" ] || { echo "F7_CIEGA_TEST=1 exige $v (aislamiento total: jamas cron_pesado/sello/precinto reales): BLOCKED" >&2; exit 3; }; done; fi
 F7C=$(cd "$(dirname "$0")" && pwd); Z=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4/f7
 CART=${1:-$Z/CARTERA_FREEZE_4dic.json}; PLAZO=${2:-2026-12-05T06:00:00Z}
 PREC=$(realpath -m "${F7_PRECINTO_ROOT:-/root/polymarket-research-datalogs/precinto_29nov}"); O=$(realpath -m "${F7_CIEGA_OUT:-$PREC/f7_ciega}")
@@ -26,10 +27,10 @@ fin(){ log "FIN $1"; manif $1 || { log "manifiesto final no escrito"; rm -f $O/l
 manif RUNNING || { log "BLOCKED: no se pudo escribir el manifiesto al lanzar"; rm -f $O/lanza_ciega.pid; exit 3; }; log "arranque pid $$ plazo $PLAZO cartera $CART"
 export F7_FREEZE_FILE=$CART F7_F4_ROOT=$O F7_PRECINTO_ROOT=$PREC
 LIM=$(echo $PLAZO | tr -d '\-:TZ' | cut -c1-12); FRZ=${F7_FREEZE_T:-202612041200}
-bc_vivo(){ local p; p=$(cat "$BCPID" 2>/dev/null); [ -n "$p" ] && tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | grep -q lanza_total_v2; }      # por cmdline (como f7_vigilante_r2), no kill -0: reutilizacion de PID
-log "espero hora >= $FRZ, FIN_BC ($FINBC) y que B/C ($BCPID) no este vivo"
-while [ ! -f "$FINBC" ] || bc_vivo || [ "$(date -u +%Y%m%d%H%M)" -lt "$FRZ" ]; do [ "$(date -u +%Y%m%d%H%M)" -ge "$LIM" ] && { log "BLOCKED: FIN_BC ausente, lanzador B/C vivo u hora < FREEZE al llegar el plazo"; fin BLOCKED 3; }; sleep ${F7_ESPERA_S:-120}; done
-log "hora >= FREEZE, FIN_BC presente y B/C parado"
+. "$F7C/f7_bc_vivo.sh"      # bc_vivo: por cmdline (como f7_vigilante_r2) o algun orq de tanda2 vivo
+log "espero hora >= $FRZ, FIN_BC ($FINBC), B/C parado ($BCPID) y cartera+sha_esperado validos (de solo lectura)"
+while [ ! -f "$FINBC" ] || bc_vivo || [ "$(date -u +%Y%m%d%H%M)" -lt "$FRZ" ] || ! python3 -I -B $F7C/f7_ciega_guardas.py cartera "$CART" >/dev/null 2>&1; do [ "$(date -u +%Y%m%d%H%M)" -ge "$LIM" ] && { log "BLOCKED: FIN_BC ausente, lanzador B/C vivo, hora < FREEZE o cartera no valida al llegar el plazo"; fin BLOCKED 3; }; sleep ${F7_ESPERA_S:-120}; done
+log "hora >= FREEZE, FIN_BC presente, B/C parado y cartera valida"
 python3 -I -B $F7C/f7_ciega_guardas.py $CART $O/preflight.json >> $LOG 2>&1 || { log "BLOCKED preflight (ver preflight.json)"; fin BLOCKED 3; }
 python3 -I -B $F7C/f7_ciega_cola.py $O/preflight.json $O/cola_ciega.txt >> $LOG 2>&1 || fin FAILED 2
 python3 -I -B $F7C/f7_orq_ciega.py --cola $O/cola_ciega.txt --estado $O/estado --plazo $PLAZO --runner $F7C/run_f7_dia_ciega.sh --job-id ciega_enmienda2 >> $LOG 2>&1; RC=$?; log "orq rc=$RC"
@@ -38,5 +39,5 @@ for D in $(python3 -I -c "import json;print(' '.join(json.load(open('$O/prefligh
   NDIAS=$((NDIAS+1))
   if python3 -I -B $F7C/f7_ciega_pares.py $D $O/preflight.json $O/motor $O/pares_$D.pkl $O/cola_ciega.txt $O/estado/hechas.txt $CART CIEGA_P0C8 CIEGA_BASE CIEGA_X >> $LOG 2>&1; then NOK=$((NOK+1)); else log "pares $D no generados (dia incompleto, sin HECHA o corrida no vigente)"; fi
 done
-read EST RCF < <(python3 -I -B $F7C/f7_ciega_guardas.py estado $RC $NOK $NDIAS); log "pares $NOK/$NDIAS; estado $EST"
+read EST RCF < <(python3 -I -B $F7C/f7_ciega_guardas.py estado $RC $NOK $NDIAS); EST=${EST:-FAILED}; RCF=${RCF:-2}; log "pares $NOK/$NDIAS; estado $EST"
 fin $EST $RCF
