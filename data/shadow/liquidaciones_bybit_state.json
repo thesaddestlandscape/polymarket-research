@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-03T03:39:16+00:00",
+ "generado_utc": "2026-12-03T03:46:37+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -48,9 +48,9 @@
   },
   "60min": {
    "usd_long": 119.03,
-   "usd_short": 3728.87,
-   "n": 3,
-   "imbalance": 0.9381
+   "usd_short": 118.53,
+   "n": 2,
+   "imbalance": -0.0021
   }
  },
  "DOGE": {

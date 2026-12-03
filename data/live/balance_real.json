@@ -1,12 +1,12 @@
 {
- "ts": "2026-12-03T03:35:04+00:00",
+ "ts": "2026-12-03T03:45:05+00:00",
  "wallet": "0xB6eDe3A699f73cbe7f8A221c2cdAcEbFdf02028b",
- "free_usdc": 46.5236,
- "positions_value": 0.0,
- "total": 46.5236,
- "total_bruto": 54.9294,
+ "free_usdc": 42.5026,
+ "positions_value": 4.8851,
+ "total": 47.3877,
+ "total_bruto": 55.7935,
  "deposito_inicial": 90.71,
- "pnl_real": -44.1864,
+ "pnl_real": -43.3223,
  "pnl_por_deposito": [
   {
    "fecha": "2026-06-29",
@@ -57,7 +57,7 @@
    "rendimiento_pct": 252.8
   }
  ],
- "pusd_onchain": 54.9294,
+ "pusd_onchain": 50.9084,
  "pusd_no_reflejado_en_collateral": null,
  "daily_real": [
   {
@@ -654,9 +654,9 @@
   },
   {
    "date": "2026-12-03",
-   "pnl": 0.0
+   "pnl": -4.02
   }
  ],
- "pnl_hoy_real": 0.0,
- "pnl_7d_real": -0.89
+ "pnl_hoy_real": -4.02,
+ "pnl_7d_real": -4.91
 }
