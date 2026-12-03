@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""compactador_sin_perdida.py (3-Dic, Javi: «ir libres de memoria sin perder datos ni perjudicar procesos»).
+
+Libera disco del volumen SIN perder ni un byte de contenido y sin cambiar nada que lea un proceso:
+  B1) ficheros que solo viven en la red (red_seguridad, nlink==1) .gz con un GEMELO .zst de mismo nombre en los directorios
+      keep (contenido descomprimido identico, sha256 en streaming) -> se suelta la copia .gz de la red (el dato vive en el .zst).
+  B2) resto de .gz que solo viven en la red -> .zst nivel NIVEL_RED (-19 --long=27), verificado, sustituye al .gz en la red.
+      (nadie lee la red: cero impacto en procesos)
+  A)  .zst frios del volumen (mtime > 2 d, no abiertos) -> recomprimidos EN SU SITIO (mismo nombre y formato) a NIVEL_A
+      (-19 --long=27): ventana 128 MiB, decodificable por `zstd -dc` y por compression.zstd (verificado 3-Dic). Se sustituyen
+      atomicamente TODOS sus enlaces duros (ruta, red_seguridad, keep/dedup: find -samefile si hace falta); si no se
+      encuentran todos, se omite.
+Verificacion SIEMPRE antes de sustituir: sha256 del contenido descomprimido viejo == nuevo. Conserva mtime y permisos.
+Guardas: flock, presupuesto de tiempo por pasada, nice 19 + ionice c3 + oom_score_adj 1000 (muere el primero),
+MemAvailable >= 3,5 GB antes de cada fichero, espacio libre para el temporal. Libro: red_seguridad/_compactado.jsonl.
+Uso: compactador_sin_perdida.py [--dry-run] [--minutos N]
+"""
+import fcntl, hashlib, json, os, shutil, subprocess, sys, time
+
+V = "/mnt/HC_Volume_106538179"
+RED = V + "/red_seguridad"
+EXCL = (RED + "/_", V + "/git-", V + "/lost+found")
+KEEP = [V + "/keep_libro5_ms_prot_permanente", V + "/libro5_ms_prot", V + "/protegido_forward_11nov", V + "/keep_onchain_re_as_b",
+        V + "/mover_09nov/keep_onchain_re_as_b"]
+NIVEL_A = os.environ.get("COMPACTA_NIVEL_A", "19")   # 3-Dic: -19 --long ~21 % mejor que -16 en libro5; RSS 0,55 GB con -T2
+NIVEL_RED = os.environ.get("COMPACTA_NIVEL_RED", "19")
+LIBRO = RED + "/_compactado.jsonl"
+DRY = "--dry-run" in sys.argv
+MIN = float(sys.argv[sys.argv.index("--minutos") + 1]) if "--minutos" in sys.argv else 50
+T_FIN = time.time() + MIN * 60
+NICE = ["nice", "-n", "19", "ionice", "-c3"]
+
+
+def log(**k):
+    k["ts"] = time.strftime("%FT%TZ", time.gmtime()); print(json.dumps(k), flush=True)
+    if not DRY:
+        with open(LIBRO, "a") as f:
+            f.write(json.dumps(k) + "\n")
+
+
+def mem_ok():
+    for l in open("/proc/meminfo"):
+        if l.startswith("MemAvailable"):
+            return int(l.split()[1]) * 1024 >= 3.5e9   # deja margen a cron_pesado (exige 3 GB) y a F7
+    return False
+
+
+def es_zst(p):
+    with open(p, "rb") as f:
+        return f.read(4) == b"\x28\xb5\x2f\xfd"     # formato por cabecera, nunca por extension (los temporales son .tmp)
+
+
+def sha_contenido(p):
+    cmd = ["zstd", "-dcq", "--", p] if es_zst(p) else ["gzip", "-dc", "--", p]
+    pr = subprocess.Popen(NICE + cmd, stdout=subprocess.PIPE)
+    h = hashlib.sha256(); n = 0
+    for b in iter(lambda: pr.stdout.read(1 << 20), b""):
+        h.update(b); n += len(b)
+    if pr.wait() != 0:
+        raise OSError(f"descompresion fallo rc={pr.returncode} {p}")
+    return h.hexdigest(), n
+
+
+def comprimir(src, dst_tmp, nivel):
+    dec = ["zstd", "-dcq", "--", src] if es_zst(src) else ["gzip", "-dc", "--", src]
+    p1 = subprocess.Popen(NICE + dec, stdout=subprocess.PIPE)
+    p2 = subprocess.run(NICE + ["zstd", "-q", "-f", f"-{nivel}", "--long=27", "-T2", "-o", dst_tmp], stdin=p1.stdout)
+    p1.stdout.close()
+    if p1.wait() != 0 or p2.returncode != 0:
+        raise OSError(f"compresion fallo {src}")
+
+
+def abierto(p):
+    return subprocess.run(["fuser", "-s", p], stderr=subprocess.DEVNULL).returncode == 0
+
+
+def enlaces(p, st):
+    """Todas las rutas del inodo de p (o None si no se encuentran todas)."""
+    rutas = {p}
+    otro = p[len(RED):] if p.startswith(RED + "/") else RED + p
+    for q in (otro,):
+        try:
+            if os.lstat(q).st_ino == st.st_ino:
+                rutas.add(q)
+        except OSError:
+            pass
+    if len(rutas) < st.st_nlink:
+        r = subprocess.run(NICE + ["find", V, "-xdev", "(", "-path", V + "/git-*", "-o", "-path", V + "/lost+found", ")", "-prune",
+                                   "-o", "-samefile", p, "-print"], capture_output=True, text=True)
+        rutas |= set(x for x in r.stdout.splitlines() if x)
+    return rutas if len(rutas) == st.st_nlink else None
+
+
+def fase_red():
+    """B1 + B2 sobre ficheros que solo viven en la red."""
+    liberado = 0
+    for dp, _, fns in os.walk(RED):
+        for n in fns:
+            if time.time() > T_FIN:
+                return liberado
+            p = os.path.join(dp, n)
+            if not n.endswith(".gz") or n.startswith("_"):
+                continue
+            try:
+                st = os.lstat(p)
+            except OSError:
+                continue
+            if st.st_nlink != 1 or not mem_ok():
+                continue
+            if os.path.lexists(p[len(RED):]):
+                continue          # copia de un fichero de la raiz que sigue vivo: se compacta cuando su retencion lo borre
+            base = n[:-3]
+            gemelo = next((k + "/" + base + ".zst" for k in KEEP if os.path.exists(k + "/" + base + ".zst")), None)
+            if DRY:
+                log(fase="B_dry", ruta=p, bytes=st.st_size, gemelo=gemelo); liberado += st.st_size; continue
+            try:
+                h_old, n_old = sha_contenido(p)
+                if gemelo:
+                    h_g, _ = sha_contenido(gemelo)
+                    if h_g == h_old:
+                        if not DRY:
+                            os.unlink(p)
+                        liberado += st.st_size
+                        log(fase="B1_gemelo", ruta=p, gemelo=gemelo, bytes=st.st_size, sha256=h_old)
+                        continue
+                dst = p[:-3] + ".zst"
+                if os.path.lexists(dst):
+                    continue
+                if shutil.disk_usage(V).free < st.st_size + 2e9:
+                    return liberado
+                if DRY:
+                    log(fase="B2_dry", ruta=p, bytes=st.st_size); continue
+                comprimir(p, dst + ".tmp", NIVEL_RED)
+                h_new, _ = sha_contenido(dst + ".tmp")
+                if h_new != h_old:
+                    os.unlink(dst + ".tmp"); log(fase="B2_ERROR_sha", ruta=p); continue
+                os.utime(dst + ".tmp", (st.st_atime, st.st_mtime)); os.chmod(dst + ".tmp", st.st_mode & 0o7777)
+                os.replace(dst + ".tmp", dst); os.unlink(p)
+                ns = os.stat(dst).st_size; liberado += st.st_size - ns
+                log(fase="B2_red_zst", ruta=p, antes=st.st_size, despues=ns, sha256=h_old, bytes_contenido=n_old)
+            except OSError as e:
+                log(fase="ERROR", ruta=p, error=str(e))
+                for t in (p[:-3] + ".zst.tmp",):
+                    if os.path.exists(t):
+                        os.unlink(t)
+    return liberado
+
+
+def hechos():
+    s = set()
+    try:
+        for l in open(LIBRO):
+            r = json.loads(l)
+            if r.get("fase") in ("A_recomprimido", "A_omitido_ya_largo"):
+                s.add((r["ino"], r["despues"] if r.get("despues") else r.get("bytes")))
+    except (OSError, ValueError):
+        pass
+    return s
+
+
+def ventana_larga(p):
+    r = subprocess.run(["zstd", "-lv", p], capture_output=True, text=True)
+    return "Window Size: 128 MiB" in r.stdout
+
+
+def fase_a():
+    liberado = 0; ya = hechos(); ahora = time.time(); cand = []
+    for dp, dns, fns in os.walk(V):
+        dns[:] = [d for d in dns if not os.path.join(dp, d).startswith(EXCL)]
+        if dp.startswith(RED):
+            continue          # la red se trata via la ruta original (mismo inodo)
+        for n in fns:
+            if n.endswith(".zst"):
+                p = os.path.join(dp, n)
+                try:
+                    st = os.lstat(p)
+                except OSError:
+                    continue
+                if os.path.isfile(p) and not os.path.islink(p) and ahora - st.st_mtime > 2 * 86400 and st.st_size > 20e6 \
+                        and (st.st_ino, st.st_size) not in ya:
+                    cand.append((st.st_size, p))
+    vistos = set()
+    if os.environ.get("COMPACTA_SOLO"):
+        cand = [c for c in cand if c[1] == os.environ["COMPACTA_SOLO"]]   # solo pruebas
+    for _, p in sorted(cand, reverse=True):
+        if time.time() > T_FIN:
+            break
+        try:
+            st = os.lstat(p)
+        except OSError:
+            continue
+        if st.st_ino in vistos:
+            continue
+        vistos.add(st.st_ino)
+        if not mem_ok() or abierto(p):
+            continue
+        if ventana_larga(p):
+            log(fase="A_omitido_ya_largo", ruta=p, ino=st.st_ino, bytes=st.st_size); continue
+        rutas = enlaces(p, st)
+        if rutas is None:
+            log(fase="A_omitido_enlaces_desconocidos", ruta=p, nlink=st.st_nlink); continue
+        if shutil.disk_usage(V).free < st.st_size + 2e9:
+            break
+        if DRY:
+            log(fase="A_dry", ruta=p, bytes=st.st_size, rutas=sorted(rutas)); continue
+        tmp = p + ".compacta.tmp"
+        try:
+            h_old, n_old = sha_contenido(p)
+            comprimir(p, tmp, NIVEL_A)
+            h_new, _ = sha_contenido(tmp)
+            ns = os.stat(tmp).st_size
+            if h_new != h_old or ns >= st.st_size:
+                os.unlink(tmp); log(fase="A_descartado", ruta=p, motivo="sha distinto" if h_new != h_old else "no mejora", antes=st.st_size, despues=ns); continue
+            os.utime(tmp, (st.st_atime, st.st_mtime)); os.chmod(tmp, st.st_mode & 0o7777)
+            if os.lstat(p).st_ino != st.st_ino or os.lstat(p).st_mtime != st.st_mtime:
+                os.unlink(tmp); continue      # cambio mientras tanto: no tocar
+            for q in rutas:
+                if q == p:
+                    continue
+                os.link(tmp, q + ".compacta.tmp"); os.replace(q + ".compacta.tmp", q)
+            os.replace(tmp, p)
+            liberado += st.st_size - ns
+            log(fase="A_recomprimido", ruta=p, rutas=len(rutas), antes=st.st_size, despues=ns, ino=os.lstat(p).st_ino, sha256=h_old,
+                bytes_contenido=n_old, nivel=NIVEL_A)
+        except OSError as e:
+            log(fase="ERROR", ruta=p, error=str(e))
+            for q in [tmp] + [r + ".compacta.tmp" for r in rutas]:
+                if os.path.lexists(q):
+                    os.unlink(q)
+    return liberado
+
+
+def main():
+    if not os.path.ismount(V):
+        return 1
+    lk = open("/tmp/compactador_sin_perdida.lock", "w")
+    try:
+        fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return 0
+    try:
+        with open(f"/proc/{os.getpid()}/oom_score_adj", "w") as f:
+            f.write("1000")
+    except OSError:
+        pass
+    os.nice(19)
+    l0 = shutil.disk_usage(V).free
+    lb = 0 if os.environ.get("COMPACTA_SOLO") else fase_red()
+    la = fase_a()
+    print(json.dumps({"fin": time.strftime("%FT%TZ", time.gmtime()), "liberado_red_gb": round(lb / 1e9, 2), "liberado_zst_gb": round(la / 1e9, 2),
+                      "libre_antes_gb": round(l0 / 1e9, 1), "libre_ahora_gb": round(shutil.disk_usage(V).free / 1e9, 1), "dry_run": DRY}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

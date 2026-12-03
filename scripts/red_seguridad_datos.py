@@ -81,6 +81,8 @@ def main():
             if raiz == RED_RAIZ and st.st_nlink > 1:
                 continue          # el original sigue vivo: se trata desde su ruta original
             d = RED + orig; dr = RED_RAIZ + orig
+            if orig.endswith(".gz") and os.path.lexists(d[:-3] + ".zst"):
+                continue          # ya protegido y compactado a .zst por compactador_sin_perdida (sha256 verificado en su libro)
             if os.path.lexists(d):
                 if os.stat(d).st_size == st.st_size:
                     if not DRY and os.path.lexists(dr) and filecmp.cmp(d, dr, shallow=False):
