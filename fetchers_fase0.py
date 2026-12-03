@@ -42,6 +42,7 @@ Corre en screen propia:
   screen -dmS fetchers bash -c "cd /root/polymarket-research && nice -n 10 .venv/bin/python fetchers_fase0.py >> logs/fetchers_fase0.log 2>&1"
 """
 import asyncio
+import ctypes
 import sys
 import threading
 import time
@@ -131,8 +132,48 @@ def _correr_fetcher(mod, nombre_log: str, nombre_fn_log: str, es_async: bool) ->
         time.sleep(10)
 
 
+# 3-Dic (fuga de la screen `fetchers`, ~100-150 MB/h hasta colgar hilos; informes/
+# FUGA_FETCHERS_3dic.md): el heap Python está plano (tracemalloc) y crece la memoria NATIVA
+# del hilo fetch_libro_book_ws. Causa: el umbral DINÁMICO de mmap de glibc -- al liberar un
+# bloque grande mmapeado (buffer SSL de 256 KB por conexión de asyncio, fotos del libro
+# de cientos de KB) glibc sube el umbral hasta 32 MB y los siguientes bloques grandes van
+# al heap de la arena del HILO, que se fragmenta y no se devuelve. Fijar el umbral
+# (mallopt M_MMAP_THRESHOLD, que además desactiva el ajuste dinámico) hace que todo bloque
+# >=128 KB vaya y vuelva por mmap/munmap. malloc_trim cada 60 s, cinturón para lo pequeño.
+# Medido aislado (harness 20-30 min): base +2,6 MB/min; umbral fijo ~+0,1-0,4 MB/min.
+_M_MMAP_THRESHOLD = -3
+_MMAP_THRESHOLD_BYTES = 128 * 1024
+_LIBC = None
+
+
+def _libc():
+    global _LIBC
+    if _LIBC is None:
+        _LIBC = ctypes.CDLL("libc.so.6")
+    return _LIBC
+
+
+def _fijar_umbral_mmap() -> bool:
+    """Llamar ANTES de arrancar los hilos. Fail-silent (devuelve False si no se pudo)."""
+    try:
+        return bool(_libc().mallopt(_M_MMAP_THRESHOLD, _MMAP_THRESHOLD_BYTES))
+    except Exception:
+        return False
+
+
+def _devolver_memoria() -> None:
+    """malloc_trim(0): devuelve al SO los huecos libres dentro de las arenas (glibc solo
+    recorta la cima). ctypes suelta el GIL durante la llamada. Fail-silent."""
+    try:
+        _libc().malloc_trim(0)
+    except Exception:
+        pass
+
+
 def main() -> int:
     LOGS.mkdir(parents=True, exist_ok=True)
+    print(f"[fetchers_fase0] umbral mmap fijo {_MMAP_THRESHOLD_BYTES // 1024} KB: "
+          f"{'OK' if _fijar_umbral_mmap() else 'NO aplicado'}", flush=True)
     print(f"[fetchers_fase0] arrancando {len(FETCHERS)} fetchers "
           f"en hilos separados (1 proceso, antes {len(FETCHERS)} procesos)", flush=True)
     hilos = {}
@@ -148,6 +189,7 @@ def main() -> int:
     print(f"[fetchers_fase0] {len(hilos)} hilos arrancados, supervisando cada 60s", flush=True)
     while True:
         time.sleep(60)
+        _devolver_memoria()
         muertos = [n for n, h in hilos.items() if not h.is_alive()]
         if muertos:
             print(f"[fetchers_fase0] ⚠️ hilos no vivos (el supervisor interno de "
