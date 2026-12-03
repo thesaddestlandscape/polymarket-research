@@ -1,10 +1,10 @@
 {
  "https://polygon-bor-rpc.publicnode.com": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796261047.5059266,
-   "ultimo_aviso": 1796261047.5059266
+   "ok": false,
+   "detalle": "retrasado 64 bloques",
+   "desde": 1796318677.3455694,
+   "ultimo_aviso": 1796318677.3455694
   },
   "archivo": {
    "ok": true,
@@ -21,10 +21,10 @@
  },
  "https://polygon.drpc.org": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796261047.5059266,
-   "ultimo_aviso": 1796261047.5059266
+   "ok": false,
+   "detalle": "retrasado 64 bloques",
+   "desde": 1796318677.3455694,
+   "ultimo_aviso": 1796318677.3455694
   },
   "archivo": {
    "ok": true,
@@ -41,10 +41,10 @@
  },
  "https://1rpc.io/matic": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796261047.5059266,
-   "ultimo_aviso": 1796261047.5059266
+   "ok": false,
+   "detalle": "retrasado 59 bloques",
+   "desde": 1796318677.3455694,
+   "ultimo_aviso": 1796318677.3455694
   },
   "archivo": {
    "ok": true,
@@ -53,10 +53,10 @@
    "ultimo_aviso": 1796232194.1520214
   },
   "latest": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796246612.2743645,
-   "ultimo_aviso": 1796246612.2743645
+   "ok": false,
+   "detalle": "RechazoPolitica: HTTP 403",
+   "desde": 1796318677.3455694,
+   "ultimo_aviso": 1796318677.3455694
   }
  },
  "https://gateway.tenderly.co/public/polygon": {
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-03T16:23:45+00:00"
+ "_actualizado_utc": "2026-12-03T17:24:37+00:00"
 }
