@@ -1,23 +1,23 @@
 {
- "generado_utc": "2026-12-03T00:25:06+00:00",
+ "generado_utc": "2026-12-04T00:25:08+00:00",
  "p95_notional_por_categoria": {
-  "crypto_major": 10002.8,
-  "index": 12924.66,
-  "equity": 8457.49,
-  "commodity": 9883.07,
+  "crypto_major": 10002.6,
+  "index": 12849.67,
+  "equity": 8489.54,
+  "commodity": 9908.8,
   "crypto_memecoin": 3881.34,
-  "pre_ipo": 663.13
+  "pre_ipo": 4537.4
  },
  "wallets": {
   "0x4c4f4d655B77c4d1cB4343AF6c54c2Ec8f4022b4": {
-   "n_total_fills": 32937,
-   "notional_total": 59757863.82,
+   "n_total_fills": 33512,
+   "notional_total": 60790557.13,
    "categoria_dominante": "index",
-   "pct_notional_dominante": 49.5,
+   "pct_notional_dominante": 49.6,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 97.8,
-   "n_grandes_jugadas": 990,
+   "n_grandes_jugadas": 1011,
    "grandes_jugadas_top5": [
     {
      "notional": 149860.17,
@@ -57,14 +57,14 @@
    ]
   },
   "0x8448d8263B6131d1a8eBE93EAC553804f60300Ec": {
-   "n_total_fills": 16956,
-   "notional_total": 81802652.32,
+   "n_total_fills": 17008,
+   "notional_total": 82205652.8,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 55.3,
+   "pct_notional_dominante": 55.0,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 25.3,
-   "n_grandes_jugadas": 2559,
+   "n_grandes_jugadas": 2569,
    "grandes_jugadas_top5": [
     {
      "notional": 107596.47,
@@ -104,14 +104,14 @@
    ]
   },
   "0xa5dD645f2367C990e7d993E46F28870Bd5812E4f": {
-   "n_total_fills": 13052,
-   "notional_total": 37003023.37,
+   "n_total_fills": 13252,
+   "notional_total": 37907787.53,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 56.8,
+   "pct_notional_dominante": 56.1,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 90.1,
-   "n_grandes_jugadas": 1809,
+   "pct_taker": 89.2,
+   "n_grandes_jugadas": 1840,
    "grandes_jugadas_top5": [
     {
      "notional": 41672.59,
@@ -158,7 +158,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 9.2,
-   "n_grandes_jugadas": 4807,
+   "n_grandes_jugadas": 4804,
    "grandes_jugadas_top5": [
     {
      "notional": 107898.68,
@@ -205,7 +205,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 32.8,
-   "n_grandes_jugadas": 2793,
+   "n_grandes_jugadas": 2792,
    "grandes_jugadas_top5": [
     {
      "notional": 134818.13,
@@ -245,14 +245,14 @@
    ]
   },
   "0x9c6c85323Ae3E695bA36D17c86f3ec2242cF712A": {
-   "n_total_fills": 3515,
-   "notional_total": 3869854.78,
+   "n_total_fills": 3642,
+   "notional_total": 4216217.96,
    "categoria_dominante": "crypto_major",
    "pct_notional_dominante": 86.3,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 6,
    "pct_taker": 100.0,
-   "n_grandes_jugadas": 20,
+   "n_grandes_jugadas": 26,
    "grandes_jugadas_top5": [
     {
      "notional": 41878.51,
@@ -276,26 +276,26 @@
      "pnl": "-753.53998232579600000000000001"
     },
     {
+     "notional": 25763.06,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-03T09:55:18+00:00",
+     "pnl": "3269.3875170455484638320919833"
+    },
+    {
      "notional": 25607.26,
      "categoria": "crypto_major",
      "symbol": "JUP-USD",
      "ts": "2026-09-24T10:02:27+00:00",
      "pnl": "0"
-    },
-    {
-     "notional": 18991.33,
-     "categoria": "crypto_major",
-     "symbol": "DOGE-USD",
-     "ts": "2026-08-31T08:03:07+00:00",
-     "pnl": "0"
     }
    ]
   },
   "0xC914238Dde217bc37F768B9eE5F8FBF973aeD746": {
-   "n_total_fills": 38637,
-   "notional_total": 4071493.45,
+   "n_total_fills": 38757,
+   "notional_total": 4086610.86,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 46.8,
+   "pct_notional_dominante": 46.7,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 90.8,
@@ -310,7 +310,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 22.2,
-   "n_grandes_jugadas": 454,
+   "n_grandes_jugadas": 453,
    "grandes_jugadas_top5": [
     {
      "notional": 130361.74,
@@ -350,14 +350,14 @@
    ]
   },
   "0xfc1B24B1749F71b797029C34F5fa30D528539107": {
-   "n_total_fills": 84148,
-   "notional_total": 166766622.23,
+   "n_total_fills": 85186,
+   "notional_total": 168285913.36,
    "categoria_dominante": "index",
-   "pct_notional_dominante": 41.7,
+   "pct_notional_dominante": 41.8,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 76.4,
-   "n_grandes_jugadas": 2167,
+   "pct_taker": 76.2,
+   "n_grandes_jugadas": 2204,
    "grandes_jugadas_top5": [
     {
      "notional": 130361.74,
@@ -381,18 +381,18 @@
      "pnl": "-4448.5696184790583638113389575"
     },
     {
+     "notional": 95939.43,
+     "categoria": "index",
+     "symbol": "SP500-USD",
+     "ts": "2026-12-03T15:04:21+00:00",
+     "pnl": "0"
+    },
+    {
      "notional": 90833.75,
      "categoria": "index",
      "symbol": "SP500-USD",
      "ts": "2026-11-27T03:53:08+00:00",
      "pnl": "0"
-    },
-    {
-     "notional": 82685.3,
-     "categoria": "index",
-     "symbol": "SP500-USD",
-     "ts": "2026-11-23T14:07:27+00:00",
-     "pnl": "-80.65411863627074353607818834"
     }
    ]
   },
@@ -470,7 +470,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 87.1,
-   "n_grandes_jugadas": 996,
+   "n_grandes_jugadas": 994,
    "grandes_jugadas_top5": [
     {
      "notional": 120020.14,
@@ -579,14 +579,14 @@
    "grandes_jugadas_top5": []
   },
   "0x7930Ee98013FA1aEaC08872A88E677dc925aD132": {
-   "n_total_fills": 42135,
-   "notional_total": 82302617.62,
+   "n_total_fills": 42297,
+   "notional_total": 82954194.11,
    "categoria_dominante": "commodity",
-   "pct_notional_dominante": 59.9,
+   "pct_notional_dominante": 60.3,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 33,
-   "pct_taker": 79.6,
-   "n_grandes_jugadas": 1467,
+   "pct_taker": 79.5,
+   "n_grandes_jugadas": 1476,
    "grandes_jugadas_top5": [
     {
      "notional": 170547.81,
@@ -626,14 +626,14 @@
    ]
   },
   "0xB6287efe7A7702402dd8342963DBEfE51e44F2EB": {
-   "n_total_fills": 49632,
-   "notional_total": 104579152.58,
+   "n_total_fills": 51028,
+   "notional_total": 107547602.76,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 50.5,
+   "pct_notional_dominante": 50.2,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 78.5,
-   "n_grandes_jugadas": 2522,
+   "pct_taker": 78.2,
+   "n_grandes_jugadas": 2601,
    "grandes_jugadas_top5": [
     {
      "notional": 103038.01,
@@ -673,14 +673,14 @@
    ]
   },
   "0xFAd25C3098FCb4F2Ad68039204A4011261824ce6": {
-   "n_total_fills": 32816,
-   "notional_total": 87109706.49,
+   "n_total_fills": 33952,
+   "notional_total": 90627779.23,
    "categoria_dominante": "index",
    "pct_notional_dominante": 65.6,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 66.8,
-   "n_grandes_jugadas": 1539,
+   "pct_taker": 65.9,
+   "n_grandes_jugadas": 1631,
    "grandes_jugadas_top5": [
     {
      "notional": 130519.35,
@@ -704,18 +704,18 @@
      "pnl": "479.75980786551836005266150684"
     },
     {
+     "notional": 100258.75,
+     "categoria": "index",
+     "symbol": "NAS100-USD",
+     "ts": "2026-12-03T15:30:19+00:00",
+     "pnl": "0"
+    },
+    {
      "notional": 86986.5,
      "categoria": "commodity",
      "symbol": "GOLD-USD",
      "ts": "2026-11-25T06:40:35+00:00",
      "pnl": "0"
-    },
-    {
-     "notional": 83837.41,
-     "categoria": "index",
-     "symbol": "NAS100-USD",
-     "ts": "2026-11-29T18:13:46+00:00",
-     "pnl": "-340.43961112609632349999509582"
     }
    ]
   },
@@ -760,7 +760,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 80.5,
-   "n_grandes_jugadas": 406,
+   "n_grandes_jugadas": 405,
    "grandes_jugadas_top5": [
     {
      "notional": 136991.95,
@@ -1232,7 +1232,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 100.0,
-   "n_grandes_jugadas": 21,
+   "n_grandes_jugadas": 20,
    "grandes_jugadas_top5": [
     {
      "notional": 19478.11,
@@ -1460,14 +1460,14 @@
    ]
   },
   "0xf544CAB9e73e868c2D65A898978E58A3f4DDc215": {
-   "n_total_fills": 31421,
-   "notional_total": 125784765.49,
+   "n_total_fills": 31744,
+   "notional_total": 127233616.04,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 70.5,
+   "pct_notional_dominante": 70.8,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 0.0,
-   "n_grandes_jugadas": 2810,
+   "n_grandes_jugadas": 2834,
    "grandes_jugadas_top5": [
     {
      "notional": 86703.95,
@@ -1507,14 +1507,14 @@
    ]
   },
   "0xfBC597F3d88702B66a5cA79068b93659dDE7Da0B": {
-   "n_total_fills": 48510,
-   "notional_total": 122714128.73,
+   "n_total_fills": 50246,
+   "notional_total": 125521102.59,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 71.9,
+   "pct_notional_dominante": 72.1,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 40.3,
-   "n_grandes_jugadas": 3476,
+   "pct_taker": 40.2,
+   "n_grandes_jugadas": 3533,
    "grandes_jugadas_top5": [
     {
      "notional": 128289.78,
@@ -1522,6 +1522,13 @@
      "symbol": "BTC-USD",
      "ts": "2026-10-21T07:33:01+00:00",
      "pnl": "0"
+    },
+    {
+     "notional": 121170.73,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-03T17:18:33+00:00",
+     "pnl": "-12529.341494275030140263364039"
     },
     {
      "notional": 95309.79,
@@ -1543,25 +1550,18 @@
      "symbol": "BTC-USD",
      "ts": "2026-11-19T17:09:18+00:00",
      "pnl": "0"
-    },
-    {
-     "notional": 70701.85,
-     "categoria": "crypto_major",
-     "symbol": "ETH-USD",
-     "ts": "2026-11-29T08:22:28+00:00",
-     "pnl": "0"
     }
    ]
   },
   "0xBf1715b4095bCC65fF07287BA037Bd9Ea425D4BF": {
-   "n_total_fills": 15620,
-   "notional_total": 29115619.93,
+   "n_total_fills": 15912,
+   "notional_total": 29558095.67,
    "categoria_dominante": "equity",
    "pct_notional_dominante": 100.0,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 0.0,
-   "n_grandes_jugadas": 750,
+   "n_grandes_jugadas": 763,
    "grandes_jugadas_top5": [
     {
      "notional": 50053.48,
@@ -1702,7 +1702,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 96.0,
-   "n_grandes_jugadas": 70,
+   "n_grandes_jugadas": 69,
    "grandes_jugadas_top5": [
     {
      "notional": 98527.85,
@@ -1749,7 +1749,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 1.0,
-   "n_grandes_jugadas": 71,
+   "n_grandes_jugadas": 72,
    "grandes_jugadas_top5": [
     {
      "notional": 128289.78,
@@ -1901,7 +1901,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 0.0,
-   "n_grandes_jugadas": 1055,
+   "n_grandes_jugadas": 1033,
    "grandes_jugadas_top5": [
     {
      "notional": 100053.74,
@@ -2263,14 +2263,14 @@
    ]
   },
   "0x5Eee21F22ac3Bb72c979D801270d7f322D6B2d6f": {
-   "n_total_fills": 16245,
-   "notional_total": 34444740.24,
+   "n_total_fills": 16333,
+   "notional_total": 34652459.4,
    "categoria_dominante": "equity",
    "pct_notional_dominante": 48.5,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 82.1,
-   "n_grandes_jugadas": 461,
+   "n_grandes_jugadas": 466,
    "grandes_jugadas_top5": [
     {
      "notional": 157488.3,
@@ -2317,7 +2317,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 0.0,
-   "n_grandes_jugadas": 6,
+   "n_grandes_jugadas": 7,
    "grandes_jugadas_top5": [
     {
      "notional": 39280.3,
@@ -2462,15 +2462,22 @@
    "grandes_jugadas_top5": []
   },
   "0x79818CD96A941a7CAeabAa3dB3038585af723a77": {
-   "n_total_fills": 68772,
-   "notional_total": 108641889.71,
+   "n_total_fills": 74124,
+   "notional_total": 117792886.87,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 76.7,
+   "pct_notional_dominante": 76.6,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 27.2,
-   "n_grandes_jugadas": 997,
+   "pct_taker": 27.7,
+   "n_grandes_jugadas": 1233,
    "grandes_jugadas_top5": [
+    {
+     "notional": 217452.87,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-03T19:14:08+00:00",
+     "pnl": "0"
+    },
     {
      "notional": 170527.88,
      "categoria": "crypto_major",
@@ -2498,13 +2505,6 @@
      "symbol": "BTC-USD",
      "ts": "2026-11-16T02:42:25+00:00",
      "pnl": "0"
-    },
-    {
-     "notional": 67764.9,
-     "categoria": "crypto_major",
-     "symbol": "BTC-USD",
-     "ts": "2026-12-01T15:55:31+00:00",
-     "pnl": "-425.72981324099164861433758736"
     }
    ]
   },
@@ -2556,10 +2556,10 @@
    ]
   },
   "0xEeF9E889ca00a20Ee514f9e11A4CF93686D64977": {
-   "n_total_fills": 480,
-   "notional_total": 629819.52,
+   "n_total_fills": 481,
+   "notional_total": 639819.16,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 93.9,
+   "pct_notional_dominante": 92.5,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 2,
    "pct_taker": 1.5,
@@ -2657,7 +2657,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 22.6,
-   "n_grandes_jugadas": 94,
+   "n_grandes_jugadas": 93,
    "grandes_jugadas_top5": [
     {
      "notional": 348613.3,
@@ -2697,15 +2697,36 @@
    ]
   },
   "0x9f07Dc88Dc450978e5DDF973f6a0236A7cFBF99a": {
-   "n_total_fills": 2017,
-   "notional_total": 4653996.18,
+   "n_total_fills": 3015,
+   "notional_total": 8264098.49,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 67.0,
-   "es_especialista_nicho": false,
+   "pct_notional_dominante": 76.4,
+   "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 6.3,
-   "n_grandes_jugadas": 86,
+   "pct_taker": 5.8,
+   "n_grandes_jugadas": 172,
    "grandes_jugadas_top5": [
+    {
+     "notional": 94656.39,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-03T15:34:31+00:00",
+     "pnl": "0"
+    },
+    {
+     "notional": 82864.65,
+     "categoria": "crypto_major",
+     "symbol": "ETH-USD",
+     "ts": "2026-12-03T11:15:01+00:00",
+     "pnl": "7138.061524713960000000000"
+    },
+    {
+     "notional": 69536.74,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-03T18:28:44+00:00",
+     "pnl": "2641.7892892764060947816224455"
+    },
     {
      "notional": 67915.0,
      "categoria": "index",
@@ -2718,27 +2739,6 @@
      "categoria": "index",
      "symbol": "NAS100-USD",
      "ts": "2026-11-30T06:58:27+00:00",
-     "pnl": "0"
-    },
-    {
-     "notional": 52697.12,
-     "categoria": "crypto_major",
-     "symbol": "BTC-USD",
-     "ts": "2026-11-29T07:31:02+00:00",
-     "pnl": "27.955507751285709735070339392"
-    },
-    {
-     "notional": 51786.41,
-     "categoria": "crypto_major",
-     "symbol": "BTC-USD",
-     "ts": "2026-11-25T17:59:28+00:00",
-     "pnl": "0"
-    },
-    {
-     "notional": 51786.41,
-     "categoria": "crypto_major",
-     "symbol": "BTC-USD",
-     "ts": "2026-11-25T17:59:28+00:00",
      "pnl": "0"
     }
    ]

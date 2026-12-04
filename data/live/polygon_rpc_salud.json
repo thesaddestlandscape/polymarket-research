@@ -41,16 +41,16 @@
  },
  "https://1rpc.io/matic": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796325788.162519,
-   "ultimo_aviso": 1796325788.162519
+   "ok": false,
+   "detalle": "ReadTimeout: HTTPSConnectionPool(host='1rpc.io', port=443): Read timed out. (read timeout=15)",
+   "desde": 1796343838.4001744,
+   "ultimo_aviso": 1796343838.4001744
   },
   "archivo": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796232194.1520214,
-   "ultimo_aviso": 1796232194.1520214
+   "ok": false,
+   "detalle": "RuntimeError: sin cabeza",
+   "desde": 1796343838.4001744,
+   "ultimo_aviso": 1796343838.4001744
   },
   "latest": {
    "ok": true,
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-03T23:24:14+00:00"
+ "_actualizado_utc": "2026-12-04T00:23:58+00:00"
 }
