@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-12-04T17:03:18+00:00",
-  "bankroll_sim": 244001.37,
-  "pnl_total": 243981.37,
-  "n_ops": 1708751,
+  "timestamp_utc": "2026-12-04T17:13:51+00:00",
+  "bankroll_sim": 244089.35,
+  "pnl_total": 244069.35,
+  "n_ops": 1708949,
   "win_rate": 0.5739,
   "estrategias_activas": 640,
   "desactivadas": [
@@ -26,13 +26,13 @@
   "top3_ic": [
     {
       "k": "RESOLUTION_SNIPER#SOL#sniper",
-      "ic": 0.451,
-      "n": 345
+      "ic": 0.4511,
+      "n": 346
     },
     {
       "k": "RESOLUTION_SNIPER#SOL",
-      "ic": 0.451,
-      "n": 345
+      "ic": 0.4511,
+      "n": 346
     },
     {
       "k": "FAVORITO_CONFIRMADO_60MIN_EXTREMO#ETH#60min",
