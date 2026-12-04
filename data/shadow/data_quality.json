@@ -1,60 +1,60 @@
 {
-  "timestamp_utc": "2026-12-04T04:32:47+00:00",
+  "timestamp_utc": "2026-12-04T04:37:54+00:00",
   "estado_global": "OK",
   "alertas": [],
   "rechazos_1h": {
     "rango": 0,
     "spike": 0,
     "total": 0,
-    "cambio_fuente": 86,
+    "cambio_fuente": 82,
     "por_sym": {}
   },
   "assets": {
     "BTC": {
       "estado": "OK",
-      "n": 2405,
-      "age_seconds": 5.4,
-      "ultimo_precio": 51987.545,
+      "n": 2412,
+      "age_seconds": 3.6,
+      "ultimo_precio": 51937.0,
       "gaps": [],
       "alertas": []
     },
     "ETH": {
       "estado": "OK",
-      "n": 2405,
-      "age_seconds": 5.4,
-      "ultimo_precio": 1585.465,
+      "n": 2412,
+      "age_seconds": 3.6,
+      "ultimo_precio": 1584.12,
       "gaps": [],
       "alertas": []
     },
     "SOL": {
       "estado": "OK",
-      "n": 2405,
-      "age_seconds": 5.4,
-      "ultimo_precio": 67.905,
+      "n": 2412,
+      "age_seconds": 3.6,
+      "ultimo_precio": 67.81,
       "gaps": [],
       "alertas": []
     },
     "XRP": {
       "estado": "OK",
-      "n": 2405,
-      "age_seconds": 5.4,
-      "ultimo_precio": 0.845,
+      "n": 2412,
+      "age_seconds": 3.6,
+      "ultimo_precio": 0.844497,
       "gaps": [],
       "alertas": []
     }
   },
   "cross_source": {
-    "timestamp_utc": "2026-12-04T04:32:46+00:00",
+    "timestamp_utc": "2026-12-04T04:37:53+00:00",
     "fuentes_activas": [
       "binance",
       "coinbase",
       "kraken"
     ],
     "consenso": {
-      "BTC": 51987.545,
-      "ETH": 1585.465,
-      "SOL": 67.905,
-      "XRP": 0.845
+      "BTC": 51959.6,
+      "ETH": 1584.155,
+      "SOL": 67.82,
+      "XRP": 0.84694
     },
     "alertas": [],
     "bloqueados": []
