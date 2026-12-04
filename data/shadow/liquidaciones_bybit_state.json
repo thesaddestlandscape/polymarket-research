@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-04T10:01:05+00:00",
+ "generado_utc": "2026-12-04T10:11:24+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -134,35 +134,35 @@
  "XRP": {
   "2min": {
    "usd_long": 0.0,
-   "usd_short": 15100.86,
-   "n": 7,
+   "usd_short": 12423.27,
+   "n": 6,
    "imbalance": 1.0
   },
   "5min": {
    "usd_long": 0.0,
-   "usd_short": 15100.86,
-   "n": 7,
+   "usd_short": 12423.27,
+   "n": 6,
    "imbalance": 1.0
   },
   "15min": {
    "usd_long": 0.0,
-   "usd_short": 15100.86,
-   "n": 7,
+   "usd_short": 12423.27,
+   "n": 6,
    "imbalance": 1.0
   },
   "60min": {
    "usd_long": 0.0,
-   "usd_short": 15100.86,
-   "n": 7,
+   "usd_short": 12423.27,
+   "n": 6,
    "imbalance": 1.0
   }
  },
  "lag_bybit_ws": {
   "ventana_min": 5,
-  "n_muestras": 7,
+  "n_muestras": 6,
   "ultimo_lag_s": 0.25,
-  "max_lag_s": 0.54,
-  "media_lag_s": 0.38,
+  "max_lag_s": 0.44,
+  "media_lag_s": 0.32,
   "umbral_alerta_s": 5.0
  }
 }
