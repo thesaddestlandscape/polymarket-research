@@ -1,0 +1,2 @@
+- [Régimen: persistencia rv/rv60 y pegado por ventana](project_regimen_persistencia_pegado_ventana_3dic.md) — rv del día no persiste y rv60 sí; competencia ligada al calendario; el cupo de B nunca limita
+- [F7: criba optimista, F3≠F1, ruido d_as, C_AMPLIO](project_f7_criba_optimista_c_amplio_3dic.md) — sesgo criba −3 €/día, se(d_as) 0,007-0,027, mitigadores por moneda, F_c

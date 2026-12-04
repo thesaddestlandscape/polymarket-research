@@ -41,3 +41,7 @@
 | E-F4-02 | RE-B-F4-PRECURSOR | ¿por qué Calma no canceló? | — | f4_calma_diag 07e72d71 | idem | 82,5 % con salto Calma en (td−250,td]; 73/73 motivo regla | hecho |
 | E-F4-03 | RE-B-F4-PRECURSOR | retraso de decisión del motor | — | f4_lag_decision db493571 | 16-N | p50 41/p90 99/p99 214 ms; +91 ms a efectiva | hecho |
 | E-F4-04 | RE-B-F4-PRECURSOR | contrafactual 1.er orden PCP (up muestreado 400×), placebo desplazamiento 300, inversa | — | f4_contrafactual 67236d82, f4_eval d9b68727 | 16,17,25-N | ETH +0,0076/+0,009, SOL +0,0066/+0,008, XRP −0,028; < p95 placebo | no supera placebo |
+| E-CP-01/02 | RE-B-CARRERAS-PERDIDAS | anatomía y vida tras decidir (units F7 W1/P0C8) | — | r01/r02/r03 (HASHES.txt) | 16-28N | LC constante salvo regla-PCP (cola); perdidas regla W1 = cola | hecho |
+| E-CP-04 | idem | cota «todas ganadas» 150 celdas | — | r06 | DISEÑO | AS≥0: SOL 120/151, ETH 37/151, XRP 27/150 | premisa no generaliza |
+| E-CP-05/07 | idem | palancas latencia con anclas empíricas + signo por día | — | r07/r08/r10 | 16-28N | COB80 regla+banda: ETH −0,015→−0,0068 (6/6 d), SOL →+0,0064; T150 XRP +3/3 d | exploratorio 1.er orden |
+| E-CP-03 | idem | Binance rx causal antes de t_cancel_dec (P vs C) | PREREG_E-CP-03 c7658bc0 | r04/r05 | 16-28N | ver expediente | — |

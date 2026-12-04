@@ -195,6 +195,11 @@ def comprueba_manifiesto(datos, dias):
 
 
 # ---------------------------------------------------------------- metricas con denominador FIJO
+def resta(a, b):
+    """a - b; None (NA, nunca 0) si falta cualquiera de los dos (moneda-dia PARTIAL/MISSING)."""
+    return None if a is None or b is None else a - b
+
+
 def universo(datos):
     Us = {c: set() for c in MON}
     for x in datos.values():
@@ -230,7 +235,7 @@ def metrica(U, S, Ustar, c, dias):
     cost = float((Ug.q * Ug.L).sum()) if len(Ug) else 0.0
     return dict(dias=ds, lados_U=nl, lados_armados=len(Sd), p_armar=(len(Sd) / nl if nl else None), rell=int(len(Uc)), p_rell_armado=(len(Uc) / len(Sd) if Sd else None),
                 ev_inc=(float(pr.sum()) / nl if nl else None), ev_inc_d1=(float(p1.sum()) / nl if nl else None), ev_inc_sin_fee=(float(p0.sum()) / nl if nl else None),
-                ev_rell_eur=(float(pr.sum()) / cost if cost > 0 else None), pnl=float(pr.sum()), ev_por_dia=ev_d, pnl_por_dia=p_d, ic90=[ic[1], ic[2]], n_dias=len(ds), sin2=s2,
+                ev_rell_eur=(float(pr.sum()) / cost if cost > 0 else None), pnl=(float(pr.sum()) if nl else None), estado=('OK' if nl else 'MISSING'), ev_por_dia=ev_d, pnl_por_dia=p_d, ic90=[ic[1], ic[2]], n_dias=len(ds), sin2=s2,
                 dias_pos=sum(1 for d in ds if ev_d[d] > 0), as_mkb1_st=AV.as_media(Uc, 'mkb1', True), as_mkm1_st=AV.as_media(Uc, 'mkm1', True), rell_dia=(len(Uc) / len(ds) if ds else None))
 
 
@@ -403,7 +408,7 @@ def main(argv=None):
             mx_, m0 = res['metricas'][nom][c]['todos'], res['metricas']['P0'][c]['todos']
             dd = {d: mx_['ev_por_dia'][d] - m0['ev_por_dia'][d] for d in mx_['ev_por_dia'] if d in m0['ev_por_dia']}
             ap_ = as_emparejado(datos[nom]['U'], datos['P0']['U'], c, dias_req(dias, c))
-            e[c] = dict(d_ev_inc=mx_['ev_inc'] - m0['ev_inc'], d_pnl=mx_['pnl'] - m0['pnl'], d_ev_por_fecha=dd, dias_pos=sum(1 for v in dd.values() if v > 0), as_emparejado=ap_,
+            e[c] = dict(d_ev_inc=resta(mx_['ev_inc'], m0['ev_inc']), d_pnl=resta(mx_['pnl'], m0['pnl']), d_ev_por_fecha=dd, dias_pos=sum(1 for v in dd.values() if v > 0), as_emparejado=ap_,
                         d_as_mkb1_st=(None if ap_['celda'] is None or ap_['p0'] is None else ap_['celda'] - ap_['p0']))
             fam[c][nom] = dd
         res['emparejado_P0'][nom] = e
@@ -415,8 +420,8 @@ def main(argv=None):
         for c in MON:
             dc = dias_req(dias, c)
             m0 = metrica(datos['P0']['U'], datos['P0']['K'], Ustar[c], c, dc)
-            real = metrica(datos[cel]['U'], datos[cel]['K'], Ustar[c], c, dc)['ev_inc'] - m0['ev_inc']
-            pl = [metrica(s['U'], s['K'], Ustar[c], c, dc)['ev_inc'] - m0['ev_inc'] for s in seeds.values()]
+            real = resta(metrica(datos[cel]['U'], datos[cel]['K'], Ustar[c], c, dc)['ev_inc'], m0['ev_inc'])
+            pl = [] if real is None else [d for d in (resta(metrica(s['U'], s['K'], Ustar[c], c, dc)['ev_inc'], m0['ev_inc']) for s in seeds.values()) if d is not None]
             N = len(pl)
             out[c] = dict(d_ev_real=real, d_ev_placebo=pl, n=N, p=((1 + sum(1 for v in pl if v >= real - 1e-12)) / (N + 1) if N else None), p_min=(1.0 / (N + 1) if N else None),
                           potencia=bool(N and 1.0 / (N + 1) <= ALPHA and info['identidad_s0'].startswith('BIT_A_BIT')))
@@ -451,6 +456,9 @@ def main(argv=None):
         for c in MON:
             el = {}
             m0 = res['metricas']['P0'][c]
+            if m0['todos']['estado'] == 'MISSING':      # moneda sin ningun dia valido: ni elegibilidad ni ganadora, las demas monedas siguen
+                res['ganadora'][c], res['elegibilidad'][c] = dict(celda=None, estado='MISSING', pnl=None), el
+                continue
             for nom in datos:
                 if nom == 'P0' or datos[nom].get('up') == 'vigente_inf':
                     continue

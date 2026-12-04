@@ -1,0 +1,19 @@
+{
+ "sellado_utc": "2026-12-02T18:58Z",
+ "autor": "engineer 2-Dic noche",
+ "a_identidad": "PASS",
+ "b_por_moneda": "PASS",
+ "sha256": {
+  "f7_porm.py": "26921e4bf8e89c34cb51a2f2271493667af760dfef49fb48b819d435798aa1ee",
+  "f7_frec_k6r_v5.py": "6d17edca94378317f4db4434b218afbb7eb3e127fca13ef4d09b3fd92f99113a",
+  "f7_runner_v5.py": "58a4dbd5be9ea1e5c71cfd275fafb2f9bbb85c72cb3506bdaaf3190ad3aa8162"
+ },
+ "a_evidencia": "motor/PMT_A_ID vs motor/F7_K30_P1vW0H, 2026-11-16, router v5 con por_moneda vacio: 7399 ordenes/62 rellenos, ordenes+status_motor+frec.json+frec_eventos bit a bit (f7_porm_cmp.py)",
+ "b_evidencia": "motor/PMT_B_SOLMIX (v5, config mixta cfg_B_mixta.json, F7_COINS=sol) vs motor/PMT_C_SOLREF (v4, env de la variante de SOL: K6R, Calma off, F1, banda G0, W25, KD sol=2, sin G250), 2026-11-16: 4178 ordenes/13 rellenos, bit a bit; L en [0,10;0,19]; 554 reglas. + pytest test_f7_porm.py: paridad ejecutor(PoliticaPorMoneda)<->router sim intercalada ETH/SOL/XRP sobre ticks grabados y router uniforme == hook v4",
+ "limites": [
+  "b real solo en SOL aislada (F7_COINS=sol): ETH/XRP enrutadas verificadas por tests unitarios y paridad con el ejecutor en fixture de 25 min, no con un dia-sim propio",
+  "acoplamiento entre monedas (hilo unico/cupo): existe (E5T_ID vs E4T_ETH: 3371 vs 3355 ordenes ETH) y NO se compara contra referencia: es lo que mide la corrida conjunta",
+  "paridad de ejecutor sobre decisiones de hook (no_armar/cancela/quien) y config; FSM de re-arme, K6R y ack ya cubiertos por paridad_k6r/paridad_f4_ack (no repetidos por moneda sobre un dia)",
+  "DUP, G250_VAR (PA/G3), F4_UP y dec SIM-L son GLOBALES en el sim; dec=R no soportado por moneda (falla)"
+ ]
+}

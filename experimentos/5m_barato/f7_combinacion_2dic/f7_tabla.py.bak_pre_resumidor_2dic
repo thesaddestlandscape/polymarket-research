@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""f7_tabla.py RUTA.json [--posthoc] [--regimen] [--tramo diseno|eval|todos] -- tabla compacta (texto) del agregador F7. Solo lectura."""
+import json
+import sys
+
+
+def f(x, n=3):
+    return '   NA ' if x is None else (f'{x:+.{n}f}' if isinstance(x, (int, float)) else str(x))
+
+
+def fila(nom, c, r, emp=None, ms=None):
+    d, e, t = r.get('diseno'), r.get('eval'), r.get('todos')
+    if t is None:
+        return f'{nom:34s} {c} MISSING'
+    ic = t.get('ic90_dias') or [None, None]
+    pdia = r.get('por_dia') or {}
+    pos = sum(1 for v in pdia.values() if v['pnl'] > 0)
+    s = (f"{nom:34s} {c} DEV {f(d and d['ev_inc_lado'])} EVAL {f(e and e['ev_inc_lado'])} | 6d inc {f(t['ev_inc_lado'])} [{f(ic[0],2)};{f(ic[1],2)}] rell€ {f(t['ev_rell_eur'])} "
+         f"PnL {t['pnl']:+7.1f} rell/d {t['rell_dia']:5.1f} sin2 {f(t['sin2'])} AS1 {f(t['as_mkb1_st'])} d+ {pos}/{len(pdia)}")
+    m = t.get('m30') or {}; md = (d or {}).get('m30') or {}; me = (e or {}).get('m30') or {}
+    icm = m.get('ic90') or [None, None]
+    s += f" || m30 DEV {f(md.get('ev_inc_m30'))} EVAL {f(me.get('ev_inc_m30'))} 6d {f(m.get('ev_inc_m30'))} [{f(icm[0],2)};{f(icm[1],2)}] rell€m30 {f(m.get('ev_rell_m30'))} PnLm30 {f(m.get('pnl_m30'),1)} d+ {m.get('dias_pos')}/{m.get('n_dias')}"
+    if emp:
+        s += f" | dEV {f(emp.get('ev_lado'))} dAS {f(emp.get('as_mkb1_sin_tick'))}"
+    if ms:
+        s += f" p_ms {ms.get('p_max_stat'):.3f}"
+    return s
+
+
+def main():
+    j = json.load(open(sys.argv[1])); ops = sys.argv[2:]
+    for c in ('eth', 'sol', 'xrp'):
+        print(f'==== {c.upper()} ====')
+        for nom, r in j['celdas'].items():
+            print(fila(nom, c, r[c], j['emparejado_P0'].get(nom, {}).get(c), j['max_stat'].get(f'{nom}|{c}')))
+        if '--posthoc' in ops:
+            for nom, v in j.get('posthoc', {}).items():
+                for var, rr in v.items():
+                    print(fila(f'{nom}:{var}', c, rr[c]))
+        if '--meta' in ops and c == 'xrp':
+            print('sha_anclas_por_celda:', j.get('sha_anclas_por_celda')); print('faltan:', j.get('faltan')); print('deep:', j.get('deep')); print('max_stat_familia:', j.get('max_stat_familia'))
+        if '--regimen' in ops:
+            for nom, v in j.get('regimen', {}).items():
+                for var, rr in v.items():
+                    if var.startswith('umbral'):
+                        continue
+                    print(fila(f'{nom}:{var}', c, rr[c]))
+
+
+if __name__ == '__main__':
+    main()

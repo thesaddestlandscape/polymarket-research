@@ -78,6 +78,42 @@ def test_metrica_denominador_fijo():
         V.AG.pnl_u = orig
 
 
+def test_moneda_dia_partial_sale_na_y_el_resto_sigue(tmp=None):
+    """XRP 16-N (MK.PARTIAL) corrido solo: antes TypeError None-None; ahora NA/MISSING (nunca 0). ETH del mismo dia da cifras."""
+    import json
+    import tempfile
+    d = '2026-11-16'
+    assert ('xrp', d) in V.MK.PARTIAL
+    U = pd.DataFrame(dict(dia=[d], coin=['eth'], mid=['m0'], lado=['Up'], gana=[1.0], q=[5.0], L=[0.2], mkb1=[np.nan], mkm1=[np.nan]))
+    x = lambda: dict(U=U, R=U.iloc[:0], K={(d, 'eth', 'm0', 'Up')}, faltan=[], dir='/nx/', cfg={d: None, '2026-11-26': None})
+    orig = (V.MON, V.carga_real, V.dir_celda, V.comprueba_manifiesto, V.AG.pnl_u, V.FA.registra, V.AV.as_media, V.AV.sub_u)
+    V.carga_real = lambda *a: x()
+    V.dir_celda = lambda *a: '/nx/'
+    V.comprueba_manifiesto = lambda datos, dias: None
+    V.AG.pnl_u = lambda U, modo: pd.Series((U.q * (U.gana - U.L)).values, index=U.index)
+    V.FA.registra = lambda: dict(P0='/nx/')
+    V.AV.as_media = lambda *a: None
+    V.AV.sub_u = lambda U, S, c: U[U.coin == c]
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            for mon in (('xrp',), ('eth', 'xrp')):
+                for modo in ('explora',):
+                    V.MON = mon
+                    r = V.main(['--celdas', 'A', '--dias', d, '--modo', modo, '--out', td + '/o.json', '--md', td + '/o.md'])
+                    m, e = r['metricas']['A']['xrp']['todos'], r['emparejado_P0']['A']['xrp']
+                    assert m['estado'] == 'MISSING' and m['pnl'] is None and m['ev_inc'] is None
+                    assert e['d_ev_inc'] is None and e['d_pnl'] is None
+                    assert json.load(open(td + '/o.json'))['metricas']['A']['xrp']['todos']['pnl'] is None
+                    assert 'XRP' in open(td + '/o.md').read()
+                    if 'eth' in mon:
+                        assert r['metricas']['A']['eth']['todos']['estado'] == 'OK' and abs(r['emparejado_P0']['A']['eth']['d_pnl']) < 1e-12
+            V.MON = ('xrp',)                                                    # decide: moneda sin ningun dia valido -> ganadora MISSING, sin cifra
+            r = V.main(['--celdas', 'A', '--dias', d + ',2026-11-26', '--modo', 'decide', '--out', td + '/d.json'])
+            assert r['ganadora']['xrp'] == dict(celda=None, estado='MISSING', pnl=None)
+    finally:
+        (V.MON, V.carga_real, V.dir_celda, V.comprueba_manifiesto, V.AG.pnl_u, V.FA.registra, V.AV.as_media, V.AV.sub_u) = orig
+
+
 def test_gemela_inf_obligatoria():
     pol = dict(mode='pcp', g250=True, hold=1000, ksem='K6R30')
     datos = {'A': dict(pol=pol, up='vigente_sup'), 'B': dict(pol=dict(pol), up='vigente_sup')}
