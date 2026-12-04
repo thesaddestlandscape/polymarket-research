@@ -1,0 +1,36 @@
+{
+ "job": "manifiesto_precinto",
+ "prefijo": "MANIFEST",
+ "dia": "2026-12-03",
+ "generado_utc": "2026-12-04T01:51:25Z",
+ "precinto": "/root/polymarket-research-datalogs/precinto_29nov",
+ "codigo_sha256": "1e04b9625ac57df0d15eac741814223bd4a4ff03024c55f1495e45d41c7d1d1e",
+ "manifest_previo": "MANIFEST_2026-12-02.json",
+ "manifest_previo_sha256": "580238d87ad0cb186f700c99eb503809873f429811e8434cfdf9f77c7f2d1485",
+ "ficheros": [
+  {
+   "f": "sa_ms2/ms2_2026-12-03.manifest.json",
+   "bytes": 1066,
+   "sha256": "1075b996b226c82894ab82ecafc695f322ee6593133b58cfd4a433fe138335f4",
+   "mtime": 1796348863
+  },
+  {
+   "f": "sa_ms2/ms2_2026-12-03.npz",
+   "bytes": 147280379,
+   "sha256": "dbff0fa04e42c40df927c91690a3cdc00c727ff2cedf75f9e7af2fe05496c6e3",
+   "mtime": 1796348863
+  },
+  {
+   "f": "sa_ms2_btc/ms2_2026-12-03.manifest.json",
+   "bytes": 1048,
+   "sha256": "a19edb5720b3d0f9d0736ad295661ba9f1179ab28b0702fa6d643983a0ee61b7",
+   "mtime": 1796349084
+  },
+  {
+   "f": "sa_ms2_btc/ms2_2026-12-03.npz",
+   "bytes": 99371669,
+   "sha256": "8eaaa21be2d1e969f53a820e85a657c3eeb9bac91244dea676c410aaf1186a87",
+   "mtime": 1796349084
+  }
+ ]
+}
