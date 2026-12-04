@@ -15,7 +15,7 @@ Guardas: flock, presupuesto de tiempo por pasada, nice 19 + ionice c3 + oom_scor
 MemAvailable >= 3,5 GB antes de cada fichero, espacio libre para el temporal. Libro: red_seguridad/_compactado.jsonl.
 Uso: compactador_sin_perdida.py [--dry-run] [--minutos N]
 """
-import fcntl, hashlib, json, os, shutil, subprocess, sys, time
+import fcntl, hashlib, json, os, re, shutil, subprocess, sys, time
 
 V = "/mnt/HC_Volume_106538179"
 RED = V + "/red_seguridad"
@@ -184,6 +184,66 @@ def fase_red():
     return liberado
 
 
+# 04-Dic (OK Javi): familias CRUDAS que salen de la red pasados SOLTAR_DIAS dias (fecha del NOMBRE). Solo inodos cuyos
+# enlaces viven TODOS en la red (lo que una retencion ya borro); nunca rutas protegidas/keep ni el archivo 60 d.
+#   maker_ms: su extracto vive 60 d en registro_5m_barato/m5_registro/m15_registro; multivenue_ms: grabacion Binance cruda.
+SOLTAR = [(re.compile(r"^maker_ms_(\d{4}-\d{2}-\d{2})_\d+"), 7), (re.compile(r"^multivenue_ms_(\d{4}-\d{2}-\d{2})_"), 7)]
+SOLTAR_NUNCA = ("protegido", "keep", "registro_5m_barato", "m5_registro", "m15_registro", "maker_ms_crudo", "proteger")
+MANIFIESTO_SOLTADOS = RED + "/_soltados_familias.jsonl"
+
+
+def sha_bytes(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def fase_soltar_familias():
+    hoy = time.strftime("%Y-%m-%d", time.gmtime())
+    rutas = {}
+    for dp, _, fns in os.walk(RED):
+        if any(x in dp for x in SOLTAR_NUNCA):
+            continue
+        for n in fns:
+            for rx, dias in SOLTAR:
+                m = rx.match(n)
+                if m:
+                    lim = time.strftime("%Y-%m-%d", time.gmtime(time.time() - dias * 86400))
+                    if m.group(1) < lim:
+                        q = os.path.join(dp, n)
+                        try:
+                            rutas.setdefault(os.lstat(q).st_ino, []).append(q)
+                        except OSError:
+                            pass
+                    break
+    liberado = 0
+    for ino, todas in rutas.items():
+        if time.time() > T_FIN:
+            break
+        try:
+            st = os.lstat(todas[0])
+            if not os.path.isfile(todas[0]) or len(todas) != st.st_nlink:
+                continue      # algun enlace fuera de la red (o en una ruta protegida): el dato sigue en uso, no se toca
+            if any(os.path.lexists(q[len(RED):]) for q in todas):
+                continue
+            if DRY:
+                log(fase="S_dry", rutas=todas, bytes=st.st_size); liberado += st.st_size; continue
+            h = sha_bytes(todas[0])
+            with open(MANIFIESTO_SOLTADOS, "a") as f:
+                f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rutas": todas,
+                                    "bytes": st.st_size, "sha256": h, "mtime": int(st.st_mtime), "hoy": hoy}) + "\n")
+            for q in todas:
+                os.unlink(q)
+            liberado += st.st_size
+        except OSError as e:
+            log(fase="S_ERROR", ruta=todas[0], error=str(e))
+    if liberado:
+        log(fase="S_soltados", gb=round(liberado / 1e9, 2))
+    return liberado
+
+
 def hechos():
     s = set()
     try:
@@ -304,6 +364,7 @@ def main():
         pass
     os.nice(19)
     l0 = shutil.disk_usage(V).free
+    ls_ = 0 if os.environ.get("COMPACTA_SOLO") else fase_soltar_familias()
     lb = 0 if os.environ.get("COMPACTA_SOLO") else fase_red()
     la = fase_a()
     avisar_errores()
