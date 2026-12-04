@@ -32,6 +32,9 @@ REAL = "--real" in sys.argv
 KEEP_RAW = 14
 if "--keep-raw" in sys.argv:
     KEEP_RAW = int(sys.argv[sys.argv.index("--keep-raw") + 1])
+# 4-Dic (Javi): el crudo maker_ms trae campos (h, q/t de tokens no 5m/15m, b) que NINGUN derivado conserva y que lee analisis_maker_cancelacion_binance.py:
+# F1 queda DESACTIVADO (solo con --borra-maker-ms, decision explicita). El 4-Dic 23:05Z se borraron 26-Oct..18-Nov antes de detectarlo.
+BORRA_MS = "--borra-maker-ms" in sys.argv
 KEEP_MV = 21
 KEEP_ARCH = 40
 KEEP_RED = 21
@@ -152,7 +155,7 @@ def main():
         for n in os.listdir(d):
             if n.startswith("maker_ms_2") and not n.endswith(".tmp") and "cola_tras" not in n:
                 cand.setdefault(re.sub(r"\.csv\.(gz|zst)$", "", n), []).append(os.path.join(d, n))
-    for base, ps in sorted(cand.items()):
+    for base, ps in (sorted(cand.items()) if BORRA_MS else []):
         d = dia(base)
         if not d or d >= lim_raw:
             continue
