@@ -7,6 +7,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 D = int(os.environ.get('F7_AHEAD_RX_MS', '0') or 0)
 if D <= 0:
     raise SystemExit('rxl2: F7_AHEAD_RX_MS (>0, ms) obligatorio: fail-closed')
+sys.path[:0] = ['/root/polymarket-research-dev/misiones/5m_barato/sonda1/p2/escalera_B']      # mismo directorio que usa f7_frec_k6r_v7 para engine_v5_ms2 (SIN editarlo)
 import engine_v5_ms2 as V5  # noqa: E402  (mismo modulo que importa el frec por sys.modules)
 _orig = V5.L2Day.level
 def _level_rx(self, token, L, ta, te):

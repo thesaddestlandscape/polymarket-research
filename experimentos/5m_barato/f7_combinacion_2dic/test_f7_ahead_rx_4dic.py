@@ -52,3 +52,8 @@ def test_desglose_usa_rate_de_bk_fee_por_fecha():
     import f7_desglose_fee_4dic as DF
     r = DF.BKFEE.rate_serie(['eth', 'eth', 'btc'], ['2026-11-16', '2026-11-25', '2026-11-25'], '5m')
     assert list(r) == [0.07, 0.01, 0.05]
+
+
+def test_runner_antepone_el_directorio_de_engine_v5_ms2():
+    t = open(os.path.join(AQUI, 'f7_runner_v8_ts_rxl2.py')).read()
+    assert t.index("sys.path[:0] = ['/root/polymarket-research-dev/misiones/5m_barato/sonda1/p2/escalera_B']") < t.index('import engine_v5_ms2 as V5')
