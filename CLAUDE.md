@@ -177,7 +177,7 @@ Cada error va con la regla que lo previene. Si dudas entre dos interpretaciones,
 **⚠️ NO "arreglar" el timestamp de `predictions.csv`** (`idea_caducidad_senales_filtro_protector_28jul`): `shadow_predict.py` calcula `ts` una vez por ciclo y las señales llegan a `live_trade` por encima de `SENAL_MAX_LATENCIA_SEG=100`. Parece un bug y no lo es: las caducadas que sí eran ejecutables dan pnl/trade NEGATIVO en 11 de 12 tuplas (−96,46 €). Actúa como filtro contra la selección adversa. Quien proponga tocarlo debe replicar antes ese desagregado por libro.
 
 ## 🪤 Trampas ya cazadas — siempre delante, no en el archivo
-Cada línea es un error real del proyecto. Antes de concluir, promocionar, refutar o construir, comprobar que no se está repitiendo ninguna. Al cazar una trampa nueva: **añadir aquí su línea en la misma sesión** (el relato, a memoria).
+Cada línea es un error real; comprobar que no se repite antes de concluir, promocionar, refutar o construir. Al cazar una trampa nueva: **añadir aquí su línea en la misma sesión** (el relato, a memoria).
 
 **Medición y precio**
 - `results.csv` mide al precio de la SEÑAL: de 49 `bueno_confirmado` solo 4 sobrevivían al ask real. Medir siempre con `ask_real.py`.
@@ -291,6 +291,7 @@ Cada línea es un error real del proyecto. Antes de concluir, promocionar, refut
 - Racha de "N días consecutivos" que salta los días en que la zona no aparece: el vigía quirúrgico B anunció SNIPER#BTC#5min [0,16-0,17) con 3 días seguidos (28, 30 y 01) cuando el 29-Sep no era operable (01-Oct). Ausente un día en que el generador corrió = día malo.
 - Familia de logger con PID o versión en el nombre (`maker_ms_<fecha>_<pid>`, `_v<epoch>`): cada reinicio de `observadores` dejaba una familia huérfana que `vigia_loggers_silenciosos` daba por callada ~48 h después (08-Oct, 6 avisos falsos). La clave de familia quita ese sufijo; los loggers por EVENTOS (`arbitraje_anidado_dryrun`, huecos naturales de hasta 8,7 h) se dan por sanos si su latido horario dice 0 eventos desde la última escritura. PID corto (maker_ms_<fecha>_2928, 12-Oct): en maker_ms se quita con cualquier nº de dígitos.
 - Vigías: olvidar por TIEMPO, no por muestra (×0,98/h dio aviso falso, 07-Oct); un logger que solo escribe con posiciones OPEN no está roto sin ellas; un fichero escrito una vez no es un logger (09-Oct).
+- **`red_seguridad`: borrar no libera**; guardas solo `nlink==1` [[project_disco_red_seguridad_crecimiento_4dic]]
 - **Retención que borra la ENTRADA de una etapa idempotente** (23-Nov, E1b): borrar el npz de días COMPLETE hacía re-extraer ~20 días cada día (OOM) y, con fuentes rotadas, degradar COMPLETE→BLOCKED. Un día cerrado se congela por sus SALIDAS + hash de código. Rezagados de Data API v1 (410): `grep data-api.polymarket.com` fuera de `data_api.py`. `project_e1b_oom_congelado_dedup_23nov`.
 - Cargar todo el histórico para consultar pocos puntos: `vigia_saltos_ask_real` (2,7 GB) murió por OOM el 11 y 12-Oct; cargar solo las claves que se consultan.
 - CSV con columna de desenlace sin resolvedor: `ballenas_btc15m_adelantado_dry` 0/1.316 del 28-Jul al 12-Oct. Todo logger así nace con su resolvedor en cron.
@@ -315,9 +316,9 @@ Cada línea es un error real del proyecto. Antes de concluir, promocionar, refut
 - **Lanzador que devuelve rc=0 aunque el hijo muera (24-Nov, `lanza_pesado.sh`)**: un agente dio por verdes pruebas muertas por OOM/NameError leyendo JSON viejos. Verificar SIEMPRE el JSON recién escrito con su sello, nunca el rc.
 - CSV `*_fase0` append-only trackeado en git: crece hasta pasar 100 MiB y GitHub rechaza TODO push (GH001); `fast.log` lo disfraza de timeout de 180 s "probable OOM/red" (19-Oct, 5,5 h, 64 commits con 36,6 GB de blobs). Todo logger nuevo nace en `.gitignore` o en datalogs; `push_lag` creciendo → probar `git push` a mano y leer el error real.
 - Reiniciar `observadores` pierde el histórico ms en memoria y las fotos pendientes. Y el watchdog lo reinicia SOLO si cambia cualquier .py de su cadena de imports: editar `shadow_postmortem.py` lo reinicia (observadores → candidata10_confirmacion_cruzada_reactivo_fase0 → wallet_mirror_tracker → shadow_postmortem; 05-Oct 14:28). Antes de tocar un módulo compartido, mirar si `observadores_fase0` lo importa.
-- WS del libro que cae por "slow consumer" (~112/h, ~40 % de mensajes perdidos con 1 conexión) → texto íntegro en [[reference_claude_md_recorte_26nov]] (30-Nov).
-- Vigía que muere en silencio → texto íntegro en [[reference_claude_md_recorte_26nov]] (30-Nov).
-- Los vigías forward CONGELADOS (`vigia_5m_barato_forward.py`) hashean el FICHERO ENTERO → texto íntegro en [[reference_claude_md_recorte_26nov]] (30-Nov).
+- WS del libro que cae por "slow consumer" (~112/h, ~40 % de mensajes perdidos con 1 conexión) → [[reference_claude_md_recorte_26nov]]
+- Vigía que muere en silencio → [[reference_claude_md_recorte_26nov]]
+- Los vigías forward CONGELADOS (`vigia_5m_barato_forward.py`) hashean el FICHERO ENTERO → [[reference_claude_md_recorte_26nov]]
 - Un bucle de shell con el nombre del .py de un ejecutor en su línea de comandos lo toma `verify_deploy`/watchdog por el ejecutor (STALE fantasma, 06-Oct): esperar sin ese nombre.
 - Kill-switch con regla de media acumulada comprobada tras CADA trade (n≥20 y media<0) = test secuencial: mata en falso 35-39 % con edge real +0,12 €/tr a ask 0,80-0,85 (06-Oct, simulado); y un kill compartido entre marcos deja que uno apague al otro. Kill por marco y por € dimensionado con simulación.
 - Escáner nested arb con ref de apertura del 5m ANTES de que exista: 2.116/2.227 episodios falsos (06-Oct); decidir con t ≥ inicio 5m + ~1,5 s y verificar etiquetas YES/NO contra gamma. [[reference_claude_md_recorte_26nov]]
