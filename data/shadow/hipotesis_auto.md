@@ -1,14 +1,7115 @@
-# Hipótesis automáticas — 2026-12-04 08:13 UTC
-_Generado por shadow_postmortem.py sobre 1596668 resoluciones (PNL=+231620.15€)_
+# Hipótesis automáticas — 2026-12-04 08:26 UTC
+_Generado por shadow_postmortem.py sobre 1596778 resoluciones (PNL=+231645.81€)_
 
 ## Patrones causales activos
 
-_Sin patrones causales con n≥15 aún. El sistema necesita más datos._
+### BALLENAS_CONFIRMADAS_15M
+- **FILTRO** `py_entrada` > `0.495` → IC=-0.239 (n=236)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.495
+  - _Potencial_: sin este filtro IC_bueno=+0.111 (n=746)
+
+- **PATRÓN** `py_entrada` > `0.505` → IC=+0.193 (n=1143)
+
+  - _Acción_: Kelly boost +0.96€ cuando `py_entrada` > 0.505 (IC base=+0.123)
+
+- **PATRÓN** `banda_hit_calibrado` > `0.818` → IC=+0.282 (n=360)
+
+  - _Acción_: Kelly boost +1.00€ cuando `banda_hit_calibrado` > 0.818 (IC base=+0.123)
+
+- **PATRÓN** `banda_z` > `8.202` → IC=+0.191 (n=360)
+
+  - _Acción_: Kelly boost +0.95€ cuando `banda_z` > 8.202 (IC base=+0.123)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.128 (n=1088)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.64€ cuando `hora_utc` > 6.0 (IC base=+0.123)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.134 (n=1166)
+
+  - _Acción_: Kelly boost +0.67€ cuando `libro_spread` < 0.01 (IC base=+0.123)
+
+### BALLENAS_CONFIRMADAS_15M#ETH#15min
+- **FILTRO** `py_entrada` > `0.495` → IC=-0.280 (n=171)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.495
+  - _Potencial_: sin este filtro IC_bueno=+0.105 (n=576)
+
+- **PATRÓN** `py_entrada` > `0.505` → IC=+0.191 (n=1006)
+
+  - _Acción_: Kelly boost +0.95€ cuando `py_entrada` > 0.505 (IC base=+0.124)
+
+- **PATRÓN** `banda_hit_calibrado` > `0.817` → IC=+0.275 (n=318)
+
+  - _Acción_: Kelly boost +1.00€ cuando `banda_hit_calibrado` > 0.817 (IC base=+0.124)
+
+- **PATRÓN** `banda_z` > `8.273` → IC=+0.193 (n=317)
+
+  - _Acción_: Kelly boost +0.96€ cuando `banda_z` > 8.273 (IC base=+0.124)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.132 (n=960)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.66€ cuando `hora_utc` > 6.0 (IC base=+0.124)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.129 (n=1066)
+
+  - _Acción_: Kelly boost +0.65€ cuando `libro_spread` < 0.01 (IC base=+0.124)
+
+- **PATRÓN** `libro_liquidez` > `5074.5878` → IC=+0.127 (n=430)
+
+  - _Acción_: Kelly boost +0.64€ cuando `libro_liquidez` > 5074.5878 (IC base=+0.124)
+
+- **PATRÓN** `libro_liquidez` > `8529.0967` → IC=+0.125 (n=254)
+
+  - _Acción_: Kelly boost +0.62€ cuando `libro_liquidez` > 8529.0967 (IC base=+0.017)
+
+### BALLENAS_CONFIRMADAS_15M#SOL#15min
+- **FILTRO** `py_entrada` < `0.355` → IC=-0.203 (n=35)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.355
+  - _Potencial_: sin este filtro IC_bueno=+0.239 (n=109)
+
+- **FILTRO** `banda_hit_calibrado` < `0.8028` → IC=-0.133 (n=47)
+
+  - _Acción_: SKIP cuando `banda_hit_calibrado` < 0.8028
+  - _Potencial_: sin este filtro IC_bueno=+0.258 (n=97)
+
+- **FILTRO** `libro_spread` > `0.02` → IC=-0.121 (n=27)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.02
+  - _Potencial_: sin este filtro IC_bueno=+0.189 (n=117)
+
+- **FILTRO** `py_entrada` > `0.495` → IC=-0.353 (n=32)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.495
+  - _Potencial_: sin este filtro IC_bueno=+0.113 (n=109)
+
+- **FILTRO** `hora_utc` < `10.0` → IC=-0.157 (n=33)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 10.0
+  - _Potencial_: sin este filtro IC_bueno=+0.054 (n=108)
+
+- **PATRÓN** `py_entrada` > `0.355` → IC=+0.239 (n=109)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.355 (IC base=+0.130)
+
+- **PATRÓN** `banda_hit_calibrado` > `0.8028` → IC=+0.258 (n=97)
+
+  - _Acción_: Kelly boost +1.00€ cuando `banda_hit_calibrado` > 0.8028 (IC base=+0.130)
+
+- **PATRÓN** `banda_z` > `7.17` → IC=+0.186 (n=49)
+
+  - _Acción_: Kelly boost +0.93€ cuando `banda_z` > 7.17 (IC base=+0.130)
+
+- **PATRÓN** `hora_utc` > `4.0` → IC=+0.135 (n=113)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.67€ cuando `hora_utc` > 4.0 (IC base=+0.130)
+
+- **PATRÓN** `hora_utc` < `14.0` → IC=+0.140 (n=98)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.70€ cuando `hora_utc` < 14.0 (IC base=+0.130)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.189 (n=117)
+
+  - _Acción_: Kelly boost +0.95€ cuando `libro_spread` < 0.02 (IC base=+0.130)
+
+- **PATRÓN** `libro_liquidez` > `911.0736` → IC=+0.173 (n=108)
+
+  - _Acción_: Kelly boost +0.86€ cuando `libro_liquidez` > 911.0736 (IC base=+0.130)
+
+- **PATRÓN** `ballena_activa_n` < `79.0` → IC=+0.333 (n=16)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 79.0 (IC base=+0.130)
+
+### BALLENAS_CONFIRMADAS_15M#XRP#15min
+- **PATRÓN** `py_entrada` > `0.495` → IC=+0.154 (n=50)
+
+  - _Acción_: Kelly boost +0.77€ cuando `py_entrada` > 0.495 (IC base=+0.153)
+
+- **PATRÓN** `n_ballena_banda` > `26.0` → IC=+0.241 (n=25)
+
+  - _Acción_: Kelly boost +1.00€ cuando `n_ballena_banda` > 26.0 (IC base=+0.153)
+
+- **PATRÓN** `n_total_lado` > `38.0` → IC=+0.232 (n=39)
+
+  - _Acción_: Kelly boost +1.00€ cuando `n_total_lado` > 38.0 (IC base=+0.153)
+
+- **PATRÓN** `banda_hit_calibrado` > `0.6072` → IC=+0.154 (n=24)
+
+  - _Acción_: Kelly boost +0.77€ cuando `banda_hit_calibrado` > 0.6072 (IC base=+0.153)
+
+- **PATRÓN** `banda_z` > `2.517` → IC=+0.227 (n=53)
+
+  - _Acción_: Kelly boost +1.00€ cuando `banda_z` > 2.517 (IC base=+0.153)
+
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.225 (n=38)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 11.0 (IC base=+0.153)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.154 (n=24)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.77€ cuando `hora_utc` < 7.0 (IC base=+0.153)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.198 (n=41)
+
+  - _Acción_: Kelly boost +0.99€ cuando `libro_spread` < 0.02 (IC base=+0.153)
+
+- **PATRÓN** `libro_liquidez` > `2738.3784` → IC=+0.203 (n=35)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2738.3784 (IC base=+0.153)
+
+### BALLENAS_TARDIAS
+- **FILTRO** `restante_s_al_confirmar` < `129.65` → IC=-0.219 (n=13217)
+
+  - _Acción_: SKIP cuando `restante_s_al_confirmar` < 129.65
+  - _Potencial_: sin este filtro IC_bueno=-0.039 (n=39654)
+
+### BALLENAS_TARDIAS#BNB#5min
+- **FILTRO** `restante_s_al_confirmar` < `122.97` → IC=-0.263 (n=1272)
+
+  - _Acción_: SKIP cuando `restante_s_al_confirmar` < 122.97
+  - _Potencial_: sin este filtro IC_bueno=-0.066 (n=3816)
+
+### BALLENAS_TARDIAS#BTC#15min
+- **PATRÓN** `restante_s_al_confirmar` < `646.42` → IC=+0.125 (n=2683)
+
+  - _Acción_: Kelly boost +0.63€ cuando `restante_s_al_confirmar` < 646.42 (IC base=+0.085)
+
+### BALLENAS_TARDIAS#DOGE#5min
+- **FILTRO** `restante_s_al_confirmar` < `114.34` → IC=-0.279 (n=1281)
+
+  - _Acción_: SKIP cuando `restante_s_al_confirmar` < 114.34
+  - _Potencial_: sin este filtro IC_bueno=-0.051 (n=3848)
+
+### BALLENAS_TARDIAS#ETH#5min
+- **FILTRO** `restante_s_al_confirmar` < `114.58` → IC=-0.173 (n=3876)
+
+  - _Acción_: SKIP cuando `restante_s_al_confirmar` < 114.58
+  - _Potencial_: sin este filtro IC_bueno=+0.005 (n=11629)
+
+### BALLENAS_TARDIAS#SOL#5min
+- **FILTRO** `restante_s_al_confirmar` < `146.81` → IC=-0.256 (n=3533)
+
+  - _Acción_: SKIP cuando `restante_s_al_confirmar` < 146.81
+  - _Potencial_: sin este filtro IC_bueno=-0.075 (n=10602)
+
+### BALLENAS_TARDIAS#XRP#5min
+- **FILTRO** `restante_s_al_confirmar` < `128.04` → IC=-0.267 (n=2359)
+
+  - _Acción_: SKIP cuando `restante_s_al_confirmar` < 128.04
+  - _Potencial_: sin este filtro IC_bueno=-0.095 (n=7078)
+
+### CANDIDATA9_BOT_CONSENSO
+- **FILTRO** `py_entrada` < `0.48` → IC=-0.224 (n=385)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.48
+  - _Potencial_: sin este filtro IC_bueno=-0.001 (n=385)
+
+- **FILTRO** `py_entrada` > `0.62` → IC=-0.204 (n=174)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.62
+  - _Potencial_: sin este filtro IC_bueno=-0.053 (n=542)
+
+- **FILTRO** `py_entrada` < `0.48` → IC=-0.145 (n=150)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.48
+  - _Potencial_: sin este filtro IC_bueno=-0.076 (n=566)
+
+### CANDIDATA9_BOT_CONSENSO#BTC#5min
+- **FILTRO** `py_entrada` < `0.48` → IC=-0.259 (n=164)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.48
+  - _Potencial_: sin este filtro IC_bueno=+0.003 (n=169)
+
+- **FILTRO** `py_entrada` > `0.59` → IC=-0.218 (n=69)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.59
+  - _Potencial_: sin este filtro IC_bueno=-0.025 (n=234)
+
+### CANDIDATA9_BOT_CONSENSO#ETH#5min
+- **FILTRO** `py_entrada` < `0.33` → IC=-0.270 (n=72)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.33
+  - _Potencial_: sin este filtro IC_bueno=-0.063 (n=156)
+
+- **FILTRO** `py_entrada` > `0.64` → IC=-0.175 (n=78)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.64
+  - _Potencial_: sin este filtro IC_bueno=-0.095 (n=161)
+
+- **FILTRO** `py_entrada` < `0.47` → IC=-0.167 (n=70)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.47
+  - _Potencial_: sin este filtro IC_bueno=-0.102 (n=169)
+
+### FAVORITO_CONFIRMADO
+- **PATRÓN** `py_entrada` > `0.68` → IC=+0.206 (n=32913)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.68 (IC base=+0.101)
+
+- **PATRÓN** `libro_liquidez` > `7369.6988` → IC=+0.145 (n=2685)
+
+  - _Acción_: Kelly boost +0.72€ cuando `libro_liquidez` > 7369.6988 (IC base=+0.101)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.128 (n=29718)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.64€ cuando `hora_utc` > 17.0 (IC base=+0.124)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.128 (n=36197)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.64€ cuando `hora_utc` < 7.0 (IC base=+0.124)
+
+- **PATRÓN** `py_entrada` < `0.35` → IC=+0.224 (n=26730)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` < 0.35 (IC base=+0.124)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.135 (n=9353)
+
+  - _Acción_: Kelly boost +0.67€ cuando `libro_spread` < 0.01 (IC base=+0.124)
+
+### FAVORITO_CONFIRMADO#BTC#15min
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.175 (n=2291)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.88€ cuando `hora_utc` > 5.0 (IC base=+0.168)
+
+- **PATRÓN** `py_entrada` > `0.755` → IC=+0.358 (n=751)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.755 (IC base=+0.168)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.171 (n=2796)
+
+  - _Acción_: Kelly boost +0.86€ cuando `libro_spread` < 0.01 (IC base=+0.168)
+
+- **PATRÓN** `libro_liquidez` > `16092.2822` → IC=+0.181 (n=728)
+
+  - _Acción_: Kelly boost +0.90€ cuando `libro_liquidez` > 16092.2822 (IC base=+0.168)
+
+- **PATRÓN** `hora_utc` > `7.0` → IC=+0.182 (n=2004)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.91€ cuando `hora_utc` > 7.0 (IC base=+0.175)
+
+- **PATRÓN** `hora_utc` < `17.0` → IC=+0.177 (n=2244)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.89€ cuando `hora_utc` < 17.0 (IC base=+0.175)
+
+- **PATRÓN** `py_entrada` < `0.265` → IC=+0.328 (n=764)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` < 0.265 (IC base=+0.175)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.178 (n=2866)
+
+  - _Acción_: Kelly boost +0.89€ cuando `libro_spread` < 0.01 (IC base=+0.175)
+
+- **PATRÓN** `libro_liquidez` > `15891.3699` → IC=+0.181 (n=741)
+
+  - _Acción_: Kelly boost +0.91€ cuando `libro_liquidez` > 15891.3699 (IC base=+0.175)
+
+### FAVORITO_CONFIRMADO#BTC#60min
+- **FILTRO** `py_entrada` < `0.55` → IC=-0.337 (n=96)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.55
+  - _Potencial_: sin este filtro IC_bueno=+0.087 (n=2622)
+
+- **PATRÓN** `py_entrada` > `0.62` → IC=+0.172 (n=690)
+
+  - _Acción_: Kelly boost +0.86€ cuando `py_entrada` > 0.62 (IC base=+0.072)
+
+- **PATRÓN** `libro_liquidez` > `7516.9514` → IC=+0.148 (n=123)
+
+  - _Acción_: Kelly boost +0.74€ cuando `libro_liquidez` > 7516.9514 (IC base=+0.072)
+
+- **PATRÓN** `py_entrada` < `0.45` → IC=+0.125 (n=2406)
+
+  - _Acción_: Kelly boost +0.63€ cuando `py_entrada` < 0.45 (IC base=+0.091)
+
+### FAVORITO_CONFIRMADO#ETH#15min
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=-0.009 (n=171)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.171 (n=6005)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.85€ cuando `hora_utc` > 6.0 (IC base=+0.169)
+
+- **PATRÓN** `hora_utc` < `8.0` → IC=+0.178 (n=2925)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.89€ cuando `hora_utc` < 8.0 (IC base=+0.169)
+
+- **PATRÓN** `py_entrada` > `0.78` → IC=+0.379 (n=2016)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.78 (IC base=+0.169)
+
+- **PATRÓN** `hora_utc` > `7.0` → IC=+0.198 (n=2936)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.99€ cuando `hora_utc` > 7.0 (IC base=+0.189)
+
+- **PATRÓN** `py_entrada` < `0.28` → IC=+0.329 (n=1065)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` < 0.28 (IC base=+0.189)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.195 (n=3379)
+
+  - _Acción_: Kelly boost +0.97€ cuando `libro_spread` < 0.01 (IC base=+0.189)
+
+### FAVORITO_CONFIRMADO#ETH#60min
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.133 (n=775)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.67€ cuando `hora_utc` > 15.0 (IC base=+0.130)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.133 (n=1396)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.67€ cuando `hora_utc` < 15.0 (IC base=+0.130)
+
+- **PATRÓN** `py_entrada` > `0.65` → IC=+0.238 (n=723)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.65 (IC base=+0.130)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.138 (n=1256)
+
+  - _Acción_: Kelly boost +0.69€ cuando `libro_spread` < 0.01 (IC base=+0.130)
+
+- **PATRÓN** `libro_liquidez` > `4398.6513` → IC=+0.150 (n=158)
+
+  - _Acción_: Kelly boost +0.75€ cuando `libro_liquidez` > 4398.6513 (IC base=+0.080)
+
+### FAVORITO_CONFIRMADO#SOL#15min
+- **PATRÓN** `hora_utc` > `18.0` → IC=+0.244 (n=1023)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 18.0 (IC base=+0.225)
+
+- **PATRÓN** `hora_utc` < `12.0` → IC=+0.226 (n=2088)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 12.0 (IC base=+0.225)
+
+- **PATRÓN** `py_entrada` > `0.83` → IC=+0.421 (n=1425)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.83 (IC base=+0.225)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.142 (n=769)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.71€ cuando `hora_utc` > 15.0 (IC base=+0.142)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.152 (n=788)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.76€ cuando `hora_utc` < 7.0 (IC base=+0.142)
+
+- **PATRÓN** `py_entrada` < `0.32` → IC=+0.291 (n=567)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` < 0.32 (IC base=+0.142)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.141 (n=991)
+
+  - _Acción_: Kelly boost +0.71€ cuando `libro_spread` < 0.01 (IC base=+0.142)
+
+### FAVORITO_CONFIRMADO#SOL#60min
+- **FILTRO** `py_entrada` < `0.552` → IC=-0.274 (n=175)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.552
+  - _Potencial_: sin este filtro IC_bueno=+0.172 (n=532)
+
+- **PATRÓN** `py_entrada` > `0.552` → IC=+0.172 (n=532)
+
+  - _Acción_: Kelly boost +0.86€ cuando `py_entrada` > 0.552 (IC base=+0.061)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.145 (n=603)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.72€ cuando `hora_utc` > 17.0 (IC base=+0.126)
+
+- **PATRÓN** `hora_utc` < `12.0` → IC=+0.137 (n=1162)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.68€ cuando `hora_utc` < 12.0 (IC base=+0.126)
+
+- **PATRÓN** `py_entrada` < `0.325` → IC=+0.259 (n=545)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` < 0.325 (IC base=+0.126)
+
+### FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION
+- **FILTRO** `hora_utc` > `10.0` → IC=-0.295 (n=76)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 10.0
+  - _Potencial_: sin este filtro IC_bueno=-0.239 (n=159)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.193 (n=29746)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.97€ cuando `hora_utc` > 5.0 (IC base=+0.189)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.189 (n=25112)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.95€ cuando `hora_utc` < 15.0 (IC base=+0.189)
+
+- **PATRÓN** `py_entrada` > `0.74` → IC=+0.216 (n=9483)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.74 (IC base=+0.189)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.336 (n=363)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.189)
+
+- **PATRÓN** `libro_liquidez` > `5024.6381` → IC=+0.335 (n=258)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 5024.6381 (IC base=+0.189)
+
+### FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.159 (n=6791)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.79€ cuando `hora_utc` > 5.0 (IC base=+0.154)
+
+- **PATRÓN** `py_entrada` < `0.75` → IC=+0.170 (n=6757)
+
+  - _Acción_: Kelly boost +0.85€ cuando `py_entrada` < 0.75 (IC base=+0.154)
+
+### FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BTC#15min
+- **FILTRO** `hora_utc` > `11.0` → IC=-0.380 (n=23)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 11.0
+  - _Potencial_: sin este filtro IC_bueno=-0.247 (n=89)
+
+- **FILTRO** `py_entrada` > `0.805` → IC=-0.417 (n=22)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.805
+  - _Potencial_: sin este filtro IC_bueno=-0.239 (n=90)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.205 (n=4319)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.200)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.204 (n=2886)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.200)
+
+- **PATRÓN** `py_entrada` > `0.72` → IC=+0.243 (n=2008)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.72 (IC base=+0.200)
+
+### FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#DOGE#15min
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.177 (n=6594)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.89€ cuando `hora_utc` > 5.0 (IC base=+0.171)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.171 (n=5582)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.86€ cuando `hora_utc` < 15.0 (IC base=+0.171)
+
+- **PATRÓN** `py_entrada` < `0.73` → IC=+0.173 (n=6738)
+
+  - _Acción_: Kelly boost +0.86€ cuando `py_entrada` < 0.73 (IC base=+0.171)
+
+- **PATRÓN** `py_entrada` > `0.71` → IC=+0.180 (n=5195)
+
+  - _Acción_: Kelly boost +0.90€ cuando `py_entrada` > 0.71 (IC base=+0.171)
+
+### FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.256 (n=5102)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.251)
+
+- **PATRÓN** `hora_utc` < `8.0` → IC=+0.254 (n=2469)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 8.0 (IC base=+0.251)
+
+- **PATRÓN** `py_entrada` > `0.8` → IC=+0.364 (n=1744)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.8 (IC base=+0.251)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.306 (n=60)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.251)
+
+### FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#SOL#15min
+- **FILTRO** `hora_utc` < `18.0` → IC=-0.217 (n=58)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 18.0
+  - _Potencial_: sin este filtro IC_bueno=-0.182 (n=20)
+
+- **FILTRO** `hora_utc` > `12.0` → IC=-0.250 (n=38)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 12.0
+  - _Potencial_: sin este filtro IC_bueno=-0.167 (n=40)
+
+- **FILTRO** `py_entrada` > `0.755` → IC=-0.267 (n=58)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.755
+  - _Potencial_: sin este filtro IC_bueno=-0.045 (n=20)
+
+### FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#XRP#15min
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.184 (n=6428)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.92€ cuando `hora_utc` > 5.0 (IC base=+0.182)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.185 (n=4094)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.93€ cuando `hora_utc` < 11.0 (IC base=+0.182)
+
+- **PATRÓN** `py_entrada` > `0.73` → IC=+0.198 (n=2043)
+
+  - _Acción_: Kelly boost +0.99€ cuando `py_entrada` > 0.73 (IC base=+0.182)
+
+### FAVORITO_CONFIRMADO_15MIN_EXTREMO
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.429 (n=1111)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.425)
+
+- **PATRÓN** `hora_utc` < `17.0` → IC=+0.425 (n=1105)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 17.0 (IC base=+0.425)
+
+- **PATRÓN** `py_entrada` > `0.915` → IC=+0.438 (n=1115)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.915 (IC base=+0.425)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.430 (n=1168)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.425)
+
+- **PATRÓN** `libro_liquidez` > `14062.3523` → IC=+0.453 (n=359)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 14062.3523 (IC base=+0.425)
+
+### FAVORITO_CONFIRMADO_15MIN_EXTREMO#BTC#15min
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.439 (n=489)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.439)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.448 (n=324)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.439)
+
+- **PATRÓN** `py_entrada` > `0.915` → IC=+0.451 (n=510)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.915 (IC base=+0.439)
+
+- **PATRÓN** `libro_liquidez` > `15243.1529` → IC=+0.449 (n=309)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 15243.1529 (IC base=+0.439)
+
+### FAVORITO_CONFIRMADO_15MIN_EXTREMO#ETH#15min
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.428 (n=402)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.421)
+
+- **PATRÓN** `hora_utc` < `17.0` → IC=+0.423 (n=399)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 17.0 (IC base=+0.421)
+
+- **PATRÓN** `py_entrada` > `0.915` → IC=+0.430 (n=401)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.915 (IC base=+0.421)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.426 (n=455)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.421)
+
+- **PATRÓN** `libro_liquidez` > `4833.5247` → IC=+0.425 (n=132)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 4833.5247 (IC base=+0.421)
+
+### FAVORITO_CONFIRMADO_15MIN_EXTREMO#SOL#15min
+- **PATRÓN** `hora_utc` > `7.0` → IC=+0.417 (n=190)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 7.0 (IC base=+0.402)
+
+- **PATRÓN** `py_entrada` > `0.915` → IC=+0.417 (n=192)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.915 (IC base=+0.402)
+
+### FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION
+- **FILTRO** `hora_utc` > `14.0` → IC=-0.324 (n=15)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 14.0
+  - _Potencial_: sin este filtro IC_bueno=-0.250 (n=38)
+
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.333 (n=16)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=-0.244 (n=37)
+
+- **FILTRO** `libro_liquidez` < `6428.7632` → IC=-0.281 (n=39)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 6428.7632
+  - _Potencial_: sin este filtro IC_bueno=-0.250 (n=14)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.206 (n=38956)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.198)
+
+- **PATRÓN** `py_entrada` > `0.75` → IC=+0.236 (n=37947)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.75 (IC base=+0.198)
+
+### FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min
+- **PATRÓN** `hora_utc` > `18.0` → IC=+0.181 (n=5842)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.90€ cuando `hora_utc` > 18.0 (IC base=+0.173)
+
+- **PATRÓN** `hora_utc` < `12.0` → IC=+0.173 (n=12540)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.87€ cuando `hora_utc` < 12.0 (IC base=+0.173)
+
+- **PATRÓN** `py_entrada` > `0.71` → IC=+0.182 (n=18146)
+
+  - _Acción_: Kelly boost +0.91€ cuando `py_entrada` > 0.71 (IC base=+0.173)
+
+### FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.226 (n=16216)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.223)
+
+- **PATRÓN** `py_entrada` > `0.74` → IC=+0.277 (n=6716)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.74 (IC base=+0.223)
+
+### FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.190 (n=6675)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.95€ cuando `hora_utc` > 17.0 (IC base=+0.180)
+
+- **PATRÓN** `py_entrada` > `0.72` → IC=+0.195 (n=13681)
+
+  - _Acción_: Kelly boost +0.98€ cuando `py_entrada` > 0.72 (IC base=+0.180)
+
+### FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min
+- **FILTRO** `py_entrada` < `0.855` → IC=-0.357 (n=19)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.855
+  - _Potencial_: sin este filtro IC_bueno=-0.167 (n=7)
+
+- **PATRÓN** `hora_utc` > `18.0` → IC=+0.227 (n=5453)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 18.0 (IC base=+0.218)
+
+- **PATRÓN** `hora_utc` < `6.0` → IC=+0.222 (n=6295)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 6.0 (IC base=+0.218)
+
+- **PATRÓN** `py_entrada` > `0.74` → IC=+0.258 (n=6556)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.74 (IC base=+0.218)
+
+### FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min
+- **FILTRO** `py_entrada` < `0.775` → IC=-0.206 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.775
+  - _Potencial_: sin este filtro IC_bueno=-0.167 (n=10)
+
+- **FILTRO** `libro_liquidez` < `3197.0694` → IC=-0.278 (n=16)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 3197.0694
+  - _Potencial_: sin este filtro IC_bueno=-0.045 (n=9)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.212 (n=6419)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.205)
+
+- **PATRÓN** `py_entrada` > `0.74` → IC=+0.252 (n=6851)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.74 (IC base=+0.205)
+
+### FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.201 (n=6491)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.195)
+
+- **PATRÓN** `hora_utc` < `5.0` → IC=+0.197 (n=5580)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.99€ cuando `hora_utc` < 5.0 (IC base=+0.195)
+
+- **PATRÓN** `py_entrada` > `0.75` → IC=+0.242 (n=6501)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.75 (IC base=+0.195)
+
+### FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA
+- **PATRÓN** `py_entrada` < `0.38` → IC=+0.197 (n=13925)
+
+  - _Acción_: Kelly boost +0.98€ cuando `py_entrada` < 0.38 (IC base=+0.118)
+
+- **PATRÓN** `restante_min` > `4.96` → IC=+0.141 (n=15504)
+
+  - _Acción_: Kelly boost +0.70€ cuando `restante_min` > 4.96 (IC base=+0.118)
+
+- **PATRÓN** `lag_apertura_s` < `3.3` → IC=+0.141 (n=17263)
+
+  - _Acción_: Kelly boost +0.71€ cuando `lag_apertura_s` < 3.3 (IC base=+0.118)
+
+### FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min
+- **PATRÓN** `py_entrada` < `0.38` → IC=+0.197 (n=6746)
+
+  - _Acción_: Kelly boost +0.98€ cuando `py_entrada` < 0.38 (IC base=+0.119)
+
+- **PATRÓN** `restante_min` > `4.96` → IC=+0.145 (n=7085)
+
+  - _Acción_: Kelly boost +0.73€ cuando `restante_min` > 4.96 (IC base=+0.119)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.127 (n=8703)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.63€ cuando `hora_utc` < 7.0 (IC base=+0.119)
+
+- **PATRÓN** `lag_apertura_s` < `3.66` → IC=+0.145 (n=8571)
+
+  - _Acción_: Kelly boost +0.72€ cuando `lag_apertura_s` < 3.66 (IC base=+0.119)
+
+### FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min
+- **PATRÓN** `py_entrada` < `0.38` → IC=+0.197 (n=7179)
+
+  - _Acción_: Kelly boost +0.98€ cuando `py_entrada` < 0.38 (IC base=+0.117)
+
+- **PATRÓN** `restante_min` > `4.95` → IC=+0.137 (n=9315)
+
+  - _Acción_: Kelly boost +0.69€ cuando `restante_min` > 4.95 (IC base=+0.117)
+
+- **PATRÓN** `lag_apertura_s` < `2.84` → IC=+0.137 (n=8645)
+
+  - _Acción_: Kelly boost +0.69€ cuando `lag_apertura_s` < 2.84 (IC base=+0.117)
+
+### FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.307 (n=1464)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 11.0 (IC base=+0.294)
+
+- **PATRÓN** `py_entrada` > `0.815` → IC=+0.390 (n=749)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.815 (IC base=+0.294)
+
+- **PATRÓN** `libro_liquidez` > `4014.7683` → IC=+0.295 (n=924)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 4014.7683 (IC base=+0.294)
+
+### FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#BTC#60min
+- **PATRÓN** `hora_utc` > `18.0` → IC=+0.302 (n=311)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 18.0 (IC base=+0.283)
+
+- **PATRÓN** `py_entrada` > `0.815` → IC=+0.370 (n=322)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.815 (IC base=+0.283)
+
+- **PATRÓN** `libro_liquidez` > `3967.4956` → IC=+0.294 (n=933)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 3967.4956 (IC base=+0.283)
+
+### FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#ETH#60min
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.317 (n=714)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 11.0 (IC base=+0.297)
+
+- **PATRÓN** `hora_utc` < `18.0` → IC=+0.301 (n=1037)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 18.0 (IC base=+0.297)
+
+- **PATRÓN** `py_entrada` > `0.815` → IC=+0.395 (n=359)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.815 (IC base=+0.297)
+
+- **PATRÓN** `libro_liquidez` > `1486.6908` → IC=+0.307 (n=999)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1486.6908 (IC base=+0.297)
+
+### FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#SOL#60min
+- **PATRÓN** `hora_utc` < `16.0` → IC=+0.369 (n=97)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 16.0 (IC base=+0.347)
+
+- **PATRÓN** `py_entrada` > `0.745` → IC=+0.393 (n=110)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.745 (IC base=+0.347)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.384 (n=41)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.347)
+
+- **PATRÓN** `libro_liquidez` > `745.0217` → IC=+0.378 (n=96)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 745.0217 (IC base=+0.347)
+
+### FAVORITO_CONFIRMADO_60MIN_EXTREMO
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.441 (n=998)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.438)
+
+- **PATRÓN** `py_entrada` > `0.915` → IC=+0.444 (n=959)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.915 (IC base=+0.438)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.438 (n=1166)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.438)
+
+### FAVORITO_CONFIRMADO_60MIN_EXTREMO#BTC#60min
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.440 (n=464)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.435)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.439 (n=326)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.435)
+
+- **PATRÓN** `py_entrada` < `0.935` → IC=+0.434 (n=482)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` < 0.935 (IC base=+0.435)
+
+- **PATRÓN** `py_entrada` > `0.915` → IC=+0.439 (n=476)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.915 (IC base=+0.435)
+
+- **PATRÓN** `libro_liquidez` > `5550.9682` → IC=+0.437 (n=204)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 5550.9682 (IC base=+0.435)
+
+### FAVORITO_CONFIRMADO_60MIN_EXTREMO#ETH#60min
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.448 (n=324)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 11.0 (IC base=+0.441)
+
+- **PATRÓN** `py_entrada` > `0.91` → IC=+0.444 (n=479)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.91 (IC base=+0.441)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.441 (n=558)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.441)
+
+- **PATRÓN** `libro_liquidez` > `1961.5764` → IC=+0.441 (n=303)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1961.5764 (IC base=+0.441)
+
+### FAVORITO_CONFIRMADO_60MIN_EXTREMO#SOL#60min
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.421 (n=36)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 11.0 (IC base=+0.407)
+
+- **PATRÓN** `hora_utc` < `13.0` → IC=+0.397 (n=27)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 13.0 (IC base=+0.407)
+
+- **PATRÓN** `py_entrada` > `0.915` → IC=+0.447 (n=36)
+
+  - _Acción_: Kelly boost +1.00€ cuando `py_entrada` > 0.915 (IC base=+0.407)
+
+### FAVORITO_CONFIRMADO_SOL_ALTACONVICCION
+- **FILTRO** `hora_utc` < `5.0` → IC=-0.305 (n=39)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 5.0
+  - _Potencial_: sin este filtro IC_bueno=-0.177 (n=196)
+
+- **FILTRO** `py_entrada` > `0.74` → IC=-0.357 (n=54)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.74
+  - _Potencial_: sin este filtro IC_bueno=-0.150 (n=181)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.302 (n=225)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.255)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.272 (n=497)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.255)
+
+- **PATRÓN** `libro_liquidez` > `1362.2836` → IC=+0.286 (n=391)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1362.2836 (IC base=+0.255)
+
+### FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL#15min
+- **FILTRO** `hora_utc` < `5.0` → IC=-0.305 (n=39)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 5.0
+  - _Potencial_: sin este filtro IC_bueno=-0.177 (n=196)
+
+- **FILTRO** `py_entrada` > `0.74` → IC=-0.357 (n=54)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.74
+  - _Potencial_: sin este filtro IC_bueno=-0.150 (n=181)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.302 (n=225)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.255)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.272 (n=497)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.255)
+
+- **PATRÓN** `libro_liquidez` > `1362.2836` → IC=+0.286 (n=391)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1362.2836 (IC base=+0.255)
+
+### GBM_LATE_15M
+- **PATRÓN** `drift_60min` |x|≤ `0.5176` → IC=+0.138 (n=22452)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.69€ cuando `drift_60min` |x|≤ 0.5176 (IC base=+0.122)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.127 (n=22718)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.63€ cuando `hora_utc` > 6.0 (IC base=+0.122)
+
+- **PATRÓN** `hora_utc` < `12.0` → IC=+0.125 (n=15621)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.63€ cuando `hora_utc` < 12.0 (IC base=+0.122)
+
+- **PATRÓN** `ibs_20min` > `0.9706` → IC=+0.244 (n=7487)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.9706 (IC base=+0.122)
+
+- **PATRÓN** `dist_vwap_pct` > `0.9022` → IC=+0.283 (n=1194)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.9022 (IC base=+0.122)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `3.459` → IC=+0.187 (n=11297)
+
+  - _Acción_: Kelly boost +0.93€ cuando `sigma_ewma_delta_pct` > 3.459 (IC base=+0.122)
+
+- **PATRÓN** `volumen_regimen` > `0.6923` → IC=+0.261 (n=6183)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6923 (IC base=+0.122)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.251` → IC=+0.250 (n=3165)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.251 (IC base=+0.122)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.765` → IC=+0.230 (n=5454)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.765 (IC base=+0.122)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.140 (n=10588)
+
+  - _Acción_: Kelly boost +0.70€ cuando `libro_spread` < 0.01 (IC base=+0.122)
+
+- **PATRÓN** `libro_liquidez` > `5183.0343` → IC=+0.147 (n=7484)
+
+  - _Acción_: Kelly boost +0.74€ cuando `libro_liquidez` > 5183.0343 (IC base=+0.122)
+
+- **PATRÓN** `sigma_h` < `0.0058` → IC=+0.127 (n=10787)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.64€ cuando `sigma_h` < 0.0058 (IC base=+0.089)
+
+- **PATRÓN** `ibs_20min` < `0.5625` → IC=+0.145 (n=28468)
+
+  - _Acción_: Kelly boost +0.73€ cuando `ibs_20min` < 0.5625 (IC base=+0.089)
+
+- **PATRÓN** `dist_vwap_pct` > `0.6918` → IC=+0.195 (n=1870)
+
+  - _Acción_: Kelly boost +0.97€ cuando `dist_vwap_pct` > 0.6918 (IC base=+0.089)
+
+- **PATRÓN** `volumen_regimen` < `0.6902` → IC=+0.202 (n=5235)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6902 (IC base=+0.089)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2978` → IC=+0.234 (n=2894)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2978 (IC base=+0.089)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.3005` → IC=+0.216 (n=9187)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.3005 (IC base=+0.089)
+
+### GBM_LATE_15M#BNB#15min
+- **PATRÓN** `sigma_h` > `0.0086` → IC=+0.230 (n=3182)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0086 (IC base=+0.208)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.3973` → IC=+0.210 (n=4768)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.3973 (IC base=+0.208)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.219 (n=2329)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 15.0 (IC base=+0.208)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.211 (n=3187)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.208)
+
+- **PATRÓN** `ibs_20min` > `0.981` → IC=+0.268 (n=2164)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.981 (IC base=+0.208)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.828` → IC=+0.287 (n=1133)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.828 (IC base=+0.208)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2357` → IC=+0.251 (n=833)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2357 (IC base=+0.208)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.2988` → IC=+0.219 (n=2081)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.2988 (IC base=+0.208)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.219 (n=4825)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.208)
+
+- **PATRÓN** `libro_liquidez` > `2068.52` → IC=+0.214 (n=1589)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2068.52 (IC base=+0.208)
+
+- **PATRÓN** `sigma_h` < `0.0084` → IC=+0.240 (n=2923)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0084 (IC base=+0.238)
+
+- **PATRÓN** `sigma_h` > `0.0067` → IC=+0.241 (n=3918)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0067 (IC base=+0.238)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0991` → IC=+0.269 (n=1462)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.0991 (IC base=+0.238)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.241 (n=4563)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.238)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.242 (n=2017)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 7.0 (IC base=+0.238)
+
+- **PATRÓN** `ibs_20min` < `0.0869` → IC=+0.274 (n=1461)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0869 (IC base=+0.238)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0733` → IC=+0.241 (n=3805)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.0733 (IC base=+0.238)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2916` → IC=+0.258 (n=590)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2916 (IC base=+0.238)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.8622` → IC=+0.244 (n=2804)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.8622 (IC base=+0.238)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.241 (n=4578)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.238)
+
+### GBM_LATE_15M#BTC#15min
+- **PATRÓN** `sigma_h` < `0.0033` → IC=+0.232 (n=1377)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0033 (IC base=+0.216)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.121` → IC=+0.239 (n=1815)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.121 (IC base=+0.216)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.227 (n=4317)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.216)
+
+- **PATRÓN** `ibs_20min` > `0.8825` → IC=+0.245 (n=1374)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.8825 (IC base=+0.216)
+
+- **PATRÓN** `dist_vwap_pct` > `0.7772` → IC=+0.229 (n=684)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.7772 (IC base=+0.216)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.643` → IC=+0.262 (n=581)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 10.643 (IC base=+0.216)
+
+- **PATRÓN** `volumen_regimen` < `0.8546` → IC=+0.217 (n=2748)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.8546 (IC base=+0.216)
+
+- **PATRÓN** `volumen_regimen` > `0.6252` → IC=+0.222 (n=4122)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6252 (IC base=+0.216)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2782` → IC=+0.261 (n=568)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2782 (IC base=+0.216)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.4518` → IC=+0.236 (n=1358)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.4518 (IC base=+0.216)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.216 (n=5293)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.216)
+
+- **PATRÓN** `sigma_h` < `0.0039` → IC=+0.180 (n=1974)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.90€ cuando `sigma_h` < 0.0039 (IC base=+0.139)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0868` → IC=+0.163 (n=1491)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.82€ cuando `drift_60min` |x|≤ 0.0868 (IC base=+0.139)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.155 (n=1675)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.78€ cuando `hora_utc` > 17.0 (IC base=+0.139)
+
+- **PATRÓN** `ibs_20min` < `0.3622` → IC=+0.205 (n=2982)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.3622 (IC base=+0.139)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.597` → IC=+0.150 (n=700)
+
+  - _Acción_: Kelly boost +0.75€ cuando `sigma_ewma_delta_pct` > 10.597 (IC base=+0.139)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `3.942` → IC=+0.143 (n=4132)
+
+  - _Acción_: Kelly boost +0.72€ cuando `sigma_ewma_delta_pct` < 3.942 (IC base=+0.139)
+
+- **PATRÓN** `volumen_regimen` < `0.6251` → IC=+0.161 (n=1491)
+
+  - _Acción_: Kelly boost +0.81€ cuando `volumen_regimen` < 0.6251 (IC base=+0.139)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.0977` → IC=+0.164 (n=1610)
+
+  - _Acción_: Kelly boost +0.82€ cuando `volumen_pendiente_norm` > 0.0977 (IC base=+0.139)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.4537` → IC=+0.145 (n=4340)
+
+  - _Acción_: Kelly boost +0.73€ cuando `volumen_spike_ratio` < 2.4537 (IC base=+0.139)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.7921` → IC=+0.141 (n=2893)
+
+  - _Acción_: Kelly boost +0.70€ cuando `volumen_spike_ratio` > 1.7921 (IC base=+0.139)
+
+- **PATRÓN** `ballena_activa_n` < `161.0` → IC=+0.193 (n=1437)
+
+  - _Acción_: Kelly boost +0.96€ cuando `ballena_activa_n` < 161.0 (IC base=+0.139)
+
+### GBM_LATE_15M#DOGE#15min
+- **PATRÓN** `sigma_h` > `0.012` → IC=+0.208 (n=2295)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.012 (IC base=+0.193)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.5922` → IC=+0.194 (n=5055)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.97€ cuando `drift_60min` |x|≤ 0.5922 (IC base=+0.193)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.200 (n=5322)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.193)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.250 (n=1964)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 1.0 (IC base=+0.193)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.879` → IC=+0.273 (n=1127)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.879 (IC base=+0.193)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3511` → IC=+0.226 (n=659)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3511 (IC base=+0.193)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.7472` → IC=+0.206 (n=2244)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.7472 (IC base=+0.193)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.197 (n=5728)
+
+  - _Acción_: Kelly boost +0.98€ cuando `libro_spread` < 0.04 (IC base=+0.193)
+
+- **PATRÓN** `libro_liquidez` > `1912.2981` → IC=+0.197 (n=2291)
+
+  - _Acción_: Kelly boost +0.98€ cuando `libro_liquidez` > 1912.2981 (IC base=+0.193)
+
+- **PATRÓN** `sigma_h` < `0.0084` → IC=+0.225 (n=2103)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0084 (IC base=+0.219)
+
+- **PATRÓN** `sigma_h` > `0.0075` → IC=+0.220 (n=4766)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0075 (IC base=+0.219)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.6196` → IC=+0.223 (n=4767)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.6196 (IC base=+0.219)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.240 (n=1798)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.219)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.225 (n=2174)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 7.0 (IC base=+0.219)
+
+- **PATRÓN** `ibs_20min` < `0.0571` → IC=+0.264 (n=1589)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0571 (IC base=+0.219)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.57` → IC=+0.267 (n=504)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.57 (IC base=+0.219)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3455` → IC=+0.250 (n=693)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3455 (IC base=+0.219)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.1611` → IC=+0.231 (n=3077)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.1611 (IC base=+0.219)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.224 (n=2053)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.219)
+
+- **PATRÓN** `libro_liquidez` > `2002.1557` → IC=+0.226 (n=1588)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2002.1557 (IC base=+0.219)
+
+### GBM_LATE_15M#ETH#15min
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.174 (n=302)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=+0.077 (n=6056)
+
+- **PATRÓN** `sigma_h` < `0.0041` → IC=+0.134 (n=822)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.67€ cuando `sigma_h` < 0.0041 (IC base=+0.072)
+
+- **PATRÓN** `ibs_20min` > `0.9374` → IC=+0.246 (n=822)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.9374 (IC base=+0.072)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1661` → IC=+0.344 (n=575)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.1661 (IC base=+0.072)
+
+- **PATRÓN** `dist_vwap_pct` < `0.3901` → IC=+0.337 (n=1000)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.3901 (IC base=+0.072)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `5.229` → IC=+0.215 (n=1829)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 5.229 (IC base=+0.072)
+
+- **PATRÓN** `volumen_regimen` < `0.6128` → IC=+0.337 (n=347)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6128 (IC base=+0.072)
+
+- **PATRÓN** `volumen_regimen` > `1.0867` → IC=+0.358 (n=471)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.0867 (IC base=+0.072)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1678` → IC=+0.338 (n=849)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1678 (IC base=+0.072)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3052` → IC=+0.357 (n=285)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3052 (IC base=+0.072)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4249` → IC=+0.350 (n=339)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4249 (IC base=+0.072)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.2976` → IC=+0.349 (n=461)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.2976 (IC base=+0.072)
+
+- **PATRÓN** `ballena_activa_n` < `142.0` → IC=+0.342 (n=1028)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 142.0 (IC base=+0.072)
+
+- **PATRÓN** `ibs_20min` < `0.0862` → IC=+0.192 (n=1590)
+
+  - _Acción_: Kelly boost +0.96€ cuando `ibs_20min` < 0.0862 (IC base=+0.065)
+
+- **PATRÓN** `dist_vwap_pct` > `0.3786` → IC=+0.169 (n=775)
+
+  - _Acción_: Kelly boost +0.85€ cuando `dist_vwap_pct` > 0.3786 (IC base=+0.065)
+
+- **PATRÓN** `dist_vwap_pct` < `0.1608` → IC=+0.160 (n=3028)
+
+  - _Acción_: Kelly boost +0.80€ cuando `dist_vwap_pct` < 0.1608 (IC base=+0.065)
+
+- **PATRÓN** `volumen_regimen` < `0.8231` → IC=+0.168 (n=2103)
+
+  - _Acción_: Kelly boost +0.84€ cuando `volumen_regimen` < 0.8231 (IC base=+0.065)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2782` → IC=+0.199 (n=397)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2782 (IC base=+0.065)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.77` → IC=+0.161 (n=2030)
+
+  - _Acción_: Kelly boost +0.81€ cuando `volumen_spike_ratio` < 1.77 (IC base=+0.065)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.1476` → IC=+0.172 (n=1380)
+
+  - _Acción_: Kelly boost +0.86€ cuando `volumen_spike_ratio` > 2.1476 (IC base=+0.065)
+
+### GBM_LATE_15M#SOL#15min
+- **FILTRO** `hora_utc` < `17.0` → IC=-0.169 (n=176)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 17.0
+  - _Potencial_: sin este filtro IC_bueno=+0.057 (n=992)
+
+- **FILTRO** `ibs_20min` > `0.1875` → IC=-0.124 (n=5977)
+
+  - _Acción_: SKIP cuando `ibs_20min` > 0.1875
+  - _Potencial_: sin este filtro IC_bueno=+0.161 (n=2956)
+
+- **FILTRO** `sigma_ewma_delta_pct` > `8.353` → IC=-0.226 (n=969)
+
+  - _Acción_: SKIP cuando `sigma_ewma_delta_pct` > 8.353
+  - _Potencial_: sin este filtro IC_bueno=-0.005 (n=7964)
+
+- **PATRÓN** `ibs_20min` > `0.75` → IC=+0.177 (n=398)
+
+  - _Acción_: Kelly boost +0.89€ cuando `ibs_20min` > 0.75 (IC base=+0.023)
+
+- **PATRÓN** `dist_vwap_pct` > `0.9803` → IC=+0.265 (n=113)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.9803 (IC base=+0.023)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `2.149` → IC=+0.138 (n=396)
+
+  - _Acción_: Kelly boost +0.69€ cuando `sigma_ewma_delta_pct` > 2.149 (IC base=+0.023)
+
+- **PATRÓN** `volumen_regimen` > `1.005` → IC=+0.306 (n=122)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.005 (IC base=+0.023)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0789` → IC=+0.272 (n=349)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.0789 (IC base=+0.023)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.8065` → IC=+0.277 (n=240)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.8065 (IC base=+0.023)
+
+- **PATRÓN** `ibs_20min` < `0.1875` → IC=+0.161 (n=2956)
+
+  - _Acción_: Kelly boost +0.81€ cuando `ibs_20min` < 0.1875 (IC base=-0.029)
+
+- **PATRÓN** `dist_vwap_pct` > `0.8367` → IC=+0.306 (n=173)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.8367 (IC base=-0.029)
+
+- **PATRÓN** `volumen_regimen` < `0.6892` → IC=+0.309 (n=601)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6892 (IC base=-0.029)
+
+- **PATRÓN** `volumen_regimen` > `1.0439` → IC=+0.294 (n=620)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.0439 (IC base=-0.029)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.0787` → IC=+0.321 (n=622)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.0787 (IC base=-0.029)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.8115` → IC=+0.310 (n=862)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.8115 (IC base=-0.029)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.5354` → IC=+0.303 (n=1154)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.5354 (IC base=-0.029)
+
+### GBM_LATE_15M#XRP#15min
+- **FILTRO** `libro_spread` > `0.03` → IC=-0.181 (n=1585)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.03
+  - _Potencial_: sin este filtro IC_bueno=-0.024 (n=5306)
+
+- **FILTRO** `ibs_20min` > `0.7143` → IC=-0.185 (n=2415)
+
+  - _Acción_: SKIP cuando `ibs_20min` > 0.7143
+  - _Potencial_: sin este filtro IC_bueno=+0.075 (n=7266)
+
+- **PATRÓN** `ibs_20min` > `0.7857` → IC=+0.144 (n=2343)
+
+  - _Acción_: Kelly boost +0.72€ cuando `ibs_20min` > 0.7857 (IC base=-0.060)
+
+- **PATRÓN** `dist_vwap_pct` > `0.4585` → IC=+0.332 (n=473)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.4585 (IC base=-0.060)
+
+- **PATRÓN** `volumen_regimen` > `0.704` → IC=+0.306 (n=1247)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.704 (IC base=-0.060)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3085` → IC=+0.302 (n=185)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3085 (IC base=-0.060)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.907` → IC=+0.301 (n=913)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.907 (IC base=-0.060)
+
+- **PATRÓN** `dist_vwap_pct` > `1.1169` → IC=+0.296 (n=321)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.1169 (IC base=+0.010)
+
+- **PATRÓN** `volumen_regimen` < `0.6336` → IC=+0.273 (n=968)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6336 (IC base=+0.010)
+
+- **PATRÓN** `volumen_regimen` > `1.2094` → IC=+0.279 (n=968)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.2094 (IC base=+0.010)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2419` → IC=+0.283 (n=524)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2419 (IC base=+0.010)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.5635` → IC=+0.265 (n=2475)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.5635 (IC base=+0.010)
+
+### GBM_LATE_15M_ESPACIO_ATR
+- **PATRÓN** `sigma_h` > `0.0114` → IC=+0.180 (n=9874)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.90€ cuando `sigma_h` > 0.0114 (IC base=+0.086)
+
+- **PATRÓN** `ibs_20min` > `0.8657` → IC=+0.283 (n=13420)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.8657 (IC base=+0.086)
+
+- **PATRÓN** `dist_vwap_pct` > `1.0132` → IC=+0.304 (n=1999)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.0132 (IC base=+0.086)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `3.439` → IC=+0.166 (n=13378)
+
+  - _Acción_: Kelly boost +0.83€ cuando `sigma_ewma_delta_pct` > 3.439 (IC base=+0.086)
+
+- **PATRÓN** `volumen_regimen` > `0.6902` → IC=+0.278 (n=9952)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6902 (IC base=+0.086)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2957` → IC=+0.297 (n=2487)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2957 (IC base=+0.086)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6822` → IC=+0.290 (n=5751)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.6822 (IC base=+0.086)
+
+- **PATRÓN** `ballena_activa_n` < `86.0` → IC=+0.307 (n=16953)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 86.0 (IC base=+0.086)
+
+- **PATRÓN** `sigma_h` > `0.0074` → IC=+0.138 (n=19278)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.69€ cuando `sigma_h` > 0.0074 (IC base=+0.091)
+
+- **PATRÓN** `ibs_20min` < `0.5135` → IC=+0.176 (n=25431)
+
+  - _Acción_: Kelly boost +0.88€ cuando `ibs_20min` < 0.5135 (IC base=+0.091)
+
+- **PATRÓN** `volumen_regimen` < `0.6886` → IC=+0.281 (n=4409)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6886 (IC base=+0.091)
+
+- **PATRÓN** `volumen_regimen` > `1.1854` → IC=+0.289 (n=3339)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.1854 (IC base=+0.091)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2976` → IC=+0.320 (n=2195)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2976 (IC base=+0.091)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.5841` → IC=+0.300 (n=6574)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.5841 (IC base=+0.091)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.2942` → IC=+0.306 (n=6775)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.2942 (IC base=+0.091)
+
+- **PATRÓN** `ballena_activa_n` < `67.0` → IC=+0.312 (n=14963)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 67.0 (IC base=+0.091)
+
+### GBM_LATE_15M_ESPACIO_ATR#BNB#15min
+- **FILTRO** `ibs_20min` < `0.8278` → IC=-0.159 (n=5211)
+
+  - _Acción_: SKIP cuando `ibs_20min` < 0.8278
+  - _Potencial_: sin este filtro IC_bueno=+0.321 (n=2687)
+
+- **FILTRO** `ibs_20min` > `0.6947` → IC=-0.244 (n=1820)
+
+  - _Acción_: SKIP cuando `ibs_20min` > 0.6947
+  - _Potencial_: sin este filtro IC_bueno=+0.068 (n=5464)
+
+- **FILTRO** `sigma_ewma_delta_pct` > `4.051` → IC=-0.243 (n=1513)
+
+  - _Acción_: SKIP cuando `sigma_ewma_delta_pct` > 4.051
+  - _Potencial_: sin este filtro IC_bueno=+0.051 (n=5771)
+
+- **PATRÓN** `ibs_20min` > `0.8278` → IC=+0.321 (n=2687)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.8278 (IC base=+0.005)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `2.155` → IC=+0.174 (n=2935)
+
+  - _Acción_: Kelly boost +0.87€ cuando `sigma_ewma_delta_pct` > 2.155 (IC base=+0.005)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2317` → IC=+0.333 (n=506)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2317 (IC base=+0.005)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4491` → IC=+0.298 (n=824)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4491 (IC base=+0.005)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.2443` → IC=+0.319 (n=1120)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.2443 (IC base=+0.005)
+
+- **PATRÓN** `ibs_20min` < `0.1676` → IC=+0.174 (n=1822)
+
+  - _Acción_: Kelly boost +0.87€ cuando `ibs_20min` < 0.1676 (IC base=-0.010)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0767` → IC=+0.390 (n=1501)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.0767 (IC base=-0.010)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.6481` → IC=+0.389 (n=1657)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.6481 (IC base=-0.010)
+
+### GBM_LATE_15M_ESPACIO_ATR#BTC#15min
+- **PATRÓN** `dist_vwap_pct` > `0.1871` → IC=+0.229 (n=1182)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.1871 (IC base=+0.009)
+
+- **PATRÓN** `volumen_regimen` < `1.1951` → IC=+0.214 (n=2889)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 1.1951 (IC base=+0.009)
+
+- **PATRÓN** `volumen_regimen` > `0.693` → IC=+0.222 (n=2582)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.693 (IC base=+0.009)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2741` → IC=+0.246 (n=388)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2741 (IC base=+0.009)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4188` → IC=+0.232 (n=952)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4188 (IC base=+0.009)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.4647` → IC=+0.223 (n=952)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.4647 (IC base=+0.009)
+
+- **PATRÓN** `ballena_activa_n` < `358.0` → IC=+0.229 (n=2856)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 358.0 (IC base=+0.009)
+
+- **PATRÓN** `volumen_regimen` < `0.6776` → IC=+0.253 (n=949)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6776 (IC base=+0.007)
+
+- **PATRÓN** `volumen_regimen` > `1.0184` → IC=+0.267 (n=978)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.0184 (IC base=+0.007)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2723` → IC=+0.288 (n=281)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2723 (IC base=+0.007)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.1574` → IC=+0.269 (n=953)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.1574 (IC base=+0.007)
+
+- **PATRÓN** `ballena_activa_n` < `170.0` → IC=+0.279 (n=721)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 170.0 (IC base=+0.007)
+
+### GBM_LATE_15M_ESPACIO_ATR#DOGE#15min
+- **PATRÓN** `sigma_h` > `0.01` → IC=+0.313 (n=2677)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.01 (IC base=+0.285)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.293 (n=4024)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.285)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.286 (n=3558)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 15.0 (IC base=+0.285)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.325 (n=2185)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 1.0 (IC base=+0.285)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `2.537` → IC=+0.303 (n=2754)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 2.537 (IC base=+0.285)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1308` → IC=+0.292 (n=3733)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1308 (IC base=+0.285)
+
+- **PATRÓN** `volumen_spike_ratio` > `3.285` → IC=+0.298 (n=1305)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 3.285 (IC base=+0.285)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.291 (n=4531)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.285)
+
+- **PATRÓN** `libro_liquidez` > `2012.6284` → IC=+0.292 (n=1338)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2012.6284 (IC base=+0.285)
+
+- **PATRÓN** `sigma_h` > `0.0072` → IC=+0.322 (n=3766)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0072 (IC base=+0.305)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1914` → IC=+0.323 (n=1656)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1914 (IC base=+0.305)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.320 (n=1446)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.305)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.311 (n=1704)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 7.0 (IC base=+0.305)
+
+- **PATRÓN** `ibs_20min` < `0.4` → IC=+0.305 (n=3763)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.4 (IC base=+0.305)
+
+- **PATRÓN** `ibs_20min` > `0.1622` → IC=+0.318 (n=2509)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.1622 (IC base=+0.305)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.935` → IC=+0.321 (n=418)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.935 (IC base=+0.305)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `2.436` → IC=+0.306 (n=3778)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 2.436 (IC base=+0.305)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1997` → IC=+0.306 (n=3750)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1997 (IC base=+0.305)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3455` → IC=+0.311 (n=600)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3455 (IC base=+0.305)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.7571` → IC=+0.324 (n=1658)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.7571 (IC base=+0.305)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.309 (n=1635)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.305)
+
+- **PATRÓN** `libro_liquidez` > `2000.2422` → IC=+0.323 (n=1255)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2000.2422 (IC base=+0.305)
+
+### GBM_LATE_15M_ESPACIO_ATR#ETH#15min
+- **PATRÓN** `dist_vwap_pct` > `0.1651` → IC=+0.238 (n=1341)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.1651 (IC base=+0.026)
+
+- **PATRÓN** `dist_vwap_pct` < `0.395` → IC=+0.229 (n=2808)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.395 (IC base=+0.026)
+
+- **PATRÓN** `volumen_regimen` < `1.175` → IC=+0.230 (n=2778)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 1.175 (IC base=+0.026)
+
+- **PATRÓN** `volumen_regimen` > `0.6733` → IC=+0.232 (n=2482)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6733 (IC base=+0.026)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1634` → IC=+0.231 (n=2919)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1634 (IC base=+0.026)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2733` → IC=+0.247 (n=354)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2733 (IC base=+0.026)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.4726` → IC=+0.233 (n=2702)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.4726 (IC base=+0.026)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.5011` → IC=+0.233 (n=2414)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.5011 (IC base=+0.026)
+
+- **PATRÓN** `ballena_activa_n` < `117.0` → IC=+0.246 (n=2752)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 117.0 (IC base=+0.026)
+
+- **PATRÓN** `ibs_20min` < `0.0902` → IC=+0.155 (n=1881)
+
+  - _Acción_: Kelly boost +0.77€ cuando `ibs_20min` < 0.0902 (IC base=+0.018)
+
+- **PATRÓN** `dist_vwap_pct` < `0.2445` → IC=+0.259 (n=2146)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.2445 (IC base=+0.018)
+
+- **PATRÓN** `volumen_regimen` < `1.1717` → IC=+0.263 (n=2062)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 1.1717 (IC base=+0.018)
+
+- **PATRÓN** `volumen_regimen` > `0.6058` → IC=+0.261 (n=2063)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6058 (IC base=+0.018)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1002` → IC=+0.267 (n=1943)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1002 (IC base=+0.018)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.1601` → IC=+0.276 (n=524)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.1601 (IC base=+0.018)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.7911` → IC=+0.285 (n=1329)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.7911 (IC base=+0.018)
+
+- **PATRÓN** `ballena_activa_n` < `98.0` → IC=+0.287 (n=1789)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 98.0 (IC base=+0.018)
+
+### GBM_LATE_15M_ESPACIO_ATR#SOL#15min
+- **FILTRO** `ibs_20min` < `0.7571` → IC=-0.245 (n=3040)
+
+  - _Acción_: SKIP cuando `ibs_20min` < 0.7571
+  - _Potencial_: sin este filtro IC_bueno=+0.317 (n=3042)
+
+- **FILTRO** `ibs_20min` > `0.5938` → IC=-0.228 (n=1431)
+
+  - _Acción_: SKIP cuando `ibs_20min` > 0.5938
+  - _Potencial_: sin este filtro IC_bueno=+0.172 (n=4295)
+
+- **FILTRO** `sigma_ewma_delta_pct` > `8.236` → IC=-0.256 (n=650)
+
+  - _Acción_: SKIP cuando `sigma_ewma_delta_pct` > 8.236
+  - _Potencial_: sin este filtro IC_bueno=+0.114 (n=5076)
+
+- **PATRÓN** `ibs_20min` > `0.7571` → IC=+0.317 (n=3042)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.7571 (IC base=+0.036)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2343` → IC=+0.347 (n=1263)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2343 (IC base=+0.036)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `2.43` → IC=+0.160 (n=2505)
+
+  - _Acción_: Kelly boost +0.80€ cuando `sigma_ewma_delta_pct` > 2.43 (IC base=+0.036)
+
+- **PATRÓN** `volumen_regimen` < `0.841` → IC=+0.349 (n=1505)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.841 (IC base=+0.036)
+
+- **PATRÓN** `volumen_regimen` > `0.6934` → IC=+0.336 (n=2016)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6934 (IC base=+0.036)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2777` → IC=+0.363 (n=326)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2777 (IC base=+0.036)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.8023` → IC=+0.355 (n=1465)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.8023 (IC base=+0.036)
+
+- **PATRÓN** `ibs_20min` < `0.5938` → IC=+0.172 (n=4295)
+
+  - _Acción_: Kelly boost +0.86€ cuando `ibs_20min` < 0.5938 (IC base=+0.072)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `4.747` → IC=+0.139 (n=4482)
+
+  - _Acción_: Kelly boost +0.70€ cuando `sigma_ewma_delta_pct` < 4.747 (IC base=+0.072)
+
+- **PATRÓN** `volumen_regimen` < `0.679` → IC=+0.283 (n=1018)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.679 (IC base=+0.072)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.0724` → IC=+0.300 (n=930)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.0724 (IC base=+0.072)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.4677` → IC=+0.277 (n=2248)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.4677 (IC base=+0.072)
+
+### GBM_LATE_15M_ESPACIO_ATR#XRP#15min
+- **PATRÓN** `sigma_h` > `0.0093` → IC=+0.341 (n=3218)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0093 (IC base=+0.311)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.312 (n=3239)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.311)
+
+- **PATRÓN** `hora_utc` < `18.0` → IC=+0.312 (n=3383)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 18.0 (IC base=+0.311)
+
+- **PATRÓN** `ibs_20min` > `0.645` → IC=+0.332 (n=3217)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.645 (IC base=+0.311)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2231` → IC=+0.336 (n=1664)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2231 (IC base=+0.311)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `5.681` → IC=+0.342 (n=1305)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 5.681 (IC base=+0.311)
+
+- **PATRÓN** `volumen_regimen` > `0.7006` → IC=+0.324 (n=2874)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.7006 (IC base=+0.311)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2901` → IC=+0.342 (n=460)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2901 (IC base=+0.311)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.5505` → IC=+0.326 (n=2784)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.5505 (IC base=+0.311)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.312 (n=3923)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.311)
+
+- **PATRÓN** `libro_liquidez` > `3025.8754` → IC=+0.316 (n=1073)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 3025.8754 (IC base=+0.311)
+
+- **PATRÓN** `sigma_h` > `0.009` → IC=+0.329 (n=3483)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.009 (IC base=+0.313)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.317 (n=3497)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.313)
+
+- **PATRÓN** `ibs_20min` < `0.0263` → IC=+0.344 (n=1533)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0263 (IC base=+0.313)
+
+- **PATRÓN** `dist_vwap_pct` > `1.3077` → IC=+0.326 (n=389)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.3077 (IC base=+0.313)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `9.512` → IC=+0.331 (n=459)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 9.512 (IC base=+0.313)
+
+- **PATRÓN** `volumen_regimen` < `0.6321` → IC=+0.318 (n=1162)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6321 (IC base=+0.313)
+
+- **PATRÓN** `volumen_regimen` > `1.2061` → IC=+0.346 (n=1161)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.2061 (IC base=+0.313)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2935` → IC=+0.356 (n=483)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2935 (IC base=+0.313)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4259` → IC=+0.326 (n=1098)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4259 (IC base=+0.313)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.1803` → IC=+0.320 (n=1491)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.1803 (IC base=+0.313)
+
+### GBM_LATE_15M_MULTIHORIZONTE
+- **PATRÓN** `sigma_h` > `0.0129` → IC=+0.217 (n=7166)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0129 (IC base=+0.172)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1298` → IC=+0.193 (n=9447)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.96€ cuando `drift_60min` |x|≤ 0.1298 (IC base=+0.172)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.182 (n=22244)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.91€ cuando `hora_utc` > 5.0 (IC base=+0.172)
+
+- **PATRÓN** `ibs_20min` > `0.5323` → IC=+0.228 (n=21471)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.5323 (IC base=+0.172)
+
+- **PATRÓN** `dist_vwap_pct` > `0.174` → IC=+0.203 (n=7976)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.174 (IC base=+0.172)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `9.681` → IC=+0.259 (n=4217)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 9.681 (IC base=+0.172)
+
+- **PATRÓN** `volumen_regimen` < `1.17` → IC=+0.152 (n=14328)
+
+  - _Acción_: Kelly boost +0.76€ cuando `volumen_regimen` < 1.17 (IC base=+0.172)
+
+- **PATRÓN** `volumen_regimen` > `0.6175` → IC=+0.150 (n=14327)
+
+  - _Acción_: Kelly boost +0.75€ cuando `volumen_regimen` > 0.6175 (IC base=+0.172)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2965` → IC=+0.210 (n=3107)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2965 (IC base=+0.172)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6301` → IC=+0.186 (n=6981)
+
+  - _Acción_: Kelly boost +0.93€ cuando `volumen_spike_ratio` > 2.6301 (IC base=+0.172)
+
+- **PATRÓN** `ballena_activa_n` < `51.0` → IC=+0.194 (n=18000)
+
+  - _Acción_: Kelly boost +0.97€ cuando `ballena_activa_n` < 51.0 (IC base=+0.172)
+
+- **PATRÓN** `sigma_h` < `0.0063` → IC=+0.195 (n=9527)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.97€ cuando `sigma_h` < 0.0063 (IC base=+0.187)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0881` → IC=+0.224 (n=7209)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.0881 (IC base=+0.187)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.210 (n=8062)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.187)
+
+- **PATRÓN** `ibs_20min` < `0.5287` → IC=+0.238 (n=21619)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.5287 (IC base=+0.187)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `9.339` → IC=+0.195 (n=3379)
+
+  - _Acción_: Kelly boost +0.98€ cuando `sigma_ewma_delta_pct` > 9.339 (IC base=+0.187)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `2.476` → IC=+0.192 (n=19366)
+
+  - _Acción_: Kelly boost +0.96€ cuando `sigma_ewma_delta_pct` < 2.476 (IC base=+0.187)
+
+- **PATRÓN** `volumen_regimen` < `0.6976` → IC=+0.176 (n=6729)
+
+  - _Acción_: Kelly boost +0.88€ cuando `volumen_regimen` < 0.6976 (IC base=+0.187)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2985` → IC=+0.220 (n=3266)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2985 (IC base=+0.187)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.661` → IC=+0.199 (n=6913)
+
+  - _Acción_: Kelly boost +0.99€ cuando `volumen_spike_ratio` > 2.661 (IC base=+0.187)
+
+### GBM_LATE_15M_MULTIHORIZONTE#BNB#15min
+- **PATRÓN** `sigma_h` > `0.0115` → IC=+0.259 (n=1175)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0115 (IC base=+0.227)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0769` → IC=+0.261 (n=1175)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.0769 (IC base=+0.227)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.234 (n=3668)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.227)
+
+- **PATRÓN** `ibs_20min` > `0.9406` → IC=+0.288 (n=2348)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.9406 (IC base=+0.227)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.827` → IC=+0.333 (n=858)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.827 (IC base=+0.227)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2847` → IC=+0.282 (n=522)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2847 (IC base=+0.227)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.8415` → IC=+0.225 (n=2253)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.8415 (IC base=+0.227)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.2638` → IC=+0.231 (n=1532)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.2638 (IC base=+0.227)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.235 (n=3581)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.227)
+
+- **PATRÓN** `libro_liquidez` > `2070.8688` → IC=+0.228 (n=1174)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2070.8688 (IC base=+0.227)
+
+- **PATRÓN** `sigma_h` < `0.0106` → IC=+0.256 (n=3034)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0106 (IC base=+0.251)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1037` → IC=+0.303 (n=1335)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1037 (IC base=+0.251)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.256 (n=3138)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.251)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.257 (n=2068)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.251)
+
+- **PATRÓN** `ibs_20min` < `0.0091` → IC=+0.306 (n=1011)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0091 (IC base=+0.251)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `1.961` → IC=+0.257 (n=3011)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 1.961 (IC base=+0.251)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1017` → IC=+0.256 (n=2688)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1017 (IC base=+0.251)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3022` → IC=+0.271 (n=460)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3022 (IC base=+0.251)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.5547` → IC=+0.265 (n=1284)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.5547 (IC base=+0.251)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6922` → IC=+0.259 (n=973)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.6922 (IC base=+0.251)
+
+- **PATRÓN** `libro_spread` < `0.03` → IC=+0.260 (n=1981)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.03 (IC base=+0.251)
+
+### GBM_LATE_15M_MULTIHORIZONTE#BTC#15min
+- **PATRÓN** `sigma_h` < `0.0035` → IC=+0.188 (n=1104)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.94€ cuando `sigma_h` < 0.0035 (IC base=+0.124)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0976` → IC=+0.165 (n=1455)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.83€ cuando `drift_60min` |x|≤ 0.0976 (IC base=+0.124)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.141 (n=3425)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.71€ cuando `hora_utc` > 5.0 (IC base=+0.124)
+
+- **PATRÓN** `ibs_20min` > `0.2402` → IC=+0.198 (n=3305)
+
+  - _Acción_: Kelly boost +0.99€ cuando `ibs_20min` > 0.2402 (IC base=+0.124)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2013` → IC=+0.206 (n=1564)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2013 (IC base=+0.124)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `11.466` → IC=+0.196 (n=587)
+
+  - _Acción_: Kelly boost +0.98€ cuando `sigma_ewma_delta_pct` > 11.466 (IC base=+0.124)
+
+- **PATRÓN** `volumen_regimen` < `0.8498` → IC=+0.133 (n=2204)
+
+  - _Acción_: Kelly boost +0.66€ cuando `volumen_regimen` < 0.8498 (IC base=+0.124)
+
+- **PATRÓN** `volumen_regimen` > `1.1862` → IC=+0.127 (n=1102)
+
+  - _Acción_: Kelly boost +0.63€ cuando `volumen_regimen` > 1.1862 (IC base=+0.124)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.277` → IC=+0.173 (n=505)
+
+  - _Acción_: Kelly boost +0.86€ cuando `volumen_pendiente_norm` > 0.277 (IC base=+0.124)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4125` → IC=+0.130 (n=1086)
+
+  - _Acción_: Kelly boost +0.65€ cuando `volumen_spike_ratio` < 1.4125 (IC base=+0.124)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.4677` → IC=+0.142 (n=1087)
+
+  - _Acción_: Kelly boost +0.71€ cuando `volumen_spike_ratio` > 2.4677 (IC base=+0.124)
+
+- **PATRÓN** `ballena_activa_n` < `373.0` → IC=+0.127 (n=3227)
+
+  - _Acción_: Kelly boost +0.63€ cuando `ballena_activa_n` < 373.0 (IC base=+0.124)
+
+- **PATRÓN** `sigma_h` < `0.0063` → IC=+0.182 (n=3172)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.91€ cuando `sigma_h` < 0.0063 (IC base=+0.158)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.2714` → IC=+0.178 (n=3174)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.89€ cuando `drift_60min` |x|≤ 0.2714 (IC base=+0.158)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.184 (n=1347)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.92€ cuando `hora_utc` > 17.0 (IC base=+0.158)
+
+- **PATRÓN** `ibs_20min` < `0.6145` → IC=+0.213 (n=3604)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.6145 (IC base=+0.158)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.797` → IC=+0.188 (n=664)
+
+  - _Acción_: Kelly boost +0.94€ cuando `sigma_ewma_delta_pct` > 10.797 (IC base=+0.158)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `4.009` → IC=+0.160 (n=3178)
+
+  - _Acción_: Kelly boost +0.80€ cuando `sigma_ewma_delta_pct` < 4.009 (IC base=+0.158)
+
+- **PATRÓN** `volumen_regimen` < `0.6342` → IC=+0.185 (n=1202)
+
+  - _Acción_: Kelly boost +0.93€ cuando `volumen_regimen` < 0.6342 (IC base=+0.158)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0966` → IC=+0.160 (n=3196)
+
+  - _Acción_: Kelly boost +0.80€ cuando `volumen_pendiente_norm` < 0.0966 (IC base=+0.158)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.1618` → IC=+0.161 (n=3058)
+
+  - _Acción_: Kelly boost +0.81€ cuando `volumen_spike_ratio` < 2.1618 (IC base=+0.158)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.7874` → IC=+0.159 (n=2317)
+
+  - _Acción_: Kelly boost +0.79€ cuando `volumen_spike_ratio` > 1.7874 (IC base=+0.158)
+
+- **PATRÓN** `ballena_activa_n` < `192.0` → IC=+0.199 (n=1508)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 192.0 (IC base=+0.158)
+
+### GBM_LATE_15M_MULTIHORIZONTE#DOGE#15min
+- **PATRÓN** `sigma_h` > `0.0121` → IC=+0.232 (n=1643)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0121 (IC base=+0.211)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.263` → IC=+0.234 (n=2416)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.263 (IC base=+0.211)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.219 (n=3785)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.211)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.286 (n=1931)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 1.0 (IC base=+0.211)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.988` → IC=+0.301 (n=862)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.988 (IC base=+0.211)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.351` → IC=+0.238 (n=517)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.351 (IC base=+0.211)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.1819` → IC=+0.220 (n=2365)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.1819 (IC base=+0.211)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.212 (n=4109)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.211)
+
+- **PATRÓN** `libro_liquidez` > `2006.3984` → IC=+0.221 (n=1208)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2006.3984 (IC base=+0.211)
+
+- **PATRÓN** `sigma_h` < `0.0112` → IC=+0.240 (n=2905)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0112 (IC base=+0.236)
+
+- **PATRÓN** `sigma_h` > `0.0073` → IC=+0.237 (n=3305)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0073 (IC base=+0.236)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1428` → IC=+0.275 (n=1453)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1428 (IC base=+0.236)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.270 (n=1246)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.236)
+
+- **PATRÓN** `ibs_20min` < `0.0499` → IC=+0.288 (n=1453)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0499 (IC base=+0.236)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.619` → IC=+0.281 (n=431)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.619 (IC base=+0.236)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3526` → IC=+0.277 (n=549)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3526 (IC base=+0.236)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.1827` → IC=+0.251 (n=2138)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.1827 (IC base=+0.236)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.237 (n=1446)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.236)
+
+- **PATRÓN** `libro_liquidez` > `1997.5584` → IC=+0.249 (n=1100)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1997.5584 (IC base=+0.236)
+
+### GBM_LATE_15M_MULTIHORIZONTE#ETH#15min
+- **PATRÓN** `sigma_h` < `0.004` → IC=+0.187 (n=1191)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.94€ cuando `sigma_h` < 0.004 (IC base=+0.127)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0838` → IC=+0.168 (n=1186)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.84€ cuando `drift_60min` |x|≤ 0.0838 (IC base=+0.127)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.137 (n=3656)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.68€ cuando `hora_utc` > 5.0 (IC base=+0.127)
+
+- **PATRÓN** `ibs_20min` > `0.2368` → IC=+0.187 (n=3549)
+
+  - _Acción_: Kelly boost +0.94€ cuando `ibs_20min` > 0.2368 (IC base=+0.127)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1546` → IC=+0.189 (n=1978)
+
+  - _Acción_: Kelly boost +0.94€ cuando `dist_vwap_pct` > 0.1546 (IC base=+0.127)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `11.243` → IC=+0.203 (n=604)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 11.243 (IC base=+0.127)
+
+- **PATRÓN** `volumen_regimen` < `0.8328` → IC=+0.138 (n=2367)
+
+  - _Acción_: Kelly boost +0.69€ cuando `volumen_regimen` < 0.8328 (IC base=+0.127)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2887` → IC=+0.188 (n=536)
+
+  - _Acción_: Kelly boost +0.94€ cuando `volumen_pendiente_norm` > 0.2887 (IC base=+0.127)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.516` → IC=+0.141 (n=1158)
+
+  - _Acción_: Kelly boost +0.71€ cuando `volumen_spike_ratio` > 2.516 (IC base=+0.127)
+
+- **PATRÓN** `libro_liquidez` > `6895.5181` → IC=+0.198 (n=1609)
+
+  - _Acción_: Kelly boost +0.99€ cuando `libro_liquidez` > 6895.5181 (IC base=+0.127)
+
+- **PATRÓN** `ballena_activa_n` < `125.0` → IC=+0.127 (n=3508)
+
+  - _Acción_: Kelly boost +0.64€ cuando `ballena_activa_n` < 125.0 (IC base=+0.127)
+
+- **PATRÓN** `sigma_h` < `0.0059` → IC=+0.176 (n=2556)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.88€ cuando `sigma_h` < 0.0059 (IC base=+0.138)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.4476` → IC=+0.155 (n=3822)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.77€ cuando `drift_60min` |x|≤ 0.4476 (IC base=+0.138)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.167 (n=1831)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.83€ cuando `hora_utc` > 15.0 (IC base=+0.138)
+
+- **PATRÓN** `ibs_20min` < `0.668` → IC=+0.194 (n=3822)
+
+  - _Acción_: Kelly boost +0.97€ cuando `ibs_20min` < 0.668 (IC base=+0.138)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `6.462` → IC=+0.152 (n=1301)
+
+  - _Acción_: Kelly boost +0.76€ cuando `sigma_ewma_delta_pct` > 6.462 (IC base=+0.138)
+
+- **PATRÓN** `volumen_regimen` < `0.8509` → IC=+0.156 (n=2550)
+
+  - _Acción_: Kelly boost +0.78€ cuando `volumen_regimen` < 0.8509 (IC base=+0.138)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2952` → IC=+0.170 (n=577)
+
+  - _Acción_: Kelly boost +0.85€ cuando `volumen_pendiente_norm` > 0.2952 (IC base=+0.138)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.8063` → IC=+0.140 (n=2434)
+
+  - _Acción_: Kelly boost +0.70€ cuando `volumen_spike_ratio` < 1.8063 (IC base=+0.138)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.5232` → IC=+0.139 (n=3261)
+
+  - _Acción_: Kelly boost +0.70€ cuando `volumen_spike_ratio` > 1.5232 (IC base=+0.138)
+
+- **PATRÓN** `libro_liquidez` > `6684.4328` → IC=+0.194 (n=1733)
+
+  - _Acción_: Kelly boost +0.97€ cuando `libro_liquidez` > 6684.4328 (IC base=+0.138)
+
+- **PATRÓN** `ballena_activa_n` < `47.0` → IC=+0.174 (n=1254)
+
+  - _Acción_: Kelly boost +0.87€ cuando `ballena_activa_n` < 47.0 (IC base=+0.138)
+
+### GBM_LATE_15M_MULTIHORIZONTE#SOL#15min
+- **PATRÓN** `sigma_h` > `0.0101` → IC=+0.156 (n=2637)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.78€ cuando `sigma_h` > 0.0101 (IC base=+0.123)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.135 (n=4050)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.68€ cuando `hora_utc` > 5.0 (IC base=+0.123)
+
+- **PATRÓN** `ibs_20min` > `0.4719` → IC=+0.206 (n=3950)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.4719 (IC base=+0.123)
+
+- **PATRÓN** `dist_vwap_pct` > `0.7987` → IC=+0.213 (n=991)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.7987 (IC base=+0.123)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.85` → IC=+0.278 (n=826)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.85 (IC base=+0.123)
+
+- **PATRÓN** `volumen_regimen` < `1.1668` → IC=+0.132 (n=3950)
+
+  - _Acción_: Kelly boost +0.66€ cuando `volumen_regimen` < 1.1668 (IC base=+0.123)
+
+- **PATRÓN** `volumen_regimen` > `0.6208` → IC=+0.125 (n=3951)
+
+  - _Acción_: Kelly boost +0.63€ cuando `volumen_regimen` > 0.6208 (IC base=+0.123)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1649` → IC=+0.124 (n=4031)
+
+  - _Acción_: Kelly boost +0.62€ cuando `volumen_pendiente_norm` < 0.1649 (IC base=+0.123)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2863` → IC=+0.132 (n=553)
+
+  - _Acción_: Kelly boost +0.66€ cuando `volumen_pendiente_norm` > 0.2863 (IC base=+0.123)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.8128` → IC=+0.128 (n=2560)
+
+  - _Acción_: Kelly boost +0.64€ cuando `volumen_spike_ratio` < 1.8128 (IC base=+0.123)
+
+- **PATRÓN** `libro_spread` < `0.03` → IC=+0.128 (n=4709)
+
+  - _Acción_: Kelly boost +0.64€ cuando `libro_spread` < 0.03 (IC base=+0.123)
+
+- **PATRÓN** `libro_liquidez` > `2702.0665` → IC=+0.200 (n=1791)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2702.0665 (IC base=+0.123)
+
+- **PATRÓN** `sigma_h` < `0.0113` → IC=+0.155 (n=3664)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.77€ cuando `sigma_h` < 0.0113 (IC base=+0.127)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1231` → IC=+0.176 (n=1389)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.88€ cuando `drift_60min` |x|≤ 0.1231 (IC base=+0.127)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.142 (n=4252)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.71€ cuando `hora_utc` > 5.0 (IC base=+0.127)
+
+- **PATRÓN** `ibs_20min` < `0.4886` → IC=+0.241 (n=3664)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.4886 (IC base=+0.127)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `2.197` → IC=+0.148 (n=3682)
+
+  - _Acción_: Kelly boost +0.74€ cuando `sigma_ewma_delta_pct` < 2.197 (IC base=+0.127)
+
+- **PATRÓN** `volumen_regimen` < `1.1845` → IC=+0.131 (n=4165)
+
+  - _Acción_: Kelly boost +0.66€ cuando `volumen_regimen` < 1.1845 (IC base=+0.127)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2824` → IC=+0.160 (n=598)
+
+  - _Acción_: Kelly boost +0.80€ cuando `volumen_pendiente_norm` > 0.2824 (IC base=+0.127)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4475` → IC=+0.142 (n=1324)
+
+  - _Acción_: Kelly boost +0.71€ cuando `volumen_spike_ratio` < 1.4475 (IC base=+0.127)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.5164` → IC=+0.137 (n=1324)
+
+  - _Acción_: Kelly boost +0.68€ cuando `volumen_spike_ratio` > 2.5164 (IC base=+0.127)
+
+- **PATRÓN** `libro_liquidez` > `2601.9406` → IC=+0.195 (n=1888)
+
+  - _Acción_: Kelly boost +0.98€ cuando `libro_liquidez` > 2601.9406 (IC base=+0.127)
+
+### GBM_LATE_15M_MULTIHORIZONTE#XRP#15min
+- **PATRÓN** `sigma_h` > `0.0104` → IC=+0.244 (n=3527)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0104 (IC base=+0.223)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1699` → IC=+0.235 (n=1552)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1699 (IC base=+0.223)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.227 (n=3660)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.223)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.225 (n=3175)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 15.0 (IC base=+0.223)
+
+- **PATRÓN** `ibs_20min` > `0.6667` → IC=+0.250 (n=3528)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.6667 (IC base=+0.223)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1879` → IC=+0.230 (n=2137)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.1879 (IC base=+0.223)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.331` → IC=+0.276 (n=886)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.331 (IC base=+0.223)
+
+- **PATRÓN** `volumen_regimen` > `0.6152` → IC=+0.231 (n=3525)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6152 (IC base=+0.223)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.293` → IC=+0.261 (n=484)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.293 (IC base=+0.223)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.5306` → IC=+0.236 (n=1149)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.5306 (IC base=+0.223)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.224 (n=4366)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.223)
+
+- **PATRÓN** `libro_liquidez` > `2645.2402` → IC=+0.229 (n=2350)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2645.2402 (IC base=+0.223)
+
+- **PATRÓN** `sigma_h` > `0.0097` → IC=+0.242 (n=3701)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0097 (IC base=+0.236)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.6185` → IC=+0.246 (n=3700)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.6185 (IC base=+0.236)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.249 (n=1812)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 15.0 (IC base=+0.236)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.237 (n=1665)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 7.0 (IC base=+0.236)
+
+- **PATRÓN** `ibs_20min` < `0.0426` → IC=+0.297 (n=1628)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0426 (IC base=+0.236)
+
+- **PATRÓN** `dist_vwap_pct` > `1.2109` → IC=+0.252 (n=304)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.2109 (IC base=+0.236)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.858` → IC=+0.271 (n=693)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.858 (IC base=+0.236)
+
+- **PATRÓN** `volumen_regimen` < `0.7022` → IC=+0.242 (n=1628)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.7022 (IC base=+0.236)
+
+- **PATRÓN** `volumen_regimen` > `1.0488` → IC=+0.242 (n=1678)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.0488 (IC base=+0.236)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2922` → IC=+0.290 (n=527)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2922 (IC base=+0.236)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.8605` → IC=+0.234 (n=2349)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.8605 (IC base=+0.236)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.5664` → IC=+0.237 (n=3145)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.5664 (IC base=+0.236)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.238 (n=4518)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.236)
+
+### GBM_LATE_15M_PYCONFIRMADO
+- **PATRÓN** `sigma_h` < `0.0045` → IC=+0.195 (n=1914)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.97€ cuando `sigma_h` < 0.0045 (IC base=+0.150)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1503` → IC=+0.169 (n=2515)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.84€ cuando `drift_60min` |x|≤ 0.1503 (IC base=+0.150)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.183 (n=2772)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.91€ cuando `hora_utc` > 15.0 (IC base=+0.150)
+
+- **PATRÓN** `ibs_20min` > `0.4128` → IC=+0.196 (n=5102)
+
+  - _Acción_: Kelly boost +0.98€ cuando `ibs_20min` > 0.4128 (IC base=+0.150)
+
+- **PATRÓN** `dist_vwap_pct` > `0.9288` → IC=+0.180 (n=854)
+
+  - _Acción_: Kelly boost +0.90€ cuando `dist_vwap_pct` > 0.9288 (IC base=+0.150)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `9.444` → IC=+0.212 (n=908)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 9.444 (IC base=+0.150)
+
+- **PATRÓN** `volumen_regimen` < `0.8504` → IC=+0.162 (n=3475)
+
+  - _Acción_: Kelly boost +0.81€ cuando `volumen_regimen` < 0.8504 (IC base=+0.150)
+
+- **PATRÓN** `volumen_regimen` > `1.1853` → IC=+0.158 (n=1738)
+
+  - _Acción_: Kelly boost +0.79€ cuando `volumen_regimen` > 1.1853 (IC base=+0.150)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.1566` → IC=+0.167 (n=1465)
+
+  - _Acción_: Kelly boost +0.83€ cuando `volumen_pendiente_norm` > 0.1566 (IC base=+0.150)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.5153` → IC=+0.152 (n=5585)
+
+  - _Acción_: Kelly boost +0.76€ cuando `volumen_spike_ratio` < 2.5153 (IC base=+0.150)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.8184` → IC=+0.153 (n=3723)
+
+  - _Acción_: Kelly boost +0.77€ cuando `volumen_spike_ratio` > 1.8184 (IC base=+0.150)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.152 (n=6191)
+
+  - _Acción_: Kelly boost +0.76€ cuando `libro_spread` < 0.02 (IC base=+0.150)
+
+- **PATRÓN** `libro_liquidez` > `7310.8676` → IC=+0.178 (n=2589)
+
+  - _Acción_: Kelly boost +0.89€ cuando `libro_liquidez` > 7310.8676 (IC base=+0.150)
+
+- **PATRÓN** `ibs_20min` < `0.5931` → IC=+0.156 (n=5512)
+
+  - _Acción_: Kelly boost +0.78€ cuando `ibs_20min` < 0.5931 (IC base=+0.104)
+
+- **PATRÓN** `ballena_activa_n` < `43.0` → IC=+0.133 (n=4114)
+
+  - _Acción_: Kelly boost +0.66€ cuando `ballena_activa_n` < 43.0 (IC base=+0.104)
+
+### GBM_LATE_15M_PYCONFIRMADO#BTC#15min
+- **PATRÓN** `sigma_h` < `0.0031` → IC=+0.215 (n=486)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0031 (IC base=+0.176)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1122` → IC=+0.214 (n=639)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1122 (IC base=+0.176)
+
+- **PATRÓN** `hora_utc` > `8.0` → IC=+0.206 (n=1308)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 8.0 (IC base=+0.176)
+
+- **PATRÓN** `ibs_20min` > `0.326` → IC=+0.219 (n=1298)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.326 (IC base=+0.176)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1931` → IC=+0.207 (n=555)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.1931 (IC base=+0.176)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.728` → IC=+0.219 (n=272)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.728 (IC base=+0.176)
+
+- **PATRÓN** `volumen_regimen` < `0.8571` → IC=+0.192 (n=969)
+
+  - _Acción_: Kelly boost +0.96€ cuando `volumen_regimen` < 0.8571 (IC base=+0.176)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.149` → IC=+0.178 (n=1540)
+
+  - _Acción_: Kelly boost +0.89€ cuando `volumen_pendiente_norm` < 0.149 (IC base=+0.176)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.0905` → IC=+0.190 (n=498)
+
+  - _Acción_: Kelly boost +0.95€ cuando `volumen_pendiente_norm` > 0.0905 (IC base=+0.176)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.1646` → IC=+0.187 (n=1258)
+
+  - _Acción_: Kelly boost +0.94€ cuando `volumen_spike_ratio` < 2.1646 (IC base=+0.176)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.4021` → IC=+0.178 (n=1429)
+
+  - _Acción_: Kelly boost +0.89€ cuando `volumen_spike_ratio` > 1.4021 (IC base=+0.176)
+
+- **PATRÓN** `libro_liquidez` > `15247.1756` → IC=+0.206 (n=659)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 15247.1756 (IC base=+0.176)
+
+- **PATRÓN** `sigma_h` < `0.0034` → IC=+0.158 (n=595)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.79€ cuando `sigma_h` < 0.0034 (IC base=+0.087)
+
+- **PATRÓN** `ibs_20min` < `0.2067` → IC=+0.199 (n=784)
+
+  - _Acción_: Kelly boost +0.99€ cuando `ibs_20min` < 0.2067 (IC base=+0.087)
+
+- **PATRÓN** `ballena_activa_n` < `220.0` → IC=+0.155 (n=1169)
+
+  - _Acción_: Kelly boost +0.77€ cuando `ballena_activa_n` < 220.0 (IC base=+0.087)
+
+### GBM_LATE_15M_PYCONFIRMADO#ETH#15min
+- **PATRÓN** `sigma_h` < `0.0038` → IC=+0.236 (n=569)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0038 (IC base=+0.147)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1376` → IC=+0.162 (n=750)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.81€ cuando `drift_60min` |x|≤ 0.1376 (IC base=+0.147)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.163 (n=1767)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.81€ cuando `hora_utc` > 5.0 (IC base=+0.147)
+
+- **PATRÓN** `ibs_20min` > `0.7651` → IC=+0.261 (n=773)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.7651 (IC base=+0.147)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1633` → IC=+0.167 (n=800)
+
+  - _Acción_: Kelly boost +0.84€ cuando `dist_vwap_pct` > 0.1633 (IC base=+0.147)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.086` → IC=+0.198 (n=243)
+
+  - _Acción_: Kelly boost +0.99€ cuando `sigma_ewma_delta_pct` > 10.086 (IC base=+0.147)
+
+- **PATRÓN** `volumen_regimen` < `0.8265` → IC=+0.156 (n=1136)
+
+  - _Acción_: Kelly boost +0.78€ cuando `volumen_regimen` < 0.8265 (IC base=+0.147)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2709` → IC=+0.196 (n=228)
+
+  - _Acción_: Kelly boost +0.98€ cuando `volumen_pendiente_norm` > 0.2709 (IC base=+0.147)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.7717` → IC=+0.163 (n=1120)
+
+  - _Acción_: Kelly boost +0.82€ cuando `volumen_spike_ratio` > 1.7717 (IC base=+0.147)
+
+- **PATRÓN** `libro_liquidez` > `7644.7816` → IC=+0.171 (n=773)
+
+  - _Acción_: Kelly boost +0.85€ cuando `libro_liquidez` > 7644.7816 (IC base=+0.147)
+
+- **PATRÓN** `sigma_h` < `0.0046` → IC=+0.137 (n=759)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.69€ cuando `sigma_h` < 0.0046 (IC base=+0.103)
+
+- **PATRÓN** `ibs_20min` < `0.1925` → IC=+0.203 (n=755)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.1925 (IC base=+0.103)
+
+- **PATRÓN** `volumen_regimen` < `0.6745` → IC=+0.133 (n=755)
+
+  - _Acción_: Kelly boost +0.66€ cuando `volumen_regimen` < 0.6745 (IC base=+0.103)
+
+- **PATRÓN** `libro_liquidez` > `7559.129` → IC=+0.156 (n=777)
+
+  - _Acción_: Kelly boost +0.78€ cuando `libro_liquidez` > 7559.129 (IC base=+0.103)
+
+- **PATRÓN** `ballena_activa_n` < `39.0` → IC=+0.142 (n=736)
+
+  - _Acción_: Kelly boost +0.71€ cuando `ballena_activa_n` < 39.0 (IC base=+0.103)
+
+### GBM_LATE_15M_PYCONFIRMADO#SOL#15min
+- **PATRÓN** `sigma_h` < `0.0074` → IC=+0.154 (n=513)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.77€ cuando `sigma_h` < 0.0074 (IC base=+0.126)
+
+- **PATRÓN** `sigma_h` > `0.0131` → IC=+0.133 (n=510)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.66€ cuando `sigma_h` > 0.0131 (IC base=+0.126)
+
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.161 (n=1073)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.81€ cuando `hora_utc` > 11.0 (IC base=+0.126)
+
+- **PATRÓN** `ibs_20min` > `0.5385` → IC=+0.196 (n=1364)
+
+  - _Acción_: Kelly boost +0.98€ cuando `ibs_20min` > 0.5385 (IC base=+0.126)
+
+- **PATRÓN** `dist_vwap_pct` > `1.0555` → IC=+0.157 (n=269)
+
+  - _Acción_: Kelly boost +0.78€ cuando `dist_vwap_pct` > 1.0555 (IC base=+0.126)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `4.901` → IC=+0.224 (n=571)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 4.901 (IC base=+0.126)
+
+- **PATRÓN** `volumen_regimen` < `0.8652` → IC=+0.139 (n=1018)
+
+  - _Acción_: Kelly boost +0.70€ cuando `volumen_regimen` < 0.8652 (IC base=+0.126)
+
+- **PATRÓN** `volumen_regimen` > `0.699` → IC=+0.130 (n=1364)
+
+  - _Acción_: Kelly boost +0.65€ cuando `volumen_regimen` > 0.699 (IC base=+0.126)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2259` → IC=+0.153 (n=266)
+
+  - _Acción_: Kelly boost +0.76€ cuando `volumen_pendiente_norm` > 0.2259 (IC base=+0.126)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4335` → IC=+0.154 (n=495)
+
+  - _Acción_: Kelly boost +0.77€ cuando `volumen_spike_ratio` < 1.4335 (IC base=+0.126)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.8213` → IC=+0.130 (n=990)
+
+  - _Acción_: Kelly boost +0.65€ cuando `volumen_spike_ratio` > 1.8213 (IC base=+0.126)
+
+- **PATRÓN** `libro_liquidez` > `3060.1971` → IC=+0.150 (n=509)
+
+  - _Acción_: Kelly boost +0.75€ cuando `libro_liquidez` > 3060.1971 (IC base=+0.126)
+
+- **PATRÓN** `ibs_20min` < `0.381` → IC=+0.193 (n=1135)
+
+  - _Acción_: Kelly boost +0.97€ cuando `ibs_20min` < 0.381 (IC base=+0.083)
+
+- **PATRÓN** `libro_liquidez` > `2742.8483` → IC=+0.174 (n=771)
+
+  - _Acción_: Kelly boost +0.87€ cuando `libro_liquidez` > 2742.8483 (IC base=+0.083)
+
+### GBM_LATE_15M_PYCONFIRMADO#XRP#15min
+- **PATRÓN** `sigma_h` > `0.014` → IC=+0.222 (n=354)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.014 (IC base=+0.162)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.211 (n=247)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 7.0 (IC base=+0.162)
+
+- **PATRÓN** `ibs_20min` < `0.7105` → IC=+0.169 (n=354)
+
+  - _Acción_: Kelly boost +0.84€ cuando `ibs_20min` < 0.7105 (IC base=+0.162)
+
+- **PATRÓN** `ibs_20min` > `0.9523` → IC=+0.182 (n=177)
+
+  - _Acción_: Kelly boost +0.91€ cuando `ibs_20min` > 0.9523 (IC base=+0.162)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2422` → IC=+0.177 (n=258)
+
+  - _Acción_: Kelly boost +0.88€ cuando `dist_vwap_pct` > 0.2422 (IC base=+0.162)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `5.467` → IC=+0.172 (n=538)
+
+  - _Acción_: Kelly boost +0.86€ cuando `sigma_ewma_delta_pct` < 5.467 (IC base=+0.162)
+
+- **PATRÓN** `volumen_regimen` > `1.1848` → IC=+0.243 (n=177)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.1848 (IC base=+0.162)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.2477` → IC=+0.182 (n=573)
+
+  - _Acción_: Kelly boost +0.91€ cuando `volumen_pendiente_norm` < 0.2477 (IC base=+0.162)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.1044` → IC=+0.169 (n=179)
+
+  - _Acción_: Kelly boost +0.84€ cuando `volumen_pendiente_norm` > 0.1044 (IC base=+0.162)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.5669` → IC=+0.181 (n=500)
+
+  - _Acción_: Kelly boost +0.91€ cuando `volumen_spike_ratio` < 2.5669 (IC base=+0.162)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.4407` → IC=+0.167 (n=500)
+
+  - _Acción_: Kelly boost +0.84€ cuando `volumen_spike_ratio` > 1.4407 (IC base=+0.162)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.172 (n=659)
+
+  - _Acción_: Kelly boost +0.86€ cuando `libro_spread` < 0.04 (IC base=+0.162)
+
+- **PATRÓN** `sigma_h` > `0.0103` → IC=+0.186 (n=593)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.93€ cuando `sigma_h` > 0.0103 (IC base=+0.169)
+
+- **PATRÓN** `hora_utc` > `7.0` → IC=+0.190 (n=534)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.95€ cuando `hora_utc` > 7.0 (IC base=+0.169)
+
+- **PATRÓN** `ibs_20min` > `0.0944` → IC=+0.172 (n=593)
+
+  - _Acción_: Kelly boost +0.86€ cuando `ibs_20min` > 0.0944 (IC base=+0.169)
+
+- **PATRÓN** `dist_vwap_pct` > `1.1974` → IC=+0.273 (n=73)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.1974 (IC base=+0.169)
+
+- **PATRÓN** `volumen_regimen` < `1.054` → IC=+0.189 (n=522)
+
+  - _Acción_: Kelly boost +0.94€ cuando `volumen_regimen` < 1.054 (IC base=+0.169)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1092` → IC=+0.181 (n=559)
+
+  - _Acción_: Kelly boost +0.90€ cuando `volumen_pendiente_norm` < 0.1092 (IC base=+0.169)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2376` → IC=+0.211 (n=102)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2376 (IC base=+0.169)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4792` → IC=+0.215 (n=191)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4792 (IC base=+0.169)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6497` → IC=+0.174 (n=191)
+
+  - _Acción_: Kelly boost +0.87€ cuando `volumen_spike_ratio` > 2.6497 (IC base=+0.169)
+
+### GBM_LATE_15M_TARDIO
+- **PATRÓN** `sigma_h` > `0.0129` → IC=+0.222 (n=9521)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0129 (IC base=+0.180)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.189 (n=29782)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.94€ cuando `hora_utc` > 5.0 (IC base=+0.180)
+
+- **PATRÓN** `ibs_20min` > `0.4212` → IC=+0.223 (n=28549)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.4212 (IC base=+0.180)
+
+- **PATRÓN** `dist_vwap_pct` > `0.9693` → IC=+0.213 (n=3195)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.9693 (IC base=+0.180)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.85` → IC=+0.258 (n=7022)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.85 (IC base=+0.180)
+
+- **PATRÓN** `volumen_regimen` < `0.8619` → IC=+0.162 (n=12845)
+
+  - _Acción_: Kelly boost +0.81€ cuando `volumen_regimen` < 0.8619 (IC base=+0.180)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2954` → IC=+0.221 (n=3759)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2954 (IC base=+0.180)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6641` → IC=+0.194 (n=9315)
+
+  - _Acción_: Kelly boost +0.97€ cuando `volumen_spike_ratio` > 2.6641 (IC base=+0.180)
+
+- **PATRÓN** `ballena_activa_n` < `96.0` → IC=+0.198 (n=27175)
+
+  - _Acción_: Kelly boost +0.99€ cuando `ballena_activa_n` < 96.0 (IC base=+0.180)
+
+- **PATRÓN** `sigma_h` < `0.0056` → IC=+0.201 (n=8891)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0056 (IC base=+0.200)
+
+- **PATRÓN** `sigma_h` > `0.0126` → IC=+0.210 (n=8897)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0126 (IC base=+0.200)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1161` → IC=+0.204 (n=8887)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1161 (IC base=+0.200)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.220 (n=9930)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.200)
+
+- **PATRÓN** `ibs_20min` < `0.4894` → IC=+0.252 (n=23445)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.4894 (IC base=+0.200)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `3.317` → IC=+0.206 (n=26189)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 3.317 (IC base=+0.200)
+
+- **PATRÓN** `volumen_regimen` < `0.624` → IC=+0.185 (n=5947)
+
+  - _Acción_: Kelly boost +0.92€ cuando `volumen_regimen` < 0.624 (IC base=+0.200)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2964` → IC=+0.253 (n=3662)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2964 (IC base=+0.200)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6526` → IC=+0.213 (n=8570)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.6526 (IC base=+0.200)
+
+- **PATRÓN** `ballena_activa_n` < `55.0` → IC=+0.223 (n=22470)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 55.0 (IC base=+0.200)
+
+### GBM_LATE_15M_TARDIO#BNB#15min
+- **PATRÓN** `sigma_h` > `0.0087` → IC=+0.255 (n=3026)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0087 (IC base=+0.233)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.3148` → IC=+0.234 (n=3992)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.3148 (IC base=+0.233)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.237 (n=4761)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.233)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.234 (n=3045)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.233)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.311 (n=1802)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 1.0 (IC base=+0.233)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `2.039` → IC=+0.297 (n=2988)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 2.039 (IC base=+0.233)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2855` → IC=+0.282 (n=586)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2855 (IC base=+0.233)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4534` → IC=+0.231 (n=1468)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4534 (IC base=+0.233)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.3025` → IC=+0.243 (n=1996)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.3025 (IC base=+0.233)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.245 (n=4574)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.233)
+
+- **PATRÓN** `libro_liquidez` > `2069.277` → IC=+0.236 (n=1512)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2069.277 (IC base=+0.233)
+
+- **PATRÓN** `sigma_h` < `0.0109` → IC=+0.266 (n=4207)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0109 (IC base=+0.264)
+
+- **PATRÓN** `sigma_h` > `0.0067` → IC=+0.264 (n=3757)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0067 (IC base=+0.264)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.131` → IC=+0.289 (n=1853)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.131 (IC base=+0.264)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.274 (n=1561)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.264)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.266 (n=2824)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.264)
+
+- **PATRÓN** `ibs_20min` < `0.4708` → IC=+0.285 (n=3701)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.4708 (IC base=+0.264)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1011` → IC=+0.266 (n=3867)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1011 (IC base=+0.264)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2932` → IC=+0.290 (n=585)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2932 (IC base=+0.264)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6493` → IC=+0.276 (n=1355)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.6493 (IC base=+0.264)
+
+- **PATRÓN** `libro_spread` < `0.03` → IC=+0.271 (n=2727)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.03 (IC base=+0.264)
+
+### GBM_LATE_15M_TARDIO#BTC#15min
+- **PATRÓN** `sigma_h` < `0.004` → IC=+0.171 (n=2079)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.86€ cuando `sigma_h` < 0.004 (IC base=+0.137)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0875` → IC=+0.142 (n=1574)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.71€ cuando `drift_60min` |x|≤ 0.0875 (IC base=+0.137)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.150 (n=4904)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.75€ cuando `hora_utc` > 5.0 (IC base=+0.137)
+
+- **PATRÓN** `ibs_20min` > `0.2855` → IC=+0.196 (n=4216)
+
+  - _Acción_: Kelly boost +0.98€ cuando `ibs_20min` > 0.2855 (IC base=+0.137)
+
+- **PATRÓN** `dist_vwap_pct` > `0.761` → IC=+0.208 (n=761)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.761 (IC base=+0.137)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.994` → IC=+0.170 (n=732)
+
+  - _Acción_: Kelly boost +0.85€ cuando `sigma_ewma_delta_pct` > 10.994 (IC base=+0.137)
+
+- **PATRÓN** `volumen_regimen` < `0.6306` → IC=+0.152 (n=1573)
+
+  - _Acción_: Kelly boost +0.76€ cuando `volumen_regimen` < 0.6306 (IC base=+0.137)
+
+- **PATRÓN** `volumen_regimen` > `1.0601` → IC=+0.141 (n=2139)
+
+  - _Acción_: Kelly boost +0.70€ cuando `volumen_regimen` > 1.0601 (IC base=+0.137)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2735` → IC=+0.193 (n=659)
+
+  - _Acción_: Kelly boost +0.96€ cuando `volumen_pendiente_norm` > 0.2735 (IC base=+0.137)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.1764` → IC=+0.143 (n=4089)
+
+  - _Acción_: Kelly boost +0.71€ cuando `volumen_spike_ratio` < 2.1764 (IC base=+0.137)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.524` → IC=+0.143 (n=4151)
+
+  - _Acción_: Kelly boost +0.71€ cuando `volumen_spike_ratio` > 1.524 (IC base=+0.137)
+
+- **PATRÓN** `ballena_activa_n` < `280.0` → IC=+0.148 (n=3067)
+
+  - _Acción_: Kelly boost +0.74€ cuando `ballena_activa_n` < 280.0 (IC base=+0.137)
+
+- **PATRÓN** `sigma_h` < `0.005` → IC=+0.179 (n=2760)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.89€ cuando `sigma_h` < 0.005 (IC base=+0.151)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0873` → IC=+0.176 (n=1381)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.88€ cuando `drift_60min` |x|≤ 0.0873 (IC base=+0.151)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.174 (n=1528)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.87€ cuando `hora_utc` > 17.0 (IC base=+0.151)
+
+- **PATRÓN** `ibs_20min` < `0.3189` → IC=+0.237 (n=2759)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.3189 (IC base=+0.151)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `2.994` → IC=+0.154 (n=1941)
+
+  - _Acción_: Kelly boost +0.77€ cuando `sigma_ewma_delta_pct` > 2.994 (IC base=+0.151)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `6.17` → IC=+0.152 (n=4230)
+
+  - _Acción_: Kelly boost +0.76€ cuando `sigma_ewma_delta_pct` < 6.17 (IC base=+0.151)
+
+- **PATRÓN** `volumen_regimen` < `1.0382` → IC=+0.160 (n=3642)
+
+  - _Acción_: Kelly boost +0.80€ cuando `volumen_regimen` < 1.0382 (IC base=+0.151)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2222` → IC=+0.207 (n=755)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2222 (IC base=+0.151)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.137` → IC=+0.163 (n=1825)
+
+  - _Acción_: Kelly boost +0.81€ cuando `volumen_spike_ratio` > 2.137 (IC base=+0.151)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.151 (n=5351)
+
+  - _Acción_: Kelly boost +0.76€ cuando `libro_spread` < 0.01 (IC base=+0.151)
+
+- **PATRÓN** `ballena_activa_n` < `205.0` → IC=+0.191 (n=1318)
+
+  - _Acción_: Kelly boost +0.95€ cuando `ballena_activa_n` < 205.0 (IC base=+0.151)
+
+### GBM_LATE_15M_TARDIO#DOGE#15min
+- **PATRÓN** `sigma_h` > `0.0122` → IC=+0.238 (n=2155)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0122 (IC base=+0.222)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.231 (n=4989)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.222)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.223 (n=4237)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 15.0 (IC base=+0.222)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.295 (n=1766)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 1.0 (IC base=+0.222)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.854` → IC=+0.307 (n=1070)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.854 (IC base=+0.222)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3511` → IC=+0.240 (n=621)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3511 (IC base=+0.222)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.7806` → IC=+0.238 (n=2113)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.7806 (IC base=+0.222)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.228 (n=5365)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.222)
+
+- **PATRÓN** `libro_liquidez` > `1911.6981` → IC=+0.230 (n=2153)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1911.6981 (IC base=+0.222)
+
+- **PATRÓN** `sigma_h` < `0.0083` → IC=+0.247 (n=2025)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0083 (IC base=+0.243)
+
+- **PATRÓN** `sigma_h` > `0.0128` → IC=+0.245 (n=1534)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0128 (IC base=+0.243)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1888` → IC=+0.261 (n=2025)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1888 (IC base=+0.243)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.264 (n=1736)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.243)
+
+- **PATRÓN** `hora_utc` < `7.0` → IC=+0.246 (n=2110)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 7.0 (IC base=+0.243)
+
+- **PATRÓN** `ibs_20min` < `0.0724` → IC=+0.294 (n=1534)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0724 (IC base=+0.243)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.829` → IC=+0.304 (n=467)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.829 (IC base=+0.243)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.3489` → IC=+0.290 (n=684)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.3489 (IC base=+0.243)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.184` → IC=+0.253 (n=2979)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.184 (IC base=+0.243)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.249 (n=1997)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.243)
+
+- **PATRÓN** `libro_liquidez` > `1999.5476` → IC=+0.256 (n=1534)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1999.5476 (IC base=+0.243)
+
+### GBM_LATE_15M_TARDIO#ETH#15min
+- **PATRÓN** `sigma_h` < `0.004` → IC=+0.185 (n=1658)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.92€ cuando `sigma_h` < 0.004 (IC base=+0.139)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.3702` → IC=+0.146 (n=4350)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.73€ cuando `drift_60min` |x|≤ 0.3702 (IC base=+0.139)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.149 (n=5126)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.74€ cuando `hora_utc` > 5.0 (IC base=+0.139)
+
+- **PATRÓN** `ibs_20min` > `0.8729` → IC=+0.264 (n=1647)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.8729 (IC base=+0.139)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1568` → IC=+0.169 (n=2396)
+
+  - _Acción_: Kelly boost +0.84€ cuando `dist_vwap_pct` > 0.1568 (IC base=+0.139)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `11.066` → IC=+0.174 (n=725)
+
+  - _Acción_: Kelly boost +0.87€ cuando `sigma_ewma_delta_pct` > 11.066 (IC base=+0.139)
+
+- **PATRÓN** `volumen_regimen` < `0.6132` → IC=+0.158 (n=1649)
+
+  - _Acción_: Kelly boost +0.79€ cuando `volumen_regimen` < 0.6132 (IC base=+0.139)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2816` → IC=+0.206 (n=652)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2816 (IC base=+0.139)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.5223` → IC=+0.149 (n=2129)
+
+  - _Acción_: Kelly boost +0.75€ cuando `volumen_spike_ratio` < 1.5223 (IC base=+0.139)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.1659` → IC=+0.148 (n=2193)
+
+  - _Acción_: Kelly boost +0.74€ cuando `volumen_spike_ratio` > 2.1659 (IC base=+0.139)
+
+- **PATRÓN** `libro_liquidez` > `5969.8027` → IC=+0.230 (n=2240)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 5969.8027 (IC base=+0.139)
+
+- **PATRÓN** `sigma_h` < `0.0085` → IC=+0.171 (n=4233)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.86€ cuando `sigma_h` < 0.0085 (IC base=+0.154)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.4766` → IC=+0.164 (n=4233)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.82€ cuando `drift_60min` |x|≤ 0.4766 (IC base=+0.154)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.180 (n=1551)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.90€ cuando `hora_utc` > 17.0 (IC base=+0.154)
+
+- **PATRÓN** `ibs_20min` < `0.3466` → IC=+0.239 (n=2824)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.3466 (IC base=+0.154)
+
+- **PATRÓN** `dist_vwap_pct` < `0.1764` → IC=+0.161 (n=4063)
+
+  - _Acción_: Kelly boost +0.81€ cuando `dist_vwap_pct` < 0.1764 (IC base=+0.154)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.998` → IC=+0.156 (n=847)
+
+  - _Acción_: Kelly boost +0.78€ cuando `sigma_ewma_delta_pct` > 8.998 (IC base=+0.154)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `3.044` → IC=+0.158 (n=3706)
+
+  - _Acción_: Kelly boost +0.79€ cuando `sigma_ewma_delta_pct` < 3.044 (IC base=+0.154)
+
+- **PATRÓN** `volumen_regimen` < `0.6812` → IC=+0.171 (n=1862)
+
+  - _Acción_: Kelly boost +0.86€ cuando `volumen_regimen` < 0.6812 (IC base=+0.154)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2929` → IC=+0.196 (n=547)
+
+  - _Acción_: Kelly boost +0.98€ cuando `volumen_pendiente_norm` > 0.2929 (IC base=+0.154)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.2134` → IC=+0.159 (n=3615)
+
+  - _Acción_: Kelly boost +0.79€ cuando `volumen_spike_ratio` < 2.2134 (IC base=+0.154)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.5335` → IC=+0.160 (n=3670)
+
+  - _Acción_: Kelly boost +0.80€ cuando `volumen_spike_ratio` > 1.5335 (IC base=+0.154)
+
+- **PATRÓN** `libro_liquidez` > `6734.0692` → IC=+0.221 (n=1411)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 6734.0692 (IC base=+0.154)
+
+- **PATRÓN** `ballena_activa_n` < `56.0` → IC=+0.185 (n=1403)
+
+  - _Acción_: Kelly boost +0.93€ cuando `ballena_activa_n` < 56.0 (IC base=+0.154)
+
+### GBM_LATE_15M_TARDIO#SOL#15min
+- **PATRÓN** `sigma_h` > `0.0101` → IC=+0.145 (n=3349)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.73€ cuando `sigma_h` > 0.0101 (IC base=+0.123)
+
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.151 (n=3560)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.75€ cuando `hora_utc` > 11.0 (IC base=+0.123)
+
+- **PATRÓN** `ibs_20min` > `0.7` → IC=+0.254 (n=3352)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.7 (IC base=+0.123)
+
+- **PATRÓN** `dist_vwap_pct` > `1.0671` → IC=+0.199 (n=814)
+
+  - _Acción_: Kelly boost +0.99€ cuando `dist_vwap_pct` > 1.0671 (IC base=+0.123)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.219` → IC=+0.266 (n=1284)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.219 (IC base=+0.123)
+
+- **PATRÓN** `volumen_regimen` < `1.2099` → IC=+0.128 (n=5023)
+
+  - _Acción_: Kelly boost +0.64€ cuando `volumen_regimen` < 1.2099 (IC base=+0.123)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0767` → IC=+0.123 (n=4556)
+
+  - _Acción_: Kelly boost +0.62€ cuando `volumen_pendiente_norm` < 0.0767 (IC base=+0.123)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2825` → IC=+0.159 (n=637)
+
+  - _Acción_: Kelly boost +0.79€ cuando `volumen_pendiente_norm` > 0.2825 (IC base=+0.123)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.5365` → IC=+0.127 (n=4909)
+
+  - _Acción_: Kelly boost +0.63€ cuando `volumen_spike_ratio` < 2.5365 (IC base=+0.123)
+
+- **PATRÓN** `libro_liquidez` > `2467.834` → IC=+0.226 (n=2277)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2467.834 (IC base=+0.123)
+
+- **PATRÓN** `sigma_h` < `0.0114` → IC=+0.161 (n=4133)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.80€ cuando `sigma_h` < 0.0114 (IC base=+0.140)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1442` → IC=+0.152 (n=1565)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.76€ cuando `drift_60min` |x|≤ 0.1442 (IC base=+0.140)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.153 (n=4843)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.76€ cuando `hora_utc` > 5.0 (IC base=+0.140)
+
+- **PATRÓN** `ibs_20min` < `0.5375` → IC=+0.248 (n=4131)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.5375 (IC base=+0.140)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `3.045` → IC=+0.166 (n=4567)
+
+  - _Acción_: Kelly boost +0.83€ cuando `sigma_ewma_delta_pct` < 3.045 (IC base=+0.140)
+
+- **PATRÓN** `volumen_regimen` < `1.1923` → IC=+0.146 (n=4693)
+
+  - _Acción_: Kelly boost +0.73€ cuando `volumen_regimen` < 1.1923 (IC base=+0.140)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2851` → IC=+0.204 (n=607)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2851 (IC base=+0.140)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4462` → IC=+0.168 (n=1499)
+
+  - _Acción_: Kelly boost +0.84€ cuando `volumen_spike_ratio` < 1.4462 (IC base=+0.140)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.5383` → IC=+0.150 (n=1499)
+
+  - _Acción_: Kelly boost +0.75€ cuando `volumen_spike_ratio` > 2.5383 (IC base=+0.140)
+
+- **PATRÓN** `libro_liquidez` > `2630.2736` → IC=+0.229 (n=1565)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2630.2736 (IC base=+0.140)
+
+### GBM_LATE_15M_TARDIO#XRP#15min
+- **PATRÓN** `sigma_h` > `0.0106` → IC=+0.252 (n=4582)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0106 (IC base=+0.234)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.238 (n=4787)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.234)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.237 (n=4099)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 15.0 (IC base=+0.234)
+
+- **PATRÓN** `ibs_20min` > `0.988` → IC=+0.297 (n=1527)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.988 (IC base=+0.234)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2081` → IC=+0.248 (n=2271)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2081 (IC base=+0.234)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `9.839` → IC=+0.299 (n=844)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 9.839 (IC base=+0.234)
+
+- **PATRÓN** `volumen_regimen` < `1.2129` → IC=+0.235 (n=4582)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 1.2129 (IC base=+0.234)
+
+- **PATRÓN** `volumen_regimen` > `0.6372` → IC=+0.240 (n=4581)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6372 (IC base=+0.234)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2968` → IC=+0.264 (n=586)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2968 (IC base=+0.234)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.5692` → IC=+0.256 (n=1498)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.5692 (IC base=+0.234)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.235 (n=2766)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.234)
+
+- **PATRÓN** `libro_liquidez` > `2662.7821` → IC=+0.234 (n=3054)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2662.7821 (IC base=+0.234)
+
+- **PATRÓN** `sigma_h` > `0.024` → IC=+0.269 (n=1593)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.024 (IC base=+0.246)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.251 (n=4999)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.246)
+
+- **PATRÓN** `ibs_20min` < `0.1408` → IC=+0.302 (n=2102)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.1408 (IC base=+0.246)
+
+- **PATRÓN** `dist_vwap_pct` > `1.2061` → IC=+0.250 (n=575)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.2061 (IC base=+0.246)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.743` → IC=+0.281 (n=862)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.743 (IC base=+0.246)
+
+- **PATRÓN** `volumen_regimen` < `0.6342` → IC=+0.249 (n=1592)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6342 (IC base=+0.246)
+
+- **PATRÓN** `volumen_regimen` > `1.2172` → IC=+0.270 (n=1592)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.2172 (IC base=+0.246)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2914` → IC=+0.310 (n=652)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2914 (IC base=+0.246)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.556` → IC=+0.250 (n=4068)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.556 (IC base=+0.246)
+
+- **PATRÓN** `libro_liquidez` > `3003.2948` → IC=+0.249 (n=1592)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 3003.2948 (IC base=+0.246)
+
+### GBM_LATE_5M
+- **PATRÓN** `sigma_h` < `0.0109` → IC=+0.236 (n=6971)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0109 (IC base=+0.229)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.5533` → IC=+0.235 (n=7918)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.5533 (IC base=+0.229)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.235 (n=7953)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.229)
+
+- **PATRÓN** `ibs_20min` > `0.928` → IC=+0.261 (n=2639)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.928 (IC base=+0.229)
+
+- **PATRÓN** `dist_vwap_pct` < `0.4648` → IC=+0.235 (n=5568)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.4648 (IC base=+0.229)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `5.427` → IC=+0.239 (n=2658)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 5.427 (IC base=+0.229)
+
+- **PATRÓN** `volumen_regimen` < `0.7046` → IC=+0.237 (n=2454)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.7046 (IC base=+0.229)
+
+- **PATRÓN** `volumen_regimen` > `0.8783` → IC=+0.233 (n=3716)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.8783 (IC base=+0.229)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.1655` → IC=+0.242 (n=2215)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.1655 (IC base=+0.229)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4534` → IC=+0.239 (n=2598)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4534 (IC base=+0.229)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.233 (n=5515)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.229)
+
+- **PATRÓN** `libro_liquidez` > `3756.477` → IC=+0.239 (n=5278)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 3756.477 (IC base=+0.229)
+
+- **PATRÓN** `sigma_h` < `0.0049` → IC=+0.228 (n=1934)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0049 (IC base=+0.211)
+
+- **PATRÓN** `sigma_h` > `0.0102` → IC=+0.215 (n=2625)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0102 (IC base=+0.211)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.5444` → IC=+0.219 (n=5790)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.5444 (IC base=+0.211)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.225 (n=1961)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.211)
+
+- **PATRÓN** `hora_utc` < `6.0` → IC=+0.220 (n=2640)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 6.0 (IC base=+0.211)
+
+- **PATRÓN** `ibs_20min` < `0.7273` → IC=+0.217 (n=5791)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.7273 (IC base=+0.211)
+
+- **PATRÓN** `dist_vwap_pct` > `0.7235` → IC=+0.213 (n=981)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.7235 (IC base=+0.211)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `3.665` → IC=+0.223 (n=5288)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 3.665 (IC base=+0.211)
+
+- **PATRÓN** `volumen_regimen` < `1.2528` → IC=+0.208 (n=5112)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 1.2528 (IC base=+0.211)
+
+- **PATRÓN** `volumen_regimen` > `0.7253` → IC=+0.202 (n=4567)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.7253 (IC base=+0.211)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1004` → IC=+0.213 (n=5353)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1004 (IC base=+0.211)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2296` → IC=+0.215 (n=1163)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2296 (IC base=+0.211)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.5498` → IC=+0.215 (n=2510)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.5498 (IC base=+0.211)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.8396` → IC=+0.221 (n=3802)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.8396 (IC base=+0.211)
+
+### GBM_LATE_5M#BTC#5min
+- **PATRÓN** `sigma_h` < `0.0048` → IC=+0.287 (n=678)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0048 (IC base=+0.278)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0893` → IC=+0.301 (n=339)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.0893 (IC base=+0.278)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.285 (n=509)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 15.0 (IC base=+0.278)
+
+- **PATRÓN** `hora_utc` < `17.0` → IC=+0.279 (n=1019)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 17.0 (IC base=+0.278)
+
+- **PATRÓN** `ibs_20min` < `0.242` → IC=+0.297 (n=446)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.242 (IC base=+0.278)
+
+- **PATRÓN** `dist_vwap_pct` < `0.2017` → IC=+0.291 (n=942)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.2017 (IC base=+0.278)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.118` → IC=+0.303 (n=115)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 10.118 (IC base=+0.278)
+
+- **PATRÓN** `volumen_regimen` < `1.2269` → IC=+0.286 (n=1014)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 1.2269 (IC base=+0.278)
+
+- **PATRÓN** `volumen_regimen` > `0.8784` → IC=+0.288 (n=676)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.8784 (IC base=+0.278)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2846` → IC=+0.347 (n=148)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2846 (IC base=+0.278)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.4917` → IC=+0.288 (n=1009)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.4917 (IC base=+0.278)
+
+- **PATRÓN** `libro_liquidez` > `15090.3367` → IC=+0.286 (n=460)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 15090.3367 (IC base=+0.278)
+
+- **PATRÓN** `sigma_h` < `0.0033` → IC=+0.258 (n=535)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0033 (IC base=+0.169)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.3969` → IC=+0.185 (n=1599)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.93€ cuando `drift_60min` |x|≤ 0.3969 (IC base=+0.169)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.211 (n=590)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.169)
+
+- **PATRÓN** `hora_utc` < `5.0` → IC=+0.170 (n=598)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.85€ cuando `hora_utc` < 5.0 (IC base=+0.169)
+
+- **PATRÓN** `ibs_20min` < `0.138` → IC=+0.190 (n=704)
+
+  - _Acción_: Kelly boost +0.95€ cuando `ibs_20min` < 0.138 (IC base=+0.169)
+
+- **PATRÓN** `dist_vwap_pct` > `0.7105` → IC=+0.175 (n=149)
+
+  - _Acción_: Kelly boost +0.88€ cuando `dist_vwap_pct` > 0.7105 (IC base=+0.169)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `6.361` → IC=+0.189 (n=1574)
+
+  - _Acción_: Kelly boost +0.94€ cuando `sigma_ewma_delta_pct` < 6.361 (IC base=+0.169)
+
+- **PATRÓN** `volumen_regimen` < `1.0935` → IC=+0.184 (n=1407)
+
+  - _Acción_: Kelly boost +0.92€ cuando `volumen_regimen` < 1.0935 (IC base=+0.169)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.1529` → IC=+0.189 (n=486)
+
+  - _Acción_: Kelly boost +0.94€ cuando `volumen_pendiente_norm` > 0.1529 (IC base=+0.169)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.508` → IC=+0.176 (n=1592)
+
+  - _Acción_: Kelly boost +0.88€ cuando `volumen_spike_ratio` < 2.508 (IC base=+0.169)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.8093` → IC=+0.174 (n=1060)
+
+  - _Acción_: Kelly boost +0.87€ cuando `volumen_spike_ratio` > 1.8093 (IC base=+0.169)
+
+- **PATRÓN** `ballena_activa_n` < `704.0` → IC=+0.185 (n=1553)
+
+  - _Acción_: Kelly boost +0.93€ cuando `ballena_activa_n` < 704.0 (IC base=+0.169)
+
+### GBM_LATE_5M#DOGE#5min
+- **PATRÓN** `sigma_h` > `0.0131` → IC=+0.218 (n=420)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0131 (IC base=+0.204)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.6284` → IC=+0.210 (n=1260)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.6284 (IC base=+0.204)
+
+- **PATRÓN** `hora_utc` > `7.0` → IC=+0.215 (n=1200)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 7.0 (IC base=+0.204)
+
+- **PATRÓN** `ibs_20min` < `0.6894` → IC=+0.213 (n=840)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.6894 (IC base=+0.204)
+
+- **PATRÓN** `ibs_20min` > `0.9715` → IC=+0.254 (n=420)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.9715 (IC base=+0.204)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `5.303` → IC=+0.238 (n=464)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 5.303 (IC base=+0.204)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.207` → IC=+0.241 (n=350)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.207 (IC base=+0.204)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.8214` → IC=+0.208 (n=570)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.8214 (IC base=+0.204)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.204 (n=1484)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.04 (IC base=+0.204)
+
+- **PATRÓN** `libro_liquidez` > `2773.44` → IC=+0.215 (n=571)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2773.44 (IC base=+0.204)
+
+- **PATRÓN** `sigma_h` < `0.0094` → IC=+0.287 (n=125)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0094 (IC base=+0.283)
+
+- **PATRÓN** `sigma_h` > `0.0143` → IC=+0.323 (n=94)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0143 (IC base=+0.283)
+
+- **PATRÓN** `hora_utc` > `4.0` → IC=+0.311 (n=300)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 4.0 (IC base=+0.283)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.285 (n=189)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 11.0 (IC base=+0.283)
+
+- **PATRÓN** `ibs_20min` < `0.4187` → IC=+0.327 (n=189)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.4187 (IC base=+0.283)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `8.244` → IC=+0.318 (n=31)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 8.244 (IC base=+0.283)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `3.279` → IC=+0.291 (n=275)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 3.279 (IC base=+0.283)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1432` → IC=+0.307 (n=257)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1432 (IC base=+0.283)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.344` → IC=+0.284 (n=188)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.344 (IC base=+0.283)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.8614` → IC=+0.308 (n=128)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.8614 (IC base=+0.283)
+
+- **PATRÓN** `libro_liquidez` > `2963.128` → IC=+0.323 (n=128)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2963.128 (IC base=+0.283)
+
+### GBM_LATE_5M#ETH#5min
+- **PATRÓN** `sigma_h` < `0.0076` → IC=+0.227 (n=1878)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0076 (IC base=+0.216)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.4805` → IC=+0.224 (n=2133)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.4805 (IC base=+0.216)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.243 (n=748)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.216)
+
+- **PATRÓN** `ibs_20min` < `0.4698` → IC=+0.232 (n=1422)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.4698 (IC base=+0.216)
+
+- **PATRÓN** `dist_vwap_pct` < `0.4352` → IC=+0.228 (n=2141)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.4352 (IC base=+0.216)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `6.228` → IC=+0.222 (n=2169)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 6.228 (IC base=+0.216)
+
+- **PATRÓN** `volumen_regimen` < `0.8625` → IC=+0.219 (n=1422)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.8625 (IC base=+0.216)
+
+- **PATRÓN** `volumen_regimen` > `1.0654` → IC=+0.219 (n=967)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.0654 (IC base=+0.216)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0981` → IC=+0.218 (n=1981)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.0981 (IC base=+0.216)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.1582` → IC=+0.220 (n=606)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.1582 (IC base=+0.216)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4017` → IC=+0.235 (n=696)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.4017 (IC base=+0.216)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.4937` → IC=+0.216 (n=1862)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.4937 (IC base=+0.216)
+
+- **PATRÓN** `sigma_h` < `0.0045` → IC=+0.244 (n=584)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0045 (IC base=+0.204)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.5175` → IC=+0.218 (n=1729)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.5175 (IC base=+0.204)
+
+- **PATRÓN** `hora_utc` > `16.0` → IC=+0.214 (n=639)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 16.0 (IC base=+0.204)
+
+- **PATRÓN** `hora_utc` < `10.0` → IC=+0.216 (n=1160)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 10.0 (IC base=+0.204)
+
+- **PATRÓN** `ibs_20min` > `0.6175` → IC=+0.218 (n=784)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.6175 (IC base=+0.204)
+
+- **PATRÓN** `dist_vwap_pct` > `0.7362` → IC=+0.221 (n=338)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.7362 (IC base=+0.204)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `4.175` → IC=+0.209 (n=1577)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 4.175 (IC base=+0.204)
+
+- **PATRÓN** `volumen_regimen` < `1.1036` → IC=+0.210 (n=1521)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 1.1036 (IC base=+0.204)
+
+- **PATRÓN** `volumen_regimen` > `0.7165` → IC=+0.208 (n=1544)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.7165 (IC base=+0.204)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.0733` → IC=+0.225 (n=714)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.0733 (IC base=+0.204)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.1607` → IC=+0.208 (n=1489)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.1607 (IC base=+0.204)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.7689` → IC=+0.206 (n=1129)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.7689 (IC base=+0.204)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.208 (n=2211)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.204)
+
+- **PATRÓN** `libro_liquidez` > `5283.1354` → IC=+0.218 (n=1728)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 5283.1354 (IC base=+0.204)
+
+- **PATRÓN** `ballena_activa_n` < `79.0` → IC=+0.210 (n=1515)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 79.0 (IC base=+0.204)
+
+### GBM_LATE_5M#SOL#5min
+- **PATRÓN** `sigma_h` < `0.0106` → IC=+0.243 (n=939)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0106 (IC base=+0.232)
+
+- **PATRÓN** `sigma_h` > `0.0136` → IC=+0.245 (n=469)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0136 (IC base=+0.232)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.261 (n=1263)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.232)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.310 (n=471)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 1.0 (IC base=+0.232)
+
+- **PATRÓN** `dist_vwap_pct` > `1.0964` → IC=+0.257 (n=290)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.0964 (IC base=+0.232)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.166` → IC=+0.289 (n=358)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.166 (IC base=+0.232)
+
+- **PATRÓN** `volumen_regimen` < `0.6413` → IC=+0.259 (n=470)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6413 (IC base=+0.232)
+
+- **PATRÓN** `volumen_regimen` > `1.2457` → IC=+0.233 (n=469)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.2457 (IC base=+0.232)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.1062` → IC=+0.234 (n=1295)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.1062 (IC base=+0.232)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2787` → IC=+0.257 (n=204)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2787 (IC base=+0.232)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.5383` → IC=+0.239 (n=1374)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.5383 (IC base=+0.232)
+
+- **PATRÓN** `libro_spread` < `0.02` → IC=+0.233 (n=1574)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.02 (IC base=+0.232)
+
+- **PATRÓN** `libro_liquidez` > `3398.8602` → IC=+0.255 (n=1257)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 3398.8602 (IC base=+0.232)
+
+- **PATRÓN** `sigma_h` > `0.008` → IC=+0.246 (n=1098)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.008 (IC base=+0.236)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.6741` → IC=+0.246 (n=1099)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.6741 (IC base=+0.236)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.238 (n=1010)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.236)
+
+- **PATRÓN** `hora_utc` < `10.0` → IC=+0.252 (n=761)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 10.0 (IC base=+0.236)
+
+- **PATRÓN** `ibs_20min` < `0.6444` → IC=+0.263 (n=967)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.6444 (IC base=+0.236)
+
+- **PATRÓN** `dist_vwap_pct` > `0.5652` → IC=+0.237 (n=389)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.5652 (IC base=+0.236)
+
+- **PATRÓN** `dist_vwap_pct` < `1.2021` → IC=+0.242 (n=1246)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 1.2021 (IC base=+0.236)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `3.087` → IC=+0.254 (n=1039)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 3.087 (IC base=+0.236)
+
+- **PATRÓN** `volumen_regimen` > `0.6582` → IC=+0.240 (n=1098)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6582 (IC base=+0.236)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0805` → IC=+0.244 (n=942)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.0805 (IC base=+0.236)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.488` → IC=+0.246 (n=357)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.488 (IC base=+0.236)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.8762` → IC=+0.258 (n=714)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 1.8762 (IC base=+0.236)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.247 (n=1237)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.236)
+
+- **PATRÓN** `libro_liquidez` > `4650.3581` → IC=+0.269 (n=366)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 4650.3581 (IC base=+0.236)
+
+### GBM_LATE_60M
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.129 (n=1293)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.64€ cuando `hora_utc` > 17.0 (IC base=+0.090)
+
+- **PATRÓN** `ibs_20min` > `0.4285` → IC=+0.149 (n=3216)
+
+  - _Acción_: Kelly boost +0.74€ cuando `ibs_20min` > 0.4285 (IC base=+0.090)
+
+- **PATRÓN** `dist_vwap_pct` > `0.8799` → IC=+0.198 (n=492)
+
+  - _Acción_: Kelly boost +0.99€ cuando `dist_vwap_pct` > 0.8799 (IC base=+0.090)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.186` → IC=+0.157 (n=698)
+
+  - _Acción_: Kelly boost +0.79€ cuando `sigma_ewma_delta_pct` > 10.186 (IC base=+0.090)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2771` → IC=+0.134 (n=451)
+
+  - _Acción_: Kelly boost +0.67€ cuando `volumen_pendiente_norm` > 0.2771 (IC base=+0.090)
+
+- **PATRÓN** `sigma_h` > `0.0075` → IC=+0.151 (n=1850)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.76€ cuando `sigma_h` > 0.0075 (IC base=+0.125)
+
+- **PATRÓN** `hora_utc` > `7.0` → IC=+0.139 (n=2521)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.70€ cuando `hora_utc` > 7.0 (IC base=+0.125)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.128 (n=2548)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.64€ cuando `hora_utc` < 15.0 (IC base=+0.125)
+
+- **PATRÓN** `ibs_20min` < `0.5693` → IC=+0.202 (n=2699)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.5693 (IC base=+0.125)
+
+- **PATRÓN** `dist_vwap_pct` < `0.1664` → IC=+0.133 (n=2380)
+
+  - _Acción_: Kelly boost +0.66€ cuando `dist_vwap_pct` < 0.1664 (IC base=+0.125)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `2.538` → IC=+0.149 (n=1205)
+
+  - _Acción_: Kelly boost +0.74€ cuando `sigma_ewma_delta_pct` > 2.538 (IC base=+0.125)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `5.279` → IC=+0.141 (n=2743)
+
+  - _Acción_: Kelly boost +0.71€ cuando `sigma_ewma_delta_pct` < 5.279 (IC base=+0.125)
+
+- **PATRÓN** `volumen_regimen` > `1.1071` → IC=+0.154 (n=787)
+
+  - _Acción_: Kelly boost +0.77€ cuando `volumen_regimen` > 1.1071 (IC base=+0.125)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2258` → IC=+0.217 (n=525)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2258 (IC base=+0.125)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.4265` → IC=+0.147 (n=871)
+
+  - _Acción_: Kelly boost +0.74€ cuando `volumen_spike_ratio` < 1.4265 (IC base=+0.125)
+
+- **PATRÓN** `volumen_spike_ratio` > `1.8278` → IC=+0.148 (n=1741)
+
+  - _Acción_: Kelly boost +0.74€ cuando `volumen_spike_ratio` > 1.8278 (IC base=+0.125)
+
+### GBM_LATE_60M#BTC#60min
+- **FILTRO** `ibs_20min` < `0.5697` → IC=-0.121 (n=367)
+
+  - _Acción_: SKIP cuando `ibs_20min` < 0.5697
+  - _Potencial_: sin este filtro IC_bueno=+0.157 (n=747)
+
+- **PATRÓN** `sigma_h` < `0.0058` → IC=+0.123 (n=764)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.61€ cuando `sigma_h` < 0.0058 (IC base=+0.065)
+
+- **PATRÓN** `ibs_20min` > `0.5697` → IC=+0.157 (n=747)
+
+  - _Acción_: Kelly boost +0.78€ cuando `ibs_20min` > 0.5697 (IC base=+0.065)
+
+- **PATRÓN** `dist_vwap_pct` > `0.3212` → IC=+0.185 (n=255)
+
+  - _Acción_: Kelly boost +0.92€ cuando `dist_vwap_pct` > 0.3212 (IC base=+0.065)
+
+- **PATRÓN** `ibs_20min` < `0.0612` → IC=+0.248 (n=359)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0612 (IC base=+0.064)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2121` → IC=+0.171 (n=165)
+
+  - _Acción_: Kelly boost +0.85€ cuando `volumen_pendiente_norm` > 0.2121 (IC base=+0.064)
+
+### GBM_LATE_60M#ETH#60min
+- **PATRÓN** `sigma_h` < `0.0045` → IC=+0.150 (n=404)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.75€ cuando `sigma_h` < 0.0045 (IC base=+0.065)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.121 (n=452)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.61€ cuando `hora_utc` > 15.0 (IC base=+0.065)
+
+- **PATRÓN** `ibs_20min` > `0.5137` → IC=+0.160 (n=788)
+
+  - _Acción_: Kelly boost +0.80€ cuando `ibs_20min` > 0.5137 (IC base=+0.065)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1932` → IC=+0.163 (n=372)
+
+  - _Acción_: Kelly boost +0.82€ cuando `dist_vwap_pct` > 0.1932 (IC base=+0.065)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `11.996` → IC=+0.167 (n=193)
+
+  - _Acción_: Kelly boost +0.83€ cuando `sigma_ewma_delta_pct` > 11.996 (IC base=+0.065)
+
+- **PATRÓN** `ibs_20min` < `0.3011` → IC=+0.234 (n=449)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.3011 (IC base=+0.060)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2076` → IC=+0.141 (n=129)
+
+  - _Acción_: Kelly boost +0.71€ cuando `volumen_pendiente_norm` > 0.2076 (IC base=+0.060)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.3921` → IC=+0.133 (n=216)
+
+  - _Acción_: Kelly boost +0.67€ cuando `volumen_spike_ratio` < 1.3921 (IC base=+0.060)
+
+### GBM_LATE_60M#SOL#60min
+- **PATRÓN** `ibs_20min` > `0.7143` → IC=+0.146 (n=687)
+
+  - _Acción_: Kelly boost +0.73€ cuando `ibs_20min` > 0.7143 (IC base=+0.045)
+
+- **PATRÓN** `dist_vwap_pct` > `0.7698` → IC=+0.171 (n=244)
+
+  - _Acción_: Kelly boost +0.85€ cuando `dist_vwap_pct` > 0.7698 (IC base=+0.045)
+
+- **PATRÓN** `sigma_h` < `0.0103` → IC=+0.179 (n=484)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.90€ cuando `sigma_h` < 0.0103 (IC base=+0.108)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.146 (n=258)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.73€ cuando `hora_utc` > 17.0 (IC base=+0.108)
+
+- **PATRÓN** `ibs_20min` < `0.5116` → IC=+0.205 (n=694)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.5116 (IC base=+0.108)
+
+- **PATRÓN** `dist_vwap_pct` < `0.2265` → IC=+0.158 (n=694)
+
+  - _Acción_: Kelly boost +0.79€ cuando `dist_vwap_pct` < 0.2265 (IC base=+0.108)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `6.077` → IC=+0.236 (n=108)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 6.077 (IC base=+0.108)
+
+- **PATRÓN** `volumen_regimen` > `1.1233` → IC=+0.191 (n=231)
+
+  - _Acción_: Kelly boost +0.95€ cuando `volumen_regimen` > 1.1233 (IC base=+0.108)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.281` → IC=+0.200 (n=88)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.281 (IC base=+0.108)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.6098` → IC=+0.149 (n=220)
+
+  - _Acción_: Kelly boost +0.74€ cuando `volumen_spike_ratio` > 2.6098 (IC base=+0.108)
+
+- **PATRÓN** `libro_spread` < `0.03` → IC=+0.136 (n=380)
+
+  - _Acción_: Kelly boost +0.68€ cuando `libro_spread` < 0.03 (IC base=+0.108)
+
+### GBM_LATE_60M#XRP#60min
+- **PATRÓN** `sigma_h` > `0.0156` → IC=+0.426 (n=52)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0156 (IC base=+0.293)
+
+- **PATRÓN** `hora_utc` < `6.0` → IC=+0.373 (n=61)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 6.0 (IC base=+0.293)
+
+- **PATRÓN** `ibs_20min` < `0.9332` → IC=+0.304 (n=136)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.9332 (IC base=+0.293)
+
+- **PATRÓN** `ibs_20min` > `0.6242` → IC=+0.323 (n=139)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.6242 (IC base=+0.293)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2984` → IC=+0.383 (n=92)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2984 (IC base=+0.293)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `2.04` → IC=+0.312 (n=115)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 2.04 (IC base=+0.293)
+
+- **PATRÓN** `volumen_regimen` < `0.8379` → IC=+0.311 (n=104)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.8379 (IC base=+0.293)
+
+- **PATRÓN** `volumen_regimen` > `0.6745` → IC=+0.308 (n=139)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.6745 (IC base=+0.293)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.1841` → IC=+0.341 (n=42)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.1841 (IC base=+0.293)
+
+- **PATRÓN** `volumen_spike_ratio` < `2.9416` → IC=+0.318 (n=152)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 2.9416 (IC base=+0.293)
+
+- **PATRÓN** `libro_spread` < `0.07` → IC=+0.303 (n=181)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.07 (IC base=+0.293)
+
+- **PATRÓN** `libro_liquidez` > `1583.0862` → IC=+0.338 (n=103)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1583.0862 (IC base=+0.293)
+
+- **PATRÓN** `sigma_h` < `0.0093` → IC=+0.352 (n=79)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0093 (IC base=+0.325)
+
+- **PATRÓN** `sigma_h` > `0.0086` → IC=+0.323 (n=179)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0086 (IC base=+0.325)
+
+- **PATRÓN** `hora_utc` > `8.0` → IC=+0.349 (n=164)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 8.0 (IC base=+0.325)
+
+- **PATRÓN** `ibs_20min` < `0.0552` → IC=+0.355 (n=60)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` < 0.0552 (IC base=+0.325)
+
+- **PATRÓN** `ibs_20min` > `0.2931` → IC=+0.343 (n=119)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.2931 (IC base=+0.325)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `6.557` → IC=+0.395 (n=36)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 6.557 (IC base=+0.325)
+
+- **PATRÓN** `volumen_regimen` > `0.8436` → IC=+0.368 (n=119)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 0.8436 (IC base=+0.325)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2934` → IC=+0.426 (n=25)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.2934 (IC base=+0.325)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.5307` → IC=+0.352 (n=59)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.5307 (IC base=+0.325)
+
+- **PATRÓN** `volumen_spike_ratio` > `3.1184` → IC=+0.369 (n=59)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 3.1184 (IC base=+0.325)
+
+- **PATRÓN** `libro_spread` < `0.05` → IC=+0.335 (n=101)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.05 (IC base=+0.325)
+
+- **PATRÓN** `libro_liquidez` > `1616.8` → IC=+0.367 (n=81)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 1616.8 (IC base=+0.325)
+
+### GBM_LATE_60M_FADE
+- **FILTRO** `hora_utc` > `7.0` → IC=-0.310 (n=98)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 7.0
+  - _Potencial_: sin este filtro IC_bueno=-0.203 (n=352)
+
+- **FILTRO** `dist_vwap_pct` > `0.2646` → IC=-0.289 (n=17)
+
+  - _Acción_: SKIP cuando `dist_vwap_pct` > 0.2646
+  - _Potencial_: sin este filtro IC_bueno=-0.224 (n=426)
+
+- **FILTRO** `volumen_regimen` < `0.8876` → IC=-0.311 (n=146)
+
+  - _Acción_: SKIP cuando `volumen_regimen` < 0.8876
+  - _Potencial_: sin este filtro IC_bueno=-0.186 (n=297)
+
+- **FILTRO** `libro_liquidez` < `891.5381` → IC=-0.246 (n=112)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 891.5381
+  - _Potencial_: sin este filtro IC_bueno=-0.221 (n=338)
+
+- **FILTRO** `hora_utc` > `10.0` → IC=-0.301 (n=204)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 10.0
+  - _Potencial_: sin este filtro IC_bueno=-0.209 (n=211)
+
+- **FILTRO** `dist_vwap_pct` > `0.4704` → IC=-0.450 (n=18)
+
+  - _Acción_: SKIP cuando `dist_vwap_pct` > 0.4704
+  - _Potencial_: sin este filtro IC_bueno=-0.255 (n=378)
+
+- **FILTRO** `sigma_ewma_delta_pct` > `9.107` → IC=-0.288 (n=31)
+
+  - _Acción_: SKIP cuando `sigma_ewma_delta_pct` > 9.107
+  - _Potencial_: sin este filtro IC_bueno=-0.251 (n=384)
+
+- **FILTRO** `volumen_pendiente_norm` > `0.0437` → IC=-0.382 (n=32)
+
+  - _Acción_: SKIP cuando `volumen_pendiente_norm` > 0.0437
+  - _Potencial_: sin este filtro IC_bueno=-0.234 (n=287)
+
+### GBM_LATE_60M_FADE#BTC#60min
+- **FILTRO** `hora_utc` > `8.0` → IC=-0.306 (n=34)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 8.0
+  - _Potencial_: sin este filtro IC_bueno=-0.234 (n=111)
+
+- **FILTRO** `ibs_20min` < `0.0648` → IC=-0.316 (n=36)
+
+  - _Acción_: SKIP cuando `ibs_20min` < 0.0648
+  - _Potencial_: sin este filtro IC_bueno=-0.230 (n=109)
+
+- **FILTRO** `sigma_h` < `0.0048` → IC=-0.252 (n=123)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0048
+  - _Potencial_: sin este filtro IC_bueno=-0.204 (n=42)
+
+- **FILTRO** `volumen_spike_ratio` > `1.7686` → IC=-0.304 (n=44)
+
+  - _Acción_: SKIP cuando `volumen_spike_ratio` > 1.7686
+  - _Potencial_: sin este filtro IC_bueno=-0.211 (n=88)
+
+- **FILTRO** `libro_liquidez` < `5658.7751` → IC=-0.268 (n=123)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 5658.7751
+  - _Potencial_: sin este filtro IC_bueno=-0.159 (n=42)
+
+### GBM_LATE_60M_FADE#ETH#60min
+- **FILTRO** `sigma_h` < `0.0032` → IC=-0.257 (n=35)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0032
+  - _Potencial_: sin este filtro IC_bueno=-0.142 (n=107)
+
+- **FILTRO** `hora_utc` < `2.0` → IC=-0.190 (n=27)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 2.0
+  - _Potencial_: sin este filtro IC_bueno=-0.167 (n=115)
+
+- **FILTRO** `ibs_20min` < `0.6037` → IC=-0.446 (n=35)
+
+  - _Acción_: SKIP cuando `ibs_20min` < 0.6037
+  - _Potencial_: sin este filtro IC_bueno=-0.078 (n=107)
+
+- **FILTRO** `volumen_regimen` > `1.0845` → IC=-0.180 (n=48)
+
+  - _Acción_: SKIP cuando `volumen_regimen` > 1.0845
+  - _Potencial_: sin este filtro IC_bueno=-0.167 (n=94)
+
+- **FILTRO** `hora_utc` < `8.0` → IC=-0.372 (n=37)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 8.0
+  - _Potencial_: sin este filtro IC_bueno=-0.271 (n=107)
+
+- **FILTRO** `dist_vwap_pct` > `0.134` → IC=-0.311 (n=35)
+
+  - _Acción_: SKIP cuando `dist_vwap_pct` > 0.134
+  - _Potencial_: sin este filtro IC_bueno=-0.293 (n=109)
+
+- **FILTRO** `volumen_spike_ratio` > `2.5392` → IC=-0.328 (n=27)
+
+  - _Acción_: SKIP cuando `volumen_spike_ratio` > 2.5392
+  - _Potencial_: sin este filtro IC_bueno=-0.298 (n=82)
+
+- **FILTRO** `volumen_spike_ratio` < `1.4507` → IC=-0.362 (n=27)
+
+  - _Acción_: SKIP cuando `volumen_spike_ratio` < 1.4507
+  - _Potencial_: sin este filtro IC_bueno=-0.286 (n=82)
+
+- **FILTRO** `libro_spread` > `0.02` → IC=-0.324 (n=15)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.02
+  - _Potencial_: sin este filtro IC_bueno=-0.294 (n=129)
+
+### GBM_LATE_60M_FADE#SOL#60min
+- **FILTRO** `drift_60min` |x|> `0.2366` → IC=-0.350 (n=38)
+  - _Por qué funciona_: drift fuerte en 1h → el movimiento ya está priceado en Polymarket; edge agotado
+  - _Acción_: SKIP cuando `drift_60min` |x|> 0.2366
+  - _Potencial_: sin este filtro IC_bueno=-0.206 (n=117)
+
+- **FILTRO** `dist_vwap_pct` > `0.196` → IC=-0.278 (n=16)
+
+  - _Acción_: SKIP cuando `dist_vwap_pct` > 0.196
+  - _Potencial_: sin este filtro IC_bueno=-0.239 (n=140)
+
+- **FILTRO** `volumen_pendiente_norm` > `0.1299` → IC=-0.263 (n=36)
+
+  - _Acción_: SKIP cuando `volumen_pendiente_norm` > 0.1299
+  - _Potencial_: sin este filtro IC_bueno=-0.240 (n=94)
+
+- **FILTRO** `dist_vwap_pct` > `0.2836` → IC=-0.357 (n=19)
+
+  - _Acción_: SKIP cuando `dist_vwap_pct` > 0.2836
+  - _Potencial_: sin este filtro IC_bueno=-0.197 (n=64)
+
+- **FILTRO** `volumen_regimen` < `0.9792` → IC=-0.431 (n=27)
+
+  - _Acción_: SKIP cuando `volumen_regimen` < 0.9792
+  - _Potencial_: sin este filtro IC_bueno=-0.138 (n=56)
+
+### GBM_LATE_60M_PYCONFIRMADO
+- **PATRÓN** `sigma_h` > `0.0108` → IC=+0.267 (n=354)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0108 (IC base=+0.166)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.183 (n=541)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.92€ cuando `hora_utc` > 15.0 (IC base=+0.166)
+
+- **PATRÓN** `ibs_20min` > `0.6781` → IC=+0.204 (n=1057)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.6781 (IC base=+0.166)
+
+- **PATRÓN** `dist_vwap_pct` > `0.9224` → IC=+0.312 (n=168)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.9224 (IC base=+0.166)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `10.025` → IC=+0.197 (n=252)
+
+  - _Acción_: Kelly boost +0.98€ cuando `sigma_ewma_delta_pct` > 10.025 (IC base=+0.166)
+
+- **PATRÓN** `volumen_regimen` < `0.6229` → IC=+0.184 (n=343)
+
+  - _Acción_: Kelly boost +0.92€ cuando `volumen_regimen` < 0.6229 (IC base=+0.166)
+
+- **PATRÓN** `volumen_regimen` > `1.1943` → IC=+0.187 (n=343)
+
+  - _Acción_: Kelly boost +0.93€ cuando `volumen_regimen` > 1.1943 (IC base=+0.166)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.0701` → IC=+0.190 (n=814)
+
+  - _Acción_: Kelly boost +0.95€ cuando `volumen_pendiente_norm` < 0.0701 (IC base=+0.166)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.2728` → IC=+0.179 (n=157)
+
+  - _Acción_: Kelly boost +0.90€ cuando `volumen_pendiente_norm` > 0.2728 (IC base=+0.166)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.522` → IC=+0.204 (n=417)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.522 (IC base=+0.166)
+
+### GBM_LATE_60M_PYCONFIRMADO#BTC#60min
+- **FILTRO** `ibs_20min` < `0.7184` → IC=-0.159 (n=89)
+
+  - _Acción_: SKIP cuando `ibs_20min` < 0.7184
+  - _Potencial_: sin este filtro IC_bueno=+0.129 (n=270)
+
+- **PATRÓN** `ibs_20min` > `0.7184` → IC=+0.129 (n=270)
+
+  - _Acción_: Kelly boost +0.64€ cuando `ibs_20min` > 0.7184 (IC base=+0.057)
+
+- **PATRÓN** `dist_vwap_pct` > `0.3381` → IC=+0.236 (n=89)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.3381 (IC base=+0.057)
+
+- **PATRÓN** `ibs_20min` < `0.2693` → IC=+0.139 (n=491)
+
+  - _Acción_: Kelly boost +0.69€ cuando `ibs_20min` < 0.2693 (IC base=+0.078)
+
+### GBM_LATE_60M_PYCONFIRMADO#ETH#60min
+- **FILTRO** `ibs_20min` > `0.3042` → IC=-0.194 (n=119)
+
+  - _Acción_: SKIP cuando `ibs_20min` > 0.3042
+  - _Potencial_: sin este filtro IC_bueno=+0.062 (n=361)
+
+- **PATRÓN** `sigma_h` > `0.003` → IC=+0.149 (n=274)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.74€ cuando `sigma_h` > 0.003 (IC base=+0.129)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0845` → IC=+0.138 (n=92)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.69€ cuando `drift_60min` |x|≤ 0.0845 (IC base=+0.129)
+
+- **PATRÓN** `hora_utc` > `18.0` → IC=+0.150 (n=101)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.75€ cuando `hora_utc` > 18.0 (IC base=+0.129)
+
+- **PATRÓN** `hora_utc` < `5.0` → IC=+0.138 (n=92)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.69€ cuando `hora_utc` < 5.0 (IC base=+0.129)
+
+- **PATRÓN** `ibs_20min` > `0.7994` → IC=+0.173 (n=246)
+
+  - _Acción_: Kelly boost +0.87€ cuando `ibs_20min` > 0.7994 (IC base=+0.129)
+
+- **PATRÓN** `dist_vwap_pct` > `0.8341` → IC=+0.167 (n=46)
+
+  - _Acción_: Kelly boost +0.83€ cuando `dist_vwap_pct` > 0.8341 (IC base=+0.129)
+
+- **PATRÓN** `dist_vwap_pct` < `0.1156` → IC=+0.150 (n=218)
+
+  - _Acción_: Kelly boost +0.75€ cuando `dist_vwap_pct` < 0.1156 (IC base=+0.129)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `11.23` → IC=+0.131 (n=63)
+
+  - _Acción_: Kelly boost +0.65€ cuando `sigma_ewma_delta_pct` > 11.23 (IC base=+0.129)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `8.903` → IC=+0.146 (n=283)
+
+  - _Acción_: Kelly boost +0.73€ cuando `sigma_ewma_delta_pct` < 8.903 (IC base=+0.129)
+
+- **PATRÓN** `volumen_regimen` < `0.6141` → IC=+0.170 (n=92)
+
+  - _Acción_: Kelly boost +0.85€ cuando `volumen_regimen` < 0.6141 (IC base=+0.129)
+
+- **PATRÓN** `volumen_regimen` > `1.1774` → IC=+0.149 (n=92)
+
+  - _Acción_: Kelly boost +0.74€ cuando `volumen_regimen` > 1.1774 (IC base=+0.129)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.052` → IC=+0.183 (n=228)
+
+  - _Acción_: Kelly boost +0.91€ cuando `volumen_pendiente_norm` < 0.052 (IC base=+0.129)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.7069` → IC=+0.175 (n=164)
+
+  - _Acción_: Kelly boost +0.87€ cuando `volumen_spike_ratio` < 1.7069 (IC base=+0.129)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.139 (n=225)
+
+  - _Acción_: Kelly boost +0.69€ cuando `libro_spread` < 0.01 (IC base=+0.129)
+
+- **PATRÓN** `libro_liquidez` > `1704.1785` → IC=+0.174 (n=274)
+
+  - _Acción_: Kelly boost +0.87€ cuando `libro_liquidez` > 1704.1785 (IC base=+0.129)
+
+### GBM_LATE_60M_PYCONFIRMADO#SOL#60min
+- **FILTRO** `dist_vwap_pct` > `0.1978` → IC=-0.160 (n=48)
+
+  - _Acción_: SKIP cuando `dist_vwap_pct` > 0.1978
+  - _Potencial_: sin este filtro IC_bueno=-0.051 (n=205)
+
+- **FILTRO** `libro_spread` > `0.02` → IC=-0.128 (n=162)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.02
+  - _Potencial_: sin este filtro IC_bueno=+0.027 (n=91)
+
+- **PATRÓN** `sigma_h` > `0.0129` → IC=+0.358 (n=125)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0129 (IC base=+0.282)
+
+- **PATRÓN** `hora_utc` > `12.0` → IC=+0.313 (n=260)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 12.0 (IC base=+0.282)
+
+- **PATRÓN** `ibs_20min` > `0.6132` → IC=+0.300 (n=373)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_20min` > 0.6132 (IC base=+0.282)
+
+- **PATRÓN** `dist_vwap_pct` > `1.0445` → IC=+0.403 (n=70)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.0445 (IC base=+0.282)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `7.055` → IC=+0.351 (n=112)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 7.055 (IC base=+0.282)
+
+- **PATRÓN** `volumen_regimen` < `0.6198` → IC=+0.303 (n=125)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` < 0.6198 (IC base=+0.282)
+
+- **PATRÓN** `volumen_regimen` > `1.163` → IC=+0.287 (n=125)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_regimen` > 1.163 (IC base=+0.282)
+
+- **PATRÓN** `volumen_pendiente_norm` < `0.2182` → IC=+0.307 (n=351)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` < 0.2182 (IC base=+0.282)
+
+- **PATRÓN** `volumen_pendiente_norm` > `0.0951` → IC=+0.316 (n=134)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_pendiente_norm` > 0.0951 (IC base=+0.282)
+
+- **PATRÓN** `volumen_spike_ratio` < `1.498` → IC=+0.337 (n=139)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` < 1.498 (IC base=+0.282)
+
+- **PATRÓN** `volumen_spike_ratio` > `2.4527` → IC=+0.332 (n=105)
+
+  - _Acción_: Kelly boost +1.00€ cuando `volumen_spike_ratio` > 2.4527 (IC base=+0.282)
+
+- **PATRÓN** `libro_spread` < `0.05` → IC=+0.285 (n=371)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.05 (IC base=+0.282)
+
+### LATE_WINDOW_5MIN
+- **FILTRO** `es_ntm_5min` < `1.0` → IC=-0.132 (n=17)
+
+  - _Acción_: SKIP cuando `es_ntm_5min` < 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.315 (n=274)
+
+- **PATRÓN** `drift_ventana_pct` |x|> `0.5623` → IC=+0.364 (n=64)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_ventana_pct` |x|> 0.5623 (IC base=+0.306)
+
+- **PATRÓN** `elapsed_s` > `209.6` → IC=+0.355 (n=129)
+
+  - _Acción_: Kelly boost +1.00€ cuando `elapsed_s` > 209.6 (IC base=+0.306)
+
+- **PATRÓN** `drift_15min` |x|≤ `1.1328` → IC=+0.366 (n=65)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_15min` |x|≤ 1.1328 (IC base=+0.306)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.9568` → IC=+0.365 (n=169)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.9568 (IC base=+0.306)
+
+- **PATRÓN** `es_ntm_5min` > `1.0` → IC=+0.382 (n=209)
+
+  - _Acción_: Kelly boost +1.00€ cuando `es_ntm_5min` > 1.0 (IC base=+0.306)
+
+- **PATRÓN** `ballena_activa_n` < `1032.0` → IC=+0.339 (n=85)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 1032.0 (IC base=+0.306)
+
+- **PATRÓN** `drift_ventana_pct` |x|> `0.3495` → IC=+0.302 (n=195)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_ventana_pct` |x|> 0.3495 (IC base=+0.288)
+
+- **PATRÓN** `elapsed_s` > `225.0` → IC=+0.342 (n=99)
+
+  - _Acción_: Kelly boost +1.00€ cuando `elapsed_s` > 225.0 (IC base=+0.288)
+
+- **PATRÓN** `drift_15min` |x|≤ `2.9371` → IC=+0.319 (n=219)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_15min` |x|≤ 2.9371 (IC base=+0.288)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.7494` → IC=+0.324 (n=146)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.7494 (IC base=+0.288)
+
+- **PATRÓN** `es_ntm_5min` > `1.0` → IC=+0.315 (n=274)
+
+  - _Acción_: Kelly boost +1.00€ cuando `es_ntm_5min` > 1.0 (IC base=+0.288)
+
+- **PATRÓN** `ballena_activa_n` < `942.0` → IC=+0.308 (n=97)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 942.0 (IC base=+0.288)
+
+### LATE_WINDOW_5MIN#BTC#5min
+- **FILTRO** `es_ntm_5min` < `1.0` → IC=-0.132 (n=17)
+
+  - _Acción_: SKIP cuando `es_ntm_5min` < 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.315 (n=274)
+
+- **PATRÓN** `drift_ventana_pct` |x|> `0.5623` → IC=+0.364 (n=64)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_ventana_pct` |x|> 0.5623 (IC base=+0.306)
+
+- **PATRÓN** `elapsed_s` > `209.6` → IC=+0.355 (n=129)
+
+  - _Acción_: Kelly boost +1.00€ cuando `elapsed_s` > 209.6 (IC base=+0.306)
+
+- **PATRÓN** `drift_15min` |x|≤ `1.1328` → IC=+0.366 (n=65)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_15min` |x|≤ 1.1328 (IC base=+0.306)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.9568` → IC=+0.365 (n=169)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.9568 (IC base=+0.306)
+
+- **PATRÓN** `es_ntm_5min` > `1.0` → IC=+0.382 (n=209)
+
+  - _Acción_: Kelly boost +1.00€ cuando `es_ntm_5min` > 1.0 (IC base=+0.306)
+
+- **PATRÓN** `ballena_activa_n` < `1032.0` → IC=+0.339 (n=85)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 1032.0 (IC base=+0.306)
+
+- **PATRÓN** `drift_ventana_pct` |x|> `0.3495` → IC=+0.302 (n=195)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_ventana_pct` |x|> 0.3495 (IC base=+0.288)
+
+- **PATRÓN** `elapsed_s` > `225.0` → IC=+0.342 (n=99)
+
+  - _Acción_: Kelly boost +1.00€ cuando `elapsed_s` > 225.0 (IC base=+0.288)
+
+- **PATRÓN** `drift_15min` |x|≤ `2.9371` → IC=+0.319 (n=219)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_15min` |x|≤ 2.9371 (IC base=+0.288)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.7494` → IC=+0.324 (n=146)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.7494 (IC base=+0.288)
+
+- **PATRÓN** `es_ntm_5min` > `1.0` → IC=+0.315 (n=274)
+
+  - _Acción_: Kelly boost +1.00€ cuando `es_ntm_5min` > 1.0 (IC base=+0.288)
+
+- **PATRÓN** `ballena_activa_n` < `942.0` → IC=+0.308 (n=97)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 942.0 (IC base=+0.288)
+
+### LIQUIDACIONES_15M
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.184 (n=17)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.085 (n=328)
+
+- **FILTRO** `hora_utc` > `10.0` → IC=-0.135 (n=168)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 10.0
+  - _Potencial_: sin este filtro IC_bueno=-0.048 (n=177)
+
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.333 (n=16)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=-0.077 (n=329)
+
+- **FILTRO** `liq_imbalance_60min` |x|≤ `1.0` → IC=-0.152 (n=21)
+
+  - _Acción_: SKIP cuando `liq_imbalance_60min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.049 (n=2222)
+
+### LIQUIDACIONES_15M#BNB#15min
+- **PATRÓN** `py_entrada` > `0.5` → IC=+0.125 (n=158)
+
+  - _Acción_: Kelly boost +0.62€ cuando `py_entrada` > 0.5 (IC base=+0.076)
+
+### LIQUIDACIONES_15M#DOGE#15min
+- **FILTRO** `py_entrada` < `0.5` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.5
+  - _Potencial_: sin este filtro IC_bueno=+0.088 (n=270)
+
+- **PATRÓN** `liq_usd_total` > `3092.53` → IC=+0.176 (n=72)
+
+  - _Acción_: Kelly boost +0.88€ cuando `liq_usd_total` > 3092.53 (IC base=+0.075)
+
+- **PATRÓN** `libro_liquidez` > `1978.1516` → IC=+0.176 (n=72)
+
+  - _Acción_: Kelly boost +0.88€ cuando `libro_liquidez` > 1978.1516 (IC base=+0.075)
+
+### LIQUIDACIONES_15M#ETH#15min
+- **FILTRO** `liq_usd_total` < `1211.34` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `liq_usd_total` < 1211.34
+  - _Potencial_: sin este filtro IC_bueno=-0.104 (n=46)
+
+- **FILTRO** `py_entrada` < `0.425` → IC=-0.309 (n=19)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.425
+  - _Potencial_: sin este filtro IC_bueno=-0.023 (n=42)
+
+- **PATRÓN** `liq_usd_total` > `4623.55` → IC=+0.122 (n=236)
+
+  - _Acción_: Kelly boost +0.61€ cuando `liq_usd_total` > 4623.55 (IC base=+0.061)
+
+- **PATRÓN** `ballena_activa_n` < `46.0` → IC=+0.162 (n=152)
+
+  - _Acción_: Kelly boost +0.81€ cuando `ballena_activa_n` < 46.0 (IC base=+0.061)
+
+### LIQUIDACIONES_15M#SOL#15min
+- **FILTRO** `liq_imbalance_60min` |x|≤ `0.9922` → IC=-0.206 (n=15)
+
+  - _Acción_: SKIP cuando `liq_imbalance_60min` |x|≤ 0.9922
+  - _Potencial_: sin este filtro IC_bueno=-0.059 (n=32)
+
+- **FILTRO** `libro_spread` > `0.02` → IC=-0.125 (n=30)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.02
+  - _Potencial_: sin este filtro IC_bueno=+0.005 (n=299)
+
+### LIQUIDACIONES_15M#XRP#15min
+- **FILTRO** `liq_n` < `7.0` → IC=-0.262 (n=19)
+
+  - _Acción_: SKIP cuando `liq_n` < 7.0
+  - _Potencial_: sin este filtro IC_bueno=-0.100 (n=8)
+
+- **FILTRO** `hora_utc` > `10.0` → IC=-0.309 (n=19)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 10.0
+  - _Potencial_: sin este filtro IC_bueno=+0.000 (n=8)
+
+- **FILTRO** `libro_liquidez` < `2892.3985` → IC=-0.289 (n=17)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 2892.3985
+  - _Potencial_: sin este filtro IC_bueno=-0.083 (n=10)
+
+### LIQUIDACIONES_5M
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.121 (n=85)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.024 (n=4605)
+
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.283 (n=21)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.035 (n=344)
+
+- **FILTRO** `liq_imbalance_60min` |x|≤ `1.0` → IC=-0.273 (n=64)
+
+  - _Acción_: SKIP cuando `liq_imbalance_60min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.078 (n=301)
+
+### LIQUIDACIONES_5M#BTC#5min
+- **FILTRO** `liq_imbalance_60min` |x|≤ `1.0` → IC=-0.324 (n=15)
+
+  - _Acción_: SKIP cuando `liq_imbalance_60min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.000 (n=22)
+
+- **FILTRO** `hora_utc` > `10.0` → IC=-0.167 (n=22)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 10.0
+  - _Potencial_: sin este filtro IC_bueno=-0.088 (n=15)
+
+- **FILTRO** `libro_liquidez` < `13988.6712` → IC=-0.200 (n=18)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 13988.6712
+  - _Potencial_: sin este filtro IC_bueno=-0.071 (n=19)
+
+- **FILTRO** `ballena_activa_n` > `558.0` → IC=-0.227 (n=20)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 558.0
+  - _Potencial_: sin este filtro IC_bueno=+0.200 (n=8)
+
+- **PATRÓN** `py_entrada` < `0.495` → IC=+0.152 (n=377)
+
+  - _Acción_: Kelly boost +0.76€ cuando `py_entrada` < 0.495 (IC base=+0.034)
+
+### LIQUIDACIONES_5M#DOGE#5min
+- **PATRÓN** `liq_n` > `3.0` → IC=+0.264 (n=70)
+
+  - _Acción_: Kelly boost +1.00€ cuando `liq_n` > 3.0 (IC base=+0.123)
+
+- **PATRÓN** `liq_usd_total` > `642.87` → IC=+0.189 (n=117)
+
+  - _Acción_: Kelly boost +0.95€ cuando `liq_usd_total` > 642.87 (IC base=+0.123)
+
+- **PATRÓN** `hora_utc` < `9.0` → IC=+0.175 (n=124)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.87€ cuando `hora_utc` < 9.0 (IC base=+0.123)
+
+- **PATRÓN** `py_entrada` > `0.5` → IC=+0.131 (n=185)
+
+  - _Acción_: Kelly boost +0.66€ cuando `py_entrada` > 0.5 (IC base=+0.123)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.154 (n=177)
+
+  - _Acción_: Kelly boost +0.77€ cuando `libro_spread` < 0.04 (IC base=+0.123)
+
+### LIQUIDACIONES_5M#ETH#5min
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.167 (n=16)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.032 (n=1833)
+
+- **FILTRO** `py_entrada` > `0.505` → IC=-0.125 (n=62)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.505
+  - _Potencial_: sin este filtro IC_bueno=+0.035 (n=1787)
+
+- **FILTRO** `liq_n` < `3.0` → IC=-0.214 (n=26)
+
+  - _Acción_: SKIP cuando `liq_n` < 3.0
+  - _Potencial_: sin este filtro IC_bueno=-0.192 (n=11)
+
+- **FILTRO** `liq_usd_total` < `9664.41` → IC=-0.231 (n=24)
+
+  - _Acción_: SKIP cuando `liq_usd_total` < 9664.41
+  - _Potencial_: sin este filtro IC_bueno=-0.167 (n=13)
+
+- **FILTRO** `ballena_activa_n` > `118.0` → IC=-0.262 (n=19)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 118.0
+  - _Potencial_: sin este filtro IC_bueno=-0.083 (n=10)
+
+### LIQUIDACIONES_5M#SOL#5min
+- **FILTRO** `py_entrada` > `0.505` → IC=-0.154 (n=24)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.505
+  - _Potencial_: sin este filtro IC_bueno=+0.024 (n=790)
+
+- **FILTRO** `libro_spread` > `0.02` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.02
+  - _Potencial_: sin este filtro IC_bueno=+0.022 (n=799)
+
+- **FILTRO** `liq_usd_total` < `13082.51` → IC=-0.309 (n=19)
+
+  - _Acción_: SKIP cuando `liq_usd_total` < 13082.51
+  - _Potencial_: sin este filtro IC_bueno=-0.083 (n=10)
+
+- **FILTRO** `liq_imbalance_60min` |x|≤ `1.0` → IC=-0.300 (n=18)
+
+  - _Acción_: SKIP cuando `liq_imbalance_60min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.115 (n=11)
+
+### LIQUIDACIONES_5M#XRP#5min
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.222 (n=16)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.006 (n=591)
+
+- **FILTRO** `py_entrada` > `0.505` → IC=-0.122 (n=35)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.505
+  - _Potencial_: sin este filtro IC_bueno=+0.007 (n=572)
+
+- **PATRÓN** `py_entrada` < `0.495` → IC=+0.138 (n=241)
+
+  - _Acción_: Kelly boost +0.69€ cuando `py_entrada` < 0.495 (IC base=-0.001)
+
+### LIQUIDACIONES_60M
+- **FILTRO** `liq_imbalance` |x|≤ `1.0` → IC=-0.122 (n=80)
+
+  - _Acción_: SKIP cuando `liq_imbalance` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.065 (n=1290)
+
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.122 (n=80)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.065 (n=1290)
+
+- **FILTRO** `liq_imbalance` |x|≤ `1.0` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `liq_imbalance` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.007 (n=1809)
+
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.007 (n=1809)
+
+### LIQUIDACIONES_60M#BTC#60min
+- **FILTRO** `liq_imbalance` |x|≤ `1.0` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `liq_imbalance` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.082 (n=383)
+
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.082 (n=383)
+
+- **FILTRO** `py_entrada` < `0.43` → IC=-0.159 (n=124)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.43
+  - _Potencial_: sin este filtro IC_bueno=-0.051 (n=274)
+
+- **FILTRO** `py_entrada` > `0.535` → IC=-0.127 (n=73)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.535
+  - _Potencial_: sin este filtro IC_bueno=+0.021 (n=468)
+
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=+0.006 (n=526)
+
+### LIQUIDACIONES_60M#ETH#60min
+- **FILTRO** `py_entrada` < `0.445` → IC=-0.135 (n=50)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.445
+  - _Potencial_: sin este filtro IC_bueno=-0.043 (n=370)
+
+### LIQUIDACIONES_60M#SOL#60min
+- **FILTRO** `liq_imbalance` |x|≤ `1.0` → IC=-0.125 (n=30)
+
+  - _Acción_: SKIP cuando `liq_imbalance` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.063 (n=522)
+
+- **FILTRO** `liq_imbalance_15min` |x|≤ `1.0` → IC=-0.125 (n=30)
+
+  - _Acción_: SKIP cuando `liq_imbalance_15min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.063 (n=522)
+
+- **FILTRO** `liq_imbalance_60min` |x|≤ `1.0` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `liq_imbalance_60min` |x|≤ 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.042 (n=481)
+
+### LIQUIDACIONES_DEPTH_FASE0
+- **FILTRO** `py_entrada` < `0.4` → IC=-0.129 (n=4319)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.4
+  - _Potencial_: sin este filtro IC_bueno=-0.014 (n=11247)
+
+### LIQUIDACIONES_DEPTH_FASE0#BNB#5min
+- **FILTRO** `py_entrada` > `0.61` → IC=-0.184 (n=17)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.61
+  - _Potencial_: sin este filtro IC_bueno=-0.045 (n=97)
+
+- **FILTRO** `hora_utc` < `10.0` → IC=-0.176 (n=35)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 10.0
+  - _Potencial_: sin este filtro IC_bueno=-0.018 (n=79)
+
+### LIQUIDACIONES_DEPTH_FASE0#BTC#15min
+- **FILTRO** `py_entrada` < `0.4` → IC=-0.161 (n=529)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.4
+  - _Potencial_: sin este filtro IC_bueno=-0.011 (n=1281)
+
+### LIQUIDACIONES_DEPTH_FASE0#BTC#5min
+- **FILTRO** `py_entrada` > `0.6` → IC=-0.151 (n=431)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.6
+  - _Potencial_: sin este filtro IC_bueno=+0.042 (n=1152)
+
+- **PATRÓN** `py_entrada` < `0.51` → IC=+0.132 (n=539)
+
+  - _Acción_: Kelly boost +0.66€ cuando `py_entrada` < 0.51 (IC base=-0.011)
+
+### LIQUIDACIONES_DEPTH_FASE0#DOGE#15min
+- **FILTRO** `py_entrada` < `0.4` → IC=-0.122 (n=231)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.4
+  - _Potencial_: sin este filtro IC_bueno=-0.001 (n=555)
+
+### LIQUIDACIONES_DEPTH_FASE0#DOGE#5min
+- **FILTRO** `py_entrada` < `0.43` → IC=-0.125 (n=371)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.43
+  - _Potencial_: sin este filtro IC_bueno=+0.030 (n=409)
+
+### LIQUIDACIONES_DEPTH_FASE0#ETH#5min
+- **PATRÓN** `py_entrada` < `0.51` → IC=+0.127 (n=419)
+
+  - _Acción_: Kelly boost +0.64€ cuando `py_entrada` < 0.51 (IC base=-0.023)
+
+### LIQUIDACIONES_DEPTH_FASE0#SOL#15min
+- **FILTRO** `py_entrada` < `0.4` → IC=-0.135 (n=444)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.4
+  - _Potencial_: sin este filtro IC_bueno=+0.003 (n=933)
+
+### LIQUIDACIONES_DEPTH_FASE0#SOL#5min
+- **FILTRO** `py_entrada` < `0.43` → IC=-0.122 (n=753)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.43
+  - _Potencial_: sin este filtro IC_bueno=+0.035 (n=780)
+
+### LIQUIDACIONES_DEPTH_FASE0#XRP#15min
+- **FILTRO** `py_entrada` < `0.43` → IC=-0.128 (n=699)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.43
+  - _Potencial_: sin este filtro IC_bueno=+0.017 (n=744)
+
+### LIQUIDACIONES_DEPTH_FASE0#XRP#5min
+- **FILTRO** `py_entrada` < `0.41` → IC=-0.158 (n=533)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.41
+  - _Potencial_: sin este filtro IC_bueno=-0.022 (n=1092)
+
+### MOMENTUM_IBS_15M
+- **FILTRO** `py_entrada` < `0.5` → IC=-0.121 (n=1073)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.5
+  - _Potencial_: sin este filtro IC_bueno=+0.001 (n=5550)
+
+- **FILTRO** `py_entrada` > `0.505` → IC=-0.126 (n=241)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.505
+  - _Potencial_: sin este filtro IC_bueno=-0.003 (n=7798)
+
+### MOMENTUM_IBS_15M#BNB#15min
+- **FILTRO** `libro_liquidez` < `2151.302` → IC=-0.153 (n=47)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 2151.302
+  - _Potencial_: sin este filtro IC_bueno=+0.003 (n=143)
+
+### MOMENTUM_IBS_15M#BTC#15min
+- **FILTRO** `py_entrada` > `0.505` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.505
+  - _Potencial_: sin este filtro IC_bueno=-0.060 (n=1058)
+
+- **FILTRO** `ballena_activa_n` > `45.0` → IC=-0.221 (n=267)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 45.0
+  - _Potencial_: sin este filtro IC_bueno=-0.011 (n=802)
+
+### MOMENTUM_IBS_15M#ETH#15min
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.121 (n=27)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=-0.017 (n=1413)
+
+### MOMENTUM_IBS_15M_BALLENA#BNB#15min
+- **FILTRO** `py_entrada` < `0.45` → IC=-0.199 (n=1732)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.45
+  - _Potencial_: sin este filtro IC_bueno=+0.115 (n=5388)
+
+- **FILTRO** `py_entrada` > `0.59` → IC=-0.145 (n=2372)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.59
+  - _Potencial_: sin este filtro IC_bueno=+0.097 (n=4627)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.139 (n=1823)
+
+  - _Acción_: Kelly boost +0.69€ cuando `ibs_20min` > 1.0 (IC base=+0.039)
+
+- **PATRÓN** `libro_liquidez` > `1136.025` → IC=+0.138 (n=3560)
+
+  - _Acción_: Kelly boost +0.69€ cuando `libro_liquidez` > 1136.025 (IC base=+0.039)
+
+- **PATRÓN** `py_entrada` < `0.505` → IC=+0.131 (n=3572)
+
+  - _Acción_: Kelly boost +0.65€ cuando `py_entrada` < 0.505 (IC base=+0.015)
+
+- **PATRÓN** `libro_liquidez` > `1200.2558` → IC=+0.161 (n=2380)
+
+  - _Acción_: Kelly boost +0.80€ cuando `libro_liquidez` > 1200.2558 (IC base=+0.015)
+
+### MOMENTUM_IBS_15M_BALLENA#BTC#15min
+- **FILTRO** `py_entrada` > `0.57` → IC=-0.176 (n=1452)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.57
+  - _Potencial_: sin este filtro IC_bueno=+0.019 (n=4622)
+
+### MOMENTUM_IBS_15M_BALLENA#DOGE#15min
+- **FILTRO** `py_entrada` > `0.62` → IC=-0.197 (n=1749)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.62
+  - _Potencial_: sin este filtro IC_bueno=+0.089 (n=5429)
+
+- **PATRÓN** `ibs_20min` > `1.0` → IC=+0.134 (n=2186)
+
+  - _Acción_: Kelly boost +0.67€ cuando `ibs_20min` > 1.0 (IC base=+0.032)
+
+- **PATRÓN** `libro_liquidez` > `1477.4954` → IC=+0.124 (n=3545)
+
+  - _Acción_: Kelly boost +0.62€ cuando `libro_liquidez` > 1477.4954 (IC base=+0.032)
+
+- **PATRÓN** `libro_liquidez` > `657.433` → IC=+0.123 (n=3589)
+
+  - _Acción_: Kelly boost +0.61€ cuando `libro_liquidez` > 657.433 (IC base=+0.019)
+
+### MOMENTUM_IBS_15M_BALLENA#SOL#15min
+- **FILTRO** `py_entrada` < `0.495` → IC=-0.128 (n=1535)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.495
+  - _Potencial_: sin este filtro IC_bueno=+0.037 (n=4952)
+
+### MOMENTUM_IBS_15M_BALLENA#XRP#15min
+- **FILTRO** `py_entrada` < `0.49` → IC=-0.156 (n=1781)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.49
+  - _Potencial_: sin este filtro IC_bueno=+0.083 (n=5358)
+
+### MOMENTUM_IBS_15M_FADE
+- **FILTRO** `py_entrada` < `0.485` → IC=-0.171 (n=697)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.485
+  - _Potencial_: sin este filtro IC_bueno=-0.024 (n=2452)
+
+- **FILTRO** `ballena_activa_n` > `10.0` → IC=-0.162 (n=772)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 10.0
+  - _Potencial_: sin este filtro IC_bueno=-0.022 (n=2376)
+
+- **FILTRO** `py_entrada` > `0.57` → IC=-0.155 (n=1173)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.57
+  - _Potencial_: sin este filtro IC_bueno=-0.008 (n=3578)
+
+- **FILTRO** `py_entrada` < `0.505` → IC=-0.239 (n=21)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.505
+  - _Potencial_: sin este filtro IC_bueno=-0.043 (n=4730)
+
+### MOMENTUM_IBS_15M_FADE#BTC#15min
+- **FILTRO** `hora_utc` < `14.0` → IC=-0.157 (n=135)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 14.0
+  - _Potencial_: sin este filtro IC_bueno=-0.083 (n=437)
+
+- **FILTRO** `ballena_activa_n` > `221.0` → IC=-0.269 (n=141)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 221.0
+  - _Potencial_: sin este filtro IC_bueno=-0.046 (n=430)
+
+- **FILTRO** `ballena_activa_n` > `249.0` → IC=-0.146 (n=445)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 249.0
+  - _Potencial_: sin este filtro IC_bueno=+0.001 (n=1339)
+
+### MOMENTUM_IBS_15M_FADE#DOGE#15min
+- **FILTRO** `ibs_20min` > `0.2997` → IC=-0.155 (n=27)
+
+  - _Acción_: SKIP cuando `ibs_20min` > 0.2997
+  - _Potencial_: sin este filtro IC_bueno=+0.054 (n=54)
+
+### MOMENTUM_IBS_15M_FADE#ETH#15min
+- **FILTRO** `py_entrada` < `0.395` → IC=-0.230 (n=72)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.395
+  - _Potencial_: sin este filtro IC_bueno=-0.076 (n=262)
+
+- **FILTRO** `ballena_activa_n` > `78.0` → IC=-0.178 (n=113)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 78.0
+  - _Potencial_: sin este filtro IC_bueno=-0.074 (n=221)
+
+- **FILTRO** `hora_utc` < `7.0` → IC=-0.204 (n=113)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 7.0
+  - _Potencial_: sin este filtro IC_bueno=-0.088 (n=394)
+
+- **FILTRO** `ballena_activa_n` > `106.0` → IC=-0.177 (n=122)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 106.0
+  - _Potencial_: sin este filtro IC_bueno=-0.096 (n=377)
+
+- **FILTRO** `libro_liquidez` < `3289.6249` → IC=-0.180 (n=167)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 3289.6249
+  - _Potencial_: sin este filtro IC_bueno=-0.082 (n=340)
+
+### MOMENTUM_IBS_15M_FADE#SOL#15min
+- **FILTRO** `ballena_activa_n` > `6.0` → IC=-0.177 (n=339)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 6.0
+  - _Potencial_: sin este filtro IC_bueno=-0.007 (n=668)
+
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.192 (n=24)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=-0.061 (n=983)
+
+- **FILTRO** `py_entrada` > `0.585` → IC=-0.189 (n=355)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.585
+  - _Potencial_: sin este filtro IC_bueno=-0.012 (n=1072)
+
+- **FILTRO** `ballena_activa_n` > `27.0` → IC=-0.182 (n=347)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 27.0
+  - _Potencial_: sin este filtro IC_bueno=-0.014 (n=1071)
+
+### MOMENTUM_IBS_15M_FADE#XRP#15min
+- **FILTRO** `hora_utc` < `14.0` → IC=-0.141 (n=76)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 14.0
+  - _Potencial_: sin este filtro IC_bueno=+0.010 (n=241)
+
+### MOMENTUM_IBS_5M#BNB#5min
+- **FILTRO** `hora_utc` > `17.0` → IC=-0.157 (n=33)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 17.0
+  - _Potencial_: sin este filtro IC_bueno=+0.053 (n=45)
+
+- **FILTRO** `drift_7min_pct` |x|> `0.0725` → IC=-0.190 (n=27)
+
+  - _Acción_: SKIP cuando `drift_7min_pct` |x|> 0.0725
+  - _Potencial_: sin este filtro IC_bueno=+0.133 (n=28)
+
+- **PATRÓN** `drift_7min_pct` |x|≤ `0.0331` → IC=+0.214 (n=19)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_7min_pct` |x|≤ 0.0331 (IC base=-0.026)
+
+### MOMENTUM_IBS_5M#DOGE#5min
+- **FILTRO** `ibs_7min` < `1.0` → IC=-0.184 (n=17)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 1.0
+  - _Potencial_: sin este filtro IC_bueno=+0.071 (n=40)
+
+- **FILTRO** `py_entrada` > `0.5` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.5
+  - _Potencial_: sin este filtro IC_bueno=+0.029 (n=68)
+
+### MOMENTUM_IBS_5M#ETH#5min
+- **FILTRO** `ibs_7min` < `1.0` → IC=-0.125 (n=30)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 1.0
+  - _Potencial_: sin este filtro IC_bueno=-0.002 (n=414)
+
+### MOMENTUM_IBS_5M#XRP#5min
+- **FILTRO** `py_entrada` < `0.5` → IC=-0.122 (n=35)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.5
+  - _Potencial_: sin este filtro IC_bueno=-0.033 (n=420)
+
+### MOMENTUM_IBS_5M_BALLENA
+- **FILTRO** `hora_utc` < `8.0` → IC=-0.137 (n=26575)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 8.0
+  - _Potencial_: sin este filtro IC_bueno=-0.093 (n=60028)
+
+- **FILTRO** `py_entrada` < `0.32` → IC=-0.301 (n=21068)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.32
+  - _Potencial_: sin este filtro IC_bueno=-0.043 (n=65535)
+
+- **FILTRO** `ibs_7min` < `0.2105` → IC=-0.237 (n=21634)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 0.2105
+  - _Potencial_: sin este filtro IC_bueno=-0.063 (n=64969)
+
+- **FILTRO** `py_entrada` > `0.67` → IC=-0.247 (n=26658)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.67
+  - _Potencial_: sin este filtro IC_bueno=+0.007 (n=81110)
+
+- **FILTRO** `ibs_7min` > `0.2778` → IC=-0.183 (n=26905)
+
+  - _Acción_: SKIP cuando `ibs_7min` > 0.2778
+  - _Potencial_: sin este filtro IC_bueno=-0.013 (n=80863)
+
+### MOMENTUM_IBS_5M_BALLENA#BNB#5min
+- **FILTRO** `hora_utc` < `7.0` → IC=-0.164 (n=3627)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 7.0
+  - _Potencial_: sin este filtro IC_bueno=-0.066 (n=11593)
+
+- **FILTRO** `py_entrada` < `0.3` → IC=-0.327 (n=3601)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.3
+  - _Potencial_: sin este filtro IC_bueno=-0.016 (n=11619)
+
+- **FILTRO** `ibs_7min` < `0.7087` → IC=-0.257 (n=5022)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 0.7087
+  - _Potencial_: sin este filtro IC_bueno=-0.007 (n=10198)
+
+- **FILTRO** `py_entrada` > `0.72` → IC=-0.280 (n=4447)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.72
+  - _Potencial_: sin este filtro IC_bueno=+0.004 (n=13823)
+
+- **FILTRO** `ibs_7min` > `0.7692` → IC=-0.212 (n=4564)
+
+  - _Acción_: SKIP cuando `ibs_7min` > 0.7692
+  - _Potencial_: sin este filtro IC_bueno=-0.017 (n=13706)
+
+### MOMENTUM_IBS_5M_BALLENA#BTC#5min
+- **FILTRO** `py_entrada` < `0.34` → IC=-0.266 (n=3697)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.34
+  - _Potencial_: sin este filtro IC_bueno=-0.057 (n=11332)
+
+- **FILTRO** `ibs_7min` < `0.7092` → IC=-0.211 (n=3757)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 0.7092
+  - _Potencial_: sin este filtro IC_bueno=-0.074 (n=11272)
+
+- **FILTRO** `ballena_activa_n` > `157.0` → IC=-0.203 (n=3745)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 157.0
+  - _Potencial_: sin este filtro IC_bueno=-0.077 (n=11284)
+
+- **FILTRO** `py_entrada` > `0.67` → IC=-0.265 (n=3509)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.67
+  - _Potencial_: sin este filtro IC_bueno=-0.042 (n=11888)
+
+- **FILTRO** `ibs_7min` > `0.2634` → IC=-0.189 (n=3847)
+
+  - _Acción_: SKIP cuando `ibs_7min` > 0.2634
+  - _Potencial_: sin este filtro IC_bueno=-0.061 (n=11550)
+
+- **FILTRO** `ballena_activa_n` > `153.0` → IC=-0.178 (n=3826)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 153.0
+  - _Potencial_: sin este filtro IC_bueno=-0.065 (n=11571)
+
+### MOMENTUM_IBS_5M_BALLENA#DOGE#5min
+- **FILTRO** `hora_utc` < `7.0` → IC=-0.169 (n=3485)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 7.0
+  - _Potencial_: sin este filtro IC_bueno=-0.076 (n=11100)
+
+- **FILTRO** `py_entrada` < `0.3` → IC=-0.329 (n=3483)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.3
+  - _Potencial_: sin este filtro IC_bueno=-0.026 (n=11102)
+
+- **FILTRO** `ibs_7min` < `0.291` → IC=-0.255 (n=4813)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 0.291
+  - _Potencial_: sin este filtro IC_bueno=-0.021 (n=9772)
+
+- **FILTRO** `ballena_activa_n` > `4.0` → IC=-0.174 (n=3482)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 4.0
+  - _Potencial_: sin este filtro IC_bueno=-0.074 (n=11103)
+
+- **FILTRO** `py_entrada` > `0.7` → IC=-0.261 (n=4625)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.7
+  - _Potencial_: sin este filtro IC_bueno=+0.025 (n=14684)
+
+- **FILTRO** `ibs_7min` > `0.7222` → IC=-0.185 (n=4827)
+
+  - _Acción_: SKIP cuando `ibs_7min` > 0.7222
+  - _Potencial_: sin este filtro IC_bueno=+0.003 (n=14482)
+
+### MOMENTUM_IBS_5M_BALLENA#ETH#5min
+- **FILTRO** `py_entrada` < `0.33` → IC=-0.276 (n=3397)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.33
+  - _Potencial_: sin este filtro IC_bueno=-0.059 (n=11351)
+
+- **FILTRO** `ibs_7min` < `0.7107` → IC=-0.201 (n=3687)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 0.7107
+  - _Potencial_: sin este filtro IC_bueno=-0.079 (n=11061)
+
+- **FILTRO** `py_entrada` > `0.67` → IC=-0.261 (n=3542)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.67
+  - _Potencial_: sin este filtro IC_bueno=-0.041 (n=11694)
+
+- **FILTRO** `ibs_7min` > `0.2703` → IC=-0.178 (n=3808)
+
+  - _Acción_: SKIP cuando `ibs_7min` > 0.2703
+  - _Potencial_: sin este filtro IC_bueno=-0.064 (n=11428)
+
+### MOMENTUM_IBS_5M_BALLENA#SOL#5min
+- **FILTRO** `py_entrada` < `0.32` → IC=-0.303 (n=3271)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.32
+  - _Potencial_: sin este filtro IC_bueno=-0.054 (n=10131)
+
+- **FILTRO** `ibs_7min` < `0.2941` → IC=-0.234 (n=4408)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 0.2941
+  - _Potencial_: sin este filtro IC_bueno=-0.056 (n=8994)
+
+- **FILTRO** `ballena_activa_n` > `13.0` → IC=-0.221 (n=3115)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 13.0
+  - _Potencial_: sin este filtro IC_bueno=-0.083 (n=10287)
+
+- **FILTRO** `py_entrada` > `0.61` → IC=-0.203 (n=4847)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.61
+  - _Potencial_: sin este filtro IC_bueno=+0.032 (n=15553)
+
+### MOMENTUM_IBS_5M_BALLENA#XRP#5min
+- **FILTRO** `hora_utc` < `8.0` → IC=-0.135 (n=4401)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 8.0
+  - _Potencial_: sin este filtro IC_bueno=-0.110 (n=9218)
+
+- **FILTRO** `py_entrada` < `0.31` → IC=-0.314 (n=3332)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.31
+  - _Potencial_: sin este filtro IC_bueno=-0.055 (n=10287)
+
+- **FILTRO** `ibs_7min` < `0.72` → IC=-0.232 (n=4483)
+
+  - _Acción_: SKIP cuando `ibs_7min` < 0.72
+  - _Potencial_: sin este filtro IC_bueno=-0.063 (n=9136)
+
+- **FILTRO** `ballena_activa_n` > `8.0` → IC=-0.195 (n=3395)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 8.0
+  - _Potencial_: sin este filtro IC_bueno=-0.093 (n=10224)
+
+- **FILTRO** `py_entrada` > `0.66` → IC=-0.231 (n=4655)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.66
+  - _Potencial_: sin este filtro IC_bueno=+0.031 (n=14501)
+
+### MOMENTUM_IBS_5M_FADE#BNB#5min
+- **FILTRO** `drift_7min_pct` |x|> `0.1046` → IC=-0.135 (n=61)
+
+  - _Acción_: SKIP cuando `drift_7min_pct` |x|> 0.1046
+  - _Potencial_: sin este filtro IC_bueno=-0.024 (n=122)
+
+### MOMENTUM_IBS_5M_FADE#BTC#5min
+- **FILTRO** `py_entrada` < `0.455` → IC=-0.173 (n=334)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.455
+  - _Potencial_: sin este filtro IC_bueno=-0.003 (n=1063)
+
+- **FILTRO** `py_entrada` > `0.54` → IC=-0.140 (n=245)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.54
+  - _Potencial_: sin este filtro IC_bueno=-0.021 (n=753)
+
+### MOMENTUM_IBS_5M_FADE#ETH#5min
+- **FILTRO** `py_entrada` < `0.505` → IC=-0.129 (n=33)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.505
+  - _Potencial_: sin este filtro IC_bueno=-0.001 (n=1458)
+
+### MOMENTUM_IBS_5M_FADE#SOL#5min
+- **FILTRO** `ballena_activa_n` > `22.0` → IC=-0.135 (n=135)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 22.0
+  - _Potencial_: sin este filtro IC_bueno=-0.029 (n=414)
+
+- **FILTRO** `libro_spread` > `0.02` → IC=-0.231 (n=50)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.02
+  - _Potencial_: sin este filtro IC_bueno=-0.036 (n=500)
+
+- **FILTRO** `py_entrada` > `0.575` → IC=-0.211 (n=199)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.575
+  - _Potencial_: sin este filtro IC_bueno=-0.019 (n=620)
+
+- **FILTRO** `ballena_activa_n` > `7.0` → IC=-0.164 (n=266)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 7.0
+  - _Potencial_: sin este filtro IC_bueno=-0.016 (n=525)
+
+- **FILTRO** `libro_liquidez` < `3322.6966` → IC=-0.141 (n=204)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 3322.6966
+  - _Potencial_: sin este filtro IC_bueno=-0.041 (n=615)
+
+### MOMENTUM_IBS_5M_FADE#XRP#5min
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.121 (n=56)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=-0.029 (n=584)
+
+### ORDER_FLOW_5M
+- **PATRÓN** `delta_ratio` |x|> `0.4168` → IC=+0.134 (n=1224)
+  - _Por qué funciona_: delta_ratio alto → flow informado visible; edge real en el desequilibrio
+  - _Acción_: Kelly boost +0.67€ cuando `delta_ratio` |x|> 0.4168 (IC base=+0.122)
+
+- **PATRÓN** `hora_utc` < `4.0` → IC=+0.131 (n=661)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.65€ cuando `hora_utc` < 4.0 (IC base=+0.122)
+
+- **PATRÓN** `total_vol_5m` < `5276.166` → IC=+0.144 (n=1222)
+
+  - _Acción_: Kelly boost +0.72€ cuando `total_vol_5m` < 5276.166 (IC base=+0.122)
+
+- **PATRÓN** `libro_liquidez` > `4306.9022` → IC=+0.130 (n=611)
+
+  - _Acción_: Kelly boost +0.65€ cuando `libro_liquidez` > 4306.9022 (IC base=+0.122)
+
+### ORDER_FLOW_5M#BNB#5min
+- **PATRÓN** `delta_ratio` |x|> `0.4392` → IC=+0.143 (n=141)
+  - _Por qué funciona_: delta_ratio alto → flow informado visible; edge real en el desequilibrio
+  - _Acción_: Kelly boost +0.72€ cuando `delta_ratio` |x|> 0.4392 (IC base=+0.134)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.179 (n=191)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.89€ cuando `hora_utc` > 15.0 (IC base=+0.134)
+
+- **PATRÓN** `total_vol_5m` < `287.685` → IC=+0.168 (n=281)
+
+  - _Acción_: Kelly boost +0.84€ cuando `total_vol_5m` < 287.685 (IC base=+0.134)
+
+- **PATRÓN** `libro_spread` < `0.05` → IC=+0.141 (n=416)
+
+  - _Acción_: Kelly boost +0.71€ cuando `libro_spread` < 0.05 (IC base=+0.134)
+
+- **PATRÓN** `libro_liquidez` > `2641.0058` → IC=+0.220 (n=141)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2641.0058 (IC base=+0.134)
+
+### ORDER_FLOW_5M#DOGE#5min
+- **PATRÓN** `delta_ratio` |x|> `0.4373` → IC=+0.149 (n=129)
+  - _Por qué funciona_: delta_ratio alto → flow informado visible; edge real en el desequilibrio
+  - _Acción_: Kelly boost +0.74€ cuando `delta_ratio` |x|> 0.4373 (IC base=+0.120)
+
+- **PATRÓN** `hora_utc` < `4.0` → IC=+0.156 (n=155)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.78€ cuando `hora_utc` < 4.0 (IC base=+0.120)
+
+- **PATRÓN** `libro_spread` < `0.04` → IC=+0.122 (n=456)
+
+  - _Acción_: Kelly boost +0.61€ cuando `libro_spread` < 0.04 (IC base=+0.120)
+
+### ORDER_FLOW_5M#ETH#5min
+- **PATRÓN** `delta_ratio` |x|> `0.4153` → IC=+0.161 (n=219)
+  - _Por qué funciona_: delta_ratio alto → flow informado visible; edge real en el desequilibrio
+  - _Acción_: Kelly boost +0.80€ cuando `delta_ratio` |x|> 0.4153 (IC base=+0.127)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.181 (n=111)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.91€ cuando `hora_utc` > 15.0 (IC base=+0.127)
+
+- **PATRÓN** `total_vol_5m` < `729.2318` → IC=+0.168 (n=290)
+
+  - _Acción_: Kelly boost +0.84€ cuando `total_vol_5m` < 729.2318 (IC base=+0.127)
+
+- **PATRÓN** `ballena_activa_n` < `58.0` → IC=+0.188 (n=110)
+
+  - _Acción_: Kelly boost +0.94€ cuando `ballena_activa_n` < 58.0 (IC base=+0.127)
+
+### ORDER_FLOW_5M#SOL#5min
+- **PATRÓN** `delta_ratio` |x|> `0.4312` → IC=+0.215 (n=142)
+  - _Por qué funciona_: delta_ratio alto → flow informado visible; edge real en el desequilibrio
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio` |x|> 0.4312 (IC base=+0.139)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.143 (n=110)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.71€ cuando `hora_utc` > 17.0 (IC base=+0.139)
+
+- **PATRÓN** `hora_utc` < `11.0` → IC=+0.156 (n=213)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.78€ cuando `hora_utc` < 11.0 (IC base=+0.139)
+
+- **PATRÓN** `total_vol_5m` < `4680.799` → IC=+0.187 (n=209)
+
+  - _Acción_: Kelly boost +0.94€ cuando `total_vol_5m` < 4680.799 (IC base=+0.139)
+
+### ORDER_FLOW_5M#XRP#5min
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.134 (n=230)
+
+  - _Acción_: Kelly boost +0.67€ cuando `libro_spread` < 0.01 (IC base=+0.093)
+
+### PRICE_TARGET_GBM
+- **FILTRO** `pct_vs_K` |x|> `3.6768` → IC=-0.154 (n=397)
+
+  - _Acción_: SKIP cuando `pct_vs_K` |x|> 3.6768
+  - _Potencial_: sin este filtro IC_bueno=+0.032 (n=772)
+
+- **PATRÓN** `sigma_h` < `0.0045` → IC=+0.164 (n=293)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.82€ cuando `sigma_h` < 0.0045 (IC base=-0.031)
+
+### PRICE_TARGET_GBM#ETH#atexpiry
+- **FILTRO** `pct_vs_K` |x|> `4.5496` → IC=-0.185 (n=87)
+
+  - _Acción_: SKIP cuando `pct_vs_K` |x|> 4.5496
+  - _Potencial_: sin este filtro IC_bueno=+0.069 (n=265)
+
+- **PATRÓN** `sigma_h` < `0.0049` → IC=+0.293 (n=90)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0049 (IC base=+0.006)
+
+- **PATRÓN** `pct_vs_K` |x|≤ `2.1541` → IC=+0.231 (n=117)
+
+  - _Acción_: Kelly boost +1.00€ cuando `pct_vs_K` |x|≤ 2.1541 (IC base=+0.006)
+
+### PRICE_TARGET_GBM#ETH#reach
+- **FILTRO** `pct_vs_K` |x|> `7.0259` → IC=-0.286 (n=26)
+
+  - _Acción_: SKIP cuando `pct_vs_K` |x|> 7.0259
+  - _Potencial_: sin este filtro IC_bueno=-0.037 (n=80)
+
+### PRICE_TARGET_GBM#SOL#atexpiry
+- **FILTRO** `sigma_h` > `0.014` → IC=-0.205 (n=76)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.014
+  - _Potencial_: sin este filtro IC_bueno=-0.020 (n=148)
+
+### PRICE_TARGET_GBM#SOL#reach
+- **FILTRO** `sigma_h` < `0.0156` → IC=-0.192 (n=24)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0156
+  - _Potencial_: sin este filtro IC_bueno=+0.033 (n=13)
+
+- **FILTRO** `T_h` < `232.4552` → IC=-0.154 (n=24)
+
+  - _Acción_: SKIP cuando `T_h` < 232.4552
+  - _Potencial_: sin este filtro IC_bueno=-0.033 (n=13)
+
+### PRICE_TARGET_GBM_FADE
+- **FILTRO** `sigma_h` > `0.0111` → IC=-0.266 (n=327)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0111
+  - _Potencial_: sin este filtro IC_bueno=-0.254 (n=637)
+
+- **FILTRO** `T_h` > `65.0572` → IC=-0.268 (n=645)
+
+  - _Acción_: SKIP cuando `T_h` > 65.0572
+  - _Potencial_: sin este filtro IC_bueno=-0.238 (n=319)
+
+- **FILTRO** `pct_vs_K` |x|> `3.014` → IC=-0.361 (n=236)
+
+  - _Acción_: SKIP cuando `pct_vs_K` |x|> 3.014
+  - _Potencial_: sin este filtro IC_bueno=-0.036 (n=710)
+
+### PRICE_TARGET_GBM_FADE#BTC#atexpiry
+- **FILTRO** `T_h` > `47.1632` → IC=-0.253 (n=237)
+
+  - _Acción_: SKIP cuando `T_h` > 47.1632
+  - _Potencial_: sin este filtro IC_bueno=-0.195 (n=80)
+
+- **FILTRO** `sigma_h` < `0.0072` → IC=-0.178 (n=175)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0072
+  - _Potencial_: sin este filtro IC_bueno=-0.045 (n=176)
+
+- **FILTRO** `pct_vs_K` |x|> `2.3742` → IC=-0.318 (n=119)
+
+  - _Acción_: SKIP cuando `pct_vs_K` |x|> 2.3742
+  - _Potencial_: sin este filtro IC_bueno=-0.004 (n=232)
+
+### PRICE_TARGET_GBM_FADE#BTC#reach
+- **FILTRO** `T_h` < `144.7344` → IC=-0.263 (n=36)
+
+  - _Acción_: SKIP cuando `T_h` < 144.7344
+  - _Potencial_: sin este filtro IC_bueno=-0.100 (n=13)
+
+- **FILTRO** `sigma_h` < `0.0081` → IC=-0.260 (n=23)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0081
+  - _Potencial_: sin este filtro IC_bueno=-0.020 (n=23)
+
+- **FILTRO** `T_h` > `148.7378` → IC=-0.265 (n=15)
+
+  - _Acción_: SKIP cuando `T_h` > 148.7378
+  - _Potencial_: sin este filtro IC_bueno=-0.076 (n=31)
+
+### PRICE_TARGET_GBM_FADE#ETH#atexpiry
+- **FILTRO** `sigma_h` > `0.0068` → IC=-0.330 (n=186)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0068
+  - _Potencial_: sin este filtro IC_bueno=-0.287 (n=92)
+
+- **FILTRO** `T_h` > `135.7558` → IC=-0.343 (n=68)
+
+  - _Acción_: SKIP cuando `T_h` > 135.7558
+  - _Potencial_: sin este filtro IC_bueno=-0.307 (n=210)
+
+- **FILTRO** `sigma_h` < `0.0066` → IC=-0.132 (n=93)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0066
+  - _Potencial_: sin este filtro IC_bueno=-0.071 (n=189)
+
+- **PATRÓN** `pct_vs_K` |x|≤ `2.0379` → IC=+0.167 (n=145)
+
+  - _Acción_: Kelly boost +0.83€ cuando `pct_vs_K` |x|≤ 2.0379 (IC base=-0.091)
+
+### PRICE_TARGET_GBM_FADE#ETH#reach
+- **FILTRO** `sigma_h` < `0.0111` → IC=-0.219 (n=30)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0111
+  - _Potencial_: sin este filtro IC_bueno=-0.083 (n=10)
+
+- **FILTRO** `T_h` < `145.848` → IC=-0.250 (n=30)
+
+  - _Acción_: SKIP cuando `T_h` < 145.848
+  - _Potencial_: sin este filtro IC_bueno=+0.000 (n=10)
+
+- **FILTRO** `sigma_h` < `0.0097` → IC=-0.206 (n=15)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0097
+  - _Potencial_: sin este filtro IC_bueno=-0.059 (n=32)
+
+- **FILTRO** `T_h` > `174.6713` → IC=-0.206 (n=15)
+
+  - _Acción_: SKIP cuando `T_h` > 174.6713
+  - _Potencial_: sin este filtro IC_bueno=-0.059 (n=32)
+
+### PRICE_TARGET_GBM_FADE#SOL#atexpiry
+- **FILTRO** `sigma_h` > `0.0147` → IC=-0.238 (n=63)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0147
+  - _Potencial_: sin este filtro IC_bueno=-0.220 (n=191)
+
+- **FILTRO** `sigma_h` < `0.0116` → IC=-0.236 (n=127)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0116
+  - _Potencial_: sin este filtro IC_bueno=-0.213 (n=127)
+
+- **FILTRO** `T_h` > `61.2181` → IC=-0.240 (n=190)
+
+  - _Acción_: SKIP cuando `T_h` > 61.2181
+  - _Potencial_: sin este filtro IC_bueno=-0.182 (n=64)
+
+- **FILTRO** `sigma_h` > `0.0139` → IC=-0.319 (n=70)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0139
+  - _Potencial_: sin este filtro IC_bueno=-0.058 (n=136)
+
+- **FILTRO** `T_h` > `38.9258` → IC=-0.160 (n=154)
+
+  - _Acción_: SKIP cuando `T_h` > 38.9258
+  - _Potencial_: sin este filtro IC_bueno=-0.111 (n=52)
+
+### PRICE_TARGET_GBM_FADE#SOL#reach
+- **FILTRO** `T_h` < `139.5329` → IC=-0.289 (n=17)
+
+  - _Acción_: SKIP cuando `T_h` < 139.5329
+  - _Potencial_: sin este filtro IC_bueno=-0.136 (n=9)
+
+### RESOLUTION_SNIPER
+- **PATRÓN** `edge` > `0.106` → IC=+0.454 (n=128)
+
+  - _Acción_: Kelly boost +1.00€ cuando `edge` > 0.106 (IC base=+0.337)
+
+- **PATRÓN** `sigma_h` < `0.0148` → IC=+0.355 (n=143)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0148 (IC base=+0.337)
+
+- **PATRÓN** `sigma_h` > `0.0115` → IC=+0.376 (n=95)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0115 (IC base=+0.337)
+
+- **PATRÓN** `T_h` < `0.3439` → IC=+0.400 (n=48)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` < 0.3439 (IC base=+0.337)
+
+- **PATRÓN** `T_h` > `0.4216` → IC=+0.347 (n=129)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 0.4216 (IC base=+0.337)
+
+- **PATRÓN** `dist_50` > `0.4679` → IC=+0.485 (n=65)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_50` > 0.4679 (IC base=+0.337)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.347 (n=155)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 15.0 (IC base=+0.337)
+
+- **PATRÓN** `edge` > `0.098` → IC=+0.424 (n=316)
+
+  - _Acción_: Kelly boost +1.00€ cuando `edge` > 0.098 (IC base=+0.388)
+
+- **PATRÓN** `sigma_h` < `0.0136` → IC=+0.390 (n=316)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0136 (IC base=+0.388)
+
+- **PATRÓN** `sigma_h` > `0.0099` → IC=+0.406 (n=211)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0099 (IC base=+0.388)
+
+- **PATRÓN** `T_h` < `0.7119` → IC=+0.422 (n=139)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` < 0.7119 (IC base=+0.388)
+
+- **PATRÓN** `T_h` > `1.4813` → IC=+0.390 (n=107)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 1.4813 (IC base=+0.388)
+
+- **PATRÓN** `dist_50` > `0.3641` → IC=+0.440 (n=316)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_50` > 0.3641 (IC base=+0.388)
+
+- **PATRÓN** `hora_utc` < `3.0` → IC=+0.473 (n=148)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 3.0 (IC base=+0.388)
+
+### RESOLUTION_SNIPER#BTC#sniper
+- **PATRÓN** `edge` > `0.0939` → IC=+0.283 (n=81)
+
+  - _Acción_: Kelly boost +1.00€ cuando `edge` > 0.0939 (IC base=+0.209)
+
+- **PATRÓN** `sigma_h` < `0.0069` → IC=+0.289 (n=36)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0069 (IC base=+0.209)
+
+- **PATRÓN** `sigma_h` > `0.0126` → IC=+0.259 (n=27)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0126 (IC base=+0.209)
+
+- **PATRÓN** `T_h` < `0.659` → IC=+0.300 (n=28)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` < 0.659 (IC base=+0.209)
+
+- **PATRÓN** `T_h` > `1.3612` → IC=+0.232 (n=54)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 1.3612 (IC base=+0.209)
+
+- **PATRÓN** `dist_50` > `0.3326` → IC=+0.307 (n=81)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_50` > 0.3326 (IC base=+0.209)
+
+- **PATRÓN** `hora_utc` > `15.0` → IC=+0.237 (n=78)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 15.0 (IC base=+0.209)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.233 (n=73)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 15.0 (IC base=+0.209)
+
+### RESOLUTION_SNIPER#ETH#sniper
+- **PATRÓN** `edge` > `0.1295` → IC=+0.444 (n=16)
+
+  - _Acción_: Kelly boost +1.00€ cuando `edge` > 0.1295 (IC base=+0.288)
+
+- **PATRÓN** `sigma_h` < `0.0087` → IC=+0.308 (n=24)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0087 (IC base=+0.288)
+
+- **PATRÓN** `sigma_h` > `0.0074` → IC=+0.318 (n=31)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0074 (IC base=+0.288)
+
+- **PATRÓN** `T_h` < `0.7719` → IC=+0.379 (n=31)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` < 0.7719 (IC base=+0.288)
+
+- **PATRÓN** `dist_50` > `0.3298` → IC=+0.409 (n=31)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_50` > 0.3298 (IC base=+0.288)
+
+- **PATRÓN** `edge` > `0.0997` → IC=+0.469 (n=63)
+
+  - _Acción_: Kelly boost +1.00€ cuando `edge` > 0.0997 (IC base=+0.410)
+
+- **PATRÓN** `sigma_h` < `0.0106` → IC=+0.418 (n=71)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0106 (IC base=+0.410)
+
+- **PATRÓN** `T_h` < `1.178` → IC=+0.445 (n=71)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` < 1.178 (IC base=+0.410)
+
+- **PATRÓN** `dist_50` > `0.4084` → IC=+0.485 (n=63)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_50` > 0.4084 (IC base=+0.410)
+
+- **PATRÓN** `hora_utc` < `3.0` → IC=+0.444 (n=34)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 3.0 (IC base=+0.410)
+
+### RESOLUTION_SNIPER#SOL#sniper
+- **PATRÓN** `edge` > `0.1338` → IC=+0.488 (n=84)
+
+  - _Acción_: Kelly boost +1.00€ cuando `edge` > 0.1338 (IC base=+0.422)
+
+- **PATRÓN** `sigma_h` < `0.0155` → IC=+0.474 (n=74)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0155 (IC base=+0.422)
+
+- **PATRÓN** `T_h` < `0.8229` → IC=+0.414 (n=56)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` < 0.8229 (IC base=+0.422)
+
+- **PATRÓN** `T_h` > `0.5037` → IC=+0.422 (n=75)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 0.5037 (IC base=+0.422)
+
+- **PATRÓN** `dist_50` > `0.3603` → IC=+0.474 (n=75)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_50` > 0.3603 (IC base=+0.422)
+
+- **PATRÓN** `hora_utc` < `14.0` → IC=+0.441 (n=32)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 14.0 (IC base=+0.422)
+
+- **PATRÓN** `edge` > `0.1767` → IC=+0.473 (n=110)
+
+  - _Acción_: Kelly boost +1.00€ cuando `edge` > 0.1767 (IC base=+0.462)
+
+- **PATRÓN** `sigma_h` < `0.0162` → IC=+0.470 (n=165)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0162 (IC base=+0.462)
+
+- **PATRÓN** `T_h` < `0.8021` → IC=+0.460 (n=73)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` < 0.8021 (IC base=+0.462)
+
+- **PATRÓN** `T_h` > `1.4841` → IC=+0.482 (n=55)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 1.4841 (IC base=+0.462)
+
+- **PATRÓN** `dist_50` > `0.4455` → IC=+0.487 (n=148)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_50` > 0.4455 (IC base=+0.462)
+
+- **PATRÓN** `hora_utc` < `14.0` → IC=+0.468 (n=154)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 14.0 (IC base=+0.462)
+
+### STREAK_FADE_15M
+- **FILTRO** `streak_len` > `5.0` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `streak_len` > 5.0
+  - _Potencial_: sin este filtro IC_bueno=+0.015 (n=542)
+
+- **FILTRO** `py_entrada` < `0.495` → IC=-0.180 (n=23)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.495
+  - _Potencial_: sin este filtro IC_bueno=+0.079 (n=563)
+
+- **PATRÓN** `streak_estiramiento` < `0.3923` → IC=+0.132 (n=180)
+
+  - _Acción_: Kelly boost +0.66€ cuando `streak_estiramiento` < 0.3923 (IC base=+0.010)
+
+- **PATRÓN** `streak_estiramiento` < `0.3887` → IC=+0.220 (n=173)
+
+  - _Acción_: Kelly boost +1.00€ cuando `streak_estiramiento` < 0.3887 (IC base=+0.068)
+
+- **PATRÓN** `libro_liquidez` > `2282.2432` → IC=+0.120 (n=293)
+
+  - _Acción_: Kelly boost +0.60€ cuando `libro_liquidez` > 2282.2432 (IC base=+0.068)
+
+### STREAK_FADE_15M#ETH#15min
+- **FILTRO** `py_entrada` < `0.505` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.505
+  - _Potencial_: sin este filtro IC_bueno=+0.026 (n=17)
+
+- **PATRÓN** `hora_utc` < `15.0` → IC=+0.141 (n=37)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.71€ cuando `hora_utc` < 15.0 (IC base=+0.107)
+
+- **PATRÓN** `py_entrada` < `0.495` → IC=+0.152 (n=21)
+
+  - _Acción_: Kelly boost +0.76€ cuando `py_entrada` < 0.495 (IC base=+0.107)
+
+- **PATRÓN** `streak_estiramiento` < `0.5692` → IC=+0.184 (n=17)
+
+  - _Acción_: Kelly boost +0.92€ cuando `streak_estiramiento` < 0.5692 (IC base=+0.107)
+
+- **PATRÓN** `ballena_activa_n` < `68.0` → IC=+0.167 (n=28)
+
+  - _Acción_: Kelly boost +0.83€ cuando `ballena_activa_n` < 68.0 (IC base=+0.107)
+
+### STREAK_FADE_15M#SOL#15min
+- **FILTRO** `py_entrada` < `0.505` → IC=-0.206 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.505
+  - _Potencial_: sin este filtro IC_bueno=+0.106 (n=31)
+
+- **FILTRO** `py_entrada` > `0.495` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.495
+  - _Potencial_: sin este filtro IC_bueno=+0.167 (n=28)
+
+- **PATRÓN** `py_entrada` < `0.495` → IC=+0.167 (n=28)
+
+  - _Acción_: Kelly boost +0.83€ cuando `py_entrada` < 0.495 (IC base=+0.056)
+
+- **PATRÓN** `libro_liquidez` > `2943.7538` → IC=+0.206 (n=15)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 2943.7538 (IC base=+0.056)
+
+### STREAK_FADE_15M#XRP#15min
+- **PATRÓN** `streak_estiramiento` < `0.4168` → IC=+0.121 (n=151)
+
+  - _Acción_: Kelly boost +0.60€ cuando `streak_estiramiento` < 0.4168 (IC base=+0.016)
+
+- **PATRÓN** `hora_utc` > `10.0` → IC=+0.138 (n=161)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.69€ cuando `hora_utc` > 10.0 (IC base=+0.091)
+
+- **PATRÓN** `streak_estiramiento` < `0.3966` → IC=+0.198 (n=137)
+
+  - _Acción_: Kelly boost +0.99€ cuando `streak_estiramiento` < 0.3966 (IC base=+0.091)
+
+### STREAK_FADE_5M#ETH#5min
+- **FILTRO** `hora_utc` > `7.0` → IC=-0.192 (n=50)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 7.0
+  - _Potencial_: sin este filtro IC_bueno=+0.008 (n=118)
+
+### STREAK_FADE_5M#SOL#5min
+- **FILTRO** `py_entrada` > `0.5` → IC=-0.157 (n=33)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.5
+  - _Potencial_: sin este filtro IC_bueno=+0.025 (n=99)
+
+- **FILTRO** `streak_estiramiento` > `0.8102` → IC=-0.167 (n=22)
+
+  - _Acción_: SKIP cuando `streak_estiramiento` > 0.8102
+  - _Potencial_: sin este filtro IC_bueno=-0.021 (n=69)
+
+- **FILTRO** `hora_utc` < `12.0` → IC=-0.167 (n=31)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 12.0
+  - _Potencial_: sin este filtro IC_bueno=-0.047 (n=73)
+
+- **FILTRO** `py_entrada` > `0.515` → IC=-0.167 (n=19)
+
+  - _Acción_: SKIP cuando `py_entrada` > 0.515
+  - _Potencial_: sin este filtro IC_bueno=-0.063 (n=85)
+
+- **FILTRO** `streak_len` > `3.0` → IC=-0.222 (n=16)
+
+  - _Acción_: SKIP cuando `streak_len` > 3.0
+  - _Potencial_: sin este filtro IC_bueno=-0.056 (n=88)
+
+### STREAK_FADE_5M#XRP#5min
+- **FILTRO** `libro_spread` > `0.02` → IC=-0.152 (n=21)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.02
+  - _Potencial_: sin este filtro IC_bueno=-0.042 (n=826)
+
+- **FILTRO** `libro_spread` > `0.03` → IC=-0.122 (n=35)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.03
+  - _Potencial_: sin este filtro IC_bueno=+0.013 (n=890)
+
+### STREAK_FADE_60M
+- **FILTRO** `py_entrada` < `0.515` → IC=-0.214 (n=19)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.515
+  - _Potencial_: sin este filtro IC_bueno=+0.071 (n=54)
+
+- **PATRÓN** `streak_estiramiento` < `0.5226` → IC=+0.227 (n=31)
+
+  - _Acción_: Kelly boost +1.00€ cuando `streak_estiramiento` < 0.5226 (IC base=+0.015)
+
+### STREAK_FADE_60M#ETH#60min
+- **FILTRO** `hora_utc` < `17.0` → IC=-0.136 (n=20)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 17.0
+  - _Potencial_: sin este filtro IC_bueno=-0.056 (n=7)
+
+- **FILTRO** `hora_utc` > `3.0` → IC=-0.136 (n=20)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 3.0
+  - _Potencial_: sin este filtro IC_bueno=-0.056 (n=7)
+
+- **FILTRO** `py_entrada` < `0.515` → IC=-0.227 (n=20)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.515
+  - _Potencial_: sin este filtro IC_bueno=+0.167 (n=7)
+
+- **FILTRO** `streak_len` > `4.0` → IC=-0.132 (n=17)
+
+  - _Acción_: SKIP cuando `streak_len` > 4.0
+  - _Potencial_: sin este filtro IC_bueno=-0.083 (n=10)
+
+### STREAK_FADE_60M#SOL#60min
+- **FILTRO** `py_entrada` < `0.525` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.525
+  - _Potencial_: sin este filtro IC_bueno=-0.026 (n=17)
+
+- **PATRÓN** `streak_estiramiento` < `0.6439` → IC=+0.220 (n=23)
+
+  - _Acción_: Kelly boost +1.00€ cuando `streak_estiramiento` < 0.6439 (IC base=+0.035)
+
+### STREAK_MOM_5M#ETH#5min
+- **FILTRO** `streak_len` > `3.0` → IC=-0.155 (n=27)
+
+  - _Acción_: SKIP cuando `streak_len` > 3.0
+  - _Potencial_: sin este filtro IC_bueno=+0.019 (n=1155)
+
+### STREAK_MOM_5M#SOL#5min
+- **FILTRO** `py_entrada` < `0.5` → IC=-0.128 (n=41)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.5
+  - _Potencial_: sin este filtro IC_bueno=+0.007 (n=1437)
+
+### STREAK_MOM_5M#XRP#5min
+- **FILTRO** `py_entrada` < `0.5` → IC=-0.121 (n=27)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.5
+  - _Potencial_: sin este filtro IC_bueno=+0.007 (n=1244)
+
+- **FILTRO** `streak_len` > `3.0` → IC=-0.147 (n=15)
+
+  - _Acción_: SKIP cuando `streak_len` > 3.0
+  - _Potencial_: sin este filtro IC_bueno=+0.030 (n=1365)
+
+### STRUCT_NO_15M
+- **FILTRO** `hora_utc` > `4.0` → IC=-0.191 (n=40)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 4.0
+  - _Potencial_: sin este filtro IC_bueno=-0.062 (n=14)
+
+- **FILTRO** `py_entrada` < `0.455` → IC=-0.206 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.455
+  - _Potencial_: sin este filtro IC_bueno=-0.134 (n=39)
+
+### STRUCT_NO_15M#BTC#15min
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.167 (n=19)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=+0.020 (n=5988)
+
+### STRUCT_NO_15M#ETH#15min
+- **FILTRO** `hora_utc` < `15.0` → IC=-0.167 (n=25)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: SKIP cuando `hora_utc` < 15.0
+  - _Potencial_: sin este filtro IC_bueno=-0.107 (n=26)
+
+- **FILTRO** `hora_utc` > `4.0` → IC=-0.167 (n=37)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: SKIP cuando `hora_utc` > 4.0
+  - _Potencial_: sin este filtro IC_bueno=-0.062 (n=14)
+
+- **FILTRO** `py_entrada` < `0.455` → IC=-0.206 (n=15)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.455
+  - _Potencial_: sin este filtro IC_bueno=-0.105 (n=36)
+
+- **FILTRO** `libro_liquidez` < `6744.0765` → IC=-0.175 (n=38)
+
+  - _Acción_: SKIP cuando `libro_liquidez` < 6744.0765
+  - _Potencial_: sin este filtro IC_bueno=-0.033 (n=13)
+
+### STRUCT_NO_15M#SOL#15min
+- **FILTRO** `py_entrada` < `0.495` → IC=-0.159 (n=39)
+
+  - _Acción_: SKIP cuando `py_entrada` < 0.495
+  - _Potencial_: sin este filtro IC_bueno=+0.014 (n=3668)
+
+### UPDOWN_GBM#15min
+- **PATRÓN** `sigma_h` < `0.006` → IC=+0.184 (n=2393)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.92€ cuando `sigma_h` < 0.006 (IC base=+0.128)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.2354` → IC=+0.155 (n=7179)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.78€ cuando `drift_60min` |x|≤ 0.2354 (IC base=+0.128)
+
+- **PATRÓN** `drift_15min` |x|≤ `1.1336` → IC=+0.130 (n=7177)
+
+  - _Acción_: Kelly boost +0.65€ cuando `drift_15min` |x|≤ 1.1336 (IC base=+0.128)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.0646` → IC=+0.128 (n=7178)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +0.64€ cuando `delta_ratio_macro` |x|> 0.0646 (IC base=+0.128)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.0986` → IC=+0.137 (n=2271)
+
+  - _Acción_: Kelly boost +0.68€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.0986 (IC base=+0.128)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.138 (n=6629)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.69€ cuando `hora_utc` > 6.0 (IC base=+0.128)
+
+- **PATRÓN** `ibs_15` > `0.5455` → IC=+0.202 (n=6427)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.5455 (IC base=+0.128)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `18.959` → IC=+0.218 (n=1333)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 18.959 (IC base=+0.128)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.151 (n=3672)
+
+  - _Acción_: Kelly boost +0.75€ cuando `libro_spread` < 0.01 (IC base=+0.128)
+
+- **PATRÓN** `libro_liquidez` > `4291.5969` → IC=+0.171 (n=2393)
+
+  - _Acción_: Kelly boost +0.85€ cuando `libro_liquidez` > 4291.5969 (IC base=+0.128)
+
+### UPDOWN_GBM#60min
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.222 (n=16)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=+0.021 (n=2879)
+
+### UPDOWN_GBM#BTC#15min
+- **PATRÓN** `sigma_h` < `0.0033` → IC=+0.248 (n=323)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0033 (IC base=+0.205)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0763` → IC=+0.238 (n=426)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.0763 (IC base=+0.205)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.2638` → IC=+0.222 (n=322)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.2638 (IC base=+0.205)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.229 (n=890)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.205)
+
+- **PATRÓN** `ibs_15` > `0.7004` → IC=+0.272 (n=967)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.7004 (IC base=+0.205)
+
+- **PATRÓN** `dist_vwap_pct` > `0.4105` → IC=+0.227 (n=269)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.4105 (IC base=+0.205)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `18.076` → IC=+0.281 (n=299)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 18.076 (IC base=+0.205)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.207 (n=1252)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.205)
+
+- **PATRÓN** `libro_liquidez` > `11796.3974` → IC=+0.217 (n=645)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 11796.3974 (IC base=+0.205)
+
+### UPDOWN_GBM#ETH#15min
+- **PATRÓN** `sigma_h` < `0.0068` → IC=+0.148 (n=1093)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.74€ cuando `sigma_h` < 0.0068 (IC base=+0.131)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0668` → IC=+0.147 (n=548)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.74€ cuando `drift_60min` |x|≤ 0.0668 (IC base=+0.131)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.0811` → IC=+0.141 (n=1109)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +0.70€ cuando `delta_ratio_macro` |x|> 0.0811 (IC base=+0.131)
+
+- **PATRÓN** `hora_utc` > `16.0` → IC=+0.148 (n=498)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.74€ cuando `hora_utc` > 16.0 (IC base=+0.131)
+
+- **PATRÓN** `ibs_15` > `0.4753` → IC=+0.218 (n=1242)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.4753 (IC base=+0.131)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1261` → IC=+0.145 (n=767)
+
+  - _Acción_: Kelly boost +0.72€ cuando `dist_vwap_pct` > 0.1261 (IC base=+0.131)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `21.997` → IC=+0.282 (n=209)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 21.997 (IC base=+0.131)
+
+- **PATRÓN** `libro_liquidez` > `6089.1003` → IC=+0.176 (n=563)
+
+  - _Acción_: Kelly boost +0.88€ cuando `libro_liquidez` > 6089.1003 (IC base=+0.131)
+
+### UPDOWN_GBM#XRP#15min
+- **PATRÓN** `sigma_h` > `0.0116` → IC=+0.140 (n=1783)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.70€ cuando `sigma_h` > 0.0116 (IC base=+0.131)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.2402` → IC=+0.169 (n=1783)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.84€ cuando `drift_60min` |x|≤ 0.2402 (IC base=+0.131)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.0581` → IC=+0.133 (n=1783)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +0.66€ cuando `delta_ratio_macro` |x|> 0.0581 (IC base=+0.131)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.093` → IC=+0.177 (n=561)
+
+  - _Acción_: Kelly boost +0.88€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.093 (IC base=+0.131)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.140 (n=606)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.70€ cuando `hora_utc` > 17.0 (IC base=+0.131)
+
+- **PATRÓN** `hora_utc` < `14.0` → IC=+0.134 (n=1573)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +0.67€ cuando `hora_utc` < 14.0 (IC base=+0.131)
+
+- **PATRÓN** `ibs_15` > `0.6923` → IC=+0.226 (n=1190)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.6923 (IC base=+0.131)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2145` → IC=+0.136 (n=808)
+
+  - _Acción_: Kelly boost +0.68€ cuando `dist_vwap_pct` > 0.2145 (IC base=+0.131)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `20.791` → IC=+0.181 (n=302)
+
+  - _Acción_: Kelly boost +0.90€ cuando `sigma_ewma_delta_pct` > 20.791 (IC base=+0.131)
+
+### UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD
+- **PATRÓN** `sigma_h` > `0.0058` → IC=+0.376 (n=402)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0058 (IC base=+0.360)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1504` → IC=+0.362 (n=780)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1504 (IC base=+0.360)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.1417` → IC=+0.375 (n=592)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.1417 (IC base=+0.360)
+
+- **PATRÓN** `hora_utc` > `4.0` → IC=+0.369 (n=927)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 4.0 (IC base=+0.360)
+
+- **PATRÓN** `ibs_15` > `0.7856` → IC=+0.390 (n=886)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.7856 (IC base=+0.360)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2719` → IC=+0.377 (n=387)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2719 (IC base=+0.360)
+
+- **PATRÓN** `dist_vwap_pct` < `0.5705` → IC=+0.362 (n=998)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.5705 (IC base=+0.360)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `18.725` → IC=+0.382 (n=285)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 18.725 (IC base=+0.360)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.363 (n=1068)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.360)
+
+- **PATRÓN** `libro_liquidez` > `9867.9526` → IC=+0.369 (n=402)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 9867.9526 (IC base=+0.360)
+
+### UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#BTC#15min
+- **PATRÓN** `sigma_h` < `0.0028` → IC=+0.362 (n=143)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0028 (IC base=+0.357)
+
+- **PATRÓN** `sigma_h` > `0.005` → IC=+0.378 (n=195)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.005 (IC base=+0.357)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1527` → IC=+0.363 (n=377)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1527 (IC base=+0.357)
+
+- **PATRÓN** `drift_15min` |x|≤ `0.4231` → IC=+0.364 (n=189)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_15min` |x|≤ 0.4231 (IC base=+0.357)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.2147` → IC=+0.372 (n=194)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.2147 (IC base=+0.357)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.373 (n=393)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.357)
+
+- **PATRÓN** `ibs_15` > `0.8021` → IC=+0.377 (n=429)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.8021 (IC base=+0.357)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2565` → IC=+0.387 (n=193)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2565 (IC base=+0.357)
+
+- **PATRÓN** `dist_vwap_pct` < `0.5123` → IC=+0.357 (n=482)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.5123 (IC base=+0.357)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `6.506` → IC=+0.372 (n=264)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 6.506 (IC base=+0.357)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.360 (n=556)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.357)
+
+- **PATRÓN** `libro_liquidez` > `8445.1757` → IC=+0.372 (n=429)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 8445.1757 (IC base=+0.357)
+
+- **PATRÓN** `ballena_activa_n` < `396.0` → IC=+0.375 (n=254)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 396.0 (IC base=+0.357)
+
+### UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH#15min
+- **PATRÓN** `sigma_h` < `0.007` → IC=+0.365 (n=458)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.007 (IC base=+0.363)
+
+- **PATRÓN** `sigma_h` > `0.0055` → IC=+0.376 (n=305)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0055 (IC base=+0.363)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1063` → IC=+0.364 (n=306)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.1063 (IC base=+0.363)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.1252` → IC=+0.383 (n=306)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.1252 (IC base=+0.363)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.102` → IC=+0.376 (n=143)
+
+  - _Acción_: Kelly boost +1.00€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.102 (IC base=+0.363)
+
+- **PATRÓN** `hora_utc` > `4.0` → IC=+0.371 (n=486)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 4.0 (IC base=+0.363)
+
+- **PATRÓN** `hora_utc` < `6.0` → IC=+0.371 (n=215)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 6.0 (IC base=+0.363)
+
+- **PATRÓN** `ibs_15` > `0.7557` → IC=+0.400 (n=458)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.7557 (IC base=+0.363)
+
+- **PATRÓN** `dist_vwap_pct` > `0.4613` → IC=+0.371 (n=130)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.4613 (IC base=+0.363)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `21.848` → IC=+0.389 (n=106)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 21.848 (IC base=+0.363)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `6.341` → IC=+0.363 (n=342)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 6.341 (IC base=+0.363)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.364 (n=512)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.363)
+
+- **PATRÓN** `libro_liquidez` > `4442.5032` → IC=+0.367 (n=208)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 4442.5032 (IC base=+0.363)
+
+### UPDOWN_GBM_15M_TARDIO
+- **FILTRO** `sigma_h` > `0.0081` → IC=-0.207 (n=3269)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0081
+  - _Potencial_: sin este filtro IC_bueno=+0.029 (n=3270)
+
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.221 (n=2960)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=+0.020 (n=3579)
+
+- **PATRÓN** `ibs_15` > `0.6306` → IC=+0.276 (n=1415)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.6306 (IC base=-0.089)
+
+- **PATRÓN** `dist_vwap_pct` > `0.117` → IC=+0.207 (n=835)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.117 (IC base=-0.089)
+
+- **PATRÓN** `dist_vwap_pct` < `0.2672` → IC=+0.201 (n=1221)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.2672 (IC base=-0.089)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.2272` → IC=+0.270 (n=2212)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.2272 (IC base=+0.004)
+
+- **PATRÓN** `ibs_15` < `0.2875` → IC=+0.294 (n=5835)
+  - _Por qué funciona_: IBS bajo (precio cerca del mínimo) → sobreventa de corto plazo; BUY_NO menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` < 0.2875 (IC base=+0.004)
+
+- **PATRÓN** `dist_vwap_pct` > `0.7172` → IC=+0.269 (n=944)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.7172 (IC base=+0.004)
+
+- **PATRÓN** `ballena_activa_n` < `28.0` → IC=+0.256 (n=4449)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 28.0 (IC base=+0.004)
+
+### UPDOWN_GBM_15M_TARDIO#BTC#15min
+- **FILTRO** `pct_spot_vs_ref` |x|> `0.0466` → IC=-0.223 (n=3004)
+  - _Por qué funciona_: precio spot lejos de la referencia → señal GBM sobreextiende; riesgo de reversión
+  - _Acción_: SKIP cuando `pct_spot_vs_ref` |x|> 0.0466
+  - _Potencial_: sin este filtro IC_bueno=-0.088 (n=1483)
+
+- **FILTRO** `sigma_h` < `0.0042` → IC=-0.197 (n=1120)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0042
+  - _Potencial_: sin este filtro IC_bueno=-0.172 (n=3367)
+
+- **FILTRO** `sigma_ewma_delta_pct` > `22.161` → IC=-0.231 (n=623)
+
+  - _Acción_: SKIP cuando `sigma_ewma_delta_pct` > 22.161
+  - _Potencial_: sin este filtro IC_bueno=-0.170 (n=3864)
+
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.181 (n=114)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=-0.178 (n=4373)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.1422` → IC=+0.280 (n=225)
+
+  - _Acción_: Kelly boost +1.00€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.1422 (IC base=+0.065)
+
+- **PATRÓN** `ibs_15` > `0.8098` → IC=+0.322 (n=465)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.8098 (IC base=+0.065)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1071` → IC=+0.280 (n=339)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.1071 (IC base=+0.065)
+
+- **PATRÓN** `dist_vwap_pct` < `0.2502` → IC=+0.276 (n=472)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.2502 (IC base=+0.065)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `17.383` → IC=+0.122 (n=329)
+
+  - _Acción_: Kelly boost +0.61€ cuando `sigma_ewma_delta_pct` > 17.383 (IC base=+0.065)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.1558` → IC=+0.226 (n=60)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.1558 (IC base=-0.178)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.1389` → IC=+0.256 (n=39)
+
+  - _Acción_: Kelly boost +1.00€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.1389 (IC base=-0.178)
+
+- **PATRÓN** `ibs_15` < `0.6445` → IC=+0.285 (n=91)
+  - _Por qué funciona_: IBS bajo (precio cerca del mínimo) → sobreventa de corto plazo; BUY_NO menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` < 0.6445 (IC base=-0.178)
+
+- **PATRÓN** `dist_vwap_pct` < `0.0538` → IC=+0.250 (n=74)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.0538 (IC base=-0.178)
+
+- **PATRÓN** `ballena_activa_n` < `381.0` → IC=+0.285 (n=91)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ballena_activa_n` < 381.0 (IC base=-0.178)
+
+### UPDOWN_GBM_15M_TARDIO#ETH#15min
+- **FILTRO** `libro_spread` > `0.01` → IC=-0.132 (n=17)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.01
+  - _Potencial_: sin este filtro IC_bueno=+0.155 (n=928)
+
+- **PATRÓN** `sigma_h` < `0.0067` → IC=+0.162 (n=709)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.81€ cuando `sigma_h` < 0.0067 (IC base=+0.149)
+
+- **PATRÓN** `sigma_h` > `0.0053` → IC=+0.150 (n=473)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +0.75€ cuando `sigma_h` > 0.0053 (IC base=+0.149)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0716` → IC=+0.175 (n=312)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.88€ cuando `drift_60min` |x|≤ 0.0716 (IC base=+0.149)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.2962` → IC=+0.181 (n=563)
+
+  - _Acción_: Kelly boost +0.91€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.2962 (IC base=+0.149)
+
+- **PATRÓN** `hora_utc` > `11.0` → IC=+0.174 (n=508)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +0.87€ cuando `hora_utc` > 11.0 (IC base=+0.149)
+
+- **PATRÓN** `ibs_15` > `0.563` → IC=+0.241 (n=709)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.563 (IC base=+0.149)
+
+- **PATRÓN** `dist_vwap_pct` > `0.6666` → IC=+0.164 (n=141)
+
+  - _Acción_: Kelly boost +0.82€ cuando `dist_vwap_pct` > 0.6666 (IC base=+0.149)
+
+- **PATRÓN** `dist_vwap_pct` < `0.1597` → IC=+0.149 (n=543)
+
+  - _Acción_: Kelly boost +0.75€ cuando `dist_vwap_pct` < 0.1597 (IC base=+0.149)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `22.588` → IC=+0.246 (n=132)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 22.588 (IC base=+0.149)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.155 (n=928)
+
+  - _Acción_: Kelly boost +0.77€ cuando `libro_spread` < 0.01 (IC base=+0.149)
+
+- **PATRÓN** `libro_liquidez` > `5241.237` → IC=+0.172 (n=473)
+
+  - _Acción_: Kelly boost +0.86€ cuando `libro_liquidez` > 5241.237 (IC base=+0.149)
+
+- **PATRÓN** `sigma_h` < `0.0066` → IC=+0.253 (n=1766)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0066 (IC base=+0.236)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.4941` → IC=+0.244 (n=2649)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.4941 (IC base=+0.236)
+
+- **PATRÓN** `drift_15min` |x|≤ `0.8456` → IC=+0.247 (n=2331)
+
+  - _Acción_: Kelly boost +1.00€ cuando `drift_15min` |x|≤ 0.8456 (IC base=+0.236)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.2345` → IC=+0.263 (n=884)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.2345 (IC base=+0.236)
+
+- **PATRÓN** `hora_utc` > `17.0` → IC=+0.243 (n=975)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 17.0 (IC base=+0.236)
+
+- **PATRÓN** `hora_utc` < `6.0` → IC=+0.241 (n=1173)
+  - _Por qué funciona_: hora temprana → mercados cripto menos líquidos, spreads más amplios; edge real menor
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` < 6.0 (IC base=+0.236)
+
+- **PATRÓN** `ibs_15` < `0.3992` → IC=+0.265 (n=2649)
+  - _Por qué funciona_: IBS bajo (precio cerca del mínimo) → sobreventa de corto plazo; BUY_NO menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` < 0.3992 (IC base=+0.236)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2484` → IC=+0.250 (n=891)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2484 (IC base=+0.236)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `5.569` → IC=+0.246 (n=1146)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 5.569 (IC base=+0.236)
+
+- **PATRÓN** `sigma_ewma_delta_pct` < `12.23` → IC=+0.239 (n=2776)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` < 12.23 (IC base=+0.236)
+
+### UPDOWN_GBM_15M_TARDIO#SOL#15min
+- **FILTRO** `pct_spot_vs_ref` |x|> `0.2006` → IC=-0.305 (n=393)
+  - _Por qué funciona_: precio spot lejos de la referencia → señal GBM sobreextiende; riesgo de reversión
+  - _Acción_: SKIP cuando `pct_spot_vs_ref` |x|> 0.2006
+  - _Potencial_: sin este filtro IC_bueno=-0.175 (n=1181)
+
+- **FILTRO** `sigma_h` > `0.0113` → IC=-0.237 (n=535)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0113
+  - _Potencial_: sin este filtro IC_bueno=-0.193 (n=1039)
+
+- **FILTRO** `drift_60min` |x|> `0.1729` → IC=-0.280 (n=535)
+  - _Por qué funciona_: drift fuerte en 1h → el movimiento ya está priceado en Polymarket; edge agotado
+  - _Acción_: SKIP cuando `drift_60min` |x|> 0.1729
+  - _Potencial_: sin este filtro IC_bueno=-0.171 (n=1039)
+
+- **FILTRO** `drift_15min` |x|> `1.032` → IC=-0.308 (n=393)
+  - _Por qué funciona_: drift fuerte en 15min → momentum reciente ya en el precio Polymarket
+  - _Acción_: SKIP cuando `drift_15min` |x|> 1.032
+  - _Potencial_: sin este filtro IC_bueno=-0.175 (n=1181)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.1478` → IC=+0.188 (n=46)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +0.94€ cuando `delta_ratio_macro` |x|> 0.1478 (IC base=-0.208)
+
+- **PATRÓN** `ibs_15` > `0.9231` → IC=+0.380 (n=23)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.9231 (IC base=-0.208)
+
+- **PATRÓN** `dist_vwap_pct` < `0.4298` → IC=+0.158 (n=77)
+
+  - _Acción_: Kelly boost +0.79€ cuando `dist_vwap_pct` < 0.4298 (IC base=-0.208)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.2163` → IC=+0.256 (n=362)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.2163 (IC base=-0.024)
+
+- **PATRÓN** `ibs_15` < `0.3793` → IC=+0.300 (n=1086)
+  - _Por qué funciona_: IBS bajo (precio cerca del mínimo) → sobreventa de corto plazo; BUY_NO menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` < 0.3793 (IC base=-0.024)
+
+- **PATRÓN** `dist_vwap_pct` < `0.1989` → IC=+0.261 (n=992)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.1989 (IC base=-0.024)
+
+### UPDOWN_GBM_15M_TARDIO#XRP#15min
+- **FILTRO** `pct_spot_vs_ref` |x|> `0.1206` → IC=-0.279 (n=906)
+  - _Por qué funciona_: precio spot lejos de la referencia → señal GBM sobreextiende; riesgo de reversión
+  - _Acción_: SKIP cuando `pct_spot_vs_ref` |x|> 0.1206
+  - _Potencial_: sin este filtro IC_bueno=-0.162 (n=908)
+
+- **FILTRO** `drift_60min` |x|> `0.1284` → IC=-0.243 (n=616)
+  - _Por qué funciona_: drift fuerte en 1h → el movimiento ya está priceado en Polymarket; edge agotado
+  - _Acción_: SKIP cuando `drift_60min` |x|> 0.1284
+  - _Potencial_: sin este filtro IC_bueno=-0.208 (n=1198)
+
+- **FILTRO** `libro_spread` > `0.04` → IC=-0.265 (n=32)
+
+  - _Acción_: SKIP cuando `libro_spread` > 0.04
+  - _Potencial_: sin este filtro IC_bueno=-0.219 (n=1782)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.132` → IC=+0.196 (n=21)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +0.98€ cuando `delta_ratio_macro` |x|> 0.132 (IC base=-0.220)
+
+- **PATRÓN** `ibs_15` > `0.5856` → IC=+0.326 (n=21)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.5856 (IC base=-0.220)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.0707` → IC=+0.281 (n=1330)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.0707 (IC base=-0.007)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.0933` → IC=+0.283 (n=492)
+
+  - _Acción_: Kelly boost +1.00€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.0933 (IC base=-0.007)
+
+- **PATRÓN** `ibs_15` < `0.3333` → IC=+0.295 (n=1493)
+  - _Por qué funciona_: IBS bajo (precio cerca del mínimo) → sobreventa de corto plazo; BUY_NO menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` < 0.3333 (IC base=-0.007)
+
+- **PATRÓN** `dist_vwap_pct` > `1.0439` → IC=+0.326 (n=205)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 1.0439 (IC base=-0.007)
+
+### UPDOWN_GBM_ETH_15M_HORA7
+- **PATRÓN** `sigma_h` < `0.0064` → IC=+0.188 (n=62)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.94€ cuando `sigma_h` < 0.0064 (IC base=+0.111)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1843` → IC=+0.139 (n=70)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.69€ cuando `drift_60min` |x|≤ 0.1843 (IC base=+0.111)
+
+- **PATRÓN** `drift_15min` |x|≤ `0.7471` → IC=+0.167 (n=70)
+
+  - _Acción_: Kelly boost +0.83€ cuando `drift_15min` |x|≤ 0.7471 (IC base=+0.111)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.235` → IC=+0.181 (n=45)
+
+  - _Acción_: Kelly boost +0.90€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.235 (IC base=+0.111)
+
+- **PATRÓN** `ibs_15` > `0.8357` → IC=+0.324 (n=32)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.8357 (IC base=+0.111)
+
+- **PATRÓN** `dist_vwap_pct` < `0.0951` → IC=+0.211 (n=43)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.0951 (IC base=+0.111)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `20.341` → IC=+0.206 (n=15)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 20.341 (IC base=+0.111)
+
+- **PATRÓN** `ballena_activa_n` < `52.0` → IC=+0.156 (n=30)
+
+  - _Acción_: Kelly boost +0.78€ cuando `ballena_activa_n` < 52.0 (IC base=+0.111)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0868` → IC=+0.163 (n=84)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.81€ cuando `drift_60min` |x|≤ 0.0868 (IC base=+0.054)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1952` → IC=+0.128 (n=100)
+
+  - _Acción_: Kelly boost +0.64€ cuando `dist_vwap_pct` > 0.1952 (IC base=+0.054)
+
+### UPDOWN_GBM_ETH_15M_HORA7#ETH#15min
+- **PATRÓN** `sigma_h` < `0.0064` → IC=+0.188 (n=62)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +0.94€ cuando `sigma_h` < 0.0064 (IC base=+0.111)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.1843` → IC=+0.139 (n=70)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.69€ cuando `drift_60min` |x|≤ 0.1843 (IC base=+0.111)
+
+- **PATRÓN** `drift_15min` |x|≤ `0.7471` → IC=+0.167 (n=70)
+
+  - _Acción_: Kelly boost +0.83€ cuando `drift_15min` |x|≤ 0.7471 (IC base=+0.111)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.235` → IC=+0.181 (n=45)
+
+  - _Acción_: Kelly boost +0.90€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.235 (IC base=+0.111)
+
+- **PATRÓN** `ibs_15` > `0.8357` → IC=+0.324 (n=32)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.8357 (IC base=+0.111)
+
+- **PATRÓN** `dist_vwap_pct` < `0.0951` → IC=+0.211 (n=43)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` < 0.0951 (IC base=+0.111)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `20.341` → IC=+0.206 (n=15)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 20.341 (IC base=+0.111)
+
+- **PATRÓN** `ballena_activa_n` < `52.0` → IC=+0.156 (n=30)
+
+  - _Acción_: Kelly boost +0.78€ cuando `ballena_activa_n` < 52.0 (IC base=+0.111)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0868` → IC=+0.163 (n=84)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +0.81€ cuando `drift_60min` |x|≤ 0.0868 (IC base=+0.054)
+
+- **PATRÓN** `dist_vwap_pct` > `0.1952` → IC=+0.128 (n=100)
+
+  - _Acción_: Kelly boost +0.64€ cuando `dist_vwap_pct` > 0.1952 (IC base=+0.054)
+
+### UPDOWN_GBM_IBS_ALTO
+- **PATRÓN** `sigma_h` < `0.0036` → IC=+0.295 (n=535)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0036 (IC base=+0.284)
+
+- **PATRÓN** `sigma_h` > `0.0068` → IC=+0.295 (n=534)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0068 (IC base=+0.284)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0714` → IC=+0.303 (n=705)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.0714 (IC base=+0.284)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.0666` → IC=+0.286 (n=1602)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.0666 (IC base=+0.284)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.298 (n=1452)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.284)
+
+- **PATRÓN** `ibs_15` > `0.8351` → IC=+0.309 (n=1602)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.8351 (IC base=+0.284)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2773` → IC=+0.312 (n=678)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2773 (IC base=+0.284)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `22.521` → IC=+0.377 (n=347)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 22.521 (IC base=+0.284)
+
+- **PATRÓN** `libro_liquidez` > `12879.5491` → IC=+0.298 (n=534)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 12879.5491 (IC base=+0.284)
+
+### UPDOWN_GBM_IBS_ALTO#BTC#15min
+- **PATRÓN** `sigma_h` < `0.0032` → IC=+0.303 (n=282)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0032 (IC base=+0.275)
+
+- **PATRÓN** `sigma_h` > `0.0061` → IC=+0.275 (n=282)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0061 (IC base=+0.275)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.076` → IC=+0.289 (n=372)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.076 (IC base=+0.275)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.2673` → IC=+0.282 (n=282)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.2673 (IC base=+0.275)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.2216` → IC=+0.281 (n=514)
+
+  - _Acción_: Kelly boost +1.00€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.2216 (IC base=+0.275)
+
+- **PATRÓN** `hora_utc` > `6.0` → IC=+0.297 (n=776)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 6.0 (IC base=+0.275)
+
+- **PATRÓN** `ibs_15` > `0.8535` → IC=+0.303 (n=756)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.8535 (IC base=+0.275)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2624` → IC=+0.300 (n=353)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2624 (IC base=+0.275)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `22.43` → IC=+0.375 (n=198)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 22.43 (IC base=+0.275)
+
+- **PATRÓN** `libro_spread` < `0.01` → IC=+0.277 (n=1091)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_spread` < 0.01 (IC base=+0.275)
+
+- **PATRÓN** `libro_liquidez` > `14270.0308` → IC=+0.308 (n=384)
+
+  - _Acción_: Kelly boost +1.00€ cuando `libro_liquidez` > 14270.0308 (IC base=+0.275)
+
+### UPDOWN_GBM_IBS_ALTO#ETH#15min
+- **PATRÓN** `sigma_h` < `0.0046` → IC=+0.300 (n=333)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` < 0.0046 (IC base=+0.293)
+
+- **PATRÓN** `sigma_h` > `0.0056` → IC=+0.301 (n=505)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_h` > 0.0056 (IC base=+0.293)
+
+- **PATRÓN** `drift_60min` |x|≤ `0.0506` → IC=+0.324 (n=253)
+  - _Por qué funciona_: drift moderado → precio aún no ha reaccionado del todo; lag explotable
+  - _Acción_: Kelly boost +1.00€ cuando `drift_60min` |x|≤ 0.0506 (IC base=+0.293)
+
+- **PATRÓN** `delta_ratio_macro` |x|> `0.0634` → IC=+0.297 (n=757)
+  - _Por qué funciona_: flow macro dominante → el lado comprador/vendedor ya fijó el precio en Polymarket
+  - _Acción_: Kelly boost +1.00€ cuando `delta_ratio_macro` |x|> 0.0634 (IC base=+0.293)
+
+- **PATRÓN** `divergencia_cvd_spot_perp` |x|≤ `0.101` → IC=+0.312 (n=237)
+
+  - _Acción_: Kelly boost +1.00€ cuando `divergencia_cvd_spot_perp` |x|≤ 0.101 (IC base=+0.293)
+
+- **PATRÓN** `hora_utc` > `5.0` → IC=+0.302 (n=727)
+  - _Por qué funciona_: hora tardía/noche → sesión US cerrada, menos participantes informados; señales más ruidosas
+  - _Acción_: Kelly boost +1.00€ cuando `hora_utc` > 5.0 (IC base=+0.293)
+
+- **PATRÓN** `ibs_15` > `0.8444` → IC=+0.320 (n=758)
+  - _Por qué funciona_: IBS alto (precio cerca del máximo) → sobrecompra de corto plazo; BUY_YES menos fiable
+  - _Acción_: Kelly boost +1.00€ cuando `ibs_15` > 0.8444 (IC base=+0.293)
+
+- **PATRÓN** `dist_vwap_pct` > `0.2918` → IC=+0.318 (n=328)
+
+  - _Acción_: Kelly boost +1.00€ cuando `dist_vwap_pct` > 0.2918 (IC base=+0.293)
+
+- **PATRÓN** `sigma_ewma_delta_pct` > `22.521` → IC=+0.375 (n=150)
+
+  - _Acción_: Kelly boost +1.00€ cuando `sigma_ewma_delta_pct` > 22.521 (IC base=+0.293)
+
+### UPDOWN_OU_5M
+- **FILTRO** `divergencia_cvd_spot_perp` |x|> `0.1046` → IC=-0.169 (n=243)
+
+  - _Acción_: SKIP cuando `divergencia_cvd_spot_perp` |x|> 0.1046
+  - _Potencial_: sin este filtro IC_bueno=-0.082 (n=120)
+
+- **FILTRO** `ballena_activa_n` > `40.0` → IC=-0.150 (n=252)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 40.0
+  - _Potencial_: sin este filtro IC_bueno=-0.098 (n=125)
+
+- **FILTRO** `pct_spot_vs_ref` |x|> `0.1237` → IC=-0.214 (n=131)
+  - _Por qué funciona_: precio spot lejos de la referencia → señal GBM sobreextiende; riesgo de reversión
+  - _Acción_: SKIP cuando `pct_spot_vs_ref` |x|> 0.1237
+  - _Potencial_: sin este filtro IC_bueno=-0.081 (n=399)
+
+- **FILTRO** `sigma_h` > `0.007` → IC=-0.179 (n=132)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.007
+  - _Potencial_: sin este filtro IC_bueno=-0.092 (n=398)
+
+### UPDOWN_OU_5M#BNB#5min
+- **FILTRO** `sigma_h` < `0.0065` → IC=-0.450 (n=18)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0065
+  - _Potencial_: sin este filtro IC_bueno=-0.375 (n=6)
+
+- **FILTRO** `drift_15min` |x|> `0.2904` → IC=-0.447 (n=17)
+  - _Por qué funciona_: drift fuerte en 15min → momentum reciente ya en el precio Polymarket
+  - _Acción_: SKIP cuando `drift_15min` |x|> 0.2904
+  - _Potencial_: sin este filtro IC_bueno=-0.389 (n=7)
+
+- **FILTRO** `divergencia_cvd_spot_perp` |x|> `0.1682` → IC=-0.191 (n=40)
+
+  - _Acción_: SKIP cuando `divergencia_cvd_spot_perp` |x|> 0.1682
+  - _Potencial_: sin este filtro IC_bueno=-0.081 (n=41)
+
+- **FILTRO** `ballena_activa_n` > `13.0` → IC=-0.160 (n=48)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 13.0
+  - _Potencial_: sin este filtro IC_bueno=-0.054 (n=54)
+
+### UPDOWN_OU_5M#BTC#5min
+- **FILTRO** `delta_ratio_macro` |x|≤ `0.1442` → IC=-0.161 (n=57)
+  - _Por qué funciona_: flow macro débil → el mercado no ha procesado aún la presión; lag explotable
+  - _Acción_: SKIP cuando `delta_ratio_macro` |x|≤ 0.1442
+  - _Potencial_: sin este filtro IC_bueno=-0.046 (n=172)
+
+- **FILTRO** `drift_15min` |x|> `0.2798` → IC=-0.278 (n=25)
+  - _Por qué funciona_: drift fuerte en 15min → momentum reciente ya en el precio Polymarket
+  - _Acción_: SKIP cuando `drift_15min` |x|> 0.2798
+  - _Potencial_: sin este filtro IC_bueno=-0.077 (n=50)
+
+### UPDOWN_OU_5M#DOGE#5min
+- **FILTRO** `delta_ratio_macro` |x|≤ `0.2236` → IC=-0.237 (n=17)
+  - _Por qué funciona_: flow macro débil → el mercado no ha procesado aún la presión; lag explotable
+  - _Acción_: SKIP cuando `delta_ratio_macro` |x|≤ 0.2236
+  - _Potencial_: sin este filtro IC_bueno=-0.045 (n=9)
+
+### UPDOWN_OU_5M#ETH#5min
+- **FILTRO** `delta_ratio_macro` |x|≤ `0.1667` → IC=-0.167 (n=22)
+  - _Por qué funciona_: flow macro débil → el mercado no ha procesado aún la presión; lag explotable
+  - _Acción_: SKIP cuando `delta_ratio_macro` |x|≤ 0.1667
+  - _Potencial_: sin este filtro IC_bueno=-0.074 (n=45)
+
+- **FILTRO** `sigma_h` < `0.0052` → IC=-0.315 (n=25)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0052
+  - _Potencial_: sin este filtro IC_bueno=-0.300 (n=13)
+
+### UPDOWN_OU_5M#SOL#5min
+- **FILTRO** `pct_spot_vs_ref` |x|> `0.1546` → IC=-0.260 (n=23)
+  - _Por qué funciona_: precio spot lejos de la referencia → señal GBM sobreextiende; riesgo de reversión
+  - _Acción_: SKIP cuando `pct_spot_vs_ref` |x|> 0.1546
+  - _Potencial_: sin este filtro IC_bueno=-0.117 (n=45)
+
+- **FILTRO** `sigma_h` > `0.0104` → IC=-0.220 (n=23)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0104
+  - _Potencial_: sin este filtro IC_bueno=-0.138 (n=45)
+
+- **FILTRO** `drift_60min` |x|> `0.4093` → IC=-0.278 (n=16)
+  - _Por qué funciona_: drift fuerte en 1h → el movimiento ya está priceado en Polymarket; edge agotado
+  - _Acción_: SKIP cuando `drift_60min` |x|> 0.4093
+  - _Potencial_: sin este filtro IC_bueno=-0.130 (n=52)
+
+- **FILTRO** `ballena_activa_n` > `10.0` → IC=-0.235 (n=47)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 10.0
+  - _Potencial_: sin este filtro IC_bueno=+0.000 (n=16)
+
+- **FILTRO** `pct_spot_vs_ref` |x|> `0.1446` → IC=-0.315 (n=25)
+  - _Por qué funciona_: precio spot lejos de la referencia → señal GBM sobreextiende; riesgo de reversión
+  - _Acción_: SKIP cuando `pct_spot_vs_ref` |x|> 0.1446
+  - _Potencial_: sin este filtro IC_bueno=-0.115 (n=50)
+
+- **FILTRO** `sigma_h` > `0.0083` → IC=-0.400 (n=18)
+  - _Por qué funciona_: alta volatilidad → el modelo GBM sobreestima la señal; el mercado es más aleatorio
+  - _Acción_: SKIP cuando `sigma_h` > 0.0083
+  - _Potencial_: sin este filtro IC_bueno=-0.110 (n=57)
+
+- **FILTRO** `sigma_h` < `0.0051` → IC=-0.250 (n=18)
+  - _Por qué funciona_: baja volatilidad → señal GBM más fiable; el spread de Polymarket cubre mejor el edge
+  - _Acción_: SKIP cuando `sigma_h` < 0.0051
+  - _Potencial_: sin este filtro IC_bueno=-0.161 (n=57)
+
+- **FILTRO** `ballena_activa_n` > `3.0` → IC=-0.200 (n=38)
+
+  - _Acción_: SKIP cuando `ballena_activa_n` > 3.0
+  - _Potencial_: sin este filtro IC_bueno=-0.062 (n=14)
+
+### WEEKLY_PRICE
+- **PATRÓN** `ratio` < `0.9868` → IC=+0.250 (n=583)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ratio` < 0.9868 (IC base=+0.121)
+
+- **PATRÓN** `T_h` > `120.9212` → IC=+0.346 (n=3658)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 120.9212 (IC base=+0.326)
+
+- **PATRÓN** `ratio` > `1.0002` → IC=+0.304 (n=1103)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ratio` > 1.0002 (IC base=+0.326)
+
+### WEEKLY_PRICE#BTC
+- **PATRÓN** `ratio` < `0.9756` → IC=+0.190 (n=217)
+
+  - _Acción_: Kelly boost +0.95€ cuando `ratio` < 0.9756 (IC base=+0.063)
+
+- **PATRÓN** `T_h` > `111.9836` → IC=+0.312 (n=1378)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 111.9836 (IC base=+0.293)
+
+- **PATRÓN** `ratio` > `1.0419` → IC=+0.449 (n=195)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ratio` > 1.0419 (IC base=+0.293)
+
+### WEEKLY_PRICE#ETH
+- **PATRÓN** `ratio` < `0.9775` → IC=+0.361 (n=293)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ratio` < 0.9775 (IC base=+0.185)
+
+- **PATRÓN** `T_h` > `115.2222` → IC=+0.341 (n=1347)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 115.2222 (IC base=+0.310)
+
+- **PATRÓN** `ratio` > `1.0206` → IC=+0.415 (n=341)
+
+  - _Acción_: Kelly boost +1.00€ cuando `ratio` > 1.0206 (IC base=+0.310)
+
+### WEEKLY_PRICE#SOL
+- **PATRÓN** `T_h` > `146.1038` → IC=+0.410 (n=319)
+
+  - _Acción_: Kelly boost +1.00€ cuando `T_h` > 146.1038 (IC base=+0.395)
 
 ## Estrategias nuevas sugeridas
 _Derivadas de los patrones aprendidos:_
 
-_Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
+- **H-IBS-UPDOWN_GBM#15min**: dentro de BUY_YES, IBS > 0.5455 sube el IC de +0.128 a +0.202 en UPDOWN_GBM#15min (n=6427). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM#BTC#15min**: dentro de BUY_YES, IBS > 0.7004 sube el IC de +0.205 a +0.272 en UPDOWN_GBM#BTC#15min (n=967). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM#ETH#15min**: dentro de BUY_YES, IBS > 0.4753 sube el IC de +0.131 a +0.218 en UPDOWN_GBM#ETH#15min (n=1242). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM#XRP#15min**: dentro de BUY_YES, IBS > 0.6923 sube el IC de +0.131 a +0.226 en UPDOWN_GBM#XRP#15min (n=1190). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO**: dentro de BUY_YES, IBS > 0.6306 sube el IC de -0.089 a +0.276 en UPDOWN_GBM_15M_TARDIO (n=1415). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO**: dentro de BUY_NO, IBS < 0.2875 sube el IC de +0.004 a +0.294 en UPDOWN_GBM_15M_TARDIO (n=5835). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#BTC#15min**: dentro de BUY_YES, IBS > 0.8098 sube el IC de +0.065 a +0.322 en UPDOWN_GBM_15M_TARDIO#BTC#15min (n=465). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#BTC#15min**: dentro de BUY_NO, IBS < 0.6445 sube el IC de -0.178 a +0.285 en UPDOWN_GBM_15M_TARDIO#BTC#15min (n=91). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#ETH#15min**: dentro de BUY_YES, IBS > 0.563 sube el IC de +0.149 a +0.241 en UPDOWN_GBM_15M_TARDIO#ETH#15min (n=709). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#ETH#15min**: dentro de BUY_NO, IBS < 0.3992 sube el IC de +0.236 a +0.265 en UPDOWN_GBM_15M_TARDIO#ETH#15min (n=2649). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#SOL#15min**: dentro de BUY_YES, IBS > 0.9231 sube el IC de -0.208 a +0.380 en UPDOWN_GBM_15M_TARDIO#SOL#15min (n=23). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#SOL#15min**: dentro de BUY_NO, IBS < 0.3793 sube el IC de -0.024 a +0.300 en UPDOWN_GBM_15M_TARDIO#SOL#15min (n=1086). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#XRP#15min**: dentro de BUY_YES, IBS > 0.5856 sube el IC de -0.220 a +0.326 en UPDOWN_GBM_15M_TARDIO#XRP#15min (n=21). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_TARDIO#XRP#15min**: dentro de BUY_NO, IBS < 0.3333 sube el IC de -0.007 a +0.295 en UPDOWN_GBM_15M_TARDIO#XRP#15min (n=1493). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_ETH_15M_HORA7**: dentro de BUY_YES, IBS > 0.8357 sube el IC de +0.111 a +0.324 en UPDOWN_GBM_ETH_15M_HORA7 (n=32). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_ETH_15M_HORA7#ETH#15min**: dentro de BUY_YES, IBS > 0.8357 sube el IC de +0.111 a +0.324 en UPDOWN_GBM_ETH_15M_HORA7#ETH#15min (n=32). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_IBS_ALTO**: dentro de BUY_YES, IBS > 0.8351 sube el IC de +0.284 a +0.309 en UPDOWN_GBM_IBS_ALTO (n=1602). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_IBS_ALTO#BTC#15min**: dentro de BUY_YES, IBS > 0.8535 sube el IC de +0.275 a +0.303 en UPDOWN_GBM_IBS_ALTO#BTC#15min (n=756). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_IBS_ALTO#ETH#15min**: dentro de BUY_YES, IBS > 0.8444 sube el IC de +0.293 a +0.320 en UPDOWN_GBM_IBS_ALTO#ETH#15min (n=758). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD**: dentro de BUY_YES, IBS > 0.7856 sube el IC de +0.360 a +0.390 en UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD (n=886). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#BTC#15min**: dentro de BUY_YES, IBS > 0.8021 sube el IC de +0.357 a +0.377 en UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#BTC#15min (n=429). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
+- **H-IBS-UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH#15min**: dentro de BUY_YES, IBS > 0.7557 sube el IC de +0.363 a +0.400 en UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH#15min (n=458). Ya aplicado como kelly_boost=+1.00€ automático (shadow) — no es señal de reversión a la dirección contraria.
 
 ## Estado de aprendizaje por estrategia
 
@@ -70,41 +7171,41 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ CANDIDATA9_BOT_CONSENSO#SOL#5min | 119 | -0.045 | -14.09€ | 0 | 0 |
 | ✅ CANDIDATA9_BOT_CONSENSO#XRP | 66 | -0.191 | -10.49€ | 0 | 0 |
 | ✅ CANDIDATA9_BOT_CONSENSO#XRP#5min | 66 | -0.191 | -10.49€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO | 231481 | +0.111 | -9474.46€ | 0 | 6 |
-| ✅ FAVORITO_CONFIRMADO#15min | 24650 | +0.176 | -846.92€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO | 231497 | +0.111 | -9468.04€ | 0 | 6 |
+| ✅ FAVORITO_CONFIRMADO#15min | 24651 | +0.176 | -845.88€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#240min | 1088 | +0.029 | -79.85€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#5min | 192635 | +0.105 | -8083.23€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#5min | 192650 | +0.105 | -8077.85€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#60min | 13108 | +0.095 | -464.47€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BNB | 31924 | +0.101 | -2332.03€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BNB | 31926 | +0.101 | -2330.67€ | 0 | 0 |
 | 🚫 FAVORITO_CONFIRMADO#BNB#15min | 92 | -0.202 | +7.23€ | 0 | 0 |
 | 🚫 FAVORITO_CONFIRMADO#BNB#240min | 15 | -0.243 | -11.78€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BNB#5min | 31792 | +0.102 | -2349.94€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BNB#5min | 31794 | +0.102 | -2348.58€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#BNB#60min | 25 | +0.130 | +22.46€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BTC | 43091 | +0.121 | -779.58€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BTC | 43094 | +0.121 | -778.97€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#BTC#15min | 5873 | +0.172 | -273.64€ | 0 | 9 |
 | ✅ FAVORITO_CONFIRMADO#BTC#240min | 42 | -0.114 | -22.23€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#BTC#5min | 31883 | +0.118 | -295.46€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#BTC#5min | 31886 | +0.118 | -294.86€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#BTC#60min | 5293 | +0.082 | -188.25€ | 1 | 3 |
-| ✅ FAVORITO_CONFIRMADO#DOGE | 32001 | +0.099 | -2146.39€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#DOGE | 32003 | +0.099 | -2144.78€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#DOGE#15min | 125 | -0.106 | +21.12€ | 0 | 0 |
 | 🚫 FAVORITO_CONFIRMADO#DOGE#240min | 15 | -0.243 | -11.19€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#DOGE#5min | 31832 | +0.100 | -2169.35€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#DOGE#5min | 31834 | +0.100 | -2167.74€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#DOGE#60min | 29 | -0.048 | +13.03€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#ETH | 49523 | +0.122 | -1096.68€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#ETH | 49527 | +0.122 | -1095.78€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#ETH#15min | 12191 | +0.176 | -361.73€ | 1 | 6 |
 | ✅ FAVORITO_CONFIRMADO#ETH#240min | 12 | -0.129 | -8.57€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#ETH#5min | 32418 | +0.105 | -613.23€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#ETH#60min | 4902 | +0.101 | -113.15€ | 0 | 6 |
-| ✅ FAVORITO_CONFIRMADO#SOL | 43008 | +0.110 | -1742.78€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#SOL#15min | 6267 | +0.195 | -263.81€ | 0 | 7 |
+| ✅ FAVORITO_CONFIRMADO#ETH#5min | 32422 | +0.105 | -612.33€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#ETH#60min | 4902 | +0.101 | -113.15€ | 0 | 5 |
+| ✅ FAVORITO_CONFIRMADO#SOL | 43011 | +0.110 | -1742.01€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#SOL#15min | 6268 | +0.195 | -262.78€ | 0 | 7 |
 | ✅ FAVORITO_CONFIRMADO#SOL#240min | 991 | +0.052 | -25.88€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#SOL#5min | 32894 | +0.096 | -1251.71€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#SOL#5min | 32896 | +0.096 | -1251.98€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#SOL#60min | 2856 | +0.110 | -201.38€ | 1 | 4 |
-| ✅ FAVORITO_CONFIRMADO#XRP | 31934 | +0.106 | -1377.01€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO#XRP | 31936 | +0.106 | -1375.83€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#XRP#15min | 102 | -0.125 | +23.90€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO#XRP#240min | 13 | -0.022 | -0.19€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO#XRP#5min | 31816 | +0.107 | -1403.54€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION | 37829 | +0.186 | -3036.93€ | 2 | 5 |
+| ✅ FAVORITO_CONFIRMADO#XRP#5min | 31818 | +0.107 | -1402.37€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION | 37829 | +0.186 | -3036.93€ | 1 | 5 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#15min | 37829 | +0.186 | -3036.93€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB | 8592 | +0.153 | -1131.16€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#BNB#15min | 8592 | +0.153 | -1131.16€ | 0 | 2 |
@@ -130,26 +7231,26 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ FAVORITO_CONFIRMADO_15MIN_EXTREMO#SOL#15min | 274 | +0.402 | -21.53€ | 0 | 2 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_EXTREMO#XRP | 5 | +0.018 | -2.82€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_15MIN_EXTREMO#XRP#15min | 5 | +0.018 | -2.82€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 133905 | +0.198 | -9922.47€ | 3 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#5min | 133905 | +0.198 | -9922.47€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB | 23277 | +0.173 | -2840.45€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min | 23277 | +0.173 | -2840.45€ | 0 | 3 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC | 21574 | +0.223 | -706.70€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min | 21574 | +0.223 | -706.70€ | 0 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE | 22931 | +0.179 | -2423.95€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min | 22931 | +0.179 | -2423.95€ | 0 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH | 21771 | +0.217 | -857.18€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min | 21771 | +0.217 | -857.18€ | 1 | 3 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL | 22069 | +0.205 | -1301.53€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min | 22069 | +0.205 | -1301.53€ | 2 | 2 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP | 22283 | +0.195 | -1792.67€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min | 22283 | +0.195 | -1792.67€ | 0 | 3 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA | 52147 | +0.118 | +613.58€ | 0 | 3 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#5min | 52147 | +0.118 | +613.58€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE | 25956 | +0.119 | +398.16€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min | 25956 | +0.119 | +398.16€ | 0 | 4 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP | 26191 | +0.117 | +215.42€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min | 26191 | +0.117 | +215.42€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION | 133916 | +0.198 | -9925.68€ | 3 | 2 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#5min | 133916 | +0.198 | -9925.68€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB | 23279 | +0.173 | -2841.09€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min | 23279 | +0.173 | -2841.09€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC | 21575 | +0.223 | -706.29€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min | 21575 | +0.223 | -706.29€ | 0 | 2 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE | 22933 | +0.179 | -2424.67€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min | 22933 | +0.179 | -2424.67€ | 0 | 2 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH | 21773 | +0.217 | -857.88€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min | 21773 | +0.217 | -857.88€ | 1 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL | 22071 | +0.205 | -1302.37€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min | 22071 | +0.205 | -1302.37€ | 2 | 2 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP | 22285 | +0.195 | -1793.37€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#XRP#5min | 22285 | +0.195 | -1793.37€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA | 52149 | +0.118 | +615.19€ | 0 | 3 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#5min | 52149 | +0.118 | +615.19€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE | 25957 | +0.119 | +399.00€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min | 25957 | +0.119 | +399.00€ | 0 | 4 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP | 26192 | +0.117 | +216.19€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min | 26192 | +0.117 | +216.19€ | 0 | 3 |
 | ✅ FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION | 2717 | +0.294 | -7.95€ | 0 | 3 |
 | ✅ FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#60min | 2717 | +0.294 | -7.95€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_60MIN_ALTACONVICCION#BTC | 1243 | +0.283 | -25.31€ | 0 | 0 |
@@ -176,100 +7277,100 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#ETH#60min | 1419 | +0.068 | -58.36€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#SOL | 352 | +0.025 | -48.82€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#SOL#240min | 352 | +0.025 | -48.82€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0 | 107309 | +0.101 | -2168.71€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#15min | 8728 | +0.097 | +203.60€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#5min | 98581 | +0.101 | -2372.31€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC | 58510 | +0.105 | -447.63€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#15min | 8728 | +0.097 | +203.60€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | 49782 | +0.106 | -651.23€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH | 23219 | +0.110 | -55.57€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH#5min | 23219 | +0.110 | -55.57€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL | 25580 | +0.082 | -1665.51€ | 0 | 0 |
-| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL#5min | 25580 | +0.082 | -1665.51€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0 | 107318 | +0.101 | -2167.06€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#15min | 8729 | +0.097 | +204.44€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#5min | 98589 | +0.101 | -2371.50€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC | 58515 | +0.105 | -447.35€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#15min | 8729 | +0.097 | +204.44€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min | 49786 | +0.106 | -651.79€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH | 23221 | +0.110 | -53.96€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH#5min | 23221 | +0.110 | -53.96€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL | 25582 | +0.082 | -1665.74€ | 0 | 0 |
+| ✅ FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL#5min | 25582 | +0.082 | -1665.74€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION | 1016 | +0.149 | -105.62€ | 2 | 3 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#15min | 1016 | +0.149 | -105.62€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL | 1016 | +0.149 | -105.62€ | 0 | 0 |
 | ✅ FAVORITO_CONFIRMADO_SOL_ALTACONVICCION#SOL#15min | 1016 | +0.149 | -105.62€ | 2 | 3 |
-| ✅ GBM_LATE_15M | 73053 | +0.103 | +41184.96€ | 0 | 17 |
-| ✅ GBM_LATE_15M#15min | 73053 | +0.103 | +41184.96€ | 0 | 0 |
-| ✅ GBM_LATE_15M#BNB | 12195 | +0.223 | +10388.09€ | 0 | 0 |
-| ✅ GBM_LATE_15M#BNB#15min | 12195 | +0.223 | +10388.09€ | 0 | 20 |
-| ✅ GBM_LATE_15M#BTC | 11456 | +0.176 | +9234.04€ | 0 | 0 |
-| ✅ GBM_LATE_15M#BTC#15min | 11456 | +0.176 | +9234.04€ | 0 | 22 |
-| ✅ GBM_LATE_15M#DOGE | 13088 | +0.206 | +10275.07€ | 0 | 0 |
-| ✅ GBM_LATE_15M#DOGE#15min | 13088 | +0.206 | +10275.07€ | 0 | 20 |
-| ✅ GBM_LATE_15M#ETH | 9644 | +0.067 | +3436.67€ | 0 | 0 |
-| ✅ GBM_LATE_15M#ETH#15min | 9644 | +0.067 | +3436.67€ | 1 | 20 |
-| ✅ GBM_LATE_15M#SOL | 10100 | -0.023 | +2641.18€ | 0 | 0 |
-| ✅ GBM_LATE_15M#SOL#15min | 10100 | -0.023 | +2641.18€ | 3 | 13 |
-| ✅ GBM_LATE_15M#XRP | 16570 | -0.019 | +5209.91€ | 0 | 0 |
-| ✅ GBM_LATE_15M#XRP#15min | 16570 | -0.019 | +5209.91€ | 2 | 10 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR | 77981 | +0.089 | +45832.88€ | 0 | 16 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#15min | 77981 | +0.089 | +45832.88€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB | 15180 | -0.002 | +7935.59€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB#15min | 15180 | -0.002 | +7935.59€ | 3 | 8 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC | 16696 | +0.008 | +4666.05€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC#15min | 16696 | +0.008 | +4666.05€ | 0 | 13 |
+| ✅ GBM_LATE_15M | 73063 | +0.103 | +41187.55€ | 0 | 17 |
+| ✅ GBM_LATE_15M#15min | 73063 | +0.103 | +41187.55€ | 0 | 0 |
+| ✅ GBM_LATE_15M#BNB | 12197 | +0.223 | +10388.01€ | 0 | 0 |
+| ✅ GBM_LATE_15M#BNB#15min | 12197 | +0.223 | +10388.01€ | 0 | 20 |
+| ✅ GBM_LATE_15M#BTC | 11458 | +0.176 | +9233.70€ | 0 | 0 |
+| ✅ GBM_LATE_15M#BTC#15min | 11458 | +0.176 | +9233.70€ | 0 | 22 |
+| ✅ GBM_LATE_15M#DOGE | 13090 | +0.206 | +10274.99€ | 0 | 0 |
+| ✅ GBM_LATE_15M#DOGE#15min | 13090 | +0.206 | +10274.99€ | 0 | 20 |
+| ✅ GBM_LATE_15M#ETH | 9645 | +0.067 | +3438.26€ | 0 | 0 |
+| ✅ GBM_LATE_15M#ETH#15min | 9645 | +0.067 | +3438.26€ | 1 | 19 |
+| ✅ GBM_LATE_15M#SOL | 10101 | -0.023 | +2642.29€ | 0 | 0 |
+| ✅ GBM_LATE_15M#SOL#15min | 10101 | -0.023 | +2642.29€ | 3 | 13 |
+| ✅ GBM_LATE_15M#XRP | 16572 | -0.019 | +5210.30€ | 0 | 0 |
+| ✅ GBM_LATE_15M#XRP#15min | 16572 | -0.019 | +5210.30€ | 2 | 10 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR | 77989 | +0.089 | +45830.51€ | 0 | 16 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#15min | 77989 | +0.089 | +45830.51€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB | 15182 | -0.002 | +7935.99€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BNB#15min | 15182 | -0.002 | +7935.99€ | 3 | 8 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC | 16697 | +0.008 | +4664.98€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#BTC#15min | 16697 | +0.008 | +4664.98€ | 0 | 12 |
 | ✅ GBM_LATE_15M_ESPACIO_ATR#DOGE | 10367 | +0.295 | +11844.90€ | 0 | 0 |
 | ✅ GBM_LATE_15M_ESPACIO_ATR#DOGE#15min | 10367 | +0.295 | +11844.90€ | 0 | 22 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH | 15000 | +0.022 | +4918.20€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH#15min | 15000 | +0.022 | +4918.20€ | 0 | 17 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL | 11806 | +0.054 | +5615.97€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL#15min | 11806 | +0.054 | +5615.97€ | 3 | 13 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP | 8932 | +0.312 | +10852.18€ | 0 | 0 |
-| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP#15min | 8932 | +0.312 | +10852.18€ | 0 | 21 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE | 57445 | +0.180 | +48029.63€ | 0 | 20 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#15min | 57445 | +0.180 | +48029.63€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB | 8735 | +0.238 | +8070.78€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB#15min | 8735 | +0.238 | +8070.78€ | 0 | 21 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC | 9210 | +0.142 | +7035.38€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC#15min | 9210 | +0.142 | +7035.38€ | 0 | 23 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#DOGE | 9229 | +0.223 | +7969.51€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#DOGE#15min | 9229 | +0.223 | +7969.51€ | 0 | 19 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH | 9824 | +0.133 | +7840.38€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH#15min | 9824 | +0.133 | +7840.38€ | 0 | 23 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL | 10815 | +0.125 | +8502.81€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL#15min | 10815 | +0.125 | +8502.81€ | 0 | 22 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP | 9632 | +0.230 | +8610.77€ | 0 | 0 |
-| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP#15min | 9632 | +0.230 | +8610.77€ | 0 | 25 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO | 15959 | +0.126 | +8183.86€ | 0 | 15 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO#15min | 15959 | +0.126 | +8183.86€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH | 15002 | +0.022 | +4918.35€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#ETH#15min | 15002 | +0.022 | +4918.35€ | 0 | 17 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL | 11808 | +0.054 | +5616.16€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#SOL#15min | 11808 | +0.054 | +5616.16€ | 3 | 12 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP | 8933 | +0.312 | +10850.14€ | 0 | 0 |
+| ✅ GBM_LATE_15M_ESPACIO_ATR#XRP#15min | 8933 | +0.312 | +10850.14€ | 0 | 21 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE | 57452 | +0.180 | +48038.26€ | 0 | 20 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#15min | 57452 | +0.180 | +48038.26€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB | 8736 | +0.238 | +8072.74€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BNB#15min | 8736 | +0.238 | +8072.74€ | 0 | 21 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC | 9211 | +0.142 | +7037.08€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#BTC#15min | 9211 | +0.142 | +7037.08€ | 0 | 23 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#DOGE | 9230 | +0.223 | +7971.47€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#DOGE#15min | 9230 | +0.223 | +7971.47€ | 0 | 19 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH | 9825 | +0.133 | +7842.01€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#ETH#15min | 9825 | +0.133 | +7842.01€ | 0 | 22 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL | 10817 | +0.125 | +8502.23€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#SOL#15min | 10817 | +0.125 | +8502.23€ | 0 | 22 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP | 9633 | +0.230 | +8612.73€ | 0 | 0 |
+| ✅ GBM_LATE_15M_MULTIHORIZONTE#XRP#15min | 9633 | +0.230 | +8612.73€ | 0 | 25 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO | 15964 | +0.126 | +8184.15€ | 0 | 15 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO#15min | 15964 | +0.126 | +8184.15€ | 0 | 0 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#BNB | 681 | +0.160 | +441.77€ | 0 | 0 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#BNB#15min | 681 | +0.160 | +441.77€ | 0 | 0 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO#BTC | 4307 | +0.128 | +2295.44€ | 0 | 0 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO#BTC#15min | 4307 | +0.128 | +2295.44€ | 0 | 15 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO#BTC | 4309 | +0.128 | +2294.98€ | 0 | 0 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO#BTC#15min | 4309 | +0.128 | +2294.98€ | 0 | 15 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#DOGE | 621 | +0.145 | +325.96€ | 0 | 0 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#DOGE#15min | 621 | +0.145 | +325.96€ | 0 | 0 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO#ETH | 4554 | +0.125 | +2336.22€ | 0 | 0 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO#ETH#15min | 4554 | +0.125 | +2336.22€ | 0 | 15 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO#SOL | 4299 | +0.103 | +1842.72€ | 0 | 0 |
-| ✅ GBM_LATE_15M_PYCONFIRMADO#SOL#15min | 4299 | +0.103 | +1842.72€ | 0 | 14 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO#ETH | 4556 | +0.125 | +2335.66€ | 0 | 0 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO#ETH#15min | 4556 | +0.125 | +2335.66€ | 0 | 15 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO#SOL | 4300 | +0.103 | +1844.03€ | 0 | 0 |
+| ✅ GBM_LATE_15M_PYCONFIRMADO#SOL#15min | 4300 | +0.103 | +1844.03€ | 0 | 14 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#XRP | 1497 | +0.166 | +941.74€ | 0 | 0 |
 | ✅ GBM_LATE_15M_PYCONFIRMADO#XRP#15min | 1497 | +0.166 | +941.74€ | 0 | 21 |
-| ✅ GBM_LATE_15M_TARDIO | 73573 | +0.190 | +61537.74€ | 0 | 19 |
-| ✅ GBM_LATE_15M_TARDIO#15min | 73573 | +0.190 | +61537.74€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#BNB | 11652 | +0.248 | +11147.11€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#BNB#15min | 11652 | +0.248 | +11147.11€ | 0 | 19 |
-| ✅ GBM_LATE_15M_TARDIO#BTC | 11806 | +0.144 | +8680.01€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#BTC#15min | 11806 | +0.144 | +8680.01€ | 0 | 23 |
-| ✅ GBM_LATE_15M_TARDIO#DOGE | 12464 | +0.232 | +11147.94€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#DOGE#15min | 12464 | +0.232 | +11147.94€ | 0 | 20 |
-| ✅ GBM_LATE_15M_TARDIO#ETH | 12228 | +0.146 | +9331.32€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#ETH#15min | 12228 | +0.146 | +9331.32€ | 0 | 25 |
-| ✅ GBM_LATE_15M_TARDIO#SOL | 12952 | +0.132 | +9667.67€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#SOL#15min | 12952 | +0.132 | +9667.67€ | 0 | 20 |
-| ✅ GBM_LATE_15M_TARDIO#XRP | 12471 | +0.240 | +11563.71€ | 0 | 0 |
-| ✅ GBM_LATE_15M_TARDIO#XRP#15min | 12471 | +0.240 | +11563.71€ | 0 | 22 |
-| ✅ GBM_LATE_5M | 18271 | +0.221 | +15505.24€ | 0 | 26 |
-| ✅ GBM_LATE_5M#5min | 18271 | +0.221 | +15505.24€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO | 73584 | +0.190 | +61534.77€ | 0 | 19 |
+| ✅ GBM_LATE_15M_TARDIO#15min | 73584 | +0.190 | +61534.77€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#BNB | 11654 | +0.248 | +11147.03€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#BNB#15min | 11654 | +0.248 | +11147.03€ | 0 | 21 |
+| ✅ GBM_LATE_15M_TARDIO#BTC | 11807 | +0.144 | +8677.97€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#BTC#15min | 11807 | +0.144 | +8677.97€ | 0 | 23 |
+| ✅ GBM_LATE_15M_TARDIO#DOGE | 12466 | +0.232 | +11147.86€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#DOGE#15min | 12466 | +0.232 | +11147.86€ | 0 | 20 |
+| ✅ GBM_LATE_15M_TARDIO#ETH | 12230 | +0.146 | +9331.20€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#ETH#15min | 12230 | +0.146 | +9331.20€ | 0 | 24 |
+| ✅ GBM_LATE_15M_TARDIO#SOL | 12954 | +0.131 | +9667.10€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#SOL#15min | 12954 | +0.131 | +9667.10€ | 0 | 20 |
+| ✅ GBM_LATE_15M_TARDIO#XRP | 12473 | +0.240 | +11563.63€ | 0 | 0 |
+| ✅ GBM_LATE_15M_TARDIO#XRP#15min | 12473 | +0.240 | +11563.63€ | 0 | 22 |
+| ✅ GBM_LATE_5M | 18274 | +0.221 | +15507.00€ | 0 | 26 |
+| ✅ GBM_LATE_5M#5min | 18274 | +0.221 | +15507.00€ | 0 | 0 |
 | ✅ GBM_LATE_5M#BNB | 1971 | +0.254 | +1924.00€ | 0 | 0 |
 | ✅ GBM_LATE_5M#BNB#5min | 1971 | +0.254 | +1924.00€ | 0 | 0 |
-| ✅ GBM_LATE_5M#BTC | 3481 | +0.211 | +2971.04€ | 0 | 0 |
-| ✅ GBM_LATE_5M#BTC#5min | 3481 | +0.211 | +2971.04€ | 0 | 24 |
-| ✅ GBM_LATE_5M#DOGE | 2054 | +0.218 | +1709.92€ | 0 | 0 |
-| ✅ GBM_LATE_5M#DOGE#5min | 2054 | +0.218 | +1709.92€ | 0 | 22 |
-| ✅ GBM_LATE_5M#ETH | 5146 | +0.211 | +4044.52€ | 0 | 0 |
-| ✅ GBM_LATE_5M#ETH#5min | 5146 | +0.211 | +4044.52€ | 0 | 27 |
+| ✅ GBM_LATE_5M#BTC | 3482 | +0.211 | +2969.00€ | 0 | 0 |
+| ✅ GBM_LATE_5M#BTC#5min | 3482 | +0.211 | +2969.00€ | 0 | 24 |
+| ✅ GBM_LATE_5M#DOGE | 2055 | +0.218 | +1711.88€ | 0 | 0 |
+| ✅ GBM_LATE_5M#DOGE#5min | 2055 | +0.218 | +1711.88€ | 0 | 21 |
+| ✅ GBM_LATE_5M#ETH | 5147 | +0.211 | +4046.37€ | 0 | 0 |
+| ✅ GBM_LATE_5M#ETH#5min | 5147 | +0.211 | +4046.37€ | 0 | 27 |
 | ✅ GBM_LATE_5M#SOL | 3340 | +0.234 | +3006.39€ | 0 | 0 |
 | ✅ GBM_LATE_5M#SOL#5min | 3340 | +0.234 | +3006.39€ | 0 | 27 |
 | ✅ GBM_LATE_5M#XRP | 2279 | +0.215 | +1849.37€ | 0 | 0 |
@@ -283,7 +7384,7 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ GBM_LATE_60M#DOGE | 439 | +0.312 | +533.93€ | 0 | 0 |
 | ✅ GBM_LATE_60M#DOGE#60min | 439 | +0.312 | +533.93€ | 0 | 0 |
 | ✅ GBM_LATE_60M#ETH | 2142 | +0.063 | +699.17€ | 0 | 0 |
-| ✅ GBM_LATE_60M#ETH#60min | 2142 | +0.063 | +699.17€ | 0 | 7 |
+| ✅ GBM_LATE_60M#ETH#60min | 2142 | +0.063 | +699.17€ | 0 | 8 |
 | ✅ GBM_LATE_60M#SOL | 2366 | +0.071 | +495.18€ | 0 | 0 |
 | ✅ GBM_LATE_60M#SOL#60min | 2366 | +0.071 | +495.18€ | 0 | 11 |
 | ✅ GBM_LATE_60M#XRP | 444 | +0.312 | +527.06€ | 0 | 0 |
@@ -299,7 +7400,7 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | 🚫 GBM_LATE_60M_FADE#ETH | 286 | -0.240 | -7.32€ | 0 | 0 |
 | 🚫 GBM_LATE_60M_FADE#ETH#60min | 286 | -0.240 | -7.32€ | 9 | 0 |
 | 🚫 GBM_LATE_60M_FADE#SOL | 239 | -0.247 | -11.55€ | 0 | 0 |
-| 🚫 GBM_LATE_60M_FADE#SOL#60min | 239 | -0.247 | -11.55€ | 6 | 0 |
+| 🚫 GBM_LATE_60M_FADE#SOL#60min | 239 | -0.247 | -11.55€ | 5 | 0 |
 | ✅ GBM_LATE_60M_PYCONFIRMADO | 2992 | +0.099 | +863.93€ | 0 | 10 |
 | ✅ GBM_LATE_60M_PYCONFIRMADO#60min | 2992 | +0.099 | +863.93€ | 0 | 0 |
 | ✅ GBM_LATE_60M_PYCONFIRMADO#BTC | 1013 | +0.070 | +286.02€ | 0 | 0 |
@@ -316,10 +7417,10 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ LATE_WINDOW_5MIN#5min | 547 | +0.298 | +640.14€ | 0 | 0 |
 | ✅ LATE_WINDOW_5MIN#BTC | 547 | +0.298 | +640.14€ | 0 | 0 |
 | ✅ LATE_WINDOW_5MIN#BTC#5min | 547 | +0.298 | +640.14€ | 1 | 12 |
-| ✅ LEADLAG_BTC_XRP_15M | 5615 | +0.096 | +1209.18€ | 0 | 0 |
-| ✅ LEADLAG_BTC_XRP_15M#15min | 5615 | +0.096 | +1209.18€ | 0 | 0 |
-| ✅ LEADLAG_BTC_XRP_15M#XRP | 5615 | +0.096 | +1209.18€ | 0 | 0 |
-| ✅ LEADLAG_BTC_XRP_15M#XRP#15min | 5615 | +0.096 | +1209.18€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M | 5616 | +0.096 | +1210.16€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M#15min | 5616 | +0.096 | +1210.16€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M#XRP | 5616 | +0.096 | +1210.16€ | 0 | 0 |
+| ✅ LEADLAG_BTC_XRP_15M#XRP#15min | 5616 | +0.096 | +1210.16€ | 0 | 0 |
 | ✅ LIQUIDACIONES_15M | 2588 | +0.029 | +155.95€ | 4 | 0 |
 | ✅ LIQUIDACIONES_15M#15min | 2588 | +0.029 | +155.95€ | 0 | 0 |
 | ✅ LIQUIDACIONES_15M#BNB | 346 | +0.075 | +50.68€ | 0 | 0 |
@@ -362,26 +7463,26 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ LIQUIDACIONES_60M#SOL#60min | 1048 | -0.057 | -13.33€ | 3 | 0 |
 | ✅ LIQUIDACIONES_60M#XRP | 33 | +0.014 | -0.15€ | 0 | 0 |
 | ✅ LIQUIDACIONES_60M#XRP#60min | 33 | +0.014 | -0.15€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0 | 25526 | -0.032 | -282.91€ | 1 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#15min | 12405 | -0.030 | -74.40€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#5min | 13121 | -0.034 | -208.51€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0 | 25536 | -0.032 | -283.08€ | 1 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#15min | 12411 | -0.030 | -75.61€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#5min | 13125 | -0.034 | -207.48€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#BNB | 875 | -0.051 | -40.64€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#BNB#15min | 448 | -0.040 | -5.84€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#BNB#5min | 427 | -0.062 | -34.80€ | 2 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC | 7100 | -0.026 | -25.52€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC#15min | 3362 | -0.022 | +13.76€ | 1 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC#5min | 3738 | -0.029 | -39.29€ | 1 | 1 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC | 7104 | -0.026 | -25.40€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC#15min | 3364 | -0.022 | +13.40€ | 1 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#BTC#5min | 3740 | -0.029 | -38.80€ | 1 | 1 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE | 2267 | -0.030 | -1.08€ | 0 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE#15min | 1178 | -0.025 | +10.51€ | 1 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#DOGE#5min | 1089 | -0.034 | -11.60€ | 1 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH | 5885 | -0.030 | -57.40€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH#15min | 2849 | -0.026 | -9.13€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH#5min | 3036 | -0.033 | -48.26€ | 1 | 1 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#SOL | 4810 | -0.029 | +1.39€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#SOL#15min | 2361 | -0.030 | -3.67€ | 1 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH | 5889 | -0.030 | -57.27€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH#15min | 2851 | -0.026 | -9.55€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#ETH#5min | 3038 | -0.033 | -47.71€ | 0 | 1 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#SOL | 4811 | -0.029 | +2.04€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#SOL#15min | 2362 | -0.030 | -3.02€ | 1 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#SOL#5min | 2449 | -0.028 | +5.05€ | 1 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#XRP | 4589 | -0.046 | -159.65€ | 0 | 0 |
-| ✅ LIQUIDACIONES_DEPTH_FASE0#XRP#15min | 2207 | -0.048 | -80.04€ | 1 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#XRP | 4590 | -0.047 | -160.72€ | 0 | 0 |
+| ✅ LIQUIDACIONES_DEPTH_FASE0#XRP#15min | 2208 | -0.048 | -81.11€ | 1 | 0 |
 | ✅ LIQUIDACIONES_DEPTH_FASE0#XRP#5min | 2382 | -0.045 | -79.61€ | 1 | 0 |
 | ✅ MOMENTUM_IBS_15M | 14662 | -0.012 | -218.19€ | 2 | 0 |
 | ✅ MOMENTUM_IBS_15M#15min | 14662 | -0.012 | -218.19€ | 0 | 0 |
@@ -425,10 +7526,10 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ MOMENTUM_IBS_15M_FADE#SOL#15min | 2434 | -0.060 | -2.15€ | 4 | 0 |
 | ✅ MOMENTUM_IBS_15M_FADE#XRP | 882 | -0.020 | -29.71€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_15M_FADE#XRP#15min | 882 | -0.020 | -29.71€ | 1 | 0 |
-| ✅ MOMENTUM_IBS_5M | 4988 | +0.003 | -5.34€ | 0 | 0 |
-| ✅ MOMENTUM_IBS_5M#5min | 4988 | +0.003 | -5.34€ | 0 | 0 |
+| ✅ MOMENTUM_IBS_5M | 4989 | +0.003 | -5.85€ | 0 | 0 |
+| ✅ MOMENTUM_IBS_5M#5min | 4989 | +0.003 | -5.85€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M#BNB | 133 | -0.033 | -0.70€ | 0 | 0 |
-| ✅ MOMENTUM_IBS_5M#BNB#5min | 133 | -0.033 | -0.70€ | 1 | 1 |
+| ✅ MOMENTUM_IBS_5M#BNB#5min | 133 | -0.033 | -0.70€ | 2 | 1 |
 | ✅ MOMENTUM_IBS_5M#BTC | 1015 | -0.011 | -22.92€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M#BTC#5min | 1015 | -0.011 | -22.92€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M#DOGE | 140 | -0.007 | -2.85€ | 0 | 0 |
@@ -437,8 +7538,8 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ MOMENTUM_IBS_5M#ETH#5min | 1329 | +0.007 | +7.91€ | 1 | 0 |
 | ✅ MOMENTUM_IBS_5M#SOL | 1392 | +0.006 | -0.70€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M#SOL#5min | 1392 | +0.006 | -0.70€ | 0 | 0 |
-| ✅ MOMENTUM_IBS_5M#XRP | 979 | +0.015 | +13.91€ | 0 | 0 |
-| ✅ MOMENTUM_IBS_5M#XRP#5min | 979 | +0.015 | +13.91€ | 1 | 0 |
+| ✅ MOMENTUM_IBS_5M#XRP | 980 | +0.014 | +13.40€ | 0 | 0 |
+| ✅ MOMENTUM_IBS_5M#XRP#5min | 980 | +0.014 | +13.40€ | 1 | 0 |
 | ✅ MOMENTUM_IBS_5M_BALLENA | 194371 | -0.078 | +2071.32€ | 5 | 0 |
 | ✅ MOMENTUM_IBS_5M_BALLENA#5min | 194371 | -0.078 | +2071.32€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M_BALLENA#BNB | 33490 | -0.076 | +1909.17€ | 0 | 0 |
@@ -467,10 +7568,10 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ MOMENTUM_IBS_5M_FADE#SOL#5min | 1369 | -0.062 | -29.45€ | 5 | 0 |
 | ✅ MOMENTUM_IBS_5M_FADE#XRP | 1219 | -0.035 | -37.96€ | 0 | 0 |
 | ✅ MOMENTUM_IBS_5M_FADE#XRP#5min | 1219 | -0.035 | -37.96€ | 1 | 0 |
-| ✅ ORDER_FLOW_5M | 2578 | +0.119 | +1033.87€ | 0 | 4 |
-| ✅ ORDER_FLOW_5M#5min | 2442 | +0.123 | +1021.28€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M#BNB | 560 | +0.135 | +278.75€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M#BNB#5min | 560 | +0.135 | +278.75€ | 0 | 5 |
+| ✅ ORDER_FLOW_5M | 2579 | +0.119 | +1031.83€ | 0 | 4 |
+| ✅ ORDER_FLOW_5M#5min | 2443 | +0.122 | +1019.24€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M#BNB | 561 | +0.134 | +276.71€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M#BNB#5min | 561 | +0.134 | +276.71€ | 0 | 5 |
 | ✅ ORDER_FLOW_5M#DOGE | 509 | +0.120 | +186.46€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M#DOGE#5min | 509 | +0.120 | +186.46€ | 0 | 3 |
 | ✅ ORDER_FLOW_5M#ETH | 438 | +0.127 | +202.81€ | 0 | 0 |
@@ -479,10 +7580,10 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ ORDER_FLOW_5M#SOL#5min | 416 | +0.139 | +212.17€ | 0 | 4 |
 | ✅ ORDER_FLOW_5M#XRP | 519 | +0.093 | +141.09€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M#XRP#5min | 519 | +0.093 | +141.09€ | 0 | 1 |
-| ✅ ORDER_FLOW_5M_REACTIVO | 2811 | -0.020 | -37.07€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M_REACTIVO#5min | 2811 | -0.020 | -37.07€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M_REACTIVO#BNB | 475 | -0.003 | +10.13€ | 0 | 0 |
-| ✅ ORDER_FLOW_5M_REACTIVO#BNB#5min | 475 | -0.003 | +10.13€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO | 2812 | -0.019 | -35.70€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO#5min | 2812 | -0.019 | -35.70€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO#BNB | 476 | -0.002 | +11.50€ | 0 | 0 |
+| ✅ ORDER_FLOW_5M_REACTIVO#BNB#5min | 476 | -0.002 | +11.50€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#DOGE | 500 | -0.054 | -41.82€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#DOGE#5min | 500 | -0.054 | -41.82€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#ETH | 666 | -0.036 | -36.52€ | 0 | 0 |
@@ -491,7 +7592,7 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ ORDER_FLOW_5M_REACTIVO#SOL#5min | 583 | -0.009 | -4.18€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#XRP | 587 | +0.004 | +35.32€ | 0 | 0 |
 | ✅ ORDER_FLOW_5M_REACTIVO#XRP#5min | 587 | +0.004 | +35.32€ | 0 | 0 |
-| ✅ PRICE_TARGET_GBM | 1524 | -0.042 | +135.67€ | 0 | 1 |
+| ✅ PRICE_TARGET_GBM | 1524 | -0.042 | +135.67€ | 1 | 1 |
 | ✅ PRICE_TARGET_GBM#BTC | 700 | -0.066 | +28.36€ | 0 | 0 |
 | ✅ PRICE_TARGET_GBM#BTC#atexpiry | 543 | -0.063 | +53.93€ | 0 | 0 |
 | ✅ PRICE_TARGET_GBM#BTC#reach | 157 | -0.072 | -25.57€ | 0 | 0 |
@@ -503,9 +7604,9 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ PRICE_TARGET_GBM#SOL#reach | 41 | -0.058 | +3.47€ | 2 | 0 |
 | ✅ PRICE_TARGET_GBM#atexpiry | 1171 | -0.039 | +170.54€ | 0 | 0 |
 | ✅ PRICE_TARGET_GBM#reach | 353 | -0.052 | -34.88€ | 0 | 0 |
-| ✅ PRICE_TARGET_GBM_FADE | 1910 | -0.189 | -51.20€ | 4 | 0 |
+| ✅ PRICE_TARGET_GBM_FADE | 1910 | -0.189 | -51.20€ | 3 | 0 |
 | ✅ PRICE_TARGET_GBM_FADE#BTC | 763 | -0.176 | -11.91€ | 0 | 0 |
-| ✅ PRICE_TARGET_GBM_FADE#BTC#atexpiry | 668 | -0.173 | -7.62€ | 2 | 0 |
+| ✅ PRICE_TARGET_GBM_FADE#BTC#atexpiry | 668 | -0.173 | -7.62€ | 3 | 0 |
 | ✅ PRICE_TARGET_GBM_FADE#BTC#reach | 95 | -0.191 | -4.29€ | 3 | 0 |
 | ✅ PRICE_TARGET_GBM_FADE#ETH | 647 | -0.198 | -34.96€ | 0 | 0 |
 | 🚫 PRICE_TARGET_GBM_FADE#ETH#atexpiry | 560 | -0.205 | -37.88€ | 3 | 1 |
@@ -567,21 +7668,21 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ STREAK_MOM_5M#SOL#5min | 3108 | +0.010 | +7.31€ | 1 | 0 |
 | ✅ STREAK_MOM_5M#XRP | 2651 | +0.016 | +26.59€ | 0 | 0 |
 | ✅ STREAK_MOM_5M#XRP#5min | 2651 | +0.016 | +26.59€ | 2 | 0 |
-| ✅ STRUCT_NO_15M | 15290 | +0.018 | +0.30€ | 2 | 0 |
-| ✅ STRUCT_NO_15M#15min | 15290 | +0.018 | +0.30€ | 0 | 0 |
+| ✅ STRUCT_NO_15M | 15292 | +0.018 | +1.26€ | 2 | 0 |
+| ✅ STRUCT_NO_15M#15min | 15292 | +0.018 | +1.26€ | 0 | 0 |
 | ✅ STRUCT_NO_15M#BTC | 6010 | +0.019 | -2.92€ | 0 | 0 |
 | ✅ STRUCT_NO_15M#BTC#15min | 6010 | +0.019 | -2.92€ | 1 | 0 |
-| ✅ STRUCT_NO_15M#ETH | 5574 | +0.021 | +13.57€ | 0 | 0 |
-| ✅ STRUCT_NO_15M#ETH#15min | 5574 | +0.021 | +13.57€ | 4 | 0 |
-| ✅ STRUCT_NO_15M#SOL | 3706 | +0.012 | -10.35€ | 0 | 0 |
-| ✅ STRUCT_NO_15M#SOL#15min | 3706 | +0.012 | -10.35€ | 1 | 0 |
-| ✅ UPDOWN_GBM | 138067 | +0.060 | +13271.19€ | 0 | 0 |
-| ✅ UPDOWN_GBM#15min | 34577 | +0.078 | +6711.84€ | 0 | 10 |
+| ✅ STRUCT_NO_15M#ETH | 5575 | +0.021 | +14.05€ | 0 | 0 |
+| ✅ STRUCT_NO_15M#ETH#15min | 5575 | +0.021 | +14.05€ | 4 | 0 |
+| ✅ STRUCT_NO_15M#SOL | 3707 | +0.013 | -9.87€ | 0 | 0 |
+| ✅ STRUCT_NO_15M#SOL#15min | 3707 | +0.013 | -9.87€ | 1 | 0 |
+| ✅ UPDOWN_GBM | 138073 | +0.060 | +13273.28€ | 0 | 0 |
+| ✅ UPDOWN_GBM#15min | 34581 | +0.078 | +6712.83€ | 0 | 10 |
 | ✅ UPDOWN_GBM#240min | 3919 | -0.001 | +44.98€ | 0 | 0 |
-| ✅ UPDOWN_GBM#5min | 90629 | +0.062 | +6373.69€ | 0 | 0 |
+| ✅ UPDOWN_GBM#5min | 90631 | +0.062 | +6374.79€ | 0 | 0 |
 | ✅ UPDOWN_GBM#60min | 8465 | -0.002 | +150.00€ | 1 | 0 |
-| ✅ UPDOWN_GBM#BNB | 12218 | +0.105 | +2335.59€ | 0 | 0 |
-| ✅ UPDOWN_GBM#BNB#15min | 2443 | +0.164 | +1138.21€ | 0 | 0 |
+| ✅ UPDOWN_GBM#BNB | 12219 | +0.105 | +2336.89€ | 0 | 0 |
+| ✅ UPDOWN_GBM#BNB#15min | 2444 | +0.164 | +1139.51€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BNB#240min | 90 | -0.011 | -2.00€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BNB#5min | 9685 | +0.091 | +1199.37€ | 0 | 0 |
 | ✅ UPDOWN_GBM#BTC | 31680 | +0.056 | +2776.05€ | 0 | 0 |
@@ -594,22 +7695,22 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ UPDOWN_GBM#DOGE#15min | 2190 | +0.158 | +950.76€ | 0 | 0 |
 | ✅ UPDOWN_GBM#DOGE#240min | 86 | +0.023 | -0.87€ | 0 | 0 |
 | ✅ UPDOWN_GBM#DOGE#5min | 12864 | +0.060 | +723.40€ | 0 | 0 |
-| ✅ UPDOWN_GBM#ETH | 32601 | +0.049 | +2323.30€ | 0 | 0 |
-| ✅ UPDOWN_GBM#ETH#15min | 8092 | +0.070 | +1254.07€ | 0 | 8 |
+| ✅ UPDOWN_GBM#ETH | 32603 | +0.049 | +2324.34€ | 0 | 0 |
+| ✅ UPDOWN_GBM#ETH#15min | 8093 | +0.070 | +1254.59€ | 0 | 8 |
 | ✅ UPDOWN_GBM#ETH#240min | 1134 | +0.005 | +15.76€ | 0 | 0 |
-| ✅ UPDOWN_GBM#ETH#5min | 20101 | +0.052 | +1006.43€ | 0 | 0 |
+| ✅ UPDOWN_GBM#ETH#5min | 20102 | +0.052 | +1006.94€ | 0 | 0 |
 | ✅ UPDOWN_GBM#ETH#60min | 3114 | -0.003 | +46.77€ | 0 | 0 |
 | ✅ UPDOWN_GBM#ETH#daily | 160 | -0.099 | +0.27€ | 0 | 0 |
-| ✅ UPDOWN_GBM#SOL | 28145 | +0.042 | +1681.81€ | 0 | 0 |
-| ✅ UPDOWN_GBM#SOL#15min | 9265 | +0.035 | +535.04€ | 0 | 1 |
+| ✅ UPDOWN_GBM#SOL | 28147 | +0.042 | +1680.96€ | 0 | 0 |
+| ✅ UPDOWN_GBM#SOL#15min | 9267 | +0.035 | +534.19€ | 0 | 0 |
 | ✅ UPDOWN_GBM#SOL#240min | 1041 | -0.012 | +8.95€ | 0 | 0 |
 | ✅ UPDOWN_GBM#SOL#5min | 16216 | +0.056 | +1144.17€ | 0 | 0 |
 | ✅ UPDOWN_GBM#SOL#60min | 1480 | +0.001 | +4.60€ | 0 | 0 |
 | ✅ UPDOWN_GBM#SOL#daily | 143 | -0.148 | -10.94€ | 0 | 0 |
-| ✅ UPDOWN_GBM#XRP | 18281 | +0.073 | +2482.99€ | 0 | 0 |
+| ✅ UPDOWN_GBM#XRP | 18282 | +0.073 | +2483.58€ | 0 | 0 |
 | ✅ UPDOWN_GBM#XRP#15min | 7830 | +0.088 | +1796.52€ | 0 | 9 |
 | ✅ UPDOWN_GBM#XRP#240min | 397 | +0.006 | -1.62€ | 0 | 0 |
-| ✅ UPDOWN_GBM#XRP#5min | 10005 | +0.065 | +686.74€ | 0 | 0 |
+| ✅ UPDOWN_GBM#XRP#5min | 10006 | +0.065 | +687.34€ | 0 | 0 |
 | ✅ UPDOWN_GBM#XRP#60min | 49 | +0.010 | +1.35€ | 0 | 0 |
 | ✅ UPDOWN_GBM#daily | 475 | -0.102 | -7.48€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD | 1181 | +0.360 | +449.06€ | 0 | 10 |
@@ -618,24 +7719,24 @@ _Sin sugerencias automáticas con datos actuales. Ampliar n por estrategia._
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#BTC#15min | 571 | +0.357 | +201.65€ | 0 | 13 |
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH | 610 | +0.363 | +247.41€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_CROSS_WINDOW_SPREAD#ETH#15min | 610 | +0.363 | +247.41€ | 0 | 13 |
-| ✅ UPDOWN_GBM_15M_TARDIO | 32763 | -0.015 | +8351.50€ | 2 | 7 |
-| ✅ UPDOWN_GBM_15M_TARDIO#15min | 32763 | -0.015 | +8351.50€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#BNB | 2804 | -0.042 | +749.64€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#BNB#15min | 2804 | -0.042 | +749.64€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#BTC | 6080 | -0.115 | +389.61€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#BTC#15min | 6080 | -0.115 | +389.61€ | 4 | 10 |
+| ✅ UPDOWN_GBM_15M_TARDIO | 32768 | -0.015 | +8359.59€ | 2 | 7 |
+| ✅ UPDOWN_GBM_15M_TARDIO#15min | 32768 | -0.015 | +8359.59€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#BNB | 2805 | -0.042 | +750.12€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#BNB#15min | 2805 | -0.042 | +750.12€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#BTC | 6081 | -0.115 | +393.79€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#BTC#15min | 6081 | -0.115 | +393.79€ | 4 | 10 |
 | ✅ UPDOWN_GBM_15M_TARDIO#DOGE | 1369 | +0.222 | +1146.67€ | 0 | 0 |
 | ✅ UPDOWN_GBM_15M_TARDIO#DOGE#15min | 1369 | +0.222 | +1146.67€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#ETH | 4475 | +0.218 | +2820.63€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#ETH#15min | 4475 | +0.218 | +2820.63€ | 1 | 21 |
-| ✅ UPDOWN_GBM_15M_TARDIO#SOL | 9125 | -0.056 | +1420.33€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#SOL#15min | 9125 | -0.056 | +1420.33€ | 4 | 6 |
-| ✅ UPDOWN_GBM_15M_TARDIO#XRP | 8910 | -0.050 | +1824.60€ | 0 | 0 |
-| ✅ UPDOWN_GBM_15M_TARDIO#XRP#15min | 8910 | -0.050 | +1824.60€ | 3 | 6 |
-| ✅ UPDOWN_GBM_ETH_15M_HORA7 | 424 | +0.066 | +51.05€ | 0 | 10 |
-| ✅ UPDOWN_GBM_ETH_15M_HORA7#15min | 424 | +0.066 | +51.05€ | 0 | 0 |
-| ✅ UPDOWN_GBM_ETH_15M_HORA7#ETH | 424 | +0.066 | +51.05€ | 0 | 0 |
-| ✅ UPDOWN_GBM_ETH_15M_HORA7#ETH#15min | 424 | +0.066 | +51.05€ | 0 | 10 |
+| ✅ UPDOWN_GBM_15M_TARDIO#ETH | 4476 | +0.218 | +2822.26€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#ETH#15min | 4476 | +0.218 | +2822.26€ | 1 | 21 |
+| ✅ UPDOWN_GBM_15M_TARDIO#SOL | 9126 | -0.056 | +1421.55€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#SOL#15min | 9126 | -0.056 | +1421.55€ | 4 | 6 |
+| ✅ UPDOWN_GBM_15M_TARDIO#XRP | 8911 | -0.050 | +1825.20€ | 0 | 0 |
+| ✅ UPDOWN_GBM_15M_TARDIO#XRP#15min | 8911 | -0.050 | +1825.20€ | 3 | 6 |
+| ✅ UPDOWN_GBM_ETH_15M_HORA7 | 425 | +0.067 | +51.53€ | 0 | 10 |
+| ✅ UPDOWN_GBM_ETH_15M_HORA7#15min | 425 | +0.067 | +51.53€ | 0 | 0 |
+| ✅ UPDOWN_GBM_ETH_15M_HORA7#ETH | 425 | +0.067 | +51.53€ | 0 | 0 |
+| ✅ UPDOWN_GBM_ETH_15M_HORA7#ETH#15min | 425 | +0.067 | +51.53€ | 0 | 10 |
 | ✅ UPDOWN_GBM_IBS_ALTO | 2136 | +0.284 | +1827.71€ | 0 | 9 |
 | ✅ UPDOWN_GBM_IBS_ALTO#15min | 2136 | +0.284 | +1827.71€ | 0 | 0 |
 | ✅ UPDOWN_GBM_IBS_ALTO#BTC | 1127 | +0.275 | +893.49€ | 0 | 0 |
