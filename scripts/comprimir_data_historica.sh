@@ -200,7 +200,9 @@ cd /root/polymarket-research-datalogs
 MS_VOL=/mnt/HC_Volume_106538179/maker_ms_crudo
 if mountpoint -q /mnt/HC_Volume_106538179 && mkdir -p "$MS_VOL" 2>/dev/null; then   # nunca en el raíz si no está montado
   # retención ANTES de copiar (con el volumen casi lleno, la copia fallaría antes de liberar nada)
-  find "$MS_VOL" -maxdepth 1 -name 'maker_ms_*.csv.gz' -mtime +30 -print -delete || true
+  # 5-Dic (chief, regla Javi «no perder nada»): DESACTIVADA. El crudo maker_ms solo se borra via retencion_disco_4dic.py F1
+  # (derivado maker_ms_resto COMPLETE + verificacion por campo + --borra-maker-ms). Reactivar solo con MS_CRUDO_BORRA_30D=1.
+  [ "${MS_CRUDO_BORRA_30D:-0}" = 1 ] && { find "$MS_VOL" -maxdepth 1 -name 'maker_ms_*.csv.gz' -mtime +30 -print -delete || true; }
   find "$MS_VOL" -maxdepth 1 -name '*.tmp' -mmin +120 -print -delete || true
   # 17-Oct: libro5_ms (feed crudo 5m de libro_estado_ws, se escribe YA en el volumen): 14 días como máximo
   L5=/mnt/HC_Volume_106538179/libro5_ms
