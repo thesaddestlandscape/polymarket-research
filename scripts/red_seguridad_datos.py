@@ -12,7 +12,7 @@ propio unlink, huerfanos de mover_datalogs_a_sdb...). En vez de tocar ~30 escrit
 Nunca borra nada fuera de RED, y dentro de RED solo sus propios .tmp. Medida: bytes que solo viven en la red (nlink==1)
 = lo que las retenciones habrian borrado -> RED/_estado.json + log. Uso: red_seguridad_datos.py [--dry-run]
 """
-import filecmp, json, os, shutil, subprocess, sys, time
+import filecmp, json, os, re, shutil, subprocess, sys, time
 
 V = "/mnt/HC_Volume_106538179"
 RED = V + "/red_seguridad"
@@ -23,6 +23,25 @@ PISO_COPIA = float(os.environ.get("RED_PISO_COPIA_GB", "14")) * 1e9
 EXCL = (RED, V + "/git-", V + "/lost+found")
 EDAD = 1800
 DRY = "--dry-run" in sys.argv
+
+
+# 4-Dic (OK Javi): inodos SOLTADOS a proposito porque su contenido esta verificado bit a bit en otro sitio que la red ya protege
+# (libro5_b40/libro5_bajos = extractos de libro5_ms, ver soltar_b40_bajos_red.py). Sin esto la red los re-enlazaria cada hora y
+# su retencion nunca liberaria. Clave (ruta original, inodo): si el fichero se reescribe (inodo nuevo) vuelve a protegerse.
+SOLTADOS_MAN = "/root/polymarket-research-datalogs/disco_2dic/soltar_b40_bajos_red_manifest.jsonl"
+
+
+def soltados():
+    out = set()
+    try:
+        for l in open(SOLTADOS_MAN):
+            j = json.loads(l)
+            if j.get("real"):
+                # enlace de version `.v<mtime>` (original reescrito): la clave es la ruta ORIGINAL sin ese sufijo
+                out.add((re.sub(r"\.v\d+$", "", j["ruta_red"][len(RED):]), int(j["ino"])))
+    except (OSError, ValueError, KeyError):
+        pass
+    return out
 
 
 def candidatos(raiz, mismo_fs):
@@ -50,8 +69,11 @@ def main():
     dev = os.stat(V).st_dev
     nl = nd = nc = pend = err = bc = nr = 0
     por_tam = {}
+    sol = soltados()
     for p, st in candidatos(V, dev):
         por_tam.setdefault(st.st_size, []).append(p)
+        if (p, st.st_ino) in sol:
+            continue
         d = RED + p
         if os.path.lexists(d):
             try:
