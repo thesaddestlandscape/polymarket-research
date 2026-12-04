@@ -24,9 +24,10 @@ if sr:
     d = json.loads(sr); L.append(f"SR1 (solo informativa, no poda): {d.get('decision')} {d.get('motivos')}")
 la = os.getloadavg()[1]; nc = os.cpu_count(); mem = int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1]) // 1024
 disco = shutil.disk_usage('/mnt/HC_Volume_106538179').free / 1e9; raiz = shutil.disk_usage('/').free / 1e9
-if (not viv and not fin) or fallo or bloq or disco < 12 or raiz < 2: alarma = True
-estado = 'FIN' if fin else ('VIVO' if viv else ('FALLO: ' + rd(T + '/FALLO') + ' (requiere chief)' if fallo else ('BLOCKED: ' + rd(T + '/BLOCKED')[:120] if bloq else 'CAIDO (el vigilante */15 lo relanza)')))
-txt = '\n'.join([('🚨' if alarma else '🏁' if fin else '🟢') + f" F7-BTC {time.strftime('%d-%b %H:%MZ', time.gmtime())}: lanzador {estado}"] + (L or ['(sin manifiestos aun)']) + [f"load5/nproc {la/nc:.2f} | RAM libre {mem} MB | disco datos {disco:.1f} GB | disco sistema {raiz:.1f} GB"])
+stop = os.path.exists(T + '/STOP')   # 4-Dic: pausa deliberada (Javi) != caido; sin alarma ni 'el vigilante lo relanza' (el vigilante sale con STOP)
+if (not viv and not fin and not stop) or fallo or bloq or disco < 12 or raiz < 2: alarma = True
+estado = 'FIN' if fin else 'VIVO' if viv else ('FALLO: ' + rd(T + '/FALLO') + ' (requiere chief)') if fallo else ('BLOCKED: ' + rd(T + '/BLOCKED')[:120]) if bloq else ('PAUSADO (STOP: ' + rd(T + '/STOP')[:90] + ')') if stop else 'CAIDO (el vigilante */15 lo relanza)'
+txt = '\n'.join([('🚨' if alarma else '🏁' if fin else '⏸️' if stop else '🟢') + f" F7-BTC {time.strftime('%d-%b %H:%MZ', time.gmtime())}: lanzador {estado}"] + (L or ['(sin manifiestos aun)']) + [f"load5/nproc {la/nc:.2f} | RAM libre {mem} MB | disco datos {disco:.1f} GB | disco sistema {raiz:.1f} GB"])
 print(txt)
 if '--sin-telegram' not in sys.argv:
     sys.path.insert(0, '/root/polymarket-research'); from shadow_digest import enviar_telegram; enviar_telegram(txt)
