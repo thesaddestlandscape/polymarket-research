@@ -1,5 +1,5 @@
 {
- "actualizado_utc": "2026-12-03T09:40:19+00:00",
+ "actualizado_utc": "2026-12-04T09:40:26+00:00",
  "fok_reales": {
   "enviadas": 70,
   "muertas": 14,
@@ -20,15 +20,15 @@
    ]
   },
   "5m#-46": {
-   "n": 41,
+   "n": 42,
    "pendientes": 0,
-   "dias": 24,
-   "acierto": 0.488,
-   "ask_medio": 0.521,
-   "ev_eur": -0.107,
+   "dias": 25,
+   "acierto": 0.476,
+   "ask_medio": 0.523,
+   "ev_eur": -0.129,
    "ic90_cierre": [
-    -0.372,
-    0.184
+    -0.383,
+    0.146
    ]
   },
   "5m#-45": {
@@ -51,45 +51,45 @@
    "dif_ev_T47_menos_T45": 0.065
   },
   "15m#-47": {
-   "n": 44,
+   "n": 45,
    "pendientes": 0,
    "dias": 30,
-   "acierto": 0.795,
-   "ask_medio": 0.765,
-   "ev_eur": 0.056,
+   "acierto": 0.778,
+   "ask_medio": 0.767,
+   "ev_eur": 0.032,
    "ic90_cierre": [
-    -0.1,
-    0.204
+    -0.12,
+    0.181
    ]
   },
   "15m#-46": {
-   "n": 46,
+   "n": 49,
    "pendientes": 0,
    "dias": 26,
-   "acierto": 0.913,
-   "ask_medio": 0.733,
-   "ev_eur": 0.259,
+   "acierto": 0.857,
+   "ask_medio": 0.732,
+   "ev_eur": 0.182,
    "ic90_cierre": [
-    0.144,
-    0.373
+    0.017,
+    0.34
    ]
   },
   "15m#-45": {
-   "n": 44,
+   "n": 45,
    "pendientes": 0,
    "dias": 31,
-   "acierto": 0.75,
-   "ask_medio": 0.736,
-   "ev_eur": -0.001,
+   "acierto": 0.733,
+   "ask_medio": 0.73,
+   "ev_eur": -0.023,
    "ic90_cierre": [
-    -0.15,
-    0.148
+    -0.173,
+    0.121
    ]
   },
   "15m#emparejado": {
-   "senales_T45": 44,
+   "senales_T45": 45,
    "tambien_a_T47": 12,
-   "solo_a_T47": 32,
+   "solo_a_T47": 33,
    "comunes_resueltos": 12,
    "dif_ev_T47_menos_T45": 0.026
   }
