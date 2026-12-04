@@ -43,8 +43,39 @@ def huella(path):
     return {"ruta": path, "ino": st.st_ino, "size": st.st_size, "mtime": st.st_mtime}
 
 
+def fuentes_keep(dia):
+    return libro5_fuentes.ficheros_dia(dia, orig="/nonexistent_fuerza_keep", keep=KEEP)
+
+
+def keep_intactas(j):
+    """Guarda compartida (soltar_b40_bajos_red / retencion_libro5_b40): las fuentes keep del dia son EXACTAMENTE las de la
+    verificacion (mismo conjunto de rutas, con ino/size/mtime iguales). Sin huellas, fuente nueva o cambiada -> False."""
+    fs = j.get("keep_fuentes") or []
+    if not fs or not j.get("dia"):
+        return False
+    try:
+        if sorted(fuentes_keep(j["dia"])) != sorted(d["ruta"] for d in fs):
+            return False
+        for d in fs:
+            st = os.stat(d["ruta"])
+            if (st.st_ino, st.st_size, st.st_mtime) != (d.get("ino"), d.get("size"), d.get("mtime")):
+                return False
+    except (OSError, KeyError, TypeError):
+        return False
+    return True
+
+
+def abierto(p):
+    """Fail-closed: abierto salvo que fuser diga limpiamente que no (rc 1 sin nada en stderr)."""
+    try:
+        r = subprocess.run(["fuser", p], capture_output=True, text=True)
+    except OSError:
+        return True
+    return not (r.returncode == 1 and not r.stderr.strip())
+
+
 def b40_desde_keep(dia):
-    fuentes = libro5_fuentes.ficheros_dia(dia, orig="/nonexistent_fuerza_keep", keep=KEEP)
+    fuentes = fuentes_keep(dia)
     if not fuentes:
         return None, 0, [], False
     h = hashlib.sha256(); n = 0; st_all = []; ok = True
@@ -57,8 +88,15 @@ def b40_desde_keep(dia):
                 for b in iter(lambda: aw.stdout.read(1 << 20), b""):
                     h.update(b); n += len(b)
             t = threading.Thread(target=lector); t.start()
-            st = l2_gzcat.leer_tolerante(f, aw.stdin)
-            aw.stdin.close(); t.join(); aw.wait()
+            try:
+                st = l2_gzcat.leer_tolerante(f, aw.stdin)
+            except BrokenPipeError:          # awk murio (p.ej. ulimit): fuente con error -> ERROR, sigue con el resto
+                st = {"fichero": os.path.basename(f), "error": "tuberia rota"}
+            try:
+                aw.stdin.close()
+            except BrokenPipeError:
+                pass
+            t.join(); aw.wait()
             d = {k: st.get(k) for k in ("fichero", "truncado", "corrupto", "lineas_ok", "error")}
             d.update(huella(f)); d["awk_rc"] = aw.returncode; st_all.append(d)
             # fuentes keep = .zst permanentes: cualquier error/truncado/corrupto o awk rc!=0 -> ERROR (no se prueba nada)
