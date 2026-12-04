@@ -1,63 +1,62 @@
 {
- "generado_utc": "2026-12-03T09:58:45+00:00",
+ "generado_utc": "2026-12-04T09:59:43+00:00",
  "corte": "2026-09-30T19:30:00",
  "secciones": {
   "#4 PRECIERRE banda alta": {
    "A 15m z>=1 ask 0,80-0,95": {
-    "n": 1288,
-    "dias": 65,
-    "ev": -0.0031,
+    "n": 1301,
+    "dias": 66,
+    "ev": -0.0029,
     "ic90": [
-     -0.0183,
+     -0.0185,
      0.012
     ],
-    "dias_positivos": 31
+    "dias_positivos": 32
    },
    "B 5m z>=1,8 ask 0,80-0,95": {
-    "n": 1424,
-    "dias": 65,
-    "ev": -0.0149,
+    "n": 1436,
+    "dias": 66,
+    "ev": -0.0148,
     "ic90": [
-     -0.0302,
-     -0.0005
+     -0.0306,
+     0.0001
     ],
-    "dias_positivos": 32
+    "dias_positivos": 33
    }
   },
   "#5 PRECIERRE veto recotización +0,5 s": {
    "V1 no bajó (compra a +0,5 s)": {
-    "n": 3323,
+    "n": 3353,
     "dias": 31,
-    "ev": -0.0359,
+    "ev": -0.0319,
     "ic90": [
-     -0.0521,
-     -0.0196
+     -0.0476,
+     -0.0168
     ],
-    "dias_positivos": 9
+    "dias_positivos": 10
    },
    "V2 bajó (vetado)": {
-    "n": 2160,
+    "n": 2166,
     "dias": 31,
-    "ev": -0.0368,
+    "ev": -0.041,
     "ic90": [
-     -0.068,
-     -0.0049
+     -0.0753,
+     -0.0088
     ],
-    "dias_positivos": 12
+    "dias_positivos": 11
    }
   },
   "#6 maker con cancelación ms": {
-   "cabecera": "46128 mercados con película, 46128 con desenlace, días: ['2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07', '2026-11-08', '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14', '2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'] (ok)",
+   "cabecera": "46146 mercados con película, 46146 con desenlace, días: ['2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07', '2026-11-08', '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14', '2026-11-15', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'] (ok)",
    "celdas": 48,
    "top3": [
-    "15min  T-30     1c  [0.55,0.80)       210    20.0%           73.8%              77.4%   0.696       +0.048  (-0.106,+0.201)          +0.0097  15/24",
-    "15min  T-30     4c  [0.55,0.80)       210    24.3%           70.6%              78.6%   0.693       -0.000  (-0.153,+0.141)          -0.0001  13/25",
-    "15min  T-30     1c  [0.95,1.00)      3262     1.7%           94.6%              99.8%   0.971       -0.025  (-0.081,+0.015)          -0.0004  23/26"
+    "15min  T-30     1c  [0.55,0.80)       209    19.6%           75.6%              78.6%   0.696       +0.074  (-0.082,+0.237)          +0.0145  16/24",
+    "15min  T-30     4c  [0.55,0.80)       209    23.4%           71.4%              80.0%   0.693       +0.010  (-0.151,+0.153)          +0.0022  14/25",
+    "15min  T-30     1c  [0.95,1.00)      3257     1.8%           94.7%              99.8%   0.971       -0.023  (-0.078,+0.014)          -0.0004  23/26"
    ]
   },
   "#7 maker protegido por líderes": {
    "dias": [
-    "2026-11-03",
     "2026-11-04",
     "2026-11-05",
     "2026-11-06",
@@ -86,123 +85,124 @@
     "2026-11-29",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-03"
    ],
    "exploratorio": false,
    "celdas": {
     "15min|T-30|cancel -|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 109,
-      "acierto_relleno": 0.642,
-      "ev_por_eur_relleno": -0.0646,
+      "rellenos": 104,
+      "acierto_relleno": 0.654,
+      "ev_por_eur_relleno": -0.0463,
       "ic90": [
-       -0.1735,
-       0.0383
+       -0.1645,
+       0.0745
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 83,
-      "acierto_relleno": 0.675,
-      "ev_por_eur_relleno": -0.0257,
+      "rellenos": 80,
+      "acierto_relleno": 0.7,
+      "ev_por_eur_relleno": 0.0125,
       "ic90": [
-       -0.1548,
-       0.0946
+       -0.114,
+       0.1366
       ]
      },
      "CONTROL": {
-      "rellenos": 88,
-      "acierto_relleno": 0.636,
-      "ev_por_eur_relleno": -0.0755,
+      "rellenos": 84,
+      "acierto_relleno": 0.655,
+      "ev_por_eur_relleno": -0.0471,
       "ic90": [
-       -0.2038,
-       0.0492
+       -0.1739,
+       0.0724
       ]
      }
     },
     "15min|T-30|cancel -|fav 0.80-0.95": {
      "BASE": {
-      "rellenos": 133,
-      "acierto_relleno": 0.774,
-      "ev_por_eur_relleno": -0.1256,
+      "rellenos": 132,
+      "acierto_relleno": 0.758,
+      "ev_por_eur_relleno": -0.1452,
       "ic90": [
-       -0.1925,
-       -0.0589
+       -0.2154,
+       -0.0785
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 103,
-      "acierto_relleno": 0.777,
-      "ev_por_eur_relleno": -0.1215,
+      "rellenos": 104,
+      "acierto_relleno": 0.76,
+      "ev_por_eur_relleno": -0.1417,
       "ic90": [
-       -0.202,
-       -0.0516
+       -0.216,
+       -0.0651
       ]
      },
      "CONTROL": {
-      "rellenos": 102,
-      "acierto_relleno": 0.784,
-      "ev_por_eur_relleno": -0.1136,
+      "rellenos": 104,
+      "acierto_relleno": 0.76,
+      "ev_por_eur_relleno": -0.1421,
       "ic90": [
-       -0.188,
-       -0.0397
+       -0.2211,
+       -0.0649
       ]
      }
     },
     "15min|T-30|cancel -|fav 0.95-1": {
      "BASE": {
-      "rellenos": 95,
-      "acierto_relleno": 0.926,
-      "ev_por_eur_relleno": -0.0431,
+      "rellenos": 99,
+      "acierto_relleno": 0.929,
+      "ev_por_eur_relleno": -0.04,
       "ic90": [
-       -0.0881,
-       0.0011
+       -0.0845,
+       0.0015
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 73,
-      "acierto_relleno": 0.959,
-      "ev_por_eur_relleno": -0.0101,
+      "rellenos": 79,
+      "acierto_relleno": 0.962,
+      "ev_por_eur_relleno": -0.0066,
       "ic90": [
-       -0.0521,
-       0.0305
+       -0.0469,
+       0.022
       ]
      },
      "CONTROL": {
-      "rellenos": 77,
-      "acierto_relleno": 0.948,
-      "ev_por_eur_relleno": -0.0211,
+      "rellenos": 83,
+      "acierto_relleno": 0.952,
+      "ev_por_eur_relleno": -0.017,
       "ic90": [
-       -0.0639,
-       0.0195
+       -0.0551,
+       0.0202
       ]
      }
     },
     "15min|T-30|cancel 2c|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 48,
-      "acierto_relleno": 0.688,
-      "ev_por_eur_relleno": -0.0246,
+      "rellenos": 46,
+      "acierto_relleno": 0.696,
+      "ev_por_eur_relleno": -0.0097,
       "ic90": [
-       -0.18,
-       0.1268
+       -0.1689,
+       0.1438
       ]
      },
      "PROTEGIDO": {
       "rellenos": 42,
-      "acierto_relleno": 0.714,
-      "ev_por_eur_relleno": 0.0097,
+      "acierto_relleno": 0.738,
+      "ev_por_eur_relleno": 0.0491,
       "ic90": [
-       -0.1632,
-       0.1637
+       -0.1148,
+       0.2068
       ]
      },
      "CONTROL": {
-      "rellenos": 45,
-      "acierto_relleno": 0.689,
-      "ev_por_eur_relleno": -0.0235,
+      "rellenos": 44,
+      "acierto_relleno": 0.705,
+      "ev_por_eur_relleno": 0.0033,
       "ic90": [
-       -0.1786,
-       0.1443
+       -0.1656,
+       0.1572
       ]
      }
     },
@@ -210,579 +210,579 @@
      "BASE": {
       "rellenos": 65,
       "acierto_relleno": 0.815,
-      "ev_por_eur_relleno": -0.0856,
+      "ev_por_eur_relleno": -0.0864,
       "ic90": [
-       -0.1732,
-       -0.004
+       -0.1763,
+       -0.005
       ]
      },
      "PROTEGIDO": {
       "rellenos": 52,
       "acierto_relleno": 0.808,
-      "ev_por_eur_relleno": -0.093,
+      "ev_por_eur_relleno": -0.094,
       "ic90": [
-       -0.1981,
-       0.0089
+       -0.199,
+       -0.0041
       ]
      },
      "CONTROL": {
-      "rellenos": 54,
-      "acierto_relleno": 0.796,
-      "ev_por_eur_relleno": -0.1052,
+      "rellenos": 55,
+      "acierto_relleno": 0.8,
+      "ev_por_eur_relleno": -0.102,
       "ic90": [
-       -0.2135,
-       -0.0155
+       -0.2077,
+       -0.0034
       ]
      }
     },
     "15min|T-30|cancel 2c|fav 0.95-1": {
      "BASE": {
-      "rellenos": 68,
-      "acierto_relleno": 0.941,
-      "ev_por_eur_relleno": -0.0289,
+      "rellenos": 71,
+      "acierto_relleno": 0.944,
+      "ev_por_eur_relleno": -0.0263,
       "ic90": [
-       -0.0878,
-       0.0166
+       -0.0829,
+       0.0172
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 54,
-      "acierto_relleno": 0.963,
-      "ev_por_eur_relleno": -0.0073,
+      "rellenos": 58,
+      "acierto_relleno": 0.966,
+      "ev_por_eur_relleno": -0.0045,
       "ic90": [
-       -0.0634,
-       0.0316
+       -0.043,
+       0.0321
       ]
      },
      "CONTROL": {
-      "rellenos": 57,
-      "acierto_relleno": 0.947,
-      "ev_por_eur_relleno": -0.0235,
+      "rellenos": 61,
+      "acierto_relleno": 0.951,
+      "ev_por_eur_relleno": -0.0197,
       "ic90": [
-       -0.078,
-       0.0177
+       -0.0706,
+       0.0169
       ]
      }
     },
     "15min|T-60|cancel -|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 458,
-      "acierto_relleno": 0.5,
-      "ev_por_eur_relleno": -0.2708,
+      "rellenos": 457,
+      "acierto_relleno": 0.497,
+      "ev_por_eur_relleno": -0.2753,
       "ic90": [
-       -0.3293,
-       -0.2155
+       -0.3321,
+       -0.2167
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 348,
-      "acierto_relleno": 0.529,
-      "ev_por_eur_relleno": -0.2256,
+      "rellenos": 357,
+      "acierto_relleno": 0.518,
+      "ev_por_eur_relleno": -0.2414,
       "ic90": [
-       -0.2886,
-       -0.1624
+       -0.3049,
+       -0.176
       ]
      },
      "CONTROL": {
-      "rellenos": 367,
-      "acierto_relleno": 0.518,
-      "ev_por_eur_relleno": -0.2459,
+      "rellenos": 371,
+      "acierto_relleno": 0.512,
+      "ev_por_eur_relleno": -0.2544,
       "ic90": [
-       -0.3132,
-       -0.182
+       -0.3217,
+       -0.1941
       ]
      }
     },
     "15min|T-60|cancel -|fav 0.80-0.95": {
      "BASE": {
-      "rellenos": 523,
-      "acierto_relleno": 0.757,
-      "ev_por_eur_relleno": -0.1391,
+      "rellenos": 531,
+      "acierto_relleno": 0.759,
+      "ev_por_eur_relleno": -0.1369,
       "ic90": [
-       -0.174,
-       -0.1007
+       -0.1733,
+       -0.1017
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 414,
-      "acierto_relleno": 0.771,
-      "ev_por_eur_relleno": -0.1252,
+      "rellenos": 430,
+      "acierto_relleno": 0.774,
+      "ev_por_eur_relleno": -0.1211,
       "ic90": [
-       -0.1631,
-       -0.0867
+       -0.1619,
+       -0.0844
       ]
      },
      "CONTROL": {
-      "rellenos": 445,
-      "acierto_relleno": 0.757,
-      "ev_por_eur_relleno": -0.1395,
+      "rellenos": 456,
+      "acierto_relleno": 0.761,
+      "ev_por_eur_relleno": -0.1354,
       "ic90": [
-       -0.1785,
-       -0.1021
+       -0.1763,
+       -0.0979
       ]
      }
     },
     "15min|T-60|cancel -|fav 0.95-1": {
      "BASE": {
-      "rellenos": 326,
-      "acierto_relleno": 0.89,
-      "ev_por_eur_relleno": -0.0854,
+      "rellenos": 320,
+      "acierto_relleno": 0.891,
+      "ev_por_eur_relleno": -0.0847,
       "ic90": [
-       -0.114,
-       -0.0572
+       -0.1152,
+       -0.056
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 270,
-      "acierto_relleno": 0.904,
-      "ev_por_eur_relleno": -0.0707,
+      "rellenos": 267,
+      "acierto_relleno": 0.903,
+      "ev_por_eur_relleno": -0.0723,
       "ic90": [
-       -0.1033,
-       -0.0401
+       -0.1061,
+       -0.0422
       ]
      },
      "CONTROL": {
-      "rellenos": 278,
-      "acierto_relleno": 0.892,
-      "ev_por_eur_relleno": -0.0834,
+      "rellenos": 273,
+      "acierto_relleno": 0.89,
+      "ev_por_eur_relleno": -0.0859,
       "ic90": [
-       -0.1147,
-       -0.0516
+       -0.1169,
+       -0.0545
       ]
      }
     },
     "15min|T-60|cancel 2c|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 171,
-      "acierto_relleno": 0.579,
-      "ev_por_eur_relleno": -0.1516,
+      "rellenos": 170,
+      "acierto_relleno": 0.576,
+      "ev_por_eur_relleno": -0.1523,
       "ic90": [
-       -0.2454,
-       -0.059
+       -0.2445,
+       -0.0519
       ]
      },
      "PROTEGIDO": {
       "rellenos": 151,
-      "acierto_relleno": 0.589,
-      "ev_por_eur_relleno": -0.131,
+      "acierto_relleno": 0.583,
+      "ev_por_eur_relleno": -0.1373,
       "ic90": [
-       -0.2268,
-       -0.0368
+       -0.2391,
+       -0.0394
       ]
      },
      "CONTROL": {
-      "rellenos": 148,
-      "acierto_relleno": 0.608,
-      "ev_por_eur_relleno": -0.1042,
+      "rellenos": 147,
+      "acierto_relleno": 0.605,
+      "ev_por_eur_relleno": -0.1046,
       "ic90": [
-       -0.2158,
-       -0.006
+       -0.2075,
+       -0.0116
       ]
      }
     },
     "15min|T-60|cancel 2c|fav 0.80-0.95": {
      "BASE": {
-      "rellenos": 233,
-      "acierto_relleno": 0.837,
-      "ev_por_eur_relleno": -0.0481,
+      "rellenos": 235,
+      "acierto_relleno": 0.838,
+      "ev_por_eur_relleno": -0.0454,
       "ic90": [
-       -0.0954,
-       -0.0032
+       -0.0947,
+       -0.0029
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 207,
-      "acierto_relleno": 0.845,
-      "ev_por_eur_relleno": -0.0388,
+      "rellenos": 210,
+      "acierto_relleno": 0.848,
+      "ev_por_eur_relleno": -0.0354,
       "ic90": [
-       -0.0885,
-       0.01
+       -0.0831,
+       0.011
       ]
      },
      "CONTROL": {
-      "rellenos": 212,
-      "acierto_relleno": 0.825,
-      "ev_por_eur_relleno": -0.0606,
+      "rellenos": 215,
+      "acierto_relleno": 0.828,
+      "ev_por_eur_relleno": -0.0569,
       "ic90": [
-       -0.1117,
-       -0.0145
+       -0.1055,
+       -0.009
       ]
      }
     },
     "15min|T-60|cancel 2c|fav 0.95-1": {
      "BASE": {
-      "rellenos": 193,
+      "rellenos": 192,
       "acierto_relleno": 0.927,
-      "ev_por_eur_relleno": -0.0495,
+      "ev_por_eur_relleno": -0.0502,
       "ic90": [
-       -0.0821,
-       -0.0187
+       -0.0819,
+       -0.0176
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 172,
+      "rellenos": 171,
       "acierto_relleno": 0.924,
-      "ev_por_eur_relleno": -0.0519,
+      "ev_por_eur_relleno": -0.0527,
       "ic90": [
-       -0.0877,
-       -0.0178
+       -0.0893,
+       -0.0181
       ]
      },
      "CONTROL": {
-      "rellenos": 167,
+      "rellenos": 166,
       "acierto_relleno": 0.922,
-      "ev_por_eur_relleno": -0.0556,
+      "ev_por_eur_relleno": -0.0564,
       "ic90": [
-       -0.0884,
-       -0.0231
+       -0.0931,
+       -0.0245
       ]
      }
     },
     "5min|T-30|cancel -|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 676,
-      "acierto_relleno": 0.552,
-      "ev_por_eur_relleno": -0.1869,
+      "rellenos": 675,
+      "acierto_relleno": 0.551,
+      "ev_por_eur_relleno": -0.1879,
       "ic90": [
-       -0.2345,
-       -0.1432
+       -0.2331,
+       -0.1368
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 540,
-      "acierto_relleno": 0.563,
-      "ev_por_eur_relleno": -0.1649,
+      "rellenos": 545,
+      "acierto_relleno": 0.561,
+      "ev_por_eur_relleno": -0.1672,
       "ic90": [
-       -0.2192,
-       -0.1121
+       -0.2201,
+       -0.1127
       ]
      },
      "CONTROL": {
-      "rellenos": 559,
-      "acierto_relleno": 0.556,
-      "ev_por_eur_relleno": -0.175,
+      "rellenos": 563,
+      "acierto_relleno": 0.558,
+      "ev_por_eur_relleno": -0.1723,
       "ic90": [
-       -0.2263,
-       -0.1208
+       -0.2258,
+       -0.1197
       ]
      }
     },
     "5min|T-30|cancel -|fav 0.80-0.95": {
      "BASE": {
-      "rellenos": 848,
-      "acierto_relleno": 0.796,
-      "ev_por_eur_relleno": -0.0941,
+      "rellenos": 840,
+      "acierto_relleno": 0.802,
+      "ev_por_eur_relleno": -0.0873,
       "ic90": [
-       -0.1213,
-       -0.069
+       -0.1111,
+       -0.0613
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 658,
-      "acierto_relleno": 0.805,
-      "ev_por_eur_relleno": -0.0822,
+      "rellenos": 661,
+      "acierto_relleno": 0.806,
+      "ev_por_eur_relleno": -0.0816,
       "ic90": [
-       -0.1129,
-       -0.0532
+       -0.112,
+       -0.0529
       ]
      },
      "CONTROL": {
       "rellenos": 695,
-      "acierto_relleno": 0.796,
-      "ev_por_eur_relleno": -0.0944,
+      "acierto_relleno": 0.8,
+      "ev_por_eur_relleno": -0.0898,
       "ic90": [
-       -0.1234,
-       -0.0657
+       -0.1193,
+       -0.0601
       ]
      }
     },
     "5min|T-30|cancel -|fav 0.95-1": {
      "BASE": {
-      "rellenos": 688,
-      "acierto_relleno": 0.924,
-      "ev_por_eur_relleno": -0.0473,
+      "rellenos": 691,
+      "acierto_relleno": 0.92,
+      "ev_por_eur_relleno": -0.0514,
       "ic90": [
-       -0.0638,
-       -0.0314
+       -0.0685,
+       -0.0351
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 548,
-      "acierto_relleno": 0.925,
-      "ev_por_eur_relleno": -0.0466,
+      "rellenos": 557,
+      "acierto_relleno": 0.921,
+      "ev_por_eur_relleno": -0.0508,
       "ic90": [
-       -0.0657,
-       -0.0285
+       -0.0698,
+       -0.0332
       ]
      },
      "CONTROL": {
-      "rellenos": 565,
-      "acierto_relleno": 0.926,
-      "ev_por_eur_relleno": -0.0463,
+      "rellenos": 572,
+      "acierto_relleno": 0.921,
+      "ev_por_eur_relleno": -0.0506,
       "ic90": [
-       -0.0663,
-       -0.0287
+       -0.0703,
+       -0.0311
       ]
      }
     },
     "5min|T-30|cancel 2c|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 298,
-      "acierto_relleno": 0.631,
-      "ev_por_eur_relleno": -0.0627,
+      "rellenos": 293,
+      "acierto_relleno": 0.642,
+      "ev_por_eur_relleno": -0.0472,
       "ic90": [
-       -0.1331,
-       0.0064
+       -0.1166,
+       0.0188
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 254,
-      "acierto_relleno": 0.634,
-      "ev_por_eur_relleno": -0.0528,
+      "rellenos": 251,
+      "acierto_relleno": 0.649,
+      "ev_por_eur_relleno": -0.0303,
       "ic90": [
-       -0.1299,
-       0.0291
+       -0.1058,
+       0.0419
       ]
      },
      "CONTROL": {
-      "rellenos": 264,
-      "acierto_relleno": 0.64,
-      "ev_por_eur_relleno": -0.0429,
+      "rellenos": 262,
+      "acierto_relleno": 0.653,
+      "ev_por_eur_relleno": -0.0249,
       "ic90": [
-       -0.11,
-       0.0315
+       -0.1016,
+       0.046
       ]
      }
     },
     "5min|T-30|cancel 2c|fav 0.80-0.95": {
      "BASE": {
-      "rellenos": 469,
-      "acierto_relleno": 0.838,
-      "ev_por_eur_relleno": -0.0514,
+      "rellenos": 467,
+      "acierto_relleno": 0.842,
+      "ev_por_eur_relleno": -0.048,
       "ic90": [
-       -0.0829,
-       -0.0188
+       -0.0812,
+       -0.0182
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 375,
-      "acierto_relleno": 0.84,
-      "ev_por_eur_relleno": -0.0471,
+      "rellenos": 377,
+      "acierto_relleno": 0.841,
+      "ev_por_eur_relleno": -0.047,
       "ic90": [
-       -0.0831,
-       -0.0149
+       -0.0807,
+       -0.0104
       ]
      },
      "CONTROL": {
-      "rellenos": 398,
-      "acierto_relleno": 0.827,
-      "ev_por_eur_relleno": -0.0631,
+      "rellenos": 397,
+      "acierto_relleno": 0.831,
+      "ev_por_eur_relleno": -0.0587,
       "ic90": [
-       -0.0964,
-       -0.0306
+       -0.0946,
+       -0.0237
       ]
      }
     },
     "5min|T-30|cancel 2c|fav 0.95-1": {
      "BASE": {
-      "rellenos": 511,
-      "acierto_relleno": 0.961,
-      "ev_por_eur_relleno": -0.0108,
+      "rellenos": 510,
+      "acierto_relleno": 0.959,
+      "ev_por_eur_relleno": -0.0129,
       "ic90": [
-       -0.0235,
-       0.0039
+       -0.029,
+       0.0028
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 410,
-      "acierto_relleno": 0.961,
-      "ev_por_eur_relleno": -0.0108,
+      "rellenos": 415,
+      "acierto_relleno": 0.959,
+      "ev_por_eur_relleno": -0.0128,
       "ic90": [
-       -0.0263,
-       0.0037
+       -0.0306,
+       0.0022
       ]
      },
      "CONTROL": {
-      "rellenos": 429,
-      "acierto_relleno": 0.963,
-      "ev_por_eur_relleno": -0.0091,
+      "rellenos": 431,
+      "acierto_relleno": 0.961,
+      "ev_por_eur_relleno": -0.0113,
       "ic90": [
-       -0.0256,
-       0.0048
+       -0.0284,
+       0.0038
       ]
      }
     },
     "5min|T-60|cancel -|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 2835,
-      "acierto_relleno": 0.505,
-      "ev_por_eur_relleno": -0.2557,
+      "rellenos": 2844,
+      "acierto_relleno": 0.506,
+      "ev_por_eur_relleno": -0.2546,
       "ic90": [
-       -0.279,
-       -0.2346
+       -0.2751,
+       -0.2327
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 2181,
-      "acierto_relleno": 0.519,
-      "ev_por_eur_relleno": -0.2347,
+      "rellenos": 2227,
+      "acierto_relleno": 0.517,
+      "ev_por_eur_relleno": -0.2365,
       "ic90": [
-       -0.2614,
+       -0.2625,
        -0.2104
       ]
      },
      "CONTROL": {
-      "rellenos": 2318,
+      "rellenos": 2349,
       "acierto_relleno": 0.52,
-      "ev_por_eur_relleno": -0.2337,
+      "ev_por_eur_relleno": -0.2331,
       "ic90": [
        -0.2591,
-       -0.2095
+       -0.2076
       ]
      }
     },
     "5min|T-60|cancel -|fav 0.80-0.95": {
      "BASE": {
-      "rellenos": 2866,
-      "acierto_relleno": 0.779,
-      "ev_por_eur_relleno": -0.1138,
+      "rellenos": 2867,
+      "acierto_relleno": 0.781,
+      "ev_por_eur_relleno": -0.1117,
       "ic90": [
-       -0.1274,
-       -0.0997
+       -0.1257,
+       -0.0972
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 2255,
-      "acierto_relleno": 0.778,
-      "ev_por_eur_relleno": -0.1145,
+      "rellenos": 2288,
+      "acierto_relleno": 0.78,
+      "ev_por_eur_relleno": -0.1124,
       "ic90": [
-       -0.1311,
-       -0.0991
+       -0.1293,
+       -0.0974
       ]
      },
      "CONTROL": {
-      "rellenos": 2428,
-      "acierto_relleno": 0.774,
-      "ev_por_eur_relleno": -0.1185,
+      "rellenos": 2449,
+      "acierto_relleno": 0.777,
+      "ev_por_eur_relleno": -0.1158,
       "ic90": [
-       -0.1348,
-       -0.1025
+       -0.1314,
+       -0.1004
       ]
      }
     },
     "5min|T-60|cancel -|fav 0.95-1": {
      "BASE": {
-      "rellenos": 1914,
-      "acierto_relleno": 0.931,
-      "ev_por_eur_relleno": -0.042,
+      "rellenos": 1916,
+      "acierto_relleno": 0.932,
+      "ev_por_eur_relleno": -0.0403,
       "ic90": [
-       -0.0524,
-       -0.0322
+       -0.0507,
+       -0.0309
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 1477,
+      "rellenos": 1500,
       "acierto_relleno": 0.935,
-      "ev_por_eur_relleno": -0.0376,
+      "ev_por_eur_relleno": -0.0372,
       "ic90": [
-       -0.0501,
-       -0.0267
+       -0.0488,
+       -0.0259
       ]
      },
      "CONTROL": {
-      "rellenos": 1607,
-      "acierto_relleno": 0.927,
-      "ev_por_eur_relleno": -0.0456,
+      "rellenos": 1621,
+      "acierto_relleno": 0.929,
+      "ev_por_eur_relleno": -0.0436,
       "ic90": [
-       -0.0561,
-       -0.0344
+       -0.0544,
+       -0.033
       ]
      }
     },
     "5min|T-60|cancel 2c|fav 0.55-0.80": {
      "BASE": {
-      "rellenos": 1094,
-      "acierto_relleno": 0.609,
-      "ev_por_eur_relleno": -0.1022,
+      "rellenos": 1095,
+      "acierto_relleno": 0.612,
+      "ev_por_eur_relleno": -0.098,
       "ic90": [
-       -0.1384,
-       -0.0673
+       -0.1341,
+       -0.0628
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 898,
-      "acierto_relleno": 0.62,
-      "ev_por_eur_relleno": -0.0833,
+      "rellenos": 911,
+      "acierto_relleno": 0.618,
+      "ev_por_eur_relleno": -0.0866,
       "ic90": [
-       -0.1231,
-       -0.0457
+       -0.1317,
+       -0.0469
       ]
      },
      "CONTROL": {
-      "rellenos": 935,
-      "acierto_relleno": 0.621,
-      "ev_por_eur_relleno": -0.0844,
+      "rellenos": 942,
+      "acierto_relleno": 0.623,
+      "ev_por_eur_relleno": -0.0817,
       "ic90": [
-       -0.1241,
-       -0.046
+       -0.1236,
+       -0.0428
       ]
      }
     },
     "5min|T-60|cancel 2c|fav 0.80-0.95": {
      "BASE": {
-      "rellenos": 1456,
-      "acierto_relleno": 0.84,
-      "ev_por_eur_relleno": -0.0439,
+      "rellenos": 1451,
+      "acierto_relleno": 0.839,
+      "ev_por_eur_relleno": -0.0456,
       "ic90": [
-       -0.0612,
-       -0.0243
+       -0.0639,
+       -0.0275
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 1181,
-      "acierto_relleno": 0.838,
-      "ev_por_eur_relleno": -0.0452,
+      "rellenos": 1193,
+      "acierto_relleno": 0.835,
+      "ev_por_eur_relleno": -0.0493,
       "ic90": [
-       -0.0661,
-       -0.0249
+       -0.0692,
+       -0.0298
       ]
      },
      "CONTROL": {
-      "rellenos": 1246,
-      "acierto_relleno": 0.832,
-      "ev_por_eur_relleno": -0.0516,
+      "rellenos": 1254,
+      "acierto_relleno": 0.83,
+      "ev_por_eur_relleno": -0.0544,
       "ic90": [
-       -0.0727,
-       -0.0325
+       -0.0747,
+       -0.0353
       ]
      }
     },
     "5min|T-60|cancel 2c|fav 0.95-1": {
      "BASE": {
-      "rellenos": 1258,
-      "acierto_relleno": 0.958,
-      "ev_por_eur_relleno": -0.0156,
+      "rellenos": 1254,
+      "acierto_relleno": 0.959,
+      "ev_por_eur_relleno": -0.0148,
       "ic90": [
-       -0.0246,
-       -0.0054
+       -0.0251,
+       -0.0058
       ]
      },
      "PROTEGIDO": {
-      "rellenos": 981,
-      "acierto_relleno": 0.96,
-      "ev_por_eur_relleno": -0.0137,
+      "rellenos": 992,
+      "acierto_relleno": 0.959,
+      "ev_por_eur_relleno": -0.0152,
       "ic90": [
-       -0.0252,
-       -0.0035
+       -0.0256,
+       -0.0042
       ]
      },
      "CONTROL": {
-      "rellenos": 1040,
+      "rellenos": 1044,
       "acierto_relleno": 0.958,
-      "ev_por_eur_relleno": -0.0163,
+      "ev_por_eur_relleno": -0.016,
       "ic90": [
-       -0.027,
-       -0.0061
+       -0.0263,
+       -0.0056
       ]
      }
     }
@@ -814,53 +814,53 @@
      "ic90": null,
      "dias_positivos": 1
     },
-    "dias_observados": 8,
+    "dias_observados": 9,
     "disparos": 3
    }
   },
   "#11 Penny Clipper rápido (WS)": {
    "entrada +0.0 s": {
-    "n": 35990,
+    "n": 36313,
     "dias": 31,
-    "ev": -0.0805,
+    "ev": -0.0853,
     "ic90": [
-     -0.0921,
-     -0.0688
+     -0.0961,
+     -0.0741
+    ],
+    "dias_positivos": 0
+   },
+   "entrada +0.5 s": {
+    "n": 37101,
+    "dias": 31,
+    "ev": -0.077,
+    "ic90": [
+     -0.0885,
+     -0.0641
     ],
     "dias_positivos": 1
    },
-   "entrada +0.5 s": {
-    "n": 36779,
+   "entrada +1.0 s": {
+    "n": 37347,
     "dias": 31,
-    "ev": -0.0727,
+    "ev": -0.0716,
     "ic90": [
-     -0.0852,
-     -0.0589
+     -0.0829,
+     -0.059
     ],
     "dias_positivos": 2
    },
-   "entrada +1.0 s": {
-    "n": 36966,
+   "entrada +2.0 s": {
+    "n": 37188,
     "dias": 31,
-    "ev": -0.0663,
+    "ev": -0.0689,
     "ic90": [
      -0.0791,
-     -0.0526
+     -0.0584
     ],
-    "dias_positivos": 4
+    "dias_positivos": 0
    },
-   "entrada +2.0 s": {
-    "n": 36845,
-    "dias": 31,
-    "ev": -0.0629,
-    "ic90": [
-     -0.0744,
-     -0.0501
-    ],
-    "dias_positivos": 1
-   },
-   "latencia_deteccion_p50_ms": 111,
-   "disparos": 58462
+   "latencia_deteccion_p50_ms": 113,
+   "disparos": 58806
   }
  }
 }
