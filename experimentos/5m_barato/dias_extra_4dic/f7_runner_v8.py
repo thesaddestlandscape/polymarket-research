@@ -5,7 +5,7 @@
 Solo simulacion: 0 ordenes, 0 red. Dias >= 29-N: rechazados (guarda de f7_frec_k6r = la de bk_frec_k6r_v2)."""
 import os, sys, runpy, glob, hashlib, json
 BKE = '/root/polymarket-research-dev-bk-f4/experimentos/5m_barato/b_k_ejecutor'
-AQUI = os.path.dirname(os.path.abspath(__file__))
+AQUI = '/root/polymarket-research/experimentos/5m_barato/f7_combinacion_2dic'; AQ8 = os.path.dirname(os.path.abspath(__file__))   # v8: modulos en f7_combinacion_2dic, frec v8 en esta carpeta
 sys.dont_write_bytecode = True
 sys.path[:0] = [BKE, AQUI]
 D_RF5 = '/root/polymarket-research/misiones/5m_barato/alpha_miner_B_F5_15nov/f5_v4_17nov/b_real_sim/ver_todos_17nov/re_f5_23nov'
@@ -42,10 +42,10 @@ _PMC = F7PM.desde_env()                                                 # v5: co
 cfg = PL2.instala(K5) if _PMC is None else PV.CfgV()           # por moneda: el PCP se instala POR VARIANTE dentro de f7_frec_k6r_v5 (K5 queda limpio); cfg global solo informa (F4_MODE/F4_UP)
 os.environ.setdefault('F4_RESUMEN', '1')
 print('F7 cfg', cfg.resumen(), 'POR_MONEDA', (None if _PMC is None else _PMC.resumen()), 'KSEM', os.environ.get('F7_KSEM', 'K6R'), 'CALMA', os.environ.get('F7_CALMA', 'on'), 'sha_modulo', PM.sha_modulo()[:16], flush=True)
-runpy.run_path(os.path.join(AQUI, 'f7_frec_k6r_v7.py'), run_name='__main__')
+runpy.run_path(os.path.join(AQ8, 'f7_frec_k6r_v8_dias.py'), run_name='__main__')
 dia = sys.argv[1]; mode = sys.argv[2] if len(sys.argv) > 2 else 'inf'
 out = os.environ.get('FREC_OUT_ROOT', '')
 for d in glob.glob(os.path.join(out, '*_' + mode)):
     json.dump(dict(cfg=cfg.resumen(), sha_modulo=PM.sha_modulo(), sha_up_vigente=PV.sha_modulo(), sha_pl2=PL2.sha_modulo(), g250_var=dict(PM.G250_VAR), pl2_shift_s=float(os.environ.get('F4_PL2_SHIFT_S', 0)), dia=dia,
                    f7=dict(ksem=os.environ.get('F7_KSEM', 'K6R'), calma=os.environ.get('F7_CALMA', 'on'), dup=os.environ.get('F7_DUP', '0'), deep=os.environ.get('F7_DEEP', ''), deep_v2=os.environ.get('F7_DEEP_V2', ''), deepc_corte=os.environ.get('F7_DEEPC_CORTE', ''), coins=os.environ.get('F7_COINS', ''), max_vivas=os.environ.get('F7_MAX_VIVAS', ''), slug_cap=os.environ.get('F7_SLUG_CAP', ''), banda_ejec=os.environ.get('F7_BANDA_EJEC', ''), kdeep=os.environ.get('K6R_KDEEP', ''), g_thr=os.environ.get('F4V_G_THR', ''), g_w=os.environ.get('F4V_G_W', ''), anclas=ANCLAS, sha_anclas_congeladas=_h.hexdigest(), por_moneda=(None if _PMC is None else _PMC.resumen()), porm_sha=F7PM.sha_modulo(), runner_sha=hashlib.sha256(open(__file__, 'rb').read()).hexdigest(),
-                           frec_sha=hashlib.sha256(open(os.path.join(AQUI, 'f7_frec_k6r_v7.py'), 'rb').read()).hexdigest())), open(os.path.join(d, f'f4_cfg_{dia}.json'), 'w'), indent=1)
+                           frec_sha=hashlib.sha256(open(os.path.join(AQ8, 'f7_frec_k6r_v8_dias.py'), 'rb').read()).hexdigest())), open(os.path.join(d, f'f4_cfg_{dia}.json'), 'w'), indent=1)

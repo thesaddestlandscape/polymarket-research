@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""r5_l2_v2.py DIA [SUFIJO] -- (30-Nov) MISMA SALIDA que r5_l2.py pero por TROZOS: el L2 del dia se enruta a NB cubos por k%NB (disco, binario compacto) y cada cubo se procesa por separado (pico ~1/NB). SUFIJO opcional se anade a los nombres de salida (prueba de equivalencia).
+"""r5_l2_v3.py (4-Dic, engineer dias extra: COPIA de r5_l2_v2.py con el L2 leido de R5_L2D (defecto ms2ref/l2v3/, salida de r5b_extrae_v3.sh); sin otro cambio de logica) / r5_l2_v2.py DIA [SUFIJO] -- (30-Nov) MISMA SALIDA que r5_l2.py pero por TROZOS: el L2 del dia se enruta a NB cubos por k%NB (disco, binario compacto) y cada cubo se procesa por separado (pico ~1/NB). SUFIJO opcional se anade a los nombres de salida (prueba de equivalencia).
 r5_l2.py DIA -- (a) identidad tx<->libro POR NIVEL con L2 (libro5_ms, t_ms EXCHANGE): cada nivel p del tx (cinta = on-chain, maker BUY) con S_p exacto (±0,015) debe tener UNA fila d (token, B, p) con
 prev-new == S_p en [t_ev-W2_hi, t_ev-W2_lo] (W2 = p1..p99 de casados unicos npr1, guardia -50..300) y todos los niveles en el mismo t_ms. 0 filas: lote (suma con otros tx del mismo token/precio a <=100 ms).
 Se combina con la identidad top de r1 (sa_ms2): L2 unico; o top unico y compatible con L2 (sin L2 / sin delta / su t entre candidatos L2); discrepancia => 'conflicto' (sin identidad). Nunca 'el mas cercano'.
@@ -7,7 +7,7 @@ Se combina con la identidad top de r1 (sa_ms2): L2 unico; o top unico y compatib
 (c) tabla L2 por (k, precio) con prev para la cola (r6). Solo lee fuentes; escribe ms2ref/r5_*_DIA.pkl/json."""
 import sys, json, glob, numpy as np, pandas as pd
 import os, shutil; d = sys.argv[1]; SFX = sys.argv[2] if len(sys.argv) > 2 else ''; NB = int(os.environ.get('R5_NB', '8')); H = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/'; CI = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/cierre_29nov/cinta/'
-DL = '/root/polymarket-research-datalogs/'; TOLP = 0.0049; TOLS = 0.015; PMAX = 0.60; G_LO, G_HI = -50, 300
+L2D = os.environ.get('R5_L2D', H + 'l2v3/'); DL = '/root/polymarket-research-datalogs/'; TOLP = 0.0049; TOLS = 0.015; PMAX = 0.60; G_LO, G_HI = -50, 300
 OWN = {'0x659a40ff9920febc5a66836213040924343d297f', '0xb6ede3a699f73cbe7f8a221c2cdacebfdf02028b'}; EXCH = {'0xe111180000d2663c0091e4f400237545b87b996b', '0xe3333700ca9d93003f00f0f71f8515005f6c00aa'}
 E = pd.read_pickle(H + f'r1_ev_{d}.pkl')
 T = pd.read_pickle(CI + f'tape_{d}.pkl'); T = T[T.side == 0]; T['p3'] = T.price.round(3); T = T[T.tx.isin(set(E.tx))]
@@ -19,7 +19,7 @@ LSET = set(np.round(pd.read_pickle(H + f'r1_ord_{d}.pkl').L.values * 1000).astyp
 TMP = H + f'tmp_r5v2_{d}{SFX}/'; shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
 REC = np.dtype([('f', 'i1'), ('k', 'i2'), ('t', 'i4'), ('seq', 'i4'), ('pk', 'i2'), ('s', 'f4')])
 fh = [open(TMP + f'd_{b}.bin', 'wb') for b in range(NB)]
-for ch in pd.read_csv(H + f'l2/d_{d}.csv', header=None, names=['f', 'k', 't', 'seq', 'p', 's'], dtype={'f': np.int8, 'k': np.int16, 't': np.int64, 'seq': np.int64, 'p': np.float32, 's': np.float32}, chunksize=4000000):
+for ch in pd.read_csv(L2D + f'd_{d}.csv', header=None, names=['f', 'k', 't', 'seq', 'p', 's'], dtype={'f': np.int8, 'k': np.int16, 't': np.int64, 'seq': np.int64, 'p': np.float32, 's': np.float32}, chunksize=4000000):
     ch = ch[ch.p <= PMAX]; n_ = len(ch)
     if n_:
         a_ = np.empty(n_, REC); a_['f'] = ch.f.values; a_['k'] = ch.k.values.astype(np.int16); a_['t'] = (ch.t.values - T0).astype(np.int32); a_['seq'] = ch.seq.values.astype(np.int32)
@@ -31,7 +31,7 @@ for ch in pd.read_csv(H + f'l2/d_{d}.csv', header=None, names=['f', 'k', 't', 's
 for x in fh: x.close()
 # snapshots: mismas estructuras que r5_l2.py pero por cubo
 snb = [dict() for _ in range(NB)]; smk = [dict() for _ in range(NB)]
-for f_, k_, t_, q_, b_ in pd.read_csv(H + f'l2/s_{d}.csv', header=None, names=['f', 'k', 't', 'seq', 'b'], dtype={'b': str}).itertuples(index=False):
+for f_, k_, t_, q_, b_ in pd.read_csv(L2D + f's_{d}.csv', header=None, names=['f', 'k', 't', 'seq', 'b'], dtype={'b': str}).itertuples(index=False):
     cb = int(k_) % NB; smk[cb].setdefault(int(f_), []).append((k_, t_ - T0, q_))
     if isinstance(b_, str):
         L_ = snb[cb].setdefault(int(f_), [array('h'), array('i'), array('i'), array('h'), array('f')])
@@ -99,7 +99,7 @@ def cands(k, pk, lo_, hi_, S_):
 def cubierto(k, t_):
     return any(a_ <= t_ - T0 <= b_ for a_, b_ in cov.get(int(k), []))
 tok_of = {}
-for l in open(H + f'l2/tok_{d}.txt'): a_, b_ = l.split(); tok_of[int(b_)] = a_
+for l in open(L2D + f'tok_{d}.txt'): a_, b_ = l.split(); tok_of[int(b_)] = a_
 def niveles(i):
     r = E.loc[i]; x = lev.loc[(tok_of[r.k], r.tx)] if (tok_of.get(r.k), r.tx) in lev.index.droplevel(2) else None
     return {int(round(p * 1000)): float(s) for p, s in x.items()} if x is not None else {}

@@ -93,6 +93,24 @@ def build_v2(d):
 EV.build = build_v2
 K5 = P.K5 if hasattr(P, 'K5') else None
 sys.path.insert(0, str(SL.D_RF5)); import rf5_core as K5
+# v9 (4-Dic, engineer, "rapido"): carga_binance(d) = 28 s de zcat|awk|read_csv POR CELDA y es una constante del dia. Con F7_CB_CACHE=<dir> se memoiza su resultado EXACTO (dict coin -> (recv_ordenado, px), arrays numpy) en un pickle por dia, con clave = sha del codigo de la funcion + (ruta, tamano, mtime_ns) de los m5_registro del dia y el previo. Mismos arrays => mismas ordenes (regresion byte a byte en ejecucion fria y caliente). Sin la variable = identico a v8.
+if os.environ.get('F7_CB_CACHE'):
+    import rf5_run as _RR9, inspect as _insp9, calendar as _cal9, time as _t9
+    _fb9 = _RR9.FB.carga_binance; _src9 = _h.sha256(_insp9.getsource(_fb9).encode()).hexdigest()[:16] if False else __import__('hashlib').sha256(_insp9.getsource(_fb9).encode()).hexdigest()[:16]
+    def _cb_cache(d):
+        _hh = __import__('hashlib').sha256(); _hh.update(_src9.encode())
+        _prev = _t9.strftime('%Y-%m-%d', _t9.gmtime(_cal9.timegm(_t9.strptime(d, '%Y-%m-%d')) - 86400))
+        for _dd in (_prev, d):
+            _p = _RR9.FB.M5 % _dd
+            if os.path.exists(_p): _st = os.stat(_p); _hh.update(f'{_p}|{_st.st_size}|{_st.st_mtime_ns}'.encode())
+            else: _hh.update(f'{_p}|NA'.encode())
+        _f = os.environ['F7_CB_CACHE'] + f'/carga_binance_{d}_{_hh.hexdigest()[:16]}.pkl'
+        if os.path.exists(_f):
+            try: return pickle.load(open(_f, 'rb'))
+            except Exception: pass
+        _r = _fb9(d); os.makedirs(os.environ['F7_CB_CACHE'], exist_ok=True)
+        _tmp = _f + f'.tmp{os.getpid()}'; pickle.dump(_r, open(_tmp, 'wb'), protocol=4); os.replace(_tmp, _f); return _r
+    _RR9.FB.carga_binance = _cb_cache; _PH['cb_cache'] = os.environ['F7_CB_CACHE']
 K5.POLITICAS_K6[nombre] = cfg.fila_tabla()
 if PMC is not None:
     for _c in CFGS.values(): K5.POLITICAS_K6[_c.nombre_politica] = _c.fila_tabla()                                  # P.etapa1 lee K5.POLITICAS_K6[POL]

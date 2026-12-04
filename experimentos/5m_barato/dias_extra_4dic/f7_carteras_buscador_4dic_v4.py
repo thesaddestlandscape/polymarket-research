@@ -45,6 +45,10 @@ CE.PARTIAL |= {tuple(x.split(':')) for x in os.environ.get('BUSC_PARTIAL', '').s
 Z, P = CE.Z, CE.P
 F4M = Z.rsplit('/f7', 1)[0] + '/motor'
 EST = P + '/estado'
+# v4 (4-Dic, engineer): rutas configurables para leer ademas f4_dias_extra (vista mixta armada por arma_vista_mixta_4dic.py). Sin variables = rutas selladas = v3.
+F4M = os.environ.get('BUSC_F4M', F4M); EST = os.environ.get('BUSC_EST', EST); ZU = os.environ.get('BUSC_UNITS', Z + '/units')
+if os.environ.get('BUSC_CE_OUT'): CE.OUT = os.environ['BUSC_CE_OUT']          # tablas/etiquetas/manifest de CE (p.ej. salida de am_zonas_estables 'tabla')
+CE.UNITS = ZU
 # v3 (4-Dic, engineer dias extra): DEV ampliable por entorno (BUSC_DEV=d1,d2,...; defecto = los 3 dias sellados) y regimen de fee DERIVADO de la fecha (bk_fee: 0,07 hasta 2026-11-21 06:42Z; ETH/SOL/XRP 5m 0,01 despues).
 # 21-N es dia MIXTO (cambio a las 06:42Z): no tiene regimen unico y se rechaza (hay que partirlo por mercado). Los regimenes A y B NUNCA se suman.
 FECHA_CAMBIO_FEE = '2026-11-21'
@@ -65,7 +69,7 @@ TAUS = (-0.03, -0.02, -0.01, -0.005, 0.0, 0.005, 0.01, 0.02)
 PARAMS_VEC = ('k_sem', 'calma', 'g', 'hold', 'f')
 MAXT_MAX_TRIPLETAS = 6_000_000
 SEM = 20261204
-VERSION = 'f7_carteras_buscador_4dic v3 (reparto del terreno, MILP; DEV por entorno, regimen de fee por fecha)'
+VERSION = 'f7_carteras_buscador_4dic v4 (reparto del terreno, MILP; DEV por entorno, regimen de fee por fecha)'
 
 
 def utc():
@@ -340,7 +344,7 @@ def prueba_identidad(salida, celda='W1_K6R_on_G250h250_W0_c8', d='2026-11-25'):
     import pandas as pd
     MK = _mk()
     U, meta, R = MK.unidades(dir_motor(celda), d)
-    U0, meta0, R0 = pd.read_pickle(f'{Z}/units/{celda}_{d}.pkl')
+    U0, meta0, R0 = pd.read_pickle(f'{ZU}/{celda}_{d}.pkl')
     pd.testing.assert_frame_equal(U.reset_index(drop=True), U0.reset_index(drop=True), check_exact=True)
     pd.testing.assert_frame_equal(R.reset_index(drop=True), R0.reset_index(drop=True), check_exact=True)
     os.makedirs(salida + '/units_identidad', exist_ok=True)
@@ -480,7 +484,7 @@ def atributos(n):
 
 def spec_piezas_auto(salida, ext_piezas):
     man = json.load(open(CE.OUT + '/manifest_tabla.json'))
-    ps = [dict(id=n, origen='F7', fuente=f'{Z}/units/{n}_{{dia}}.pkl', dias=list(DEV), **atributos(n)) for n in man['celdas']]
+    ps = [dict(id=n, origen='F7', fuente=f'{ZU}/{n}_{{dia}}.pkl', dias=list(DEV), **atributos(n)) for n in man['celdas']]
     ps += [dict(id=n, origen=b, fuente=f'{salida}/units/{n}_{{dia}}.pkl', dias=list(ds), **atributos(n)) for (b, n, ds) in ext_piezas]
     return dict(tipo='piezas_5m_barato', marco='5m', dias=list(DEV), regimen=REG, parcial=sorted(map(list, CE.PARTIAL)), referencia='P0C8', piezas=ps)
 
@@ -567,7 +571,7 @@ def fases_tstop(fases, ts):
 
 def prueba_terreno(cdir, fases, celda='W1_K6R_on_G250h250_W0_c8', d='2026-11-17'):
     """terreno (fases) recompuesto en las 8 variantes de la tabla F7 (T_STOP x ASENTAR) == tabla, ventana a ventana, P/A/C/R/COSTE, todas las monedas. Si no, fallo cerrado."""
-    p = dict(id=celda, fuente=f'{Z}/units/{celda}_{{dia}}.pkl')
+    p = dict(id=celda, fuente=f'{ZU}/{celda}_{{dia}}.pkl')
     z = terreno_pieza(p, d, fases, cdir)
     for c in CE.MON:
         if (c, d) in CE.PARTIAL:

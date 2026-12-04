@@ -38,21 +38,34 @@ import time
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, AQUI)
+sys.path.insert(0, AQUI); sys.path.insert(1, AQUI.rsplit('/', 1)[0] + '/f7_combinacion_2dic')   # v3 vive en dias_extra_4dic; los modulos hermanos siguen en f7_combinacion_2dic
 import combos_exhaustivos_4dic as CE  # noqa: E402
+CE.PARTIAL |= {tuple(x.split(':')) for x in os.environ.get('BUSC_PARTIAL', '').split(',') if x}   # v3: moneda:dia PARTIAL de dias extra (de cobertura_DIA.json); 'xrp:2026-11-24'
 
 Z, P = CE.Z, CE.P
 F4M = Z.rsplit('/f7', 1)[0] + '/motor'
 EST = P + '/estado'
-DEV = ('2026-11-16', '2026-11-17', '2026-11-25')
-REG = {'2026-11-16': 'A', '2026-11-17': 'A', '2026-11-25': 'B'}
+# v3 (4-Dic, engineer dias extra): DEV ampliable por entorno (BUSC_DEV=d1,d2,...; defecto = los 3 dias sellados) y regimen de fee DERIVADO de la fecha (bk_fee: 0,07 hasta 2026-11-21 06:42Z; ETH/SOL/XRP 5m 0,01 despues).
+# 21-N es dia MIXTO (cambio a las 06:42Z): no tiene regimen unico y se rechaza (hay que partirlo por mercado). Los regimenes A y B NUNCA se suman.
+FECHA_CAMBIO_FEE = '2026-11-21'
+DEV = tuple(x for x in os.environ.get('BUSC_DEV', '2026-11-16,2026-11-17,2026-11-25').split(',') if x)
+
+
+class _Reg(dict):
+    def __missing__(self, d):
+        if d == FECHA_CAMBIO_FEE: raise KeyError(f'{d}: dia mixto de fee (cambio 06:42Z), sin regimen unico')
+        if not (isinstance(d, str) and len(d) == 10): raise KeyError(d)
+        r = 'A' if d < FECHA_CAMBIO_FEE else 'B'; self[d] = r; return r
+
+
+REG = _Reg({d: ('A' if d < FECHA_CAMBIO_FEE else 'B') for d in DEV if d != FECHA_CAMBIO_FEE})
 EVAL = ('2026-11-26', '2026-11-27', '2026-11-28')
 METS = ('P', 'A', 'C', 'COSTE', 'R')
 TAUS = (-0.03, -0.02, -0.01, -0.005, 0.0, 0.005, 0.01, 0.02)
 PARAMS_VEC = ('k_sem', 'calma', 'g', 'hold', 'f')
 MAXT_MAX_TRIPLETAS = 6_000_000
 SEM = 20261204
-VERSION = 'f7_carteras_buscador_4dic v2 (reparto del terreno, MILP)'
+VERSION = 'f7_carteras_buscador_4dic v3 (reparto del terreno, MILP; DEV por entorno, regimen de fee por fecha)'
 
 
 def utc():
@@ -1053,7 +1066,7 @@ def analiza_moneda2(c, spec_p, spec_c, salida, args, ext):
 def md_moneda(salida, r, meta):
     c = r['moneda']
     L = [f"# CARTERAS_{c.upper()} — {meta['modo']} ({meta['creado']})", '', f'**{ETIQUETA}**', '',
-         f"Días {', '.join(d[5:] for d in r['dias'])} (A = fee 0,07: 16-17-N; B = fee 0,01: 25-N; PnL «3 d» se da con su desglose A | B, nunca como cifra única comparable). "
+         f"Días {', '.join(d[5:] for d in r['dias'])} (A = fee 0,07: {','.join(d[5:] for d in r['dias'] if REG[d]=='A')}; B = fee 0,01: {','.join(d[5:] for d in r['dias'] if REG[d]=='B')}; PnL «3 d» se da con su desglose A | B, nunca como cifra única comparable). "
          f"U* {[int(x) for x in r['ustar_por_dia']]}; piezas {r['n_piezas']}; fases {r['fases']}. Cumple = EV>0 en CADA régimen y AS absoluta del total ≥ 0. Objetivo: PnL total (solo para ordenar).", '',
          'Orden de la tabla: p max-T (selección corregida sobre TODO su universo) y luego exceso de la mejora sobre el p95 del máximo nulo de SU universo; dentro de cada universo, las k mejores por PnL.', '',
          '| # | Combinación (reparto) | PnL € (3 d) [A · B] | EV €/€ [A · B] | AS abs [A · B] | LOO (PnL del día · ¿cumple sin él?) | Encaje | Cómo mitigan la AS | Por qué maximizan el EV | mejora vs P0C8 − p95 nulo (€) | p max-T (q BH) |',
