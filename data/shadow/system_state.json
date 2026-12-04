@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-12-04T13:20:57+00:00",
-  "bankroll_sim": 243454.98,
-  "pnl_total": 243434.98,
-  "n_ops": 1706990,
+  "timestamp_utc": "2026-12-04T13:30:44+00:00",
+  "bankroll_sim": 243501.9,
+  "pnl_total": 243481.9,
+  "n_ops": 1707087,
   "win_rate": 0.5738,
   "estrategias_activas": 640,
   "desactivadas": [
@@ -44,9 +44,9 @@
   "clv_medio": 0.0441,
   "monitor_5min": {
     "ou_5m": {
-      "n": 1330,
+      "n": 1331,
       "clv": -0.0994,
-      "clv_ult30": 0.0082
+      "clv_ult30": 0.0128
     },
     "of_buy_yes": {
       "n": 608,
