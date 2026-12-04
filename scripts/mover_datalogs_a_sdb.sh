@@ -28,6 +28,9 @@ for p in "$SRC"/*; do
   # abierto?
   if [ -d "$p" ]; then lsof +D "$p" >/dev/null 2>&1 && { say "SKIP $n (abierto)"; saltados=$((saltados+1)); continue; }
   else lsof "$p" >/dev/null 2>&1 && { say "SKIP $n (abierto)"; saltados=$((saltados+1)); continue; }; fi
+  # 4-Dic (chief): nunca dejar sdb por debajo de MIN_SDB_GB libres (libro_estado_ws pausa libro5 con el volumen <10 GB)
+  sdb_libre=$(df -B1 --output=avail /mnt/HC_Volume_106538179 | tail -1 | tr -dc 0-9)
+  if [ $((sdb_libre - sz)) -lt $(( ${MIN_SDB_GB:-12} * 1073741824 )) ]; then say "SKIP $n (sdb quedaria <${MIN_SDB_GB:-12} GB)"; saltados=$((saltados+1)); continue; fi
   if [ "$DRY" = 1 ]; then say "DRY moveria $n $((sz/1048576)) MB"; continue; fi
   nice -n 19 ionice -c3 rsync -aH "$p" "$DST/" || { say "FALLO rsync $n"; continue; }
   b=$(du -sb "$DST/$n" | cut -f1)
