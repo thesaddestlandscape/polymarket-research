@@ -55,7 +55,13 @@ class BackendReal:
         return bids, asks, time.monotonic() - t0
 
     # ---- altas (SDK compartido; las ALTAS no son lo que se mide)
-    def preparar(self, tok): return self.sender.preparar(tok)
+    def preparar(self, tok):
+        ok = self.sender.preparar(tok)
+        try:
+            self.ultimo_motivo_gate = None if ok else (getattr(self.reg, '_bloq', None) or {}).get('motivo')       # para el mensaje del A7
+        except Exception:
+            self.ultimo_motivo_gate = None
+        return ok
     def colocar(self, tok, precio, size, clave, neg_risk, expira_s): return self.sender.colocar(tok, precio, size, clave, neg_risk=neg_risk, expira_s=expira_s)
     def enviar(self, handle): return self.sender.enviar(handle)
     def estado(self, oid): return self.sender.estado(oid)

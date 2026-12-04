@@ -88,7 +88,7 @@ class BackendFalso:
         if self.kw.get('sin_mercado'):
             return None
         return dict(slug=f'{coin.lower()}-updown-5m-1', tok=f'tok-{coin}-{lado}', neg_risk=False, fin=time.time() + 250, lado=lado, mejor_bid=0.45, mejor_ask=0.5, libro_ms=5.0)
-    def preparar(self, tok): return True
+    def preparar(self, tok): return self.kw.get('preparar_ok', True)
     def colocar(self, tok, precio, size, clave, neg_risk, expira_s):
         self.llamadas['colocar'] += 1
         f = self.kw.get('colocar_exc')
@@ -1309,3 +1309,35 @@ def test_503_y_429_integrado_en_PAR_y_DOBLE(tmp_path):
             assert be.llamadas['cancelar_individual'] <= 2                      # sin_delete activo en el barrido: 1 DELETE por orden (no 3)
     pv, ex, cr = previa(tmp_path, nombre='pp', cfg=P.CfgPrevia(n_par=4, n_ctrl=0, slot_s=0.0), tkw=dict(a=dict(modo=f503), b=dict(modo=f429)))
     assert pv.ejecutar({})['codigo_abort'] == 'P1'
+
+
+# ================================================================== 4-Dic: sesion 1 real abortada A7 'sin_suscripcion' = interprete sin `websockets` (NO era V1/V2)
+def test_dependencias_faltantes_y_aislamiento_exige_interprete_con_websockets(monkeypatch):
+    sin_ws = lambda m: None if m == 'websockets' else object()
+    assert D.dependencias_faltantes(sin_ws) == ['websockets'] and D.dependencias_faltantes(lambda m: object()) == []
+    assert D.dependencias_faltantes(lambda m: (_ for _ in ()).throw(ValueError('x'))) == list(D.DEPENDENCIAS_REAL)          # error al buscar = faltan (fail-closed)
+    fl, pa = types.SimpleNamespace(isolated=1, optimize=0), ['/usr/lib/python3']
+    with pytest.raises(SystemExit) as e:
+        D.exigir_aislamiento(find_spec=sin_ws, flags=fl, path=pa)
+    assert 'websockets' in str(e.value) and D.PY_REAL in str(e.value) and 'NO envio' in str(e.value)
+    D.exigir_aislamiento(find_spec=lambda m: object(), flags=fl, path=pa)                # con todo presente pasa
+    with pytest.raises(SystemExit):
+        D.exigir_aislamiento(find_spec=lambda m: object(), flags=types.SimpleNamespace(isolated=0, optimize=0), path=pa)
+    assert D.PY_REAL == '/root/polymarket-research/.venv/bin/python' and D.PY_REAL in E.construir_parser().format_help() + D.PY_REAL
+
+
+def test_gate_sin_suscripcion_aborta_A7_con_motivo_e_interprete(tmp_path):
+    en, be, ex, cr = armar(tmp_path, backend_kw=dict(preparar_ok=False)); be.ultimo_motivo_gate = 'sin_suscripcion'
+    inf = en.ejecutar({})
+    assert inf['codigo_abort'] == 'A7' and 'motivo gate: sin_suscripcion' in inf['motivo'] and sys.executable in inf['motivo'] and be.llamadas['colocar'] == 0 and ex.posts == 0
+    assert D.PY_REAL in inf['reproduccion'] and 'python3 -I' not in inf['reproduccion']
+
+
+def test_coins_subconjunto_solo_ETH(monkeypatch, capsys):
+    c = D.CfgDup(coins=('ETH',)); p = D.plan_sesion(c, 1)
+    assert {x.coin for x in p} == {'ETH'} and sum(x.n_ordenes for x in p) == sum(x.n_ordenes for x in D.plan_sesion(D.CfgDup(), 1)) // 3 and c.sha() != D.CfgDup().sha()
+    monkeypatch.setattr(D, 'verificar_firma', OK_FIRMA); monkeypatch.setattr(D, 'resolver_ips', lambda h, f: [IP_A, IP_B] if f == 'v4' else [IP_6])
+    assert E.main(['--sesion', '1', '--coins', 'eth']) == 0
+    j = json.loads(capsys.readouterr().out); assert j['modo'] == 'SECO' and j['plan_slots'] == len(p) and j['cfg_sha'] == c.sha()
+    with pytest.raises(SystemExit):
+        E.main(['--sesion', '1', '--coins', 'BTC'])

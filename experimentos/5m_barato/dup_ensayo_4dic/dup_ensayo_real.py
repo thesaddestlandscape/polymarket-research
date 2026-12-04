@@ -134,7 +134,8 @@ class Ensayo:
 
     def chequea_topes(self):
         c = self.cfg
-        if self.fills_ses >= c.tope_rellenos_sesion or self.fills_total() >= c.tope_rellenos_total or self.gasto_ses >= c.tope_gasto_sesion - 1e-9:
+        if self.fills_ses >= c.tope_rellenos_sesion or self.fills_total() >= c.tope_rellenos_total or self.gasto_ses >= c.tope_gasto_sesion - 1e-9 \
+                or self.gasto_global() + len(self.vivas) * c.coste_orden >= c.peor_caso_total - 1e-9:
             raise D.Abort('A2', f'rellenos sesion {self.fills_ses}, total {self.fills_total()}, gasto sesion {self.gasto_ses:.2f} $', 'FAILED')
 
     # ------------------------------------------------------------------ A4/A5 con denominador minimo
@@ -524,7 +525,8 @@ class Ensayo:
         C.escribir_con_fallback(self.cr.P('resumen_parcial.json'), self.resumen_parcial(), f'dup_{self.cr.job_id}_parcial.json')
 
     def _sin_gate(self, slot):
-        raise D.Abort('A7', f'canal de usuario no suscrito al mercado de {slot.coin}: no se envia (fail-closed)', 'FAILED')
+        mot = getattr(self.be, 'ultimo_motivo_gate', None)
+        raise D.Abort('A7', f'canal de usuario no suscrito al mercado de {slot.coin} (motivo gate: {mot}; interprete {sys.executable}): no se envia (fail-closed)', 'FAILED')
 
     # ------------------------------------------------------------------ resumen / cobertura
     def resumen_parcial(self):
@@ -643,7 +645,7 @@ class Ensayo:
             analisis = dict(error_analisis=f'{type(e).__name__}: {str(e)[:200]}'); self.log(f'ANALISIS FALLO {analisis["error_analisis"]}', err=True)
         inf = dict(status=status, codigo_abort=codigo, motivo=motivo, sesion=self.sesion, cobertura=self.cobertura(), barrido_final=fin, evid_ilegibles=ileg, analisis=analisis,
                    gasto_sesion=self.gasto_ses, rellenos_sesion=self.fills_ses, rellenos_total=self.fills_total(), gasto_global=self.gasto_global(), excluidas=sorted(self.excluir),
-                   reproduccion=f'python3 -I {D.HERE}dup_ensayo_real.py --sesion {self.sesion} --confirmo-dinero-real --out {self.cr.dir}', nota='metricas mecanicas; NO es veredicto (lo da el validador estadistico + red team)')
+                   reproduccion=f'{D.PY_REAL} -I {D.HERE}dup_ensayo_real.py --sesion {self.sesion} --confirmo-dinero-real --out {self.cr.dir}', nota='metricas mecanicas; NO es veredicto (lo da el validador estadistico + red team)')
         C.escribir_con_fallback(self.cr.P('informe_final.json'), inf, f'dup_{self.cr.job_id}_informe.json')
         self.cr.manifiesto(status, dict(codigo_abort=codigo, motivo=motivo, cobertura=inf['cobertura']))
         self.log(f'FIN status={status} codigo={codigo} motivo={motivo}')
@@ -656,12 +658,19 @@ def construir_parser():
     ap.add_argument('--confirmo-dinero-real', action='store_true')
     ap.add_argument('--out', default=None, help='directorio del run (por defecto BASE_OUT/ses<N>_<UTC>); reutilizarlo = reanudar')
     ap.add_argument('--ip-a', default=None); ap.add_argument('--ip-b', default=None); ap.add_argument('--ip-v6', default=None)
+    ap.add_argument('--coins', default=None, help='subconjunto de monedas, p.ej. ETH (por defecto ETH,SOL,XRP); cambia cfg_sha y el plan (cuotas POR moneda)')
     return ap
 
 
 def main(argv=None):
     a = construir_parser().parse_args(argv)
-    cfg = D.CfgDup()
+    try:
+        cfg = D.CfgDup(coins=tuple(x.strip().upper() for x in a.coins.split(','))) if a.coins else D.CfgDup()
+    except Exception as e:
+        sys.exit(f'--coins invalido: {e}')
+    if cfg.coins != D.CfgDup().coins:          # chief 4-Dic (review): --coins DESACTIVADO para envio real; las cuotas/topes son por run y un subconjunto/duplicado/reanudacion con otro plan los rompe. Solo el modo seco lo admite.
+        if a.confirmo_dinero_real:
+            sys.exit('--coins distinto del plan completo ETH,SOL,XRP no se admite con envio real (topes por sesion/cuotas por moneda no son cruzados entre runs)')
     ok, mot = D.verificar_firma()
     v4, v6 = D.resolver_ips(D.HOST, 'v4'), D.resolver_ips(D.HOST, 'v6')
     ip_a, ip_b, ip_v6 = D.elegir_ips(v4, v6, a.ip_a, a.ip_b, a.ip_v6)

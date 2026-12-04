@@ -194,7 +194,7 @@ class Previa:
         except BaseException as e:
             status, motivo, codigo = 'FAILED', f'{type(e).__name__}: {str(e)[:200]}', 'EXC'; self.cr.log(f'EXCEPCION {motivo}', err=True); self._registra_abort(D.Abort('EXC', motivo, 'FAILED'))
         inf = dict(status=status, codigo_abort=codigo, motivo=motivo, ordenes_reales=0, cobertura=self.cobertura(), analisis=resumen_previa(self.led.filas), ips=ips,
-                   reproduccion=f'python3 -I {D.HERE}dup_medicion_previa.py --ejecuta --out {self.cr.dir}', nota='RTT de GET/DELETE (no latencia de efecto); mecanico, no veredicto')
+                   reproduccion=f'{D.PY_REAL} -I {D.HERE}dup_medicion_previa.py --ejecuta --out {self.cr.dir}', nota='RTT de GET/DELETE (no latencia de efecto); mecanico, no veredicto')
         C.escribir_con_fallback(self.cr.P('informe_final.json'), inf, f'dup_prev_{self.run_id}_informe.json')
         self.cr.manifiesto(status, dict(codigo_abort=codigo, motivo=motivo, cobertura=inf['cobertura']))
         self.cr.log(f'FIN status={status} codigo={codigo} motivo={motivo}')

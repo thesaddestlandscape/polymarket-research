@@ -7,7 +7,7 @@ Contiene: configuracion congelada (ficha FICHA_ENSAYO_DUP_PAREADO_4dic.md, sha25
 infraestructura de run (manifiesto, checkpoint atomico, log con hora, cobertura) y estadistica pura (Spearman, percentiles, KS, bootstrap por grupos).
 SIN red al importar, SIN leer .env, SIN firmar. La clave solo entra por el `firmar` que inyecta el backend real (dup_backend_real.py), nunca aqui.
 Lista BLANCA de peticiones del transporte: DELETE /order y GET /time. cancel-all, cancel-market-orders, DELETE /orders y cualquier otra ruta => Invariante (prohibido en ruta DUP)."""
-import collections, dataclasses, fcntl, hashlib, ipaddress, json, math, os, random, re, shutil, socket, sys, threading, time, types
+import collections, dataclasses, fcntl, importlib.util, hashlib, ipaddress, json, math, os, random, re, shutil, socket, sys, threading, time, types
 
 PL_DIR = '/root/polymarket-research/experimentos/5m_barato/l2_carrera_10nov/paquete_l'
 if PL_DIR not in sys.path:
@@ -595,14 +595,35 @@ def sha_codigo(base=HERE, extra=()):
     return h.hexdigest()
 
 
-def exigir_aislamiento(base=HERE):
+PY_REAL = '/root/polymarket-research/.venv/bin/python'                  # interprete del paquete_l / P1b: trae websockets, httpx+h2, requests y el SDK vendorizado se carga aparte
+DEPENDENCIAS_REAL = ('websockets', 'httpx', 'h2', 'requests')            # websockets: canal de usuario (anclas + gate de envio); httpx+h2: transporte HTTP/2 de las piernas
+
+
+def dependencias_faltantes(find_spec=importlib.util.find_spec):
+    """Modulos de DEPENDENCIAS_REAL NO importables con el interprete actual. 4-Dic: la sesion 1 real se lanzo con el `python3` del sistema (sin `websockets`) y el hilo del canal de usuario murio en silencio
+    ('Task exception never retrieved'): el gate de envio esperaba 6 s, daba 'sin_suscripcion' y el run abortaba A7 (0 ordenes). El canal funciona con el interprete del venv para ETH, SOL y XRP (no era V1/V2)."""
+    out = []
+    for m in DEPENDENCIAS_REAL:
+        try:
+            if find_spec(m) is None:
+                out.append(m)
+        except (ImportError, ValueError):
+            out.append(m)
+    return out
+
+
+def exigir_aislamiento(base=HERE, find_spec=importlib.util.find_spec, flags=None, path=None):
     """Solo ejecucion con clave: `python3 -I`, sin -O (los invariantes de dinero no pueden depender de assert), sys.path sin '.', y el directorio del ensayo sin .py ajenos que sombreen modulos. Fail-closed (sys.exit)."""
-    if not sys.flags.isolated:
+    flags = flags or sys.flags; path = sys.path if path is None else path
+    if not flags.isolated:
         sys.exit('ejecucion con clave exige `python3 -I`: NO envio')
-    if sys.flags.optimize:
+    if flags.optimize:
         sys.exit('ejecucion con clave exige SIN -O/-OO: NO envio')
-    if any(p in ('', '.') for p in sys.path):
+    if any(p in ('', '.') for p in path):
         sys.exit('sys.path contiene el directorio actual: NO envio')
+    falta = dependencias_faltantes(find_spec)
+    if falta:
+        sys.exit(f'el interprete {sys.executable} no tiene {falta} (canal de usuario / HTTP2): usa `{PY_REAL} -I ...`: NO envio')
     extra = sorted(f for f in os.listdir(base) if f.endswith('.py') and f not in PERMITIDOS_EN_DIR)
     if extra:
         sys.exit(f'ficheros .py ajenos en el directorio del ensayo: {extra}: NO envio')
