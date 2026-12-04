@@ -1297,24 +1297,29 @@ def _firmar_enviar_registrar(pre: "_Precalculo", m: dict, activo: str, direction
     # para 425, respetando siempre el límite de reloj ya establecido más
     # arriba -- nunca se envía una segunda orden si ya no queda margen.
     resp, ok, error = None, False, None
-    for _intento in range(2):
-        try:
-            resp = pre.client.post_order(signed, OrderType.FOK)
-            ok, error = True, None
-            break
-        except Exception as e:
-            resp, ok, error = None, False, str(e)
-            status = getattr(e, "status_code", None)
-            if status == 400 and ("1271" in str(e) or "signature" in str(e).lower()):
-                _firma_rechazada(pre, activo, m, str(e))   # 2-Dic: expulsar + marcar rechazado + aviso con latch (2º plano)
-            if status == 425 and _intento == 0 and time.time() <= limite_envio_ts:
-                _log(f"  ⚠️  status_code=425 (order manager not ready) -- reintentando de inmediato")
-                continue
-            break
+    clob_firma.preparar_envio_ip(limite_envio_ts)   # 4-Dic: limite de reloj para el reintento v4->v6 + borra la familia del envio anterior de este hilo (ip= no hereda otra peticion). Nunca lanza
+    try:   # 4-Dic: fin_envio_ip SIEMPRE (finally): ni una excepcion fuera de Exception deja el limite de reloj puesto en este hilo
+        for _intento in range(2):
+            try:
+                resp = pre.client.post_order(signed, OrderType.FOK)
+                ok, error = True, None
+                break
+            except Exception as e:
+                resp, ok, error = None, False, str(e)
+                status = getattr(e, "status_code", None)
+                if status == 400 and ("1271" in str(e) or "signature" in str(e).lower()):
+                    _firma_rechazada(pre, activo, m, str(e))   # 2-Dic: expulsar + marcar rechazado + aviso con latch (2º plano)
+                if status == 425 and _intento == 0 and time.time() <= limite_envio_ts:
+                    _log(f"  ⚠️  status_code=425 (order manager not ready) -- reintentando de inmediato")
+                    continue
+                break
+    finally:
+        clob_firma.fin_envio_ip()
     t_post_ms = (time.perf_counter() - t2) * 1000
+    ip_tag = clob_firma.etiqueta_ip()   # 4-Dic: familia IP del POST (v4|v6|v6fb = v6 por fallback); None si no observable. Nunca lanza
     try:   # 30-Sep: solo log (sin columna: no rota el CSV); nunca puede impedir el registro de una orden ya enviada
         _log(f"  ⏱ latencia {strategy} {activo}: lectura={t_lectura_ms:.0f}ms firma={t_firma_ms:.0f}ms "
-             f"firma->POST={t_prepost_ms:.0f}ms POST={t_post_ms:.0f}ms")
+             f"firma->POST={t_prepost_ms:.0f}ms POST={t_post_ms:.0f}ms ip={ip_tag}")
     except Exception:
         pass
     resultado["t_envio_rel_cierre_s"] = round(time.time() - pre.ts_end, 3)
@@ -1390,7 +1395,7 @@ def _firmar_enviar_registrar(pre: "_Precalculo", m: dict, activo: str, direction
             pass
         fee_rate_bps = (trade_real.get("fee_rate_bps") if trade_real else None) or 0
         notas = (f"{strategy} {pre.marco} {notas_base} t_envio_rel={resultado['t_envio_rel_cierre_s']}s "
-                 f"t_total={resultado['t_total_ms']}ms")
+                 f"t_total={resultado['t_total_ms']}ms" + (f" ip={ip_tag}" if ip_tag else ""))
         if sin_fill_confirmado:
             notas += " | sin_fill_confirmado=1 (revisar manualmente)"
         trade = {

@@ -343,7 +343,54 @@ def clase_cliente():
 def crear_cliente(host, key, chain_id, creds, signature_type, funder):
     """Cliente autenticado que firma por mercado (instala el SDK vendorizado; ErrSDK si no se puede)."""
     instalar_sdk()
+    _familia_ip_sdk()
     return clase_cliente()(host, key=key, chain_id=chain_id, creds=creds, signature_type=signature_type, funder=funder)
+
+
+def _familia_ip_sdk():
+    """4-Dic (OK Javi, FIRMA_JAVI_DUP_4dic p.3): el httpx GLOBAL del SDK vendorizado sale por IPv4 (`clob_ip`; env CLOB_IP_FAMILIA=v4|v6|auto, defecto v4). Fail-open SOLO del transporte: si no se puede instalar (o hay proxy en el
+    entorno), aviso (Telegram, latch) y el SDK sigue con su cliente original (= comportamiento de antes); nunca se deja de operar por esto. Los cambios fallback/recuperada los avisa UN hilo daemon (`lanza_avisador_ip`, estado solo en memoria; nada en el camino de envio). Idempotente. Devuelve el estado de `clob_ip` o None."""
+    try:
+        import clob_ip
+        e = clob_ip.instalar_en_sdk()
+        if e.get("sdk"):
+            lanza_avisador_ip()                      # hilo daemon de avisos (estado en memoria; ver AvisadorEstado)
+        else:
+            avisar(f"clob_ip:no_instalada:{e.get('motivo')}", f"⚠️ clob_firma: familia IP del SDK NO instalada ({e.get('motivo')}): PRECIERRE sigue con el cliente por defecto (IPv6)")
+        return e
+    except Exception as e:
+        try:
+            avisar(f"clob_ip:{type(e).__name__}", f"⚠️ clob_firma: familia IP del SDK NO instalada ({type(e).__name__}: {str(e)[:120]}): PRECIERRE sigue con el cliente por defecto (IPv6)")
+        except Exception:
+            pass
+        return None
+
+
+def preparar_envio_ip(limite_ts):
+    """Antes del POST de una orden (mismo hilo): limite de reloj para el reintento v4->v6 y borrado de la familia del envio anterior. Nunca lanza."""
+    try:
+        import clob_ip
+        clob_ip.preparar_envio(limite_ts)
+    except Exception:
+        pass
+
+
+def fin_envio_ip():
+    """Tras el POST: quita el limite de reloj del hilo (los GET posteriores, p. ej. get_order, conservan el reintento por v6). Nunca lanza."""
+    try:
+        import clob_ip
+        clob_ip.fin_envio()
+    except Exception:
+        pass
+
+
+def etiqueta_ip():
+    """'v4' | 'v6' | 'v6fb' | 'auto' | None: familia del ULTIMO envio de este hilo por el SDK (para `notas` del trade). Nunca lanza."""
+    try:
+        import clob_ip
+        return clob_ip.etiqueta_sdk()
+    except Exception:
+        return None
 
 
 # ------------------------------------------------------------------------------------------------ fail-loud
@@ -371,6 +418,113 @@ def avisar(causa, texto, enviar=None):
         if enviar is None:                       # se resuelve AQUI (no en el hilo): el destino es el del momento del aviso
             from shadow_digest import enviar_telegram as enviar
         return _pool_avisos[0].submit(avisar_ya, causa, texto, enviar)
+    except Exception:
+        return None
+
+
+MIN_ENTRE_ESTADOS_S = 300     # separacion minima entre dos avisos de cambio de estado de la familia IP
+AVISO_PERIODO_S = 30.0        # el hilo de avisos mira el estado vivo cada ~30 s
+AVISOS_IP_ACTIVOS = True      # (tests: False para no lanzar el hilo)
+_avisador_ip = [None]
+
+
+class AvisadorEstado:
+    """Avisos de un estado ('ok' | 'degradado' | 'fallback') con estado SOLO en memoria del proceso (5.a review): nada se lee ni se escribe en LATCH_AVISOS (un proceso nuevo no hereda ni 'ya avisado' ni pendientes viejos). `vuelta()` compara el estado VIVO
+    (`leer()`) con el ultimo avisado y, respetando `separacion_s` entre avisos, envia el estado ACTUAL (`textos(vivo)`; nunca uno guardado); si el envio falla, reintenta en la siguiente vuelta; un fallback que sigue tras `reavisa_s` se re-avisa. `leer()` None = sin dato."""
+
+    def __init__(self, leer, textos, enviar=None, separacion_s=MIN_ENTRE_ESTADOS_S, reavisa_s=REAVISO_S, reloj=time.monotonic):
+        self.leer, self.textos, self.enviar, self.separacion_s, self.reavisa_s, self.reloj = leer, textos, enviar, separacion_s, reavisa_s, reloj
+        self.ultimo, self.t_ultimo = "ok", None                 # un proceso arranca sin nada avisado: el estado inicial es 'ok'
+
+    def vuelta(self) -> bool:
+        """-> True si se envio un aviso en esta vuelta. Nunca lanza."""
+        try:
+            vivo = self.leer()
+            if vivo is None:
+                return False
+            ahora = self.reloj()
+            if vivo == self.ultimo:
+                if vivo == "ok" or ahora - self.t_ultimo < self.reavisa_s:
+                    return False
+            elif self.t_ultimo is not None and ahora - self.t_ultimo < self.separacion_s:
+                return False                                    # demasiado pronto: se reevalua (con el estado de ENTONCES) en la siguiente vuelta
+            enviar = self.enviar
+            if enviar is None:
+                from shadow_digest import enviar_telegram as enviar
+            if enviar(self.textos(vivo)):
+                self.ultimo, self.t_ultimo = vivo, ahora
+                return True
+        except Exception:
+            pass
+        return False
+
+    def bucle(self, parar, periodo_s=AVISO_PERIODO_S):
+        while not parar.wait(periodo_s):
+            self.vuelta()
+
+
+class LectorEstadoIP:
+    """Estado vivo de la familia IP para el hilo de avisos: 'fallback' (pegajoso) | 'degradado' | 'ok' | None (sin cliente). 'degradado' = fallos de CONEXION v4 aislados (separados > 60 s: nunca activan el pegajoso, pero cada orden afectada paga 0,4 s):
+    >= `min_fallos` en la ultima `ventana_s` (1 h); vuelve a 'ok' tras `ventana_s` sin nuevos fallos. Un episodio pegajoso que se recupera empieza de cero. `estado_vivo()` -> dict(pegajoso, fallos_conexion, ...) o None."""
+
+    def __init__(self, estado_vivo, reloj=time.monotonic, ventana_s=3600.0, min_fallos=2):
+        self.estado_vivo, self.reloj, self.ventana_s, self.min_fallos = estado_vivo, reloj, ventana_s, min_fallos
+        self.total, self.crec, self.t_cambio, self.degradado, self.pegajoso = 0, [], None, False, False
+
+    def __call__(self):
+        e = self.estado_vivo()
+        if e is None:
+            return None
+        ahora, total = self.reloj(), int(e.get("fallos_conexion", 0) or 0)
+        if total > self.total:
+            self.crec.append((ahora, total - self.total))
+            self.t_cambio = ahora
+        self.total = total
+        self.crec = [(t, n) for t, n in self.crec if ahora - t < self.ventana_s]
+        if e.get("pegajoso"):
+            self.pegajoso = True
+            return "fallback"
+        if self.pegajoso:                                        # acaba de recuperarse de un episodio pegajoso: borron y cuenta nueva
+            self.pegajoso, self.crec, self.degradado = False, [], False
+        if sum(n for _, n in self.crec) >= self.min_fallos:
+            self.degradado = True
+        elif self.degradado and (self.t_cambio is None or ahora - self.t_cambio >= self.ventana_s):
+            self.degradado = False
+        return "degradado" if self.degradado else "ok"
+
+
+def _estado_vivo_ip():
+    import clob_ip
+    c = clob_ip.cliente_sdk()
+    return None if c is None else c.estado_vivo()
+
+
+def _texto_estado_ip(vivo):
+    import clob_ip
+    c = clob_ip.cliente_sdk()
+    e = c.estado_vivo() if c is not None else {}
+    if vivo == "fallback":
+        return (f"⚠️ clob_ip: la conexion IPv4 al CLOB falla (episodios={e.get('episodios')}, connect > {clob_ip.CONNECT_V4_S} s o rechazada): PRECIERRE sigue por IPv6 (+~25 ms) "
+                f"hasta {e.get('sonda_ok_n')} GET /time seguidos por IPv4")
+    if vivo == "degradado":
+        return (f"⚠️ clob_ip: fallos de conexion IPv4 repetidos y aislados ({e.get('fallos_conexion')} en total, >= 2 en la ultima hora; sin llegar a fallback pegajoso): cada orden afectada paga "
+                f"{clob_ip.CONNECT_V4_S} s de connect antes del reintento por IPv6")
+    return "ℹ️ clob_ip: IPv4 recuperada (sin fallos de conexion nuevos / GET /time por IPv4 OK): PRECIERRE vuelve a IPv4 normal"
+
+
+def lanza_avisador_ip():
+    """UN hilo daemon de avisos de la familia IP por proceso (idempotente; lo lanza `_familia_ip_sdk` al instalar). Nada de avisos en `request()`/`post_order`. -> el hilo (o None). Nunca lanza."""
+    try:
+        if not AVISOS_IP_ACTIVOS:
+            return None
+        with _lk:
+            if _avisador_ip[0] is not None and _avisador_ip[0].is_alive():
+                return _avisador_ip[0]
+            av = AvisadorEstado(LectorEstadoIP(_estado_vivo_ip), _texto_estado_ip)
+            t = threading.Thread(target=av.bucle, args=(threading.Event(),), daemon=True, name="clob_ip_avisos")
+            t.start()
+            _avisador_ip[0] = t
+            return t
     except Exception:
         return None
 
