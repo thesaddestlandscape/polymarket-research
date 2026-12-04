@@ -144,48 +144,49 @@
   }
  },
  "embudo_24h": {
+  "RESOLUTION_SNIPER_PRECIERRE|15min": {
+   "sin_ask": 439,
+   "fuera_banda_ask": 54,
+   "z_bajo": 32,
+   "twap_proy": 1,
+   "profundidad_insuficiente_ratio": 1
+  },
+  "RESOLUTION_SNIPER_PRECIERRE|5min": {
+   "sin_ask": 1117,
+   "fuera_banda_ask": 410,
+   "z_bajo": 51,
+   "sin_libro": 1
+  },
   "RESOLUTION_SNIPER_NAIVE|15min": {
    "naive_twap_marco_no_validado": 96
+  },
+  "RESOLUTION_SNIPER_NAIVE|5min": {
+   "no_fillable_ask": 1593,
+   "z_bajo": 1,
+   "ask>": 1
   },
   "RESOLUTION_SNIPER_NAIVE|60min": {
    "naive_twap_marco_no_validado": 24
   },
-  "RESOLUTION_SNIPER_PRECIERRE|5min": {
-   "sin_ask": 962,
-   "fuera_banda_ask": 391,
-   "z_bajo": 30,
-   "sin_libro": 7
-  },
-  "RESOLUTION_SNIPER_NAIVE|5min": {
-   "no_fillable_ask": 1400,
-   "ask>": 1,
-   "z_bajo": 1
-  },
-  "RESOLUTION_SNIPER_PRECIERRE|15min": {
-   "sin_ask": 366,
-   "fuera_banda_ask": 71,
-   "z_bajo": 26,
-   "twap_proy": 3
-  },
   "RESOLUTION_SNIPER_PRECIERRE|60min": {
-   "sin_ask": 26,
-   "fuera_banda_ask": 21
+   "sin_ask": 33,
+   "fuera_banda_ask": 18
   },
   "|5min": {
-   "lectura_tarde": 6
+   "lectura_tarde": 1
   }
  },
- "dias_polybolt": 71,
+ "dias_polybolt": 72,
  "variantes_forward": {
   "5min|V0_actual z>=1 [0.25,0.65)": {
-   "n": 187,
-   "dias": 62,
-   "acierto": 0.556,
-   "ev_por_eur": 0.041,
+   "n": 191,
+   "dias": 63,
+   "acierto": 0.56,
+   "ev_por_eur": 0.044,
    "por_activo": {
     "BNB": {
-     "n": 7,
-     "ev_por_eur": 0.498
+     "n": 8,
+     "ev_por_eur": 0.311
     },
     "BTC": {
      "n": 42,
@@ -200,172 +201,172 @@
      "ev_por_eur": 0.086
     },
     "SOL": {
-     "n": 45,
-     "ev_por_eur": 0.06
+     "n": 46,
+     "ev_por_eur": 0.073
     },
     "XRP": {
-     "n": 21,
-     "ev_por_eur": -0.252
+     "n": 23,
+     "ev_por_eur": -0.181
     }
    }
   },
   "5min|V1 z>=0.5 [0.25,0.65)": {
-   "n": 716,
-   "dias": 69,
-   "acierto": 0.535,
-   "ev_por_eur": 0.005,
+   "n": 728,
+   "dias": 70,
+   "acierto": 0.538,
+   "ev_por_eur": 0.01,
    "por_activo": {
     "BNB": {
-     "n": 53,
-     "ev_por_eur": -0.051
+     "n": 54,
+     "ev_por_eur": -0.069
     },
     "BTC": {
-     "n": 121,
-     "ev_por_eur": 0.191
+     "n": 123,
+     "ev_por_eur": 0.185
     },
     "DOGE": {
-     "n": 79,
-     "ev_por_eur": -0.105
+     "n": 80,
+     "ev_por_eur": -0.117
     },
     "ETH": {
-     "n": 188,
-     "ev_por_eur": -0.057
+     "n": 192,
+     "ev_por_eur": -0.036
     },
     "SOL": {
-     "n": 166,
-     "ev_por_eur": -0.001
+     "n": 167,
+     "ev_por_eur": 0.003
     },
     "XRP": {
-     "n": 109,
-     "ev_por_eur": 0.019
+     "n": 112,
+     "ev_por_eur": 0.034
     }
    }
   },
   "5min|V2 z>=1 [0.25,0.75)": {
-   "n": 463,
-   "dias": 68,
-   "acierto": 0.639,
-   "ev_por_eur": -0.0,
+   "n": 470,
+   "dias": 69,
+   "acierto": 0.638,
+   "ev_por_eur": -0.002,
    "por_activo": {
     "BNB": {
-     "n": 29,
-     "ev_por_eur": 0.079
+     "n": 30,
+     "ev_por_eur": 0.043
     },
     "BTC": {
-     "n": 102,
-     "ev_por_eur": 0.061
+     "n": 103,
+     "ev_por_eur": 0.05
     },
     "DOGE": {
-     "n": 51,
-     "ev_por_eur": -0.119
+     "n": 52,
+     "ev_por_eur": -0.109
     },
     "ETH": {
      "n": 116,
      "ev_por_eur": 0.091
     },
     "SOL": {
-     "n": 103,
-     "ev_por_eur": -0.005
+     "n": 105,
+     "ev_por_eur": -0.008
     },
     "XRP": {
-     "n": 62,
-     "ev_por_eur": -0.202
+     "n": 64,
+     "ev_por_eur": -0.178
     }
    }
   },
   "5min|V3 z>=1 [0.25,0.85)": {
-   "n": 971,
-   "dias": 69,
+   "n": 980,
+   "dias": 70,
    "acierto": 0.731,
-   "ev_por_eur": 0.011,
+   "ev_por_eur": 0.01,
    "por_activo": {
     "BNB": {
-     "n": 85,
-     "ev_por_eur": -0.058
+     "n": 86,
+     "ev_por_eur": -0.069
     },
     "BTC": {
-     "n": 201,
-     "ev_por_eur": 0.032
+     "n": 202,
+     "ev_por_eur": 0.027
     },
     "DOGE": {
-     "n": 122,
-     "ev_por_eur": -0.021
+     "n": 123,
+     "ev_por_eur": -0.017
     },
     "ETH": {
      "n": 214,
      "ev_por_eur": 0.078
     },
     "SOL": {
-     "n": 208,
-     "ev_por_eur": 0.038
+     "n": 210,
+     "ev_por_eur": 0.036
     },
     "XRP": {
-     "n": 141,
-     "ev_por_eur": -0.092
+     "n": 145,
+     "ev_por_eur": -0.078
     }
    }
   },
   "5min|V4 z>=0.5 [0.25,0.75)": {
-   "n": 1713,
-   "dias": 69,
-   "acierto": 0.612,
-   "ev_por_eur": -0.036,
+   "n": 1749,
+   "dias": 70,
+   "acierto": 0.613,
+   "ev_por_eur": -0.035,
    "por_activo": {
     "BNB": {
-     "n": 148,
-     "ev_por_eur": -0.121
+     "n": 150,
+     "ev_por_eur": -0.133
     },
     "BTC": {
-     "n": 305,
-     "ev_por_eur": 0.057
+     "n": 312,
+     "ev_por_eur": 0.047
     },
     "DOGE": {
-     "n": 219,
-     "ev_por_eur": -0.034
+     "n": 225,
+     "ev_por_eur": -0.036
     },
     "ETH": {
-     "n": 398,
-     "ev_por_eur": -0.044
+     "n": 408,
+     "ev_por_eur": -0.034
     },
     "SOL": {
-     "n": 367,
-     "ev_por_eur": -0.059
+     "n": 374,
+     "ev_por_eur": -0.057
     },
     "XRP": {
-     "n": 276,
-     "ev_por_eur": -0.052
+     "n": 280,
+     "ev_por_eur": -0.043
     }
    }
   },
   "5min|V5 z>=1 [0.05,0.95)": {
-   "n": 1880,
-   "dias": 69,
-   "acierto": 0.82,
+   "n": 1889,
+   "dias": 70,
+   "acierto": 0.819,
    "ev_por_eur": 0.011,
    "por_activo": {
     "BNB": {
-     "n": 211,
-     "ev_por_eur": -0.011
+     "n": 212,
+     "ev_por_eur": -0.016
     },
     "BTC": {
-     "n": 357,
-     "ev_por_eur": 0.04
+     "n": 358,
+     "ev_por_eur": 0.037
     },
     "DOGE": {
-     "n": 267,
-     "ev_por_eur": -0.011
+     "n": 268,
+     "ev_por_eur": -0.009
     },
     "ETH": {
      "n": 382,
      "ev_por_eur": 0.038
     },
     "SOL": {
-     "n": 349,
-     "ev_por_eur": 0.026
+     "n": 351,
+     "ev_por_eur": 0.025
     },
     "XRP": {
-     "n": 314,
-     "ev_por_eur": -0.035
+     "n": 318,
+     "ev_por_eur": -0.03
     }
    }
   },
@@ -402,11 +403,15 @@
    }
   },
   "15min|V0_actual z>=1 [0.25,0.65)": {
-   "n": 46,
-   "dias": 33,
-   "acierto": 0.565,
-   "ev_por_eur": 0.105,
+   "n": 48,
+   "dias": 34,
+   "acierto": 0.542,
+   "ev_por_eur": 0.059,
    "por_activo": {
+    "BNB": {
+     "n": 1,
+     "ev_por_eur": -1.0
+    },
     "BTC": {
      "n": 19,
      "ev_por_eur": 0.216
@@ -424,24 +429,24 @@
      "ev_por_eur": 0.123
     },
     "XRP": {
-     "n": 2,
-     "ev_por_eur": 0.936
+     "n": 3,
+     "ev_por_eur": 0.291
     }
    }
   },
   "15min|V1 z>=0.5 [0.25,0.65)": {
-   "n": 119,
-   "dias": 54,
-   "acierto": 0.58,
-   "ev_por_eur": 0.073,
+   "n": 122,
+   "dias": 55,
+   "acierto": 0.566,
+   "ev_por_eur": 0.046,
    "por_activo": {
     "BNB": {
-     "n": 1,
-     "ev_por_eur": 0.787
+     "n": 2,
+     "ev_por_eur": -0.107
     },
     "BTC": {
-     "n": 38,
-     "ev_por_eur": 0.312
+     "n": 39,
+     "ev_por_eur": 0.278
     },
     "DOGE": {
      "n": 9,
@@ -456,20 +461,20 @@
      "ev_por_eur": 0.12
     },
     "XRP": {
-     "n": 15,
-     "ev_por_eur": 0.187
+     "n": 16,
+     "ev_por_eur": 0.113
     }
    }
   },
   "15min|V2 z>=1 [0.25,0.75)": {
-   "n": 105,
+   "n": 109,
    "dias": 50,
-   "acierto": 0.648,
-   "ev_por_eur": 0.04,
+   "acierto": 0.642,
+   "ev_por_eur": 0.028,
    "por_activo": {
     "BNB": {
-     "n": 3,
-     "ev_por_eur": -0.556
+     "n": 5,
+     "ev_por_eur": -0.448
     },
     "BTC": {
      "n": 32,
@@ -484,124 +489,124 @@
      "ev_por_eur": 0.071
     },
     "SOL": {
-     "n": 19,
-     "ev_por_eur": 0.134
+     "n": 20,
+     "ev_por_eur": 0.146
     },
     "XRP": {
-     "n": 14,
-     "ev_por_eur": -0.009
+     "n": 15,
+     "ev_por_eur": -0.075
     }
    }
   },
   "15min|V3 z>=1 [0.25,0.85)": {
-   "n": 337,
-   "dias": 69,
-   "acierto": 0.769,
-   "ev_por_eur": 0.021,
+   "n": 344,
+   "dias": 70,
+   "acierto": 0.765,
+   "ev_por_eur": 0.016,
    "por_activo": {
     "BNB": {
-     "n": 19,
-     "ev_por_eur": -0.163
+     "n": 22,
+     "ev_por_eur": -0.157
     },
     "BTC": {
      "n": 98,
      "ev_por_eur": 0.064
     },
     "DOGE": {
-     "n": 23,
-     "ev_por_eur": -0.14
+     "n": 24,
+     "ev_por_eur": -0.127
     },
     "ETH": {
      "n": 81,
      "ev_por_eur": -0.015
     },
     "SOL": {
-     "n": 62,
-     "ev_por_eur": 0.105
+     "n": 64,
+     "ev_por_eur": 0.092
     },
     "XRP": {
-     "n": 54,
-     "ev_por_eur": 0.037
+     "n": 55,
+     "ev_por_eur": 0.019
     }
    }
   },
   "15min|V4 z>=0.5 [0.25,0.75)": {
-   "n": 326,
-   "dias": 67,
-   "acierto": 0.656,
-   "ev_por_eur": 0.011,
+   "n": 334,
+   "dias": 68,
+   "acierto": 0.653,
+   "ev_por_eur": 0.004,
    "por_activo": {
     "BNB": {
-     "n": 20,
-     "ev_por_eur": -0.074
+     "n": 22,
+     "ev_por_eur": -0.093
     },
     "BTC": {
-     "n": 73,
-     "ev_por_eur": 0.133
+     "n": 76,
+     "ev_por_eur": 0.108
     },
     "DOGE": {
-     "n": 31,
-     "ev_por_eur": 0.033
+     "n": 32,
+     "ev_por_eur": 0.043
     },
     "ETH": {
      "n": 94,
      "ev_por_eur": -0.079
     },
     "SOL": {
-     "n": 53,
-     "ev_por_eur": -0.033
+     "n": 54,
+     "ev_por_eur": -0.025
     },
     "XRP": {
-     "n": 55,
-     "ev_por_eur": 0.064
+     "n": 56,
+     "ev_por_eur": 0.045
     }
    }
   },
   "15min|V5 z>=1 [0.05,0.95)": {
-   "n": 600,
-   "dias": 69,
-   "acierto": 0.837,
-   "ev_por_eur": 0.021,
+   "n": 607,
+   "dias": 70,
+   "acierto": 0.834,
+   "ev_por_eur": 0.018,
    "por_activo": {
     "BNB": {
-     "n": 61,
-     "ev_por_eur": -0.062
+     "n": 64,
+     "ev_por_eur": -0.065
     },
     "BTC": {
      "n": 160,
      "ev_por_eur": 0.069
     },
     "DOGE": {
-     "n": 58,
-     "ev_por_eur": -0.058
+     "n": 59,
+     "ev_por_eur": -0.054
     },
     "ETH": {
      "n": 129,
      "ev_por_eur": -0.008
     },
     "SOL": {
-     "n": 94,
-     "ev_por_eur": 0.091
+     "n": 96,
+     "ev_por_eur": 0.083
     },
     "XRP": {
-     "n": 98,
-     "ev_por_eur": 0.013
+     "n": 99,
+     "ev_por_eur": 0.003
     }
    }
   },
   "15min|V6 z>=1.8 [0.25,0.85) (live 15m desde 06-Oct)": {
-   "n": 67,
+   "n": 68,
    "dias": 39,
-   "acierto": 0.806,
-   "ev_por_eur": 0.139,
+   "acierto": 0.809,
+   "ev_por_eur": 0.14,
    "por_activo": {
     "BTC": {
      "n": 28,
      "ev_por_eur": 0.376
     },
     "DOGE": {
-     "n": 3,
-     "ev_por_eur": -0.588
+     "n": 4,
+     "ev_por_eur": -0.396
     },
     "ETH": {
      "n": 16,
@@ -622,183 +627,183 @@
   "5m|z>=1.0": {
    "por_offset": {
     "-120": [
-     26806,
-     -0.029,
+     27202,
+     -0.03,
      0.74
     ],
     "-90": [
-     15310,
+     15508,
      -0.025,
      0.75
     ],
     "-60": [
-     3676,
-     -0.05,
+     3720,
+     -0.053,
      0.73
     ],
     "-45": [
-     1728,
-     -0.013,
+     1742,
+     -0.012,
      0.75
     ],
     "-30": [
-     918,
-     0.013,
+     925,
+     0.012,
      0.74
     ],
     "-20": [
-     567,
+     573,
      -0.016,
      0.68
     ],
     "-10": [
-     364,
+     368,
      -0.139,
      0.55
     ]
    },
    "primer_disparo": [
-    38406,
-    -0.029,
+    38958,
+    -0.03,
     0.74
    ],
-   "n_lecturas_cumplen": 52217
+   "n_lecturas_cumplen": 52936
   },
   "5m|z>=0.5": {
    "por_offset": {
     "-120": [
-     36834,
-     -0.034,
-     0.71
+     37376,
+     -0.035,
+     0.7
     ],
     "-90": [
-     24264,
-     -0.03,
+     24622,
+     -0.031,
      0.71
     ],
     "-60": [
-     9719,
-     -0.062,
+     9875,
+     -0.063,
      0.7
     ],
     "-45": [
-     5080,
-     -0.032,
+     5159,
+     -0.031,
      0.72
     ],
     "-30": [
-     2432,
-     -0.033,
+     2460,
+     -0.035,
      0.7
     ],
     "-20": [
-     1258,
-     -0.037,
+     1270,
+     -0.036,
      0.65
     ],
     "-10": [
-     511,
-     -0.178,
-     0.53
-    ]
-   },
-   "primer_disparo": [
-    50625,
-    -0.035,
-    0.71
-   ],
-   "n_lecturas_cumplen": 88234
-  },
-  "15m|z>=1.0": {
-   "por_offset": {
-    "-120": [
-     4731,
-     -0.029,
-     0.73
-    ],
-    "-90": [
-     2900,
-     -0.004,
-     0.76
-    ],
-    "-60": [
-     812,
-     0.01,
-     0.77
-    ],
-    "-45": [
-     422,
-     0.022,
-     0.78
-    ],
-    "-30": [
-     205,
-     0.002,
-     0.73
-    ],
-    "-20": [
-     134,
-     0.015,
-     0.72
-    ],
-    "-10": [
-     74,
-     -0.208,
-     0.58
-    ]
-   },
-   "primer_disparo": [
-    7046,
-    -0.025,
-    0.74
-   ],
-   "n_lecturas_cumplen": 9857
-  },
-  "15m|z>=0.5": {
-   "por_offset": {
-    "-120": [
-     6380,
-     -0.023,
-     0.71
-    ],
-    "-90": [
-     4385,
-     -0.004,
-     0.73
-    ],
-    "-60": [
-     1851,
-     -0.022,
-     0.72
-    ],
-    "-45": [
-     1013,
-     -0.008,
-     0.74
-    ],
-    "-30": [
-     471,
-     0.012,
-     0.73
-    ],
-    "-20": [
-     265,
-     0.019,
-     0.72
-    ],
-    "-10": [
-     101,
-     -0.279,
+     519,
+     -0.181,
      0.52
     ]
    },
    "primer_disparo": [
-    9091,
+    51383,
+    -0.036,
+    0.71
+   ],
+   "n_lecturas_cumplen": 89573
+  },
+  "15m|z>=1.0": {
+   "por_offset": {
+    "-120": [
+     4784,
+     -0.03,
+     0.73
+    ],
+    "-90": [
+     2926,
+     -0.004,
+     0.76
+    ],
+    "-60": [
+     822,
+     0.004,
+     0.76
+    ],
+    "-45": [
+     428,
+     0.02,
+     0.78
+    ],
+    "-30": [
+     208,
+     -0.001,
+     0.73
+    ],
+    "-20": [
+     135,
+     0.018,
+     0.73
+    ],
+    "-10": [
+     75,
+     -0.202,
+     0.59
+    ]
+   },
+   "primer_disparo": [
+    7128,
+    -0.025,
+    0.74
+   ],
+   "n_lecturas_cumplen": 9971
+  },
+  "15m|z>=0.5": {
+   "por_offset": {
+    "-120": [
+     6455,
+     -0.024,
+     0.71
+    ],
+    "-90": [
+     4429,
+     -0.005,
+     0.73
+    ],
+    "-60": [
+     1875,
+     -0.025,
+     0.72
+    ],
+    "-45": [
+     1029,
+     -0.012,
+     0.74
+    ],
+    "-30": [
+     480,
+     0.011,
+     0.73
+    ],
+    "-20": [
+     270,
+     0.02,
+     0.72
+    ],
+    "-10": [
+     102,
+     -0.275,
+     0.53
+    ]
+   },
+   "primer_disparo": [
+    9205,
     -0.026,
     0.71
    ],
-   "n_lecturas_cumplen": 16008
+   "n_lecturas_cumplen": 16215
   }
  },
- "actualizado_utc": "2026-12-03T07:31:26+00:00"
+ "actualizado_utc": "2026-12-04T07:25:01+00:00"
 }
