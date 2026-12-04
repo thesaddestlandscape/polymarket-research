@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04T19:40:39+00:00",
+  "actualizado": "2026-12-04T20:46:45+00:00",
   "aviso_fillability": "Gate riguroso = shadow puro (results.csv), NO verifica fill-ability. 27-Jul: VERIFICADO con datos reales -- uniendo libro_snapshots.csv (23 dias de chequeo de profundidad REAL contra la API del CLOB, no simulacion) con results.csv, el subconjunto GBM_LATE_15M realmente ejecutable en las horas 13/15/17/19h da n=45 hit=48.9% (coinflip) IC=-0.011 NO CONCLUYENTE en TODOS los criterios (Wilson cruza 0.5, no bate shuffle p=0.616, PnL bootstrap CI cruza 0) -- el edge que el gate shadow ve (GATE OK en 9 celdas) se evapora por completo al restringir a lo fillable de verdad. NO aplicar ninguna celda de esta familia a meta.hora_boost_factor sin repetir esta verificacion con n fresco. Ver idea_fillability_gbmlate_bucket_precio_23jul.",
   "celdas": {
     "UPDOWN_GBM#ETH#60min#BUY_NO#5": {
@@ -9888,16 +9888,16 @@
       "pnl_pboot": 0.341
     },
     "GBM_LATE_15M_ESPACIO_ATR#BTC#15min#BUY_YES#19": {
-      "n": 333,
-      "hit": 0.5345345345345346,
-      "ic": 0.03432835820895519,
-      "lo": 0.4894718052705289,
-      "hi": 0.57904051886783,
-      "p_shuf": 0.1114,
-      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.111)",
-      "pnl_media": 0.39748078078078075,
-      "pnl_lo": 0.2432573573573574,
-      "pnl_hi": 0.5586738738738739,
+      "n": 334,
+      "hit": 0.5329341317365269,
+      "ic": 0.03273809523809523,
+      "lo": 0.4879420230467392,
+      "hi": 0.5773968731016146,
+      "p_shuf": 0.1262,
+      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.126)",
+      "pnl_media": 0.3912517964071856,
+      "pnl_lo": 0.2347616766467066,
+      "pnl_hi": 0.5517865269461079,
       "pnl_pboot": 0.0
     },
     "GBM_LATE_15M#BTC#15min#BUY_NO#19": {
@@ -9914,16 +9914,16 @@
       "pnl_pboot": 0.0
     },
     "GBM_LATE_15M_TARDIO#BTC#15min#BUY_NO#19": {
-      "n": 208,
-      "hit": 0.6634615384615384,
-      "ic": 0.16190476190476188,
-      "lo": 0.6077719661840758,
-      "hi": 0.7149525501177243,
+      "n": 209,
+      "hit": 0.6650717703349283,
+      "ic": 0.1635071090047393,
+      "lo": 0.609560909836749,
+      "hi": 0.7163627382974975,
       "p_shuf": 0.0,
       "veredicto": "GATE OK",
-      "pnl_media": 0.6737158653846154,
-      "pnl_lo": 0.39764038461538465,
-      "pnl_hi": 0.9603692307692308,
+      "pnl_media": 0.6743052631578947,
+      "pnl_lo": 0.3937488038277512,
+      "pnl_hi": 0.9621952153110047,
       "pnl_pboot": 0.0
     },
     "GBM_LATE_15M#ETH#15min#BUY_NO#19": {
@@ -9979,16 +9979,16 @@
       "pnl_pboot": 0.0042
     },
     "GBM_LATE_15M_MULTIHORIZONTE#BTC#15min#BUY_NO#19": {
-      "n": 186,
-      "hit": 0.6720430107526881,
-      "ic": 0.17021276595744683,
-      "lo": 0.6133032289948877,
-      "hi": 0.7258486343332704,
+      "n": 187,
+      "hit": 0.6737967914438503,
+      "ic": 0.17195767195767198,
+      "lo": 0.6152698225397851,
+      "hi": 0.7273655787343706,
       "p_shuf": 0.0,
       "veredicto": "GATE OK",
-      "pnl_media": 0.8586870967741935,
-      "pnl_lo": 0.5634650537634409,
-      "pnl_hi": 1.1531860215053762,
+      "pnl_media": 0.8583566844919785,
+      "pnl_lo": 0.5644374331550801,
+      "pnl_hi": 1.154545989304813,
       "pnl_pboot": 0.0
     },
     "FAVORITO_CONFIRMADO_15MIN_ALTACONVICCION#ETH#15min#BUY_YES#19": {
@@ -15760,17 +15760,17 @@
       "pnl_pboot": 0.0
     },
     "UPDOWN_GBM_15M_TARDIO#XRP#15min#BUY_NO#19": {
-      "n": 233,
-      "hit": 0.5236051502145923,
-      "ic": 0.023404255319148914,
-      "lo": 0.46981963375494795,
-      "hi": 0.5768486684235814,
-      "p_shuf": 0.2522,
-      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.252)",
-      "pnl_media": 0.28394549356223175,
-      "pnl_lo": 0.1211377682403434,
-      "pnl_hi": 0.4584665236051502,
-      "pnl_pboot": 0.0022
+      "n": 234,
+      "hit": 0.5256410256410257,
+      "ic": 0.025423728813559365,
+      "lo": 0.47195715244680475,
+      "hi": 0.5787386420518777,
+      "p_shuf": 0.2272,
+      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.227)",
+      "pnl_media": 0.2896423076923077,
+      "pnl_lo": 0.12333632478632481,
+      "pnl_hi": 0.4608709401709402,
+      "pnl_pboot": 0.0024
     },
     "UPDOWN_GBM_15M_TARDIO#SOL#15min#BUY_YES#19": {
       "n": 58,
@@ -24696,16 +24696,16 @@
       "pnl_pboot": 1.0
     },
     "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BNB#5min#BUY_YES#19": {
-      "n": 916,
-      "hit": 0.6681222707423581,
-      "ic": 0.16775599128540308,
-      "lo": 0.6420661694849112,
-      "hi": 0.6931879723391831,
+      "n": 917,
+      "hit": 0.6673936750272628,
+      "ic": 0.1670293797606094,
+      "lo": 0.6413401293437253,
+      "hi": 0.6924621853687394,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.1288/trade)",
-      "pnl_media": -0.1288027292576419,
-      "pnl_lo": -0.16410403930131004,
-      "pnl_hi": -0.09228569868995631,
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.1298/trade)",
+      "pnl_media": -0.12983020719738275,
+      "pnl_lo": -0.16667993456924754,
+      "pnl_hi": -0.09396815703380586,
       "pnl_pboot": 1.0
     },
     "FAVORITO_CONFIRMADO#BTC#5min#BUY_YES#19": {
@@ -24722,30 +24722,30 @@
       "pnl_pboot": 0.8372
     },
     "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#DOGE#5min#BUY_NO#19": {
-      "n": 1019,
-      "hit": 0.6261040235525025,
-      "ic": 0.12585700293829583,
-      "lo": 0.6008676653322023,
-      "hi": 0.6506723997271185,
+      "n": 1021,
+      "hit": 0.6258570029382958,
+      "ic": 0.12561094819159335,
+      "lo": 0.6006429945549852,
+      "hi": 0.6504056402325263,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0121,+0.0743] cruza 0)",
-      "pnl_media": 0.03112070657507362,
-      "pnl_lo": -0.01209990186457307,
-      "pnl_hi": 0.0742515210991168,
-      "pnl_pboot": 0.1164
+      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0143,+0.0757] cruza 0)",
+      "pnl_media": 0.03054397649363371,
+      "pnl_lo": -0.014272282076395661,
+      "pnl_hi": 0.07569480901077379,
+      "pnl_pboot": 0.1266
     },
     "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#ETH#5min#BUY_YES#19": {
-      "n": 873,
-      "hit": 0.7353951890034365,
-      "ic": 0.23485714285714288,
-      "lo": 0.7101355651855937,
-      "hi": 0.759200020349518,
+      "n": 874,
+      "hit": 0.7345537757437071,
+      "ic": 0.23401826484018262,
+      "lo": 0.7092867858401362,
+      "hi": 0.758372826742086,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0171/trade)",
-      "pnl_media": -0.017053951890034356,
-      "pnl_lo": -0.053210080183276054,
-      "pnl_hi": 0.017756013745704485,
-      "pnl_pboot": 0.7932
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0183/trade)",
+      "pnl_media": -0.018259839816933632,
+      "pnl_lo": -0.05486372997711669,
+      "pnl_hi": 0.015365903890160187,
+      "pnl_pboot": 0.8144
     },
     "STREAK_MOM_5M#ETH#5min#BUY_NO#19": {
       "n": 44,
@@ -24786,69 +24786,69 @@
       "pnl_pboot": 0.9514
     },
     "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#BTC#5min#BUY_YES#19": {
-      "n": 866,
-      "hit": 0.7355658198614319,
-      "ic": 0.23502304147465436,
-      "lo": 0.7102061405600575,
-      "hi": 0.7594579209963246,
+      "n": 867,
+      "hit": 0.734717416378316,
+      "ic": 0.23417721518987344,
+      "lo": 0.7093502658210695,
+      "hi": 0.7586239556982075,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0152/trade)",
-      "pnl_media": -0.01521512702078521,
-      "pnl_lo": -0.051472863741339484,
-      "pnl_hi": 0.020413279445727493,
-      "pnl_pboot": 0.755
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0164/trade)",
+      "pnl_media": -0.01643287197231833,
+      "pnl_lo": -0.05258477508650518,
+      "pnl_hi": 0.019188465974625153,
+      "pnl_pboot": 0.7708
     },
     "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#DOGE#5min#BUY_YES#19": {
-      "n": 925,
-      "hit": 0.6756756756756757,
-      "ic": 0.1752966558791802,
-      "lo": 0.6498755782077532,
-      "hi": 0.7004509166535904,
+      "n": 926,
+      "hit": 0.6760259179265659,
+      "ic": 0.1756465517241379,
+      "lo": 0.6502460562684972,
+      "hi": 0.7007799855836594,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.1126/trade)",
-      "pnl_media": -0.11256389189189188,
-      "pnl_lo": -0.14896194594594592,
-      "pnl_hi": -0.07710227027027027,
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.1123/trade)",
+      "pnl_media": -0.11228045356371488,
+      "pnl_lo": -0.14986663066954645,
+      "pnl_hi": -0.07692203023758097,
       "pnl_pboot": 1.0
     },
     "FAVORITO_CONFIRMADO#SOL#5min#BUY_NO#19": {
-      "n": 611,
-      "hit": 0.6088379705400983,
-      "ic": 0.10848287112561172,
-      "lo": 0.5759493001189241,
-      "hi": 0.6407668385241666,
+      "n": 613,
+      "hit": 0.6084828711256117,
+      "ic": 0.10813008130081303,
+      "lo": 0.5756447936634441,
+      "hi": 0.6403673852006493,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0190/trade)",
-      "pnl_media": -0.019019312602291307,
-      "pnl_lo": -0.08097790507364973,
-      "pnl_hi": 0.04405564648117843,
-      "pnl_pboot": 0.6798
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0198/trade)",
+      "pnl_media": -0.01977520391517127,
+      "pnl_lo": -0.08133556280587273,
+      "pnl_hi": 0.043467699836867886,
+      "pnl_pboot": 0.684
     },
     "FAVORITO_CONFIRMADO#BTC#5min#BUY_NO#19": {
-      "n": 615,
-      "hit": 0.6308943089430894,
-      "ic": 0.13047001620745546,
-      "lo": 0.5983762046382526,
-      "hi": 0.6622655788055789,
+      "n": 617,
+      "hit": 0.6320907617504052,
+      "ic": 0.13166397415185782,
+      "lo": 0.5996423431515079,
+      "hi": 0.6633855982018138,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0308,+0.0851] cruza 0)",
-      "pnl_media": 0.026632195121951238,
-      "pnl_lo": -0.030821138211382076,
-      "pnl_hi": 0.08513121951219514,
-      "pnl_pboot": 0.2208
+      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0268,+0.0859] cruza 0)",
+      "pnl_media": 0.028677957860615905,
+      "pnl_lo": -0.026811021069692038,
+      "pnl_hi": 0.08589222042139387,
+      "pnl_pboot": 0.2006
     },
     "FAVORITO_CONFIRMADO#ETH#5min#BUY_NO#19": {
-      "n": 606,
-      "hit": 0.6138613861386139,
-      "ic": 0.11348684210526316,
-      "lo": 0.580889743130467,
-      "hi": 0.6458206791953183,
+      "n": 608,
+      "hit": 0.6151315789473685,
+      "ic": 0.11475409836065575,
+      "lo": 0.5822289820527417,
+      "hi": 0.6470138848405398,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0244/trade)",
-      "pnl_media": -0.024358085808580843,
-      "pnl_lo": -0.08188514851485146,
-      "pnl_hi": 0.034652640264026424,
-      "pnl_pboot": 0.7454
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0224/trade)",
+      "pnl_media": -0.02236134868421051,
+      "pnl_lo": -0.0795800986842105,
+      "pnl_hi": 0.03540789473684212,
+      "pnl_pboot": 0.7274
     },
     "FAVORITO_CONFIRMADO#XRP#5min#BUY_YES#19": {
       "n": 706,
@@ -24870,17 +24870,17 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "FAVORITO_CONFIRMADO_5MIN_BAJALATENCIA#XRP#5min#BUY_NO#19": {
-      "n": 1047,
-      "hit": 0.6198662846227316,
-      "ic": 0.11963775023832224,
-      "lo": 0.5949091859291499,
-      "hi": 0.6442053795035864,
+      "n": 1049,
+      "hit": 0.6205910390848427,
+      "ic": 0.12036156041864887,
+      "lo": 0.5956651973238541,
+      "hi": 0.6448963227073733,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0267,+0.0603] cruza 0)",
-      "pnl_media": 0.01704068767908311,
-      "pnl_lo": -0.026651289398280764,
-      "pnl_hi": 0.060326934097421216,
-      "pnl_pboot": 0.254
+      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0247,+0.0621] cruza 0)",
+      "pnl_media": 0.017755290753098205,
+      "pnl_lo": -0.024682459485223993,
+      "pnl_hi": 0.06211639656816018,
+      "pnl_pboot": 0.253
     },
     "BALLENAS_TARDIAS#XRP#5min#BUY_YES#19": {
       "n": 363,
@@ -24986,17 +24986,17 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "FAVORITO_CONFIRMADO_5MIN_ALTACONVICCION#SOL#5min#BUY_YES#19": {
-      "n": 881,
-      "hit": 0.6935300794551645,
-      "ic": 0.19309173272933178,
-      "lo": 0.6674189311781786,
-      "hi": 0.7184559982136401,
+      "n": 882,
+      "hit": 0.6938775510204082,
+      "ic": 0.1934389140271493,
+      "lo": 0.6677884922421561,
+      "hi": 0.7187805943648895,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0826/trade)",
-      "pnl_media": -0.08264494892167991,
-      "pnl_lo": -0.12035096481271282,
-      "pnl_hi": -0.047868217934165715,
-      "pnl_pboot": 0.9998
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0821/trade)",
+      "pnl_media": -0.08211213151927436,
+      "pnl_lo": -0.11935929705215419,
+      "pnl_hi": -0.04636768707482992,
+      "pnl_pboot": 1.0
     },
     "STREAK_MOM_5M#SOL#5min#BUY_NO#19": {
       "n": 53,
@@ -25044,43 +25044,43 @@
       "pnl_pboot": 1.0
     },
     "FAVORITO_CONFIRMADO#DOGE#5min#BUY_NO#19": {
-      "n": 497,
-      "hit": 0.641851106639839,
-      "ic": 0.1412825651302605,
-      "lo": 0.6057922338358995,
-      "hi": 0.6763736656046765,
+      "n": 499,
+      "hit": 0.6412825651302605,
+      "ic": 0.14071856287425155,
+      "lo": 0.605288008802849,
+      "hi": 0.6757530650012775,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0383,+0.0835] cruza 0)",
-      "pnl_media": 0.022428370221327987,
-      "pnl_lo": -0.038336619718309824,
-      "pnl_hi": 0.08347847082494972,
-      "pnl_pboot": 0.2702
+      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0382,+0.0806] cruza 0)",
+      "pnl_media": 0.02128316633266535,
+      "pnl_lo": -0.03822585170340678,
+      "pnl_hi": 0.08056232464929862,
+      "pnl_pboot": 0.2844
     },
     "FAVORITO_CONFIRMADO#BNB#5min#BUY_NO#19": {
-      "n": 465,
-      "hit": 0.6924731182795699,
-      "ic": 0.19164882226980728,
-      "lo": 0.6562406218222817,
-      "hi": 0.7264784162743518,
+      "n": 467,
+      "hit": 0.6937901498929336,
+      "ic": 0.19296375266524524,
+      "lo": 0.6576713298990536,
+      "hi": 0.727676079685484,
       "p_shuf": 0.0,
       "veredicto": "GATE OK",
-      "pnl_media": 0.0993731182795699,
-      "pnl_lo": 0.03931784946236561,
-      "pnl_hi": 0.15912172043010753,
-      "pnl_pboot": 0.0048
+      "pnl_media": 0.10092569593147753,
+      "pnl_lo": 0.03957301927194864,
+      "pnl_hi": 0.1598672376873662,
+      "pnl_pboot": 0.0036
     },
     "FAVORITO_CONFIRMADO#XRP#5min#BUY_NO#19": {
-      "n": 583,
-      "hit": 0.6243567753001715,
-      "ic": 0.12393162393162394,
-      "lo": 0.5908594617670927,
-      "hi": 0.6567050054073742,
+      "n": 585,
+      "hit": 0.6256410256410256,
+      "ic": 0.12521294718909715,
+      "lo": 0.5922182311686535,
+      "hi": 0.6579068207227237,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0550,+0.0594] cruza 0)",
-      "pnl_media": 0.00043910806174959004,
-      "pnl_lo": -0.05499691252144079,
-      "pnl_hi": 0.059409090909090925,
-      "pnl_pboot": 0.489
+      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0538,+0.0595] cruza 0)",
+      "pnl_media": 0.001956068376068395,
+      "pnl_lo": -0.05375623931623928,
+      "pnl_hi": 0.05954461538461539,
+      "pnl_pboot": 0.4708
     },
     "LIQUIDACIONES_5M#XRP#5min#BUY_YES#19": {
       "n": 17,
@@ -25115,17 +25115,17 @@
       "pnl_pboot": 0.039
     },
     "UPDOWN_GBM#SOL#5min#BUY_NO#19": {
-      "n": 384,
-      "hit": 0.5755208333333334,
-      "ic": 0.07512953367875652,
-      "lo": 0.5336429278114154,
-      "hi": 0.6163418054236047,
-      "p_shuf": 0.0018,
+      "n": 385,
+      "hit": 0.574025974025974,
+      "ic": 0.0736434108527132,
+      "lo": 0.5321944784915539,
+      "hi": 0.614824129228045,
+      "p_shuf": 0.0028,
       "veredicto": "NO CONCLUYENTE: IC<0.08",
-      "pnl_media": 0.08101744791666667,
-      "pnl_lo": 0.037670572916666666,
-      "pnl_hi": 0.12394505208333333,
-      "pnl_pboot": 0.0006
+      "pnl_media": 0.07948233766233766,
+      "pnl_lo": 0.03691688311688311,
+      "pnl_hi": 0.12195428571428571,
+      "pnl_pboot": 0.0008
     },
     "FAVORITO_CONFIRMADO#BNB#5min#BUY_YES#21": {
       "n": 835,
@@ -27394,17 +27394,17 @@
       "pnl_pboot": 0.9354
     },
     "UPDOWN_GBM#DOGE#5min#BUY_NO#19": {
-      "n": 227,
-      "hit": 0.5594713656387665,
-      "ic": 0.058951965065502154,
-      "lo": 0.5048827263431557,
-      "hi": 0.6126588139799595,
-      "p_shuf": 0.0436,
-      "veredicto": "NO CONCLUYENTE: IC<0.08, PnL no bate bootstrap (CI90%=[-0.0035,+0.1154] cruza 0)",
-      "pnl_media": 0.05733392070484581,
-      "pnl_lo": -0.0035057268722466944,
-      "pnl_hi": 0.11539779735682817,
-      "pnl_pboot": 0.0636
+      "n": 228,
+      "hit": 0.5570175438596491,
+      "ic": 0.05652173913043479,
+      "lo": 0.502546857335387,
+      "hi": 0.6101506762465816,
+      "p_shuf": 0.044,
+      "veredicto": "NO CONCLUYENTE: IC<0.08, PnL no bate bootstrap (CI90%=[-0.0063,+0.1147] cruza 0)",
+      "pnl_media": 0.054174561403508764,
+      "pnl_lo": -0.00629736842105265,
+      "pnl_hi": 0.11472456140350878,
+      "pnl_pboot": 0.0712
     },
     "UPDOWN_GBM#SOL#5min#BUY_YES#19": {
       "n": 194,
@@ -29616,9 +29616,9 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "MOMENTUM_IBS_5M#XRP#5min#BUY_NO#19": {
-      "n": 22,
-      "hit": 0.5,
-      "ic": 0.0,
+      "n": 23,
+      "hit": 0.5217,
+      "ic": 0.020000000000000018,
       "veredicto": "ACUMULANDO (n<40)"
     },
     "MOMENTUM_IBS_5M_FADE#XRP#5min#BUY_YES#19": {
@@ -29705,9 +29705,9 @@
       "pnl_pboot": 0.9868
     },
     "MOMENTUM_IBS_5M#XRP#5min#BUY_YES#19": {
-      "n": 29,
-      "hit": 0.5517,
-      "ic": 0.048387096774193505,
+      "n": 30,
+      "hit": 0.5333,
+      "ic": 0.03125,
       "veredicto": "ACUMULANDO (n<40)"
     },
     "MOMENTUM_IBS_5M_FADE#XRP#5min#BUY_NO#19": {
@@ -36590,9 +36590,9 @@
       "pnl_pboot": 0.778
     },
     "MOMENTUM_IBS_15M_FADE#XRP#15min#BUY_NO#19": {
-      "n": 26,
-      "hit": 0.5769,
-      "ic": 0.0714285714285714,
+      "n": 27,
+      "hit": 0.5926,
+      "ic": 0.08620689655172409,
       "veredicto": "ACUMULANDO (n<40)"
     },
     "GBM_LATE_15M_PYCONFIRMADO#XRP#15min#BUY_NO#19": {
@@ -36660,17 +36660,17 @@
       "pnl_pboot": 0.7328
     },
     "GBM_LATE_5M#ETH#5min#BUY_NO#19": {
-      "n": 61,
-      "hit": 0.6885245901639344,
-      "ic": 0.18253968253968256,
-      "lo": 0.5847376291350118,
-      "hi": 0.7762957268152298,
-      "p_shuf": 0.001,
+      "n": 62,
+      "hit": 0.6935483870967742,
+      "ic": 0.1875,
+      "lo": 0.5908287631276984,
+      "hi": 0.7800795100972447,
+      "p_shuf": 0.002,
       "veredicto": "GATE OK",
-      "pnl_media": 0.6908573770491803,
-      "pnl_lo": 0.28001967213114753,
-      "pnl_hi": 1.1010213114754097,
-      "pnl_pboot": 0.0038
+      "pnl_media": 0.7088467741935484,
+      "pnl_lo": 0.30095806451612905,
+      "pnl_hi": 1.1059096774193549,
+      "pnl_pboot": 0.0034
     },
     "MOMENTUM_IBS_15M_BALLENA#BNB#15min#BUY_YES#19": {
       "n": 287,
@@ -36686,17 +36686,17 @@
       "pnl_pboot": 0.098
     },
     "UPDOWN_GBM#XRP#5min#BUY_NO#19": {
-      "n": 207,
-      "hit": 0.5652173913043478,
-      "ic": 0.06459330143540665,
-      "lo": 0.5080571122502767,
-      "hi": 0.6206945533253784,
-      "p_shuf": 0.0384,
+      "n": 208,
+      "hit": 0.5673076923076923,
+      "ic": 0.06666666666666665,
+      "lo": 0.5102896560193042,
+      "hi": 0.6225969095167311,
+      "p_shuf": 0.0302,
       "veredicto": "NO CONCLUYENTE: IC<0.08",
-      "pnl_media": 0.06069227053140096,
-      "pnl_lo": 0.002142512077294687,
-      "pnl_hi": 0.11944347826086955,
-      "pnl_pboot": 0.043
+      "pnl_media": 0.06309326923076922,
+      "pnl_lo": 0.003229807692307675,
+      "pnl_hi": 0.12049759615384614,
+      "pnl_pboot": 0.0412
     },
     "MOMENTUM_IBS_5M_BALLENA#BTC#5min#BUY_NO#21": {
       "n": 639,
@@ -38289,17 +38289,17 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#5min#BUY_NO#19": {
-      "n": 997,
-      "hit": 0.6178535606820461,
-      "ic": 0.11761761761761758,
-      "lo": 0.5922519363018466,
-      "hi": 0.6428171681381311,
+      "n": 999,
+      "hit": 0.6186186186186187,
+      "ic": 0.11838161838161843,
+      "lo": 0.5930504712508714,
+      "hi": 0.6435458894428762,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0304,+0.0606] cruza 0)",
-      "pnl_media": 0.013413039117352074,
-      "pnl_lo": -0.030396288866599758,
-      "pnl_hi": 0.06057422266800403,
-      "pnl_pboot": 0.3104
+      "veredicto": "NO CONCLUYENTE: PnL no bate bootstrap (CI90%=[-0.0292,+0.0600] cruza 0)",
+      "pnl_media": 0.01470300300300302,
+      "pnl_lo": -0.02924724724724722,
+      "pnl_hi": 0.06000910910910914,
+      "pnl_pboot": 0.2856
     },
     "FAVORITO_CONFIRMADO_DEPTH_FASE0#BTC#15min#BUY_NO#19": {
       "n": 350,
@@ -38341,17 +38341,17 @@
       "pnl_pboot": 0.0664
     },
     "FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL#5min#BUY_YES#19": {
-      "n": 1032,
-      "hit": 0.5658914728682171,
-      "ic": 0.06576402321083175,
-      "lo": 0.5403717632799694,
-      "hi": 0.5910665358253249,
+      "n": 1033,
+      "hit": 0.5663117134559535,
+      "ic": 0.0661835748792271,
+      "lo": 0.5408061699542785,
+      "hi": 0.5914707471371327,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: IC<0.08, PnL medio≤0 (-0.0895/trade)",
-      "pnl_media": -0.0895238372093023,
-      "pnl_lo": -0.1337601744186046,
-      "pnl_hi": -0.04546686046511624,
-      "pnl_pboot": 0.9994
+      "veredicto": "NO CONCLUYENTE: IC<0.08, PnL medio≤0 (-0.0886/trade)",
+      "pnl_media": -0.08862584704743465,
+      "pnl_lo": -0.13264511132623422,
+      "pnl_hi": -0.04579380445304934,
+      "pnl_pboot": 0.999
     },
     "GBM_LATE_5M#ETH#5min#BUY_YES#19": {
       "n": 101,
@@ -41344,17 +41344,17 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "FAVORITO_CONFIRMADO_DEPTH_FASE0#ETH#5min#BUY_NO#19": {
-      "n": 932,
-      "hit": 0.5954935622317596,
-      "ic": 0.09528907922912211,
-      "lo": 0.5688080133648576,
-      "hi": 0.6216261929408093,
+      "n": 934,
+      "hit": 0.5963597430406852,
+      "ic": 0.09615384615384615,
+      "lo": 0.5697095680287186,
+      "hi": 0.6224531758801827,
       "p_shuf": 0.0,
-      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0220/trade)",
-      "pnl_media": -0.02198444206008582,
-      "pnl_lo": -0.06950278969957079,
-      "pnl_hi": 0.024606115879828357,
-      "pnl_pboot": 0.7766
+      "veredicto": "NO CONCLUYENTE: PnL medio≤0 (-0.0207/trade)",
+      "pnl_media": -0.020689721627408977,
+      "pnl_lo": -0.06661563169164877,
+      "pnl_hi": 0.027565631691648856,
+      "pnl_pboot": 0.761
     },
     "GBM_LATE_5M#DOGE#5min#BUY_YES#19": {
       "n": 70,
@@ -42326,17 +42326,17 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "UPDOWN_GBM#ETH#5min#BUY_YES#19": {
-      "n": 309,
-      "hit": 0.56957928802589,
-      "ic": 0.06913183279742763,
-      "lo": 0.5228377314879763,
-      "hi": 0.6151127620900673,
-      "p_shuf": 0.0074,
+      "n": 310,
+      "hit": 0.567741935483871,
+      "ic": 0.06730769230769229,
+      "lo": 0.521068565041233,
+      "hi": 0.6132428861052551,
+      "p_shuf": 0.0098,
       "veredicto": "NO CONCLUYENTE: IC<0.08",
-      "pnl_media": 0.06679773462783173,
-      "pnl_lo": 0.018177993527508093,
-      "pnl_hi": 0.11384077669902913,
-      "pnl_pboot": 0.0096
+      "pnl_media": 0.06487129032258065,
+      "pnl_lo": 0.018139354838709675,
+      "pnl_hi": 0.11145548387096776,
+      "pnl_pboot": 0.0114
     },
     "UPDOWN_GBM#BTC#5min#BUY_YES#19": {
       "n": 369,
@@ -43372,9 +43372,9 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "GBM_LATE_5M#DOGE#5min#BUY_NO#19": {
-      "n": 19,
-      "hit": 0.8421,
-      "ic": 0.29404761904761906,
+      "n": 21,
+      "hit": 0.8095,
+      "ic": 0.28260869565217395,
       "veredicto": "ACUMULANDO (n<40)"
     },
     "GBM_LATE_5M#BNB#5min#BUY_NO#12": {
@@ -45207,17 +45207,17 @@
       "pnl_pboot": 0.3174
     },
     "LIQUIDACIONES_DEPTH_FASE0#BTC#15min#BUY_YES#19": {
-      "n": 60,
-      "hit": 0.43333333333333335,
-      "ic": -0.06451612903225806,
-      "lo": 0.3332296119393536,
-      "hi": 0.5391909409501017,
-      "p_shuf": 0.8744,
-      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.874), PnL medio≤0 (-0.1063/trade)",
-      "pnl_media": -0.10628666666666664,
-      "pnl_lo": -0.34961999999999993,
-      "pnl_hi": 0.1358016666666667,
-      "pnl_pboot": 0.7566
+      "n": 61,
+      "hit": 0.4262295081967213,
+      "ic": -0.07142857142857145,
+      "lo": 0.3273932160376689,
+      "hi": 0.5313328620687582,
+      "p_shuf": 0.8988,
+      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.899), PnL medio≤0 (-0.1221/trade)",
+      "pnl_media": -0.12210163934426228,
+      "pnl_lo": -0.3639426229508197,
+      "pnl_hi": 0.11866065573770493,
+      "pnl_pboot": 0.802
     },
     "LIQUIDACIONES_DEPTH_FASE0#SOL#5min#BUY_NO#19": {
       "n": 26,
@@ -45226,17 +45226,17 @@
       "veredicto": "ACUMULANDO (n<40)"
     },
     "LIQUIDACIONES_DEPTH_FASE0#BTC#5min#BUY_NO#19": {
-      "n": 58,
-      "hit": 0.4482758620689655,
-      "ic": -0.04999999999999999,
-      "lo": 0.3455575598736468,
-      "hi": 0.5556054630717693,
-      "p_shuf": 0.8286,
-      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.829), PnL medio≤0 (-0.0046/trade)",
-      "pnl_media": -0.0046293103448275565,
-      "pnl_lo": -0.2689275862068965,
-      "pnl_hi": 0.253546551724138,
-      "pnl_pboot": 0.5156
+      "n": 59,
+      "hit": 0.4576271186440678,
+      "ic": -0.04098360655737704,
+      "lo": 0.35513930684111594,
+      "hi": 0.5638313285222866,
+      "p_shuf": 0.7882,
+      "veredicto": "NO CONCLUYENTE: IC<0.08, Wilson cruza 0.5, no bate shuffle (p=0.788), PnL no bate bootstrap (CI90%=[-0.2447,+0.2789] cruza 0)",
+      "pnl_media": 0.015984745762711892,
+      "pnl_lo": -0.24465593220338977,
+      "pnl_hi": 0.2789118644067797,
+      "pnl_pboot": 0.4736
     },
     "LIQUIDACIONES_DEPTH_FASE0#XRP#5min#BUY_YES#19": {
       "n": 58,
