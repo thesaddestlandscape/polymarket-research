@@ -72,7 +72,11 @@ class CfgDup:
     salto_reloj_max_ms: float = 5.0             # A7: salto (wall - monotonic) entre dos slots
     hc_min_libre_gb: float = 10.0               # A7: libro5 en pausa por debajo
     raiz_min_libre_gb: float = 0.5              # espacio para escribir los logs de este ensayo
-    carga_max_por_nucleo: float = 3.0           # A7: load5/nproc
+    carga_max_por_nucleo: float = 3.0           # A7: load5/nproc (parada a mitad de run)
+    carga_max_inicio_por_nucleo: float = 1.5    # 4-Dic: chequeo INSTANTANEO tras reconciliar y antes de calentar/enviar ordenes nuevas; si no se cumple => A7 BLOCKED (la ESPERA con sondeo y la ventana de minutos la hace el lanzador externo dup_lanza_espera_carga.sh)
+    lag_slot_max_ms: float = 25.0               # un slot cuyo lag de CPU (sleep de 5 ms) pre o post supera esto se marca `invalido_lag` en su fila slot_carga (solo marca; el analisis lo excluye; NO cambia A5)
+    delete_tardio_tol_ms: float = 50.0          # si tras el hold now() > max(t_ack)+hold_s+tol el slot se marca `dele_tardio` (los DELETE salen tarde: instrumento no limpio; solo marca)
+    franja_prohibida_utc: tuple = ((6, 0), (9, 15))   # [ini, fin) UTC: ningun slot arranca dentro (PARTIAL); el lanzador no arranca si now+max_minutos entra
     max_saltos_seguidos: int = 6                # slots seguidos sin mercado valido => BLOCKED
     max_minutos: float = 90.0                   # tope por sesion
     corte_eficiencia_pares: int = 40            # A8 (ficha 2.3): tras 40 pares/moneda
@@ -482,6 +486,57 @@ def verificar_firma(ruta_firma=FIRMA, ruta_ficha=FICHA):
     if sficha != FICHA_SHA256:
         return False, 'la ficha en disco cambio tras la firma'
     return True, 'ok'
+
+
+def slots_a5(filas):
+    """A5 por SLOT (4-Dic): (slots con >=1 DELETE sin_respuesta, slots con >=1 DELETE intentado) desde el LEDGER (la verdad). Las dos patas de un par (o el doble DELETE) de un mismo slot cuentan UNA vez: un stall comun a ambas IPs es UN evento, no dos fallos independientes."""
+    sr, tot = set(), set()
+    for r in filas:
+        if r.get('k') != 'delete' or r.get('modo') == 'retry':
+            continue                                                   # OJO: las filas sin_envio (barrera rota) cuentan como INTENTO y, si su clase es sin_respuesta, como FALLO del slot (si no, A5 seria fail-open con la barrera rota en cada slot)
+        s = r.get('slot')
+        if s is None:
+            continue
+        tot.add(s)
+        if r.get('clase') == 'sin_respuesta':
+            sr.add(s)
+    return len(sr), len(tot)
+
+
+def carga_inicio_ok(cfg, carga_fn):
+    """Chequeo INSTANTANEO de carga antes de enviar ordenes nuevas (4-Dic). carga_fn() -> (load5, nproc) o OSError (ilegible = no ok). Devuelve (ok, motivo). No espera."""
+    try:
+        l5, nc = carga_fn()
+    except OSError:
+        return False, 'carga ilegible'
+    if l5 / nc > cfg.carga_max_inicio_por_nucleo:
+        return False, f'carga {l5:.1f}/{nc} = {l5 / nc:.2f} > {cfg.carga_max_inicio_por_nucleo}'
+    return True, None
+
+
+def en_franja_prohibida(cfg, t):
+    """True si el instante t (datetime UTC) cae en [franja_prohibida_utc[0], [1]) (06:00-09:15Z: racimo pesado)."""
+    hm = t.hour * 60 + t.minute
+    (h0, m0), (h1, m1) = cfg.franja_prohibida_utc
+    return h0 * 60 + m0 <= hm < h1 * 60 + m1
+
+
+def sonda_carga(dormir_s=0.005, mono=time.perf_counter, dormir=time.sleep, loadavg=os.getloadavg, nproc=None):
+    """Lag de CPU y carga en un instante (4-Dic): `lag_ms` = retraso de un sleep(dormir_s) (planificador/GIL/steal del proceso cliente), load1/5/15, load5 por nucleo y `steal` = ticks de steal acumulados de /proc/stat (None si ilegible). Solo mide: NO decide nada."""
+    t0 = mono(); dormir(dormir_s); lag = (mono() - t0 - dormir_s) * 1000.0
+    try:
+        l1, l5, l15 = loadavg()
+    except OSError:
+        l1 = l5 = l15 = None
+    nc = nproc or (os.cpu_count() or 1)
+    steal = None
+    try:
+        with open('/proc/stat') as f:
+            ln = f.readline().split()
+        steal = int(ln[8]) if len(ln) > 8 else None
+    except (OSError, ValueError):
+        pass
+    return dict(lag_ms=round(lag, 3), load1=l1, load5=l5, load15=l15, nproc=nc, load5_por_nucleo=(round(l5 / nc, 3) if l5 is not None else None), steal_ticks=steal)
 
 
 def estado_entorno(cfg, carga=None, hc=None, raiz=None):

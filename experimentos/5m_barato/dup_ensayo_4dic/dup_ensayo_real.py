@@ -8,7 +8,7 @@ Los POST/get_order van por el cliente del SDK (lo que se mide es la cancelacion)
 ABORTOS (fail-closed, ficha 4): A1 cualquier 429 | A2 2 rellenos/sesion, 3 total o gasto >= 0,10 $ | A3 error de firma V1/V2 (por moneda; las 3 => total) | A4 DELETE 'invalidada' en > 5 % | A5 sin_respuesta > 2 % o orden viva al final |
 A6 rechazo por min notional/precio o excepcion no clasificada | A7 saldo/suelo, escrituras fallidas, reloj (chrony > 5 ms / salto), volumen HC < 10 GB, carga | A8 corte de eficiencia (40 pares/moneda).
 Reinicio: ledger idempotente por clave (slot/orden/intento); los slots a medias se reconcilian (cancelacion individual por oid + get_order + saldo) y se QUEMAN (no se repiten ordenes)."""
-import argparse, collections, dataclasses, json, os, sys, time
+import argparse, collections, dataclasses, datetime as dt, json, os, signal, sys, time
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import dup_core as D
@@ -85,10 +85,13 @@ def contadores_desde_ledger(filas, skew_max_ms):
 
 
 class Ensayo:
-    def __init__(self, cfg, backend, tA, tB, tV6, corrida, sesion, reloj_ns=time.time_ns, mono=time.monotonic, dormir=time.sleep, par=D.lanzar_par, entorno_fn=None, eficiencia_fn=None, base_out=D.BASE_OUT, previos=None, firma_fn=None):
+    def __init__(self, cfg, backend, tA, tB, tV6, corrida, sesion, reloj_ns=time.time_ns, mono=time.monotonic, dormir=time.sleep, par=D.lanzar_par, entorno_fn=None, eficiencia_fn=None, base_out=D.BASE_OUT, previos=None, firma_fn=None, sonda_fn=None):
         self.cfg, self.be, self.tA, self.tB, self.tV6, self.cr, self.sesion = cfg, backend, tA, tB, tV6, corrida, sesion
         self.now, self.mono, self.dormir, self.par = reloj_ns, mono, dormir, par
         self.entorno_fn = entorno_fn or (lambda: D.estado_entorno(cfg))
+        self._parando = False; self._senal = None                                         # lo pone el handler de senales; se mira entre pasos del bucle de slots (KeyboardInterrupt SOLO ahi)
+        self._entorno_real = entorno_fn is None                                            # solo el entorno REAL aplica el umbral de ARRANQUE (1,5): los tests inyectan entorno_fn
+        self.sonda_fn = sonda_fn or D.sonda_carga
         self.eficiencia_fn = eficiencia_fn or (lambda: A.corte_eficiencia(base_out, cfg, excluir_dir=corrida.dir))
         self.firma_fn = firma_fn or D.verificar_firma; self.base_out = base_out; self.led = corrida.led; self.lim = D.Limitador(cfg.req_por_s, mono=mono, dormir=dormir)
         self.vivas = {}                                   # oid -> dict(clave, slot, coin): ordenes enviadas (o posiblemente enviadas) SIN cierre confirmado
@@ -146,9 +149,11 @@ class Ensayo:
         n_par = self.cont['delete_par_ctrl']; inv = self.cont['invalidada_par_ctrl'] + self.cont['doble_ninguna_limpia']
         if self._umbral(inv, max(n_par, 1), self.cfg.a4_umbral):
             raise D.Abort('A4', f"DELETE invalidada/not found {inv}/{n_par}", 'FAILED')
-        n = self.cont['delete_total']
-        if self._umbral(self.cont['sin_respuesta'], max(n, 1), self.cfg.a5_umbral):
-            raise D.Abort('A5', f"sin_respuesta {self.cont['sin_respuesta']}/{n}", 'FAILED')
+        k_s, n_s = D.slots_a5(self.led.filas)                                       # 4-Dic: A5 por SLOT (el ledger es la verdad), no por peticion: dos patas del mismo slot = UN evento
+        self.cont['a5_slots_sin_respuesta'], self.cont['a5_slots_con_delete'] = k_s, n_s
+        n_p = self.cont['delete_total']
+        if self._umbral(self.cont['sin_respuesta'], max(n_p, 1), self.cfg.a5_umbral) or self._umbral(k_s, max(n_s, 1), self.cfg.a5_umbral):       # el chequeo ANTIGUO por PETICION (abs_min 3 / min_den 20 y 2 %) se conserva junto al de SLOT: aborta si salta cualquiera
+            raise D.Abort('A5', f"sin_respuesta en {k_s}/{n_s} slots ({self.cont['sin_respuesta']}/{self.cont['delete_total']} peticiones)", 'FAILED')
 
     # ------------------------------------------------------------------ entorno / reloj
     def chequea_reloj_y_entorno(self, inicio=False):
@@ -230,6 +235,37 @@ class Ensayo:
         n_ini = 1 + sum(1 for r in self.led.filas if r.get('k') == 'sesion_inicio')      # una fila POR arranque (antes el eid fijo perdia la de cada reanudacion)
         self._ledger('sesion_inicio', 'run', n_ini, sesion=self.sesion, saldo_arranque=sal0, ips=ips, chrony=ch, saldo0=self.saldo0, fills_previos=self.previos['fills'], gasto_previo=self.previos['gasto'])
         self.deriva_ult = None; self.chequea_salto_reloj()
+
+    def instala_handlers(self):
+        """SIGINT/SIGTERM/SIGHUP: el handler SOLO pone `_parando` (nunca lanza). `_chequea_parada` lo mira entre pasos del bucle de slots y en los dormir del hold y lanza KeyboardInterrupt alli (ejecutar => barrido). No pisa una senal heredada como SIG_IGN. Devuelve {senal: handler_previo} (tests)."""
+        def _h(sig, frame):
+            self._parando = True; self._senal = sig
+        prev = {}
+        for s in _SENALES:
+            cur = signal.getsignal(s)
+            if cur == signal.SIG_IGN:
+                continue
+            prev[s] = signal.signal(s, _h)
+        return prev
+
+    def _chequea_parada(self):
+        if self._parando:
+            raise KeyboardInterrupt(f'senal {self._senal}')
+
+    def _dormir_parable(self, s):
+        """dormir en tramos de <= 0,25 s mirando la bandera de parada (PEP 475: sleep se reanuda tras un handler que no lanza)."""
+        while s > 0:
+            self._chequea_parada(); d = min(0.25, s); self.dormir(d); s -= d
+        self._chequea_parada()
+
+    def puerta_carga(self):
+        """Chequeo de carga INSTANTANEO (load5/nproc <= carga_max_inicio_por_nucleo) tras reconciliar y antes de calentar/enviar ordenes NUEVAS; no espera (la espera es del lanzador externo). Solo con el entorno REAL (los tests inyectan entorno_fn). Incumplido => A7 BLOCKED."""
+        if not self._entorno_real:
+            return
+        ok, mot = D.carga_inicio_ok(self.cfg, lambda: (os.getloadavg()[1], len(os.sched_getaffinity(0)) or 1))
+        self._ledger('puerta_carga', 'run', 1 + sum(1 for r in self.led.filas if r.get('k') == 'puerta_carga'), ok=ok, motivo=mot, umbral=self.cfg.carga_max_inicio_por_nucleo)
+        if not ok:
+            raise D.Abort('A7', f'puerta de carga: {mot}', 'BLOCKED')
 
     FATALES = ('A1', 'A4', 'A5', 'A6', 'INV', 'EXC')
 
@@ -489,7 +525,7 @@ class Ensayo:
             mk = self.be.mercado(slot.coin, slot.i % 2)
             if mk:
                 break
-            self.dormir(2.0)
+            self._dormir_parable(2.0)
         if mk is None:
             self.saltos_seguidos += 1; self.cont['saltados'] += 1; self._ledger('slot_cerrado', slot.id, 0, ok=False, motivo='sin_mercado', coin=slot.coin, arm=slot.arm)
             if self.saltos_seguidos >= c.max_saltos_seguidos:
@@ -497,13 +533,22 @@ class Ensayo:
             self.cerradas.add(slot.id); return
         self.saltos_seguidos = 0
         self.lim.esperar(); self.be.preparar(mk['tok']) or self._sin_gate(slot)
+        if D.en_franja_prohibida(self.cfg, dt.datetime.fromtimestamp(self.now() / 1e9, dt.timezone.utc)):       # repetido JUSTO antes de colocar (mercado/preparar pudieron tardar): PARTIAL sin colocar nada
+            raise D.Abort('LIM', f'franja {self.cfg.franja_prohibida_utc} UTC alcanzada antes de colocar el slot {slot.id}: nada colocado', 'PARTIAL')
+        self._chequea_parada()
         ords = []; t_acks = []
+        pre = self._sonda()                                                          # ANTES de coloca(): ninguna orden viva todavia, el sleep de la sonda no alarga la vida de ninguna ni retrasa cancelaciones
         try:
             for k in range(slot.n_ordenes):
+                if k:
+                    self._chequea_parada()                                           # entre la 1.a y la 2.a orden: una senal no deja una pata sola colocada sin barrido
                 oid, t_ack = self.coloca(slot, k, mk); ords.append((oid, f'{slot.id}:{k}')); t_acks.append(t_ack)
             espera = (max(t_acks) + int(slot.hold_s * 1e9) - self.now()) / 1e9
             if espera > 0:
-                self.dormir(espera)
+                self._dormir_parable(espera)
+            self._chequea_parada()
+            tarde_ms = (self.now() - (max(t_acks) + int(slot.hold_s * 1e9))) / 1e6             # >0: los DELETE salen despues del hold previsto
+            dele_tardio = bool(tarde_ms > self.cfg.delete_tardio_tol_ms)
             res = self.borra(slot, ords)
         except MonedaCaida as mc:
             self.excluir.add(mc.coin); self.cont['monedas_caidas'] += 1; self.log(f'A3 {mc.coin}: {mc.motivo} -> moneda fuera del plan', err=True)
@@ -519,10 +564,19 @@ class Ensayo:
             self.cierra_orden(oid, clave, slot.id, clase)
             if slot.arm == 'PAR' and rs[0].get('clase') != 'limpia':
                 ok = False
+        post = self._sonda()                                                         # DESPUES de la limpieza (solo camino normal): las ordenes ya estan cerradas, el sleep no retrasa nada
+        lag = max((x.get('lag_ms') for x in (pre, post) if isinstance(x.get('lag_ms'), (int, float))), default=None)
+        self._ledger('slot_carga', slot.id, 0, coin=slot.coin, arm=slot.arm, pre=pre, post=post, lag_max_ms=lag, invalido_lag=bool(lag is not None and lag > self.cfg.lag_slot_max_ms), tarde_ms=round(tarde_ms, 1), dele_tardio=dele_tardio)      # solo MARCA (el analisis excluye invalidos); no cambia A5
         self._ledger('slot_cerrado', slot.id, 0, ok=ok, motivo=None if ok else 'delete_no_limpio', coin=slot.coin, arm=slot.arm, slug=mk['slug'])
         self.cerradas.add(slot.id); self.cont['slots_cerrados'] += 1
         self.cr.checkpoint(dict(sesion=self.sesion, ultimo_slot=slot.id, cont=dict(self.cont), fills_ses=self.fills_ses, gasto_ses=self.gasto_ses))
         C.escribir_con_fallback(self.cr.P('resumen_parcial.json'), self.resumen_parcial(), f'dup_{self.cr.job_id}_parcial.json')
+
+    def _sonda(self):
+        try:
+            return self.sonda_fn()
+        except Exception as e:                                                      # la sonda nunca debe tumbar ni decidir un envio
+            return dict(error=type(e).__name__)
 
     def _sin_gate(self, slot):
         mot = getattr(self.be, 'ultimo_motivo_gate', None)
@@ -601,9 +655,13 @@ class Ensayo:
                     self.excluir.add(coin); self.log(f'A8: {coin} descartada por corte de eficiencia (ficha 2.3)')
             if set(self.cfg.coins) <= self.excluir:
                 raise D.Abort('A8', 'corte de eficiencia en las 3 monedas: DUP improductiva (ensayo detenido sin gasto adicional)', 'PARTIAL')
+            self.puerta_carga()                                                     # 4-Dic: tras reconciliar (arranque), eficiencia y plan, JUSTO antes del bucle de slots/ordenes nuevas (chequeo instantaneo; la espera es del lanzador externo)
             for i, s in enumerate(D.plan_sesion(self.cfg, self.sesion, excluir=self.excluir)):
+                self._chequea_parada()
                 if (self.mono() - self.t_ini) / 60.0 > self.cfg.max_minutos:
                     raise D.Abort('LIM', f'tope de {self.cfg.max_minutos} min por sesion', 'PARTIAL')
+                if not (s.id in self.cerradas or s.coin in self.excluir) and D.en_franja_prohibida(self.cfg, dt.datetime.fromtimestamp(self.now() / 1e9, dt.timezone.utc)):
+                    raise D.Abort('LIM', f'franja {self.cfg.franja_prohibida_utc} UTC (racimo pesado): ningun slot nuevo; relanzar fuera de ella con --out NUEVO (el tope de 90 min cuenta desde el 1er arranque del run)', 'PARTIAL')
                 if i and i % 10 == 0:
                     self.chequea_reloj_y_entorno(); self.lim.esperar(); self.chequea_saldo()
                 if s.id in self.cerradas or s.coin in self.excluir:
@@ -612,7 +670,7 @@ class Ensayo:
                 self.slot(s)
                 resto = self.cfg.slot_s - (self.mono() - t0)
                 if resto > 0:
-                    self.dormir(resto)
+                    self._dormir_parable(resto)
             self.lim.esperar(); self.chequea_saldo()
             cob = self.cobertura()
             status = 'COMPLETE' if (not any(cob['missing_por_celda'].values()) and not self.excluir and not self.cont['quemados'] and not self.cont['saltados']) else 'PARTIAL'
@@ -621,14 +679,28 @@ class Ensayo:
             self.log(f'ABORT {a}', err=True); self.abort = a
             self.registra_abort(a)
         except BaseException as e:                                              # cualquier excepcion no prevista: FAILED, con barrido
-            status, motivo, codigo = 'FAILED', f'{type(e).__name__}: {str(e)[:200]}', 'EXC'
-            self.log(f'EXCEPCION {motivo}', err=True)
-            self.registra_abort(D.Abort('EXC', motivo, 'FAILED'))
+            if isinstance(e, KeyboardInterrupt) and self._parando:                # parada limpia por senal: reanudable (SIG no es fatal); si el barrido deja vivas, _cierre lo vuelve EXC
+                status, motivo, codigo = 'PARTIAL', f'parada por senal {self._senal} (limpia, 0 vivas); relanzar con --out NUEVO si han pasado >90 min desde el 1er arranque', 'SIG'
+                self.log(f'SIG {motivo}', err=True)
+                self.registra_abort(D.Abort('SIG', motivo, 'PARTIAL'))
+            else:
+                status, motivo, codigo = 'FAILED', f'{type(e).__name__}: {str(e)[:200]}', 'EXC'
+                self.log(f'EXCEPCION {motivo}', err=True)
+                self.registra_abort(D.Abort('EXC', motivo, 'FAILED'))
+        old = signal.pthread_sigmask(signal.SIG_BLOCK, _SENALES)                  # barrido + abort + informe NO se interrumpen: las senales quedan pendientes (el handler solo pone la bandera)
+        try:
+            return self._cierre(status, motivo, codigo)
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, old)
+
+    def _cierre(self, status, motivo, codigo):
         fin = self.barrido()
         if not fin['abiertas_legibles']:                                         # no se pudo verificar que no quedan ordenes vivas: ni COMPLETE ni PARTIAL
             codigo = codigo or 'A5'; status = 'FAILED'; motivo = (motivo or '') + ' | abiertas_todas ilegible al final: ordenes vivas NO verificadas'
             self.registra_abort(D.Abort('A5', 'abiertas_todas ilegible al final del run', 'FAILED'))
         if fin['vivas_nuestras'] or fin['errores']:
+            if codigo == 'SIG':                                                  # la parada por senal NO cerro limpio: fatal, no reanudable
+                codigo = 'EXC'; self.registra_abort(D.Abort('EXC', 'parada por senal con ordenes vivas/errores en el barrido', 'FAILED'))
             status = 'FAILED'; motivo = (motivo or '') + f" | viva_al_final={fin['vivas_nuestras']} errores_barrido={fin['errores']}"
         return self.informe(status, codigo, motivo, fin)
 
@@ -660,6 +732,9 @@ def construir_parser():
     ap.add_argument('--ip-a', default=None); ap.add_argument('--ip-b', default=None); ap.add_argument('--ip-v6', default=None)
     ap.add_argument('--coins', default=None, help='subconjunto de monedas, p.ej. ETH (por defecto ETH,SOL,XRP); cambia cfg_sha y el plan (cuotas POR moneda)')
     return ap
+
+
+_SENALES = tuple(getattr(signal, n) for n in ('SIGINT', 'SIGTERM', 'SIGHUP') if hasattr(signal, n))
 
 
 def main(argv=None):
@@ -702,10 +777,15 @@ def main(argv=None):
     tA, tB, tV6 = D.Transporte('A', 'v4', ip_a, timeout_s=cfg.timeout_delete_s), D.Transporte('B', 'v4', ip_b, timeout_s=cfg.timeout_delete_s), D.Transporte('V6', 'v6', ip_v6, timeout_s=cfg.timeout_delete_s)
     entradas = dict(ficha_sha256=D.FICHA_SHA256, firma_sha256=D.sha256_fichero(D.FIRMA), ips=dict(a=ip_a, b=ip_b, v6=ip_v6, v4_resueltas=v4, v6_resueltas=v6), vendor_hashes=D.sha256_fichero(D.PL_DIR + '/vendor/VENDOR_HASHES.json'))
     cr = D.Corrida(out, f'dup_ses{a.sesion}', dict(cfg=dataclasses.asdict(cfg), sesion=a.sesion, cfg_sha=cfg.sha()), entradas, D.sha_codigo(extra=[D.PL_DIR + '/pl_core.py', D.PL_DIR + '/pl_sender_real.py']))
+    prev_h = {}
     try:
+        en = Ensayo(cfg, be, tA, tB, tV6, cr, a.sesion)                           # dentro del try: si __init__ falla, el finally cierra canal/Corrida/locks
+        prev_h = en.instala_handlers()
         A.registrar_run(D.BASE_OUT, out, a.sesion)                                  # registro global DESPUES de crear el ledger (un sys.exit antes no deja un run registrado sin ledger) y ANTES de enviar nada
-        inf = Ensayo(cfg, be, tA, tB, tV6, cr, a.sesion).ejecutar(entradas['ips'])
+        inf = en.ejecutar(entradas['ips'])
     finally:
+        for s_, h_ in prev_h.items():
+            signal.signal(s_, h_)
         be.cerrar(); cr.cerrar(); C.liberar_locks(fds)
     print(json.dumps(dict(status=inf['status'], codigo=inf['codigo_abort'], motivo=inf['motivo'], out=out), indent=1))
     return 0 if inf['status'] in ('COMPLETE', 'PARTIAL') else 2

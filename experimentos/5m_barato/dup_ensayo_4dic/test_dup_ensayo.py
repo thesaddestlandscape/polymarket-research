@@ -881,7 +881,7 @@ def test_contadores_se_reconstruyen_del_ledger_en_ensayo(tmp_path):
     c = en2.cont
     assert c['sin_respuesta'] == 2 and c['http429'] == 1 and c['pares_skew_malos'] == 3 and c['delete_total'] == 2 + 6 + 2 + 1 and c['delete_par_ctrl'] == 2 + 6 + 1
     assert c['delete_doble'] == 2 and c['doble_ninguna_limpia'] == 1 and c['saltados'] == 2 and en2.saltos_seguidos == 2
-    en2.cont['sin_respuesta'] += 1                                      # la 3a (abs_min) tras el reinicio dispara A5 aunque este proceso solo haya visto 1
+    en2.led.add('delete', 's1-005:0', 0, modo='ctrl_a', clase='sin_respuesta', slot='s1-005', leg='A', t_ns=1, seq=0)     # 4-Dic: A5 por SLOT; el 3.o (abs_min) tras el reinicio dispara A5 aunque este proceso solo haya visto 1
     with pytest.raises(D.Abort) as e:
         en2.chequea_tasas()
     assert e.value.codigo == 'A5'
@@ -1341,3 +1341,346 @@ def test_coins_subconjunto_solo_ETH(monkeypatch, capsys):
     j = json.loads(capsys.readouterr().out); assert j['modo'] == 'SECO' and j['plan_slots'] == len(p) and j['cfg_sha'] == c.sha()
     with pytest.raises(SystemExit):
         E.main(['--sesion', '1', '--coins', 'BTC'])
+
+
+# ---- 4-Dic (gate de integridad): A5 por SLOT, lag de CPU/carga por slot, umbral de arranque load5/nproc <= 1,5
+def test_A5_cuenta_por_slot_no_por_peticion(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    for i in range(30):                                                 # 30 slots limpios (2 patas) + UN slot con las dos patas en sin_respuesta (stall comun)
+        en.led.add('delete', f's1-{i:03d}:0', 0, modo='par', clase='limpia', slot=f's1-{i:03d}', leg='A', skew_ms=0.5, t_ns=1, seq=0)
+        en.led.add('delete', f's1-{i:03d}:1', 0, modo='par', clase=('sin_respuesta' if i == 27 else 'limpia'), slot=f's1-{i:03d}', leg='B', skew_ms=0.5, t_ns=1, seq=0)
+    en.led.add('delete', 's1-027:0', 1, modo='par', clase='sin_respuesta', slot='s1-027', leg='A', skew_ms=0.5, t_ns=1, seq=1)
+    assert D.slots_a5(en.led.filas) == (1, 30)                          # 2 patas del mismo slot = 1 evento; denominador = slots con DELETE
+    en.cont['sin_respuesta'] = 2
+    with pytest.raises(D.Abort) as e:
+        en.chequea_tasas()
+    assert e.value.codigo == 'A5' and '1/30 slots' in e.value.motivo   # 1/30 = 3,3 % > 2 % con n >= min_den (umbral sin tocar)
+    assert en.cont['a5_slots_sin_respuesta'] == 1 and en.cont['a5_slots_con_delete'] == 30
+
+
+def test_A5_slots_ignora_retry_pero_cuenta_sin_envio_como_fallo():
+    f = [dict(k='delete', modo='retry', clase='sin_respuesta', slot='s1'), dict(k='delete', modo='par', clase='sin_respuesta', slot='s2', sin_envio=True), dict(k='delete', modo='par', clase='limpia', slot='s3'),
+         dict(k='slot_cerrado', slot='s3'), dict(k='delete', modo='par', clase='sin_respuesta', slot=None)]
+    assert D.slots_a5(f) == (1, 2)                                      # sin_envio + sin_respuesta = fallo del slot s2 (barrera rota); retry y fila sin slot no cuentan
+
+
+def test_A5_no_es_fail_open_con_la_barrera_rota_en_cada_slot(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    for i in range(3):                                                  # barrera rota en 3 slots (2 patas cada uno): sin_envio=True, clase sin_respuesta
+        for leg in 'AB':
+            en.led.add('delete', f's1-00{i}:{leg}', 0, modo='par', clase='sin_respuesta', sin_envio=True, slot=f's1-00{i}', leg=leg, t_ns=1, seq=0)
+    assert D.slots_a5(en.led.filas) == (3, 3)
+    with pytest.raises(D.Abort) as e:
+        en.chequea_tasas()
+    assert e.value.codigo == 'A5'
+
+
+def test_A5_abs_min_tambien_por_peticion_dos_patas_de_un_slot_abortan_como_antes(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    en.cont['sin_respuesta'] = 2
+    en.chequea_tasas()                                                  # 2 peticiones (< abs_min 3): sigue
+    en.cont['sin_respuesta'] = 3                                        # p.ej. 2 patas de un slot + 1 de otro, aunque solo sean 2 slots
+    with pytest.raises(D.Abort) as e:
+        en.chequea_tasas()
+    assert e.value.codigo == 'A5'
+
+
+def test_sonda_carga_mide_y_no_decide():
+    r = D.sonda_carga(dormir_s=0.0, mono=iter([1.0, 1.0042]).__next__, dormir=lambda s: None, loadavg=lambda: (1.0, 2.0, 3.0), nproc=4)
+    assert abs(r['lag_ms'] - 4.2) < 1e-6 and r['load5'] == 2.0 and r['load5_por_nucleo'] == 0.5 and r['nproc'] == 4 and 'steal_ticks' in r
+
+
+def test_slot_registra_carga_pre_post_en_ledger(tmp_path):
+    n = [0]
+    def sonda():
+        n[0] += 1
+        return dict(lag_ms=float(n[0]), load5=1.0, nproc=8)
+    en, be, ex, cr = armar(tmp_path)
+    en.sonda_fn = sonda
+    en.ejecutar({})
+    filas = [r for r in en.led.filas if r.get('k') == 'slot_carga']
+    cerr = [r for r in en.led.filas if r.get('k') == 'slot_cerrado' and r.get('motivo') != 'sin_mercado']
+    assert filas and len(filas) == len({r['clave'] for r in filas}) and len(filas) <= len(cerr) + 1
+    assert all(r['pre']['lag_ms'] < r['post']['lag_ms'] for r in filas)
+
+
+def test_sonda_que_falla_no_tumba_el_slot(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    en.sonda_fn = lambda: 1 / 0
+    assert en._sonda() == dict(error='ZeroDivisionError')
+
+
+import datetime as _dt
+import subprocess
+
+AQUI_DUP = os.path.dirname(os.path.abspath(__file__))
+
+
+def test_carga_inicio_ok_instantaneo():
+    cfg = D.CfgDup()
+    assert D.carga_inicio_ok(cfg, lambda: (12.0, 8)) == (True, None)          # 1,5 exacto = ok
+    ok, mot = D.carga_inicio_ok(cfg, lambda: (16.0, 8)); assert not ok and 'carga 16.0/8' in mot
+    ok, mot = D.carga_inicio_ok(cfg, lambda: (_ for _ in ()).throw(OSError())); assert not ok and 'ilegible' in mot
+
+
+def test_franja_prohibida_06_0915():
+    cfg = D.CfgDup()
+    f = lambda h, m: D.en_franja_prohibida(cfg, _dt.datetime(2026, 12, 4, h, m, tzinfo=_dt.timezone.utc))      # noqa: E731
+    assert not f(5, 59) and f(6, 0) and f(9, 14) and not f(9, 15) and not f(12, 0)
+
+
+def test_puerta_de_carga_va_tras_reconciliar_y_justo_antes_del_bucle_de_slots_y_solo_con_entorno_real(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    orden = []
+    orec = en.reconcilia_reinicio
+    en.reconcilia_reinicio = lambda ab: (orden.append('reconcilia'), orec(ab))[1]
+    oef = en.eficiencia_fn
+    en.eficiencia_fn = lambda: (orden.append('eficiencia'), oef())[1]
+    def puerta():
+        orden.append('puerta')
+        raise D.Abort('A7', 'puerta de carga: simulada', 'BLOCKED')
+    en.puerta_carga = puerta
+    inf = en.ejecutar({})
+    assert orden == ['reconcilia', 'eficiencia', 'puerta'] and inf['status'] == 'BLOCKED' and be.llamadas['colocar'] == 0     # reconcilia SIEMPRE antes; la puerta, tras eficiencia/plan y antes de colocar nada
+    en2, *_ = armar(tmp_path / 'b')
+    assert en2._entorno_real is False
+    en2.puerta_carga()                                                    # entorno inyectado: ni mide ni escribe
+    assert not [r for r in en2.led.filas if r.get('k') == 'puerta_carga']
+
+
+def test_puerta_de_carga_incumplida_es_BLOCKED_instantanea_y_queda_en_ledger(tmp_path, monkeypatch):
+    en, be, ex, cr = armar(tmp_path)
+    en._entorno_real = True
+    monkeypatch.setattr(os, 'getloadavg', lambda: (16.0, 16.0, 16.0))
+    en.dormir = lambda s: (_ for _ in ()).throw(AssertionError('no debe esperar dentro del proceso'))
+    with pytest.raises(D.Abort) as e:
+        en.puerta_carga()
+    assert e.value.codigo == 'A7' and e.value.status == 'BLOCKED' and 'puerta de carga' in e.value.motivo
+    assert [r for r in en.led.filas if r.get('k') == 'puerta_carga' and r.get('ok') is False]
+    monkeypatch.setattr(os, 'getloadavg', lambda: (6.0, 6.0, 6.0)); monkeypatch.setattr(os, 'cpu_count', lambda: 8)
+    en.puerta_carga()
+
+
+def test_slot_no_arranca_en_franja_06_0915_termina_PARTIAL(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    en.now = lambda: int(_dt.datetime(2026, 12, 4, 7, 0, tzinfo=_dt.timezone.utc).timestamp() * 1e9)
+    inf = en.ejecutar({})
+    assert inf['status'] == 'PARTIAL' and inf['codigo_abort'] == 'LIM' and be.llamadas['colocar'] == 0
+
+
+def test_A5_conserva_la_proporcion_por_peticion_2_de_12_slots(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    for i in range(12):                                                  # 12 slots x 2 patas = 24 peticiones; 2 slots con UNA pata sin respuesta
+        for leg, cl in (('A', 'sin_respuesta' if i in (3, 8) else 'limpia'), ('B', 'limpia')):
+            en.led.add('delete', f's1-{i:03d}:{leg}', 0, modo='par', clase=cl, slot=f's1-{i:03d}', leg=leg, skew_ms=0.5, t_ns=1, seq=0)
+    assert D.slots_a5(en.led.filas) == (2, 12)                           # por slot: 2 < abs_min y 12 < min_den: NO salta
+    en.cont['sin_respuesta'], en.cont['delete_total'] = 2, 24             # por peticion: n >= 20 y 2/24 = 8 % > 2 %: SALTA (antes del cambio ya abortaba)
+    with pytest.raises(D.Abort) as e:
+        en.chequea_tasas()
+    assert e.value.codigo == 'A5' and '2/24 peticiones' in e.value.motivo
+
+
+def _lanza(tmp_path, ahora_utc, load5, nproc=8, extra=None, sondeo='0.05'):
+    la = tmp_path / 'loadavg'; la.write_text(f'{load5} {load5} {load5} 1/100 1\n')
+    ep = int(_dt.datetime(2026, 12, 4, *ahora_utc, tzinfo=_dt.timezone.utc).timestamp())
+    env = dict(os.environ, DUP_SECO='1', DUP_CONFIRMO_DINERO_REAL='1', DUP_LOADAVG=str(la), DUP_NOW_EPOCH=str(ep), DUP_NPROC=str(nproc), DUP_SONDEO_S=sondeo, DUP_ESPERA_MAX_S='1', **(extra or {}))
+    out = tmp_path / 'out'
+    return subprocess.run(['bash', os.path.join(AQUI_DUP, 'dup_lanza_espera_carga.sh'), '1', str(out)], env=env, capture_output=True, text=True, timeout=30), out
+
+
+def test_lanzador_en_seco_hace_exec_con_choom_sin_nice_y_el_pid_es_el_del_proceso(tmp_path):
+    r, out = _lanza(tmp_path, (12, 20), 10.0)                             # 1,25 <= 1,5, minuto 20, 12:20+90 min no toca 06-09:15
+    assert r.returncode == 0
+    linea = (out / 'run.out').read_text()                                 # en seco el exec es de un echo: su salida va a run.out
+    assert 'ARRANCARIA' in linea and 'choom -n -500 --' in linea and 'nice' not in linea and '-I dup_ensayo_real.py --sesion 1 --confirmo-dinero-real --out' in linea
+    pid = linea.split('pid=')[1].split(':')[0]
+    assert (out / 'lanza.pid').read_text().strip() == pid                 # echo $$ ANTES del exec: mismo PID que el proceso lanzado
+    assert (out / 'lanza.lock').exists()
+
+
+def test_lanzador_no_arranca_si_carga_minuto_franja_o_load5_ilegible(tmp_path):
+    for ahora, load, txt in (((12, 20), 16.0, 'carga'), ((12, 5), 1.0, 'minuto 5'), ((12, 45), 1.0, 'minuto 45'), ((5, 20), 1.0, '06:00-09:15Z'), ((7, 20), 1.0, '06:00-09:15Z'), ((4, 35), 1.0, '06:00-09:15Z'),
+                             ((12, 20), 'abc', 'ilegible'), ((12, 20), '-1', 'ilegible')):
+        r, out = _lanza(tmp_path, ahora, load)
+        assert r.returncode == 3 and txt in r.stdout and not (out / 'run.out').exists(), (ahora, load, r.stdout)     # tope de espera agotado: no arranca nada
+    assert _lanza(tmp_path, (9, 20), 1.0)[0].returncode == 0 and _lanza(tmp_path, (23, 30), 1.0)[0].returncode == 0     # 09:20+90 min y 23:30+90 min (cruza medianoche) quedan fuera de la franja
+
+
+def test_lanzador_flock_impide_un_segundo_lanzador_sobre_el_mismo_out(tmp_path):
+    import fcntl
+    (tmp_path / 'out').mkdir()
+    with open(tmp_path / 'out' / 'lanza.lock', 'w') as f:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        r, out = _lanza(tmp_path, (12, 20), 1.0)
+    assert r.returncode == 6 and 'otro lanzador' in r.stdout
+
+
+def test_lanzador_exige_confirmacion_de_dinero_real_y_es_minimo(tmp_path):
+    env = {k: v for k, v in os.environ.items() if k != 'DUP_CONFIRMO_DINERO_REAL'}
+    r = subprocess.run(['bash', os.path.join(AQUI_DUP, 'dup_lanza_espera_carga.sh'), '1', str(tmp_path / 'o')], env=env, capture_output=True, text=True, timeout=30)
+    assert r.returncode == 2
+    t = [ln for ln in open(os.path.join(AQUI_DUP, 'dup_lanza_espera_carga.sh')).read().splitlines() if not ln.lstrip().startswith('#')]
+    c = '\n'.join(t)
+    assert 'exec "${CMD[@]}"' in c and 'choom -n -500 --' in c and 'trap' not in c and 'nice' not in c and 'hijo' not in c and 'rm -f' not in c and 'pkill' not in c and 'pgrep' not in c
+
+
+def test_slot_pre_antes_de_coloca_post_tras_limpieza_con_marca_de_lag_y_tardio(tmp_path):
+    import dataclasses
+    ev = []
+    n = [0]
+    def sonda():
+        n[0] += 1
+        ev.append('sonda')
+        return dict(lag_ms=(50.0 if n[0] == 2 else 1.0), load5=1.0, nproc=8)
+    en, be, ex, cr = armar(tmp_path)
+    en.sonda_fn = sonda
+    oc, ob = en.coloca, en.borra
+    en.coloca = lambda *a, **k: (ev.append('coloca'), oc(*a, **k))[1]
+    en.borra = lambda *a, **k: (ev.append('borra'), ob(*a, **k))[1]
+    en.cfg = dataclasses.replace(en.cfg, delete_tardio_tol_ms=-1e9)       # fuerza dele_tardio (el hold simulado no espera de verdad)
+    en.ejecutar({})
+    assert ev[0] == 'sonda' and ev[1] == 'coloca'                           # la 1.a muestra va ANTES de colocar ninguna orden
+    assert ev.index('borra') < len(ev) - 1 and ev[ev.index('borra') + 1:].count('sonda') >= 1 and ev[ev.index('borra') - 1] != 'sonda'     # la 2.a, tras borrar/limpiar; nada entre el hold y borrar
+    f = [r for r in en.led.filas if r.get('k') == 'slot_carga'][0]
+    assert f['invalido_lag'] is True and f['lag_max_ms'] == 50.0 and f['dele_tardio'] is True and 'tarde_ms' in f      # solo marca; A5 no cambia
+
+
+import signal as _sg
+
+
+@pytest.mark.parametrize("senal", [_sg.SIGTERM, _sg.SIGHUP, _sg.SIGINT])
+def test_senal_a_mitad_del_hold_hace_barrido_y_deja_0_vivas(tmp_path, senal):
+    en, be, ex, cr = armar(tmp_path)
+    previos = en.instala_handlers()
+    try:
+        od = en.dormir
+        def dormir(s):
+            if ex.vivas and not en._parando:                              # con ordenes vivas (mitad del hold): el handler solo pone la bandera
+                os.kill(os.getpid(), senal); time.sleep(0.05)
+                assert en._parando                                         # NO lanzo nada dentro del handler
+            return od(s)
+        en.dormir = dormir
+        inf = en.ejecutar({})
+    finally:
+        for s, h in previos.items():
+            _sg.signal(s, h)
+    assert inf['codigo_abort'] == 'SIG' and inf['status'] == 'PARTIAL' and 'senal' in (inf['motivo'] or '') and ex.vivas == set()     # parada limpia: barrido 0 vivas, PARTIAL reanudable (no EXC)
+    assert os.path.exists(cr.P('informe_final.json'))
+    assert 'SIG' not in en.FATALES and [r for r in en.led.filas if r.get('k') == 'abort' and r.get('codigo') == 'SIG' and r.get('status') == 'PARTIAL']
+    en.chequea_reanudacion()                                              # no la bloquea: SIG no es fatal
+
+
+def test_senal_con_vivas_tras_el_barrido_se_vuelve_EXC_fatal(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    previos = en.instala_handlers()
+    try:
+        od = en.dormir
+        def dormir(s):
+            if ex.vivas and not en._parando:
+                os.kill(os.getpid(), _sg.SIGTERM); time.sleep(0.05)
+            return od(s)
+        en.dormir = dormir
+        en.barrido = lambda: dict(abiertas_legibles=True, vivas_nuestras=['x'], errores=[], abiertas=[])
+        inf = en.ejecutar({})
+    finally:
+        for s, h in previos.items():
+            _sg.signal(s, h)
+    assert inf['codigo_abort'] == 'EXC' and inf['status'] == 'FAILED'
+
+
+def test_senal_durante_el_barrido_no_lo_interrumpe_y_el_informe_se_escribe(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    previos = en.instala_handlers()
+    try:
+        ob = en.barrido
+        def barrido():
+            os.kill(os.getpid(), _sg.SIGTERM); time.sleep(0.05)            # bloqueada por sigmask: queda pendiente, no interrumpe
+            return ob()
+        en.barrido = barrido
+        inf = en.ejecutar({})
+    finally:
+        for s, h in previos.items():
+            _sg.signal(s, h)
+    assert ex.vivas == set() and os.path.exists(cr.P('informe_final.json')) and inf['status'] in ('COMPLETE', 'PARTIAL', 'FAILED')
+    assert _sg.pthread_sigmask(_sg.SIG_BLOCK, []) & {_sg.SIGTERM} == set()   # mascara restaurada
+
+
+def test_handlers_no_pisan_una_senal_heredada_como_SIG_IGN(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    ant = _sg.signal(_sg.SIGHUP, _sg.SIG_IGN)
+    try:
+        previos = en.instala_handlers()
+        assert _sg.SIGHUP not in previos and _sg.getsignal(_sg.SIGHUP) == _sg.SIG_IGN and _sg.SIGTERM in previos
+    finally:
+        for s, h in previos.items():
+            _sg.signal(s, h)
+        _sg.signal(_sg.SIGHUP, ant)
+
+
+def test_puerta_de_carga_usa_la_afinidad_como_nproc():
+    t = open(os.path.join(AQUI_DUP, 'dup_ensayo_real.py')).read()
+    assert 'len(os.sched_getaffinity(0))' in t and 'os.cpu_count()' not in t.split('def puerta_carga')[1].split('def ')[0]
+
+
+def test_lanzador_escribe_pid_tras_el_flock_antes_de_esperar_y_usa_ruta_absoluta(tmp_path):
+    c = open(os.path.join(AQUI_DUP, 'dup_lanza_espera_carga.sh')).read()
+    assert c.index('realpath -m') < c.index('flock -n 9') < c.index('echo $$ > "$OUT/lanza.pid" || exit 4') < c.index('T0=$(date')
+    r, out = _lanza(tmp_path, (12, 5), 1.0)                                # minuto 5: espera y agota el tope; el pid ya estaba escrito
+    assert r.returncode == 3 and (out / 'lanza.pid').read_text().strip().isdigit()
+    env = dict(os.environ, DUP_SECO='1', DUP_CONFIRMO_DINERO_REAL='1', DUP_LOADAVG=str(tmp_path / 'loadavg'), DUP_NOW_EPOCH=str(int(_dt.datetime(2026, 12, 4, 12, 20, tzinfo=_dt.timezone.utc).timestamp())), DUP_NPROC='8')
+    r = subprocess.run(['bash', os.path.join(AQUI_DUP, 'dup_lanza_espera_carga.sh'), '1', 'rel_out'], env=env, capture_output=True, text=True, timeout=30, cwd=str(tmp_path))
+    assert r.returncode == 0 and (tmp_path / 'rel_out' / 'run.out').exists() and '--out ' + str(tmp_path / 'rel_out') in (tmp_path / 'rel_out' / 'run.out').read_text()
+
+
+def test_slot_repite_la_franja_justo_antes_de_colocar_PARTIAL_sin_colocar(tmp_path):
+    en, be, ex, cr = armar(tmp_path)
+    horas = iter([_dt.datetime(2026, 12, 4, 5, 59, tzinfo=_dt.timezone.utc), _dt.datetime(2026, 12, 4, 6, 0, tzinfo=_dt.timezone.utc)])      # bucle de slots: fuera; en slot() tras preparar: dentro
+    en.now = lambda: int(next(horas, _dt.datetime(2026, 12, 4, 6, 0, tzinfo=_dt.timezone.utc)).timestamp() * 1e9)
+    inf = en.ejecutar({})
+    assert inf['status'] == 'PARTIAL' and inf['codigo_abort'] == 'LIM' and be.llamadas['colocar'] == 0
+
+
+def test_main_de_punta_a_punta_con_mocks_instala_y_restaura_handlers_y_no_da_NameError(tmp_path, monkeypatch):
+    """main() REAL (rama de envio) con el entorno externo mockeado: antes `instala_handlers()` suelto daba NameError fuera del try y dejaba el manifiesto en RUNNING."""
+    import dup_backend_real as B
+    en, be, ex, cr = armar(tmp_path)
+    monkeypatch.setattr(D, 'verificar_firma', lambda: (True, 'ok'))
+    monkeypatch.setattr(D, 'resolver_ips', lambda h, f: ['1.1.1.1'])
+    monkeypatch.setattr(D, 'elegir_ips', lambda *a: ('1.1.1.1', '1.1.1.2', '::1'))
+    monkeypatch.setattr(D, 'exigir_out_en_base', lambda out, pref: out)
+    monkeypatch.setattr(D, 'exigir_aislamiento', lambda: None)
+    monkeypatch.setattr(D, 'estado_entorno', lambda cfg, *a, **k: [])
+    monkeypatch.setattr(D, 'exclusion_mutua', lambda: ([], []))
+    monkeypatch.setattr(D, 'sha256_fichero', lambda p: 'x'); monkeypatch.setattr(D, 'sha_codigo', lambda **k: 'x')
+    monkeypatch.setattr(E.C, 'tomar_locks', lambda *a, **k: []); monkeypatch.setattr(E.C, 'liberar_locks', lambda fds: None)
+    monkeypatch.setattr(A, 'registrar_run', lambda *a: None)
+    cerrado = []
+    monkeypatch.setattr(B, 'BackendReal', lambda cfg, d: types.SimpleNamespace(cerrar=lambda: cerrado.append('be')))
+    monkeypatch.setattr(D, 'Transporte', lambda *a, **k: object())
+    monkeypatch.setattr(D, 'Corrida', lambda *a, **k: types.SimpleNamespace(cerrar=lambda: cerrado.append('cr')))
+    llamadas = {}
+    monkeypatch.setattr(E, 'Ensayo', lambda cfg, be_, tA, tB, tV6, cr_, ses: (llamadas.setdefault('ens', en), en)[1])
+    h_antes = {s: _sg.getsignal(s) for s in E._SENALES}
+    rc = E.main(['--sesion', '1', '--confirmo-dinero-real', '--out', str(tmp_path / 'ses1_x')])
+    assert rc in (0, 2) and 'ens' in llamadas and cerrado == ['be', 'cr']
+    assert {s: _sg.getsignal(s) for s in E._SENALES} == h_antes           # handlers restaurados en el finally
+
+
+def test_no_quedan_llamadas_a_nombres_sin_definir_en_dup(tmp_path):
+    import ast, builtins
+    for fn in ('dup_ensayo_real.py', 'dup_core.py', 'dup_backend_real.py', 'dup_analiza.py', 'dup_medicion_previa.py'):
+        tree = ast.parse(open(os.path.join(AQUI_DUP, fn)).read())
+        definidos = set(dir(builtins))
+        for n in ast.walk(tree):
+            if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)):
+                definidos.add(n.name)
+            elif isinstance(n, (ast.Import, ast.ImportFrom)):
+                definidos.update((a.asname or a.name).split('.')[0] for a in n.names)
+            elif isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)):
+                definidos.add(n.id)
+            elif isinstance(n, ast.arg):
+                definidos.add(n.arg)
+            elif isinstance(n, ast.ExceptHandler) and n.name:
+                definidos.add(n.name)
+        sin = sorted({n.func.id for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id not in definidos})
+        assert not sin, (fn, sin)
