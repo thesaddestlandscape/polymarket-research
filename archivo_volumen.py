@@ -49,10 +49,15 @@ def guarda():
     borrados = []
     while shutil.disk_usage(VOL).free / 1e9 < LIBRE_MIN_GB and len(dias) > 2:
         d = dias.pop(0)
+        libera = False
         for dd, f in list(_ficheros()):
-            if dd == d:
-                f.unlink()
-        borrados.append(d)
+            # 04-Dic: red_seguridad_datos.py (3-Dic, «ni un dato») tiene un enlace duro de cada fichero: borrarlo NO
+            # libera ni un byte y solo deja el archivo sin días (04-Dic: 32 días «borrados», 0 GB liberados). Solo se
+            # borra lo que de verdad libera espacio (nlink == 1).
+            if dd == d and f.stat().st_nlink == 1:
+                f.unlink(); libera = True
+        if libera:
+            borrados.append(d)
     if borrados:
         txt = (f"⚠️ Archivos 60 d del volumen (5m barato + 15m): < {LIBRE_MIN_GB} GB libres, borrados los días "
                f"{', '.join(borrados)} de todas las familias. Quedan {len(dias)} días ({dias[0]} en adelante). "
