@@ -1,4 +1,4 @@
-# Hipótesis automáticas — 2026-12-04 15:47 UTC
+# Hipótesis automáticas — 2026-12-04 15:57 UTC
 _Generado por shadow_postmortem.py sobre 1600162 resoluciones (PNL=+232601.78€)_
 
 ## Patrones causales activos
