@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-04T23:29:08+00:00",
+  "timestamp_utc": "2026-12-04T23:33:28+00:00",
   "estado_global": "DEGRADED",
   "alertas": [
     "rechazos_1h:76 (rango=0, spike=0)"
@@ -8,7 +8,7 @@
     "rango": 0,
     "spike": 0,
     "total": 76,
-    "cambio_fuente": 52,
+    "cambio_fuente": 48,
     "por_sym": {
       "BTC": 15,
       "SOL": 26,
@@ -19,7 +19,7 @@
   "assets": {
     "BTC": {
       "estado": "OK",
-      "n": 3843,
+      "n": 3847,
       "age_seconds": 7.8,
       "ultimo_precio": 44996.445,
       "gaps": [],
@@ -27,7 +27,7 @@
     },
     "ETH": {
       "estado": "OK",
-      "n": 3843,
+      "n": 3847,
       "age_seconds": 7.8,
       "ultimo_precio": 1410.41,
       "gaps": [],
@@ -35,17 +35,17 @@
     },
     "SOL": {
       "estado": "OK",
-      "n": 3843,
+      "n": 3847,
       "age_seconds": 7.8,
-      "ultimo_precio": 57.14,
+      "ultimo_precio": 57.23,
       "gaps": [],
       "alertas": []
     },
     "XRP": {
       "estado": "OK",
-      "n": 3843,
+      "n": 3847,
       "age_seconds": 7.8,
-      "ultimo_precio": 0.7082,
+      "ultimo_precio": 0.7184,
       "gaps": [],
       "alertas": []
     }
