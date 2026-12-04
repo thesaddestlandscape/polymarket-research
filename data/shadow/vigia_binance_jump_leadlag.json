@@ -1,416 +1,416 @@
 {
- "actualizado_utc": "2026-12-03T07:55:38+00:00",
- "eventos_total": 296863,
- "con_resultado": 290581,
- "eventos_24h": 9049,
+ "actualizado_utc": "2026-12-04T07:55:48+00:00",
+ "eventos_total": 324757,
+ "con_resultado": 298888,
+ "eventos_24h": 37608,
  "reprecio_ask_c": {
   "5m": {
    "0.3": [
-    1.59,
-    230722
+    1.53,
+    252213
    ],
    "1.0": [
-    2.02,
-    228385
+    1.96,
+    249727
    ],
    "4.0": [
-    2.25,
-    223181
+    2.21,
+    244033
    ]
   },
   "15m": {
    "0.3": [
-    1.11,
-    55310
+    1.06,
+    61038
    ],
    "1.0": [
-    1.36,
-    54794
+    1.3,
+    60480
    ],
    "4.0": [
-    1.46,
-    53427
+    1.39,
+    58999
    ]
   }
  },
  "celdas": {
   "ETH|5m|0.3": {
-   "n": 34433,
+   "n": 37536,
    "descontado_c": 1.9,
    "markout_c": -1.0,
-   "n_res": 33698,
-   "ev": -0.029,
-   "ic90_lo": -0.044,
-   "dias": 69
+   "n_res": 34712,
+   "ev": -0.026,
+   "ic90_lo": -0.043,
+   "dias": 70
   },
   "TODAS|5m|0.3": {
-   "n": 149298,
-   "descontado_c": 2.0,
+   "n": 164313,
+   "descontado_c": 1.9,
    "markout_c": -2.1,
-   "n_res": 146261,
-   "ev": -0.035,
-   "ic90_lo": -0.044,
-   "dias": 69
+   "n_res": 150465,
+   "ev": -0.032,
+   "ic90_lo": -0.043,
+   "dias": 70
   },
   "ETH|5m|0.6": {
-   "n": 35151,
+   "n": 38297,
    "descontado_c": 2.3,
    "markout_c": -1.3,
-   "n_res": 34382,
-   "ev": -0.035,
-   "ic90_lo": -0.051,
-   "dias": 69
+   "n_res": 35435,
+   "ev": -0.033,
+   "ic90_lo": -0.05,
+   "dias": 70
   },
   "TODAS|5m|0.6": {
-   "n": 151712,
-   "descontado_c": 2.4,
-   "markout_c": -2.5,
-   "n_res": 148612,
-   "ev": -0.045,
-   "ic90_lo": -0.054,
-   "dias": 69
+   "n": 166787,
+   "descontado_c": 2.3,
+   "markout_c": -2.4,
+   "n_res": 152887,
+   "ev": -0.043,
+   "ic90_lo": -0.053,
+   "dias": 70
   },
   "ETH|5m|1.0": {
-   "n": 35410,
+   "n": 38559,
    "descontado_c": 2.5,
    "markout_c": -1.4,
-   "n_res": 34653,
-   "ev": -0.04,
+   "n_res": 35690,
+   "ev": -0.038,
    "ic90_lo": -0.055,
-   "dias": 69
+   "dias": 70
   },
   "TODAS|5m|1.0": {
-   "n": 152813,
-   "descontado_c": 2.6,
+   "n": 167927,
+   "descontado_c": 2.5,
    "markout_c": -2.6,
-   "n_res": 149748,
-   "ev": -0.05,
-   "ic90_lo": -0.059,
-   "dias": 69
+   "n_res": 153990,
+   "ev": -0.048,
+   "ic90_lo": -0.057,
+   "dias": 70
   },
   "BTC|5m|0.3": {
-   "n": 31248,
-   "descontado_c": 2.3,
-   "markout_c": 2.3,
-   "n_res": 30429,
-   "ev": 0.056,
-   "ic90_lo": 0.032,
-   "dias": 69
+   "n": 35876,
+   "descontado_c": 2.1,
+   "markout_c": 2.2,
+   "n_res": 31582,
+   "ev": 0.062,
+   "ic90_lo": 0.036,
+   "dias": 70
   },
   "BTC|5m|0.6": {
-   "n": 31629,
-   "descontado_c": 3.9,
+   "n": 36231,
+   "descontado_c": 3.5,
    "markout_c": 0.9,
-   "n_res": 30790,
-   "ev": 0.007,
-   "ic90_lo": -0.014,
-   "dias": 69
+   "n_res": 31963,
+   "ev": 0.013,
+   "ic90_lo": -0.008,
+   "dias": 70
   },
   "BTC|5m|1.0": {
-   "n": 31951,
-   "descontado_c": 4.9,
+   "n": 36605,
+   "descontado_c": 4.6,
    "markout_c": -0.1,
-   "n_res": 31118,
-   "ev": -0.012,
-   "ic90_lo": -0.032,
-   "dias": 69
+   "n_res": 32288,
+   "ev": -0.008,
+   "ic90_lo": -0.028,
+   "dias": 70
   },
   "BTC|15m|0.3": {
-   "n": 4734,
-   "descontado_c": 3.1,
-   "markout_c": 0.9,
-   "n_res": 4578,
-   "ev": 0.024,
-   "ic90_lo": -0.016,
-   "dias": 69
+   "n": 5456,
+   "descontado_c": 2.9,
+   "markout_c": 0.7,
+   "n_res": 4786,
+   "ev": 0.029,
+   "ic90_lo": -0.015,
+   "dias": 70
   },
   "TODAS|15m|0.3": {
-   "n": 19874,
-   "descontado_c": 2.5,
+   "n": 22050,
+   "descontado_c": 2.3,
    "markout_c": -2.5,
-   "n_res": 19409,
-   "ev": -0.044,
-   "ic90_lo": -0.064,
-   "dias": 69
+   "n_res": 19986,
+   "ev": -0.046,
+   "ic90_lo": -0.067,
+   "dias": 70
   },
   "BTC|15m|0.6": {
-   "n": 4873,
-   "descontado_c": 4.3,
-   "markout_c": -0.1,
-   "n_res": 4715,
-   "ev": -0.035,
-   "ic90_lo": -0.074,
-   "dias": 69
+   "n": 5612,
+   "descontado_c": 3.9,
+   "markout_c": -0.2,
+   "n_res": 4928,
+   "ev": -0.032,
+   "ic90_lo": -0.073,
+   "dias": 70
   },
   "TODAS|15m|0.6": {
-   "n": 20169,
-   "descontado_c": 2.9,
+   "n": 22383,
+   "descontado_c": 2.7,
    "markout_c": -2.8,
-   "n_res": 19694,
-   "ev": -0.061,
-   "ic90_lo": -0.083,
-   "dias": 69
+   "n_res": 20288,
+   "ev": -0.063,
+   "ic90_lo": -0.086,
+   "dias": 70
   },
   "BTC|15m|1.0": {
-   "n": 4908,
-   "descontado_c": 5.0,
-   "markout_c": -0.7,
-   "n_res": 4751,
-   "ev": -0.058,
+   "n": 5654,
+   "descontado_c": 4.6,
+   "markout_c": -0.8,
+   "n_res": 4967,
+   "ev": -0.051,
    "ic90_lo": -0.091,
-   "dias": 69
+   "dias": 70
   },
   "TODAS|15m|1.0": {
-   "n": 20364,
-   "descontado_c": 3.1,
+   "n": 22596,
+   "descontado_c": 2.9,
    "markout_c": -2.9,
-   "n_res": 19900,
+   "n_res": 20484,
    "ev": -0.073,
    "ic90_lo": -0.094,
-   "dias": 69
+   "dias": 70
   },
   "XRP|5m|0.3": {
-   "n": 26485,
+   "n": 28076,
    "descontado_c": 1.4,
    "markout_c": -3.5,
-   "n_res": 26162,
-   "ev": -0.065,
-   "ic90_lo": -0.08,
-   "dias": 69
+   "n_res": 26607,
+   "ev": -0.064,
+   "ic90_lo": -0.081,
+   "dias": 70
   },
   "XRP|5m|0.6": {
-   "n": 26954,
+   "n": 28578,
    "descontado_c": 1.3,
    "markout_c": -3.3,
-   "n_res": 26627,
-   "ev": -0.064,
-   "ic90_lo": -0.077,
-   "dias": 69
+   "n_res": 27075,
+   "ev": -0.063,
+   "ic90_lo": -0.076,
+   "dias": 70
   },
   "XRP|5m|1.0": {
-   "n": 27066,
+   "n": 28702,
    "descontado_c": 1.2,
    "markout_c": -3.2,
-   "n_res": 26742,
-   "ev": -0.068,
-   "ic90_lo": -0.08,
-   "dias": 69
+   "n_res": 27193,
+   "ev": -0.067,
+   "ic90_lo": -0.081,
+   "dias": 70
   },
   "DOGE|15m|0.3": {
-   "n": 1597,
-   "descontado_c": 3.5,
-   "markout_c": -7.1,
-   "n_res": 1564,
-   "ev": -0.12,
-   "ic90_lo": -0.163,
-   "dias": 69
+   "n": 1766,
+   "descontado_c": 3.2,
+   "markout_c": -6.9,
+   "n_res": 1598,
+   "ev": -0.123,
+   "ic90_lo": -0.165,
+   "dias": 70
   },
   "DOGE|15m|0.6": {
-   "n": 1621,
-   "descontado_c": 3.7,
-   "markout_c": -7.2,
-   "n_res": 1588,
-   "ev": -0.127,
+   "n": 1786,
+   "descontado_c": 3.4,
+   "markout_c": -7.0,
+   "n_res": 1622,
+   "ev": -0.13,
    "ic90_lo": -0.176,
-   "dias": 68
+   "dias": 69
   },
   "DOGE|15m|1.0": {
-   "n": 1607,
-   "descontado_c": 3.5,
+   "n": 1780,
+   "descontado_c": 3.3,
    "markout_c": -6.8,
-   "n_res": 1576,
-   "ev": -0.121,
-   "ic90_lo": -0.169,
-   "dias": 68
+   "n_res": 1608,
+   "ev": -0.122,
+   "ic90_lo": -0.175,
+   "dias": 69
   },
   "XRP|15m|0.3": {
-   "n": 3546,
+   "n": 3746,
    "descontado_c": 1.9,
    "markout_c": -3.1,
-   "n_res": 3498,
-   "ev": -0.041,
-   "ic90_lo": -0.083,
-   "dias": 69
+   "n_res": 3548,
+   "ev": -0.042,
+   "ic90_lo": -0.085,
+   "dias": 70
   },
   "XRP|15m|0.6": {
-   "n": 3587,
+   "n": 3790,
    "descontado_c": 2.0,
    "markout_c": -3.1,
-   "n_res": 3537,
-   "ev": -0.043,
-   "ic90_lo": -0.087,
-   "dias": 69
+   "n_res": 3588,
+   "ev": -0.045,
+   "ic90_lo": -0.085,
+   "dias": 70
   },
   "XRP|15m|1.0": {
-   "n": 3610,
+   "n": 3811,
    "descontado_c": 2.1,
    "markout_c": -3.1,
-   "n_res": 3561,
+   "n_res": 3611,
    "ev": -0.058,
-   "ic90_lo": -0.1,
-   "dias": 69
+   "ic90_lo": -0.097,
+   "dias": 70
   },
   "DOGE|5m|0.3": {
-   "n": 15437,
-   "descontado_c": 2.3,
-   "markout_c": -6.3,
-   "n_res": 15161,
-   "ev": -0.088,
-   "ic90_lo": -0.102,
-   "dias": 69
-  },
-  "DOGE|5m|0.6": {
-   "n": 15650,
+   "n": 16681,
    "descontado_c": 2.2,
    "markout_c": -6.1,
-   "n_res": 15366,
-   "ev": -0.086,
-   "ic90_lo": -0.1,
-   "dias": 69
+   "n_res": 15525,
+   "ev": -0.087,
+   "ic90_lo": -0.102,
+   "dias": 70
+  },
+  "DOGE|5m|0.6": {
+   "n": 16905,
+   "descontado_c": 2.2,
+   "markout_c": -5.9,
+   "n_res": 15741,
+   "ev": -0.085,
+   "ic90_lo": -0.101,
+   "dias": 70
   },
   "DOGE|5m|1.0": {
-   "n": 15801,
+   "n": 17052,
    "descontado_c": 2.0,
-   "markout_c": -5.8,
-   "n_res": 15527,
-   "ev": -0.08,
+   "markout_c": -5.6,
+   "n_res": 15889,
+   "ev": -0.079,
    "ic90_lo": -0.094,
-   "dias": 69
+   "dias": 70
   },
   "SOL|5m|0.3": {
-   "n": 28220,
-   "descontado_c": 1.9,
+   "n": 30645,
+   "descontado_c": 1.8,
    "markout_c": -2.1,
-   "n_res": 27652,
+   "n_res": 28399,
    "ev": -0.046,
    "ic90_lo": -0.058,
-   "dias": 69
+   "dias": 70
   },
   "SOL|5m|0.6": {
-   "n": 28635,
-   "descontado_c": 2.1,
+   "n": 31078,
+   "descontado_c": 2.0,
    "markout_c": -2.1,
-   "n_res": 28064,
-   "ev": -0.049,
-   "ic90_lo": -0.062,
-   "dias": 69
+   "n_res": 28814,
+   "ev": -0.05,
+   "ic90_lo": -0.063,
+   "dias": 70
   },
   "SOL|5m|1.0": {
-   "n": 28820,
-   "descontado_c": 2.1,
+   "n": 31259,
+   "descontado_c": 2.0,
    "markout_c": -2.1,
-   "n_res": 28247,
-   "ev": -0.046,
-   "ic90_lo": -0.059,
-   "dias": 69
+   "n_res": 28996,
+   "ev": -0.047,
+   "ic90_lo": -0.06,
+   "dias": 70
   },
   "BNB|5m|0.3": {
-   "n": 13475,
-   "descontado_c": 2.5,
-   "markout_c": -8.1,
-   "n_res": 13159,
-   "ev": -0.113,
-   "ic90_lo": -0.126,
-   "dias": 69
+   "n": 15499,
+   "descontado_c": 2.3,
+   "markout_c": -8.2,
+   "n_res": 13640,
+   "ev": -0.109,
+   "ic90_lo": -0.122,
+   "dias": 70
   },
   "BNB|5m|0.6": {
-   "n": 13693,
-   "descontado_c": 2.3,
-   "markout_c": -7.8,
-   "n_res": 13383,
-   "ev": -0.098,
-   "ic90_lo": -0.112,
-   "dias": 69
+   "n": 15698,
+   "descontado_c": 2.1,
+   "markout_c": -7.9,
+   "n_res": 13859,
+   "ev": -0.094,
+   "ic90_lo": -0.109,
+   "dias": 70
   },
   "BNB|5m|1.0": {
-   "n": 13765,
-   "descontado_c": 2.0,
-   "markout_c": -7.4,
-   "n_res": 13461,
-   "ev": -0.099,
-   "ic90_lo": -0.114,
-   "dias": 69
+   "n": 15750,
+   "descontado_c": 1.8,
+   "markout_c": -7.6,
+   "n_res": 13934,
+   "ev": -0.096,
+   "ic90_lo": -0.112,
+   "dias": 70
   },
   "BNB|15m|0.3": {
-   "n": 1853,
-   "descontado_c": 2.1,
-   "markout_c": -8.8,
-   "n_res": 1812,
-   "ev": -0.117,
-   "ic90_lo": -0.157,
-   "dias": 68
+   "n": 2164,
+   "descontado_c": 2.0,
+   "markout_c": -8.6,
+   "n_res": 1861,
+   "ev": -0.121,
+   "ic90_lo": -0.164,
+   "dias": 69
   },
   "BNB|15m|0.6": {
-   "n": 1847,
-   "descontado_c": 2.0,
-   "markout_c": -8.5,
-   "n_res": 1805,
-   "ev": -0.134,
-   "ic90_lo": -0.168,
-   "dias": 68
+   "n": 2148,
+   "descontado_c": 1.9,
+   "markout_c": -8.4,
+   "n_res": 1855,
+   "ev": -0.138,
+   "ic90_lo": -0.175,
+   "dias": 69
   },
   "BNB|15m|1.0": {
-   "n": 1879,
-   "descontado_c": 2.0,
-   "markout_c": -8.5,
-   "n_res": 1839,
-   "ev": -0.12,
-   "ic90_lo": -0.163,
-   "dias": 68
+   "n": 2189,
+   "descontado_c": 1.9,
+   "markout_c": -8.3,
+   "n_res": 1887,
+   "ev": -0.123,
+   "ic90_lo": -0.166,
+   "dias": 69
   },
   "SOL|15m|0.3": {
-   "n": 3448,
-   "descontado_c": 2.5,
+   "n": 3697,
+   "descontado_c": 2.4,
    "markout_c": -2.9,
-   "n_res": 3401,
-   "ev": -0.059,
-   "ic90_lo": -0.092,
-   "dias": 69
+   "n_res": 3462,
+   "ev": -0.063,
+   "ic90_lo": -0.094,
+   "dias": 70
   },
   "SOL|15m|0.6": {
-   "n": 3491,
-   "descontado_c": 2.7,
-   "markout_c": -2.9,
-   "n_res": 3441,
-   "ev": -0.05,
-   "ic90_lo": -0.084,
-   "dias": 69
-  },
-  "ETH|15m|0.3": {
-   "n": 4696,
-   "descontado_c": 2.0,
-   "markout_c": -1.2,
-   "n_res": 4556,
-   "ev": -0.051,
-   "ic90_lo": -0.1,
-   "dias": 69
-  },
-  "ETH|15m|0.6": {
-   "n": 4750,
-   "descontado_c": 2.2,
-   "markout_c": -1.4,
-   "n_res": 4608,
-   "ev": -0.058,
-   "ic90_lo": -0.111,
-   "dias": 69
-  },
-  "ETH|15m|1.0": {
-   "n": 4845,
-   "descontado_c": 2.5,
-   "markout_c": -1.6,
-   "n_res": 4707,
-   "ev": -0.073,
-   "ic90_lo": -0.126,
-   "dias": 69
-  },
-  "SOL|15m|1.0": {
-   "n": 3515,
+   "n": 3764,
    "descontado_c": 2.6,
    "markout_c": -2.9,
-   "n_res": 3466,
+   "n_res": 3511,
+   "ev": -0.056,
+   "ic90_lo": -0.09,
+   "dias": 70
+  },
+  "ETH|15m|0.3": {
+   "n": 5221,
+   "descontado_c": 1.9,
+   "markout_c": -1.3,
+   "n_res": 4731,
+   "ev": -0.056,
+   "ic90_lo": -0.1,
+   "dias": 70
+  },
+  "ETH|15m|0.6": {
+   "n": 5283,
+   "descontado_c": 2.1,
+   "markout_c": -1.5,
+   "n_res": 4784,
    "ev": -0.061,
-   "ic90_lo": -0.096,
-   "dias": 68
+   "ic90_lo": -0.109,
+   "dias": 70
+  },
+  "ETH|15m|1.0": {
+   "n": 5383,
+   "descontado_c": 2.3,
+   "markout_c": -1.7,
+   "n_res": 4880,
+   "ev": -0.076,
+   "ic90_lo": -0.127,
+   "dias": 70
+  },
+  "SOL|15m|1.0": {
+   "n": 3779,
+   "descontado_c": 2.5,
+   "markout_c": -2.8,
+   "n_res": 3531,
+   "ev": -0.064,
+   "ic90_lo": -0.098,
+   "dias": 69
   }
  }
 }

@@ -1,109 +1,109 @@
 {
- "actualizado_utc": "2026-12-03T07:53:08+00:00",
- "saltos_polybolt": 713956,
- "resueltos": 697701,
- "fillables": 643961,
- "pendientes": 5724,
- "sin_libro": 10531,
+ "actualizado_utc": "2026-12-04T07:53:51+00:00",
+ "saltos_polybolt": 725669,
+ "resueltos": 709080,
+ "fillables": 654498,
+ "pendientes": 5741,
+ "sin_libro": 10848,
  "resolucion": {
-  "twap_polybolt": 697158,
+  "twap_polybolt": 708537,
   "chainlink": 543
  },
  "grupos": {
   "TOTAL": {
    "al_ask": {
-    "n": 643961,
-    "dias": 66,
+    "n": 654498,
+    "dias": 67,
     "acierto": 0.586,
     "precio_medio": 0.599,
-    "ev": -0.048,
+    "ev": -0.047,
     "mitades": [
-     -0.048,
-     -0.047
+     -0.049,
+     -0.046
     ],
     "ic90_dias": [
      -0.05,
-     -0.045
+     -0.044
     ]
    },
    "al_vwap": {
-    "n": 643961,
-    "dias": 66,
+    "n": 654498,
+    "dias": 67,
     "acierto": 0.586,
     "precio_medio": 0.599,
-    "ev": -0.048,
+    "ev": -0.047,
     "mitades": [
-     -0.048,
-     -0.047
+     -0.049,
+     -0.046
     ],
     "ic90_dias": [
      -0.05,
-     -0.045
+     -0.044
     ]
    },
    "candidata": false
   },
   "ETH#5m": {
    "al_ask": {
-    "n": 76406,
-    "dias": 66,
+    "n": 77797,
+    "dias": 67,
     "acierto": 0.581,
     "precio_medio": 0.585,
-    "ev": -0.039,
+    "ev": -0.038,
     "mitades": [
-     -0.036,
-     -0.042
+     -0.037,
+     -0.04
     ],
     "ic90_dias": [
      -0.044,
-     -0.032
+     -0.031
     ]
    },
    "al_vwap": {
-    "n": 76406,
-    "dias": 66,
+    "n": 77797,
+    "dias": 67,
     "acierto": 0.581,
     "precio_medio": 0.585,
-    "ev": -0.039,
+    "ev": -0.038,
     "mitades": [
-     -0.036,
-     -0.042
+     -0.037,
+     -0.04
     ],
     "ic90_dias": [
      -0.044,
-     -0.032
+     -0.031
     ]
    },
    "candidata": false
   },
   "ventaja ventaja<0": {
    "al_ask": {
-    "n": 409004,
-    "dias": 66,
+    "n": 415198,
+    "dias": 67,
     "acierto": 0.545,
-    "precio_medio": 0.567,
+    "precio_medio": 0.566,
     "ev": -0.066,
     "mitades": [
      -0.067,
      -0.065
     ],
     "ic90_dias": [
-     -0.069,
+     -0.07,
      -0.062
     ]
    },
    "al_vwap": {
-    "n": 409004,
-    "dias": 66,
+    "n": 415198,
+    "dias": 67,
     "acierto": 0.545,
-    "precio_medio": 0.567,
+    "precio_medio": 0.566,
     "ev": -0.066,
     "mitades": [
      -0.067,
      -0.065
     ],
     "ic90_dias": [
-     -0.069,
+     -0.07,
      -0.062
     ]
    },
@@ -111,11 +111,11 @@
   },
   "DOGE#5m": {
    "al_ask": {
-    "n": 72394,
-    "dias": 66,
-    "acierto": 0.597,
-    "precio_medio": 0.626,
-    "ev": -0.075,
+    "n": 73629,
+    "dias": 67,
+    "acierto": 0.596,
+    "precio_medio": 0.625,
+    "ev": -0.074,
     "mitades": [
      -0.075,
      -0.074
@@ -126,17 +126,17 @@
     ]
    },
    "al_vwap": {
-    "n": 72394,
-    "dias": 66,
-    "acierto": 0.597,
-    "precio_medio": 0.626,
-    "ev": -0.075,
+    "n": 73629,
+    "dias": 67,
+    "acierto": 0.596,
+    "precio_medio": 0.625,
+    "ev": -0.074,
     "mitades": [
      -0.075,
      -0.074
     ],
     "ic90_dias": [
-     -0.081,
+     -0.08,
      -0.069
     ]
    },
@@ -144,9 +144,9 @@
   },
   "SOL#5m": {
    "al_ask": {
-    "n": 73620,
-    "dias": 66,
-    "acierto": 0.589,
+    "n": 74889,
+    "dias": 67,
+    "acierto": 0.588,
     "precio_medio": 0.598,
     "ev": -0.043,
     "mitades": [
@@ -155,13 +155,13 @@
     ],
     "ic90_dias": [
      -0.047,
-     -0.039
+     -0.038
     ]
    },
    "al_vwap": {
-    "n": 73620,
-    "dias": 66,
-    "acierto": 0.589,
+    "n": 74889,
+    "dias": 67,
+    "acierto": 0.588,
     "precio_medio": 0.598,
     "ev": -0.043,
     "mitades": [
@@ -170,21 +170,21 @@
     ],
     "ic90_dias": [
      -0.047,
-     -0.039
+     -0.038
     ]
    },
    "candidata": false
   },
   "XRP#5m": {
    "al_ask": {
-    "n": 73089,
-    "dias": 66,
+    "n": 74358,
+    "dias": 67,
     "acierto": 0.596,
     "precio_medio": 0.61,
-    "ev": -0.051,
+    "ev": -0.05,
     "mitades": [
-     -0.044,
-     -0.058
+     -0.045,
+     -0.056
     ],
     "ic90_dias": [
      -0.056,
@@ -192,14 +192,14 @@
     ]
    },
    "al_vwap": {
-    "n": 73089,
-    "dias": 66,
+    "n": 74358,
+    "dias": 67,
     "acierto": 0.596,
     "precio_medio": 0.61,
-    "ev": -0.051,
+    "ev": -0.05,
     "mitades": [
-     -0.044,
-     -0.058
+     -0.045,
+     -0.056
     ],
     "ic90_dias": [
      -0.056,
@@ -210,14 +210,14 @@
   },
   "ventaja 0-0.05": {
    "al_ask": {
-    "n": 153035,
-    "dias": 66,
+    "n": 156066,
+    "dias": 67,
     "acierto": 0.653,
-    "precio_medio": 0.658,
-    "ev": -0.028,
+    "precio_medio": 0.657,
+    "ev": -0.027,
     "mitades": [
-     -0.025,
-     -0.03
+     -0.026,
+     -0.029
     ],
     "ic90_dias": [
      -0.032,
@@ -225,14 +225,14 @@
     ]
    },
    "al_vwap": {
-    "n": 153035,
-    "dias": 66,
+    "n": 156066,
+    "dias": 67,
     "acierto": 0.653,
-    "precio_medio": 0.658,
-    "ev": -0.028,
+    "precio_medio": 0.657,
+    "ev": -0.027,
     "mitades": [
-     -0.025,
-     -0.03
+     -0.026,
+     -0.029
     ],
     "ic90_dias": [
      -0.032,
@@ -243,179 +243,179 @@
   },
   "BTC#5m": {
    "al_ask": {
-    "n": 68387,
-    "dias": 66,
+    "n": 69686,
+    "dias": 67,
     "acierto": 0.594,
-    "precio_medio": 0.583,
-    "ev": 0.003,
+    "precio_medio": 0.582,
+    "ev": 0.005,
     "mitades": [
      -0.018,
-     0.024
+     0.028
     ],
     "ic90_dias": [
-     -0.006,
-     0.013
+     -0.005,
+     0.015
     ]
    },
    "al_vwap": {
-    "n": 68387,
-    "dias": 66,
+    "n": 69686,
+    "dias": 67,
     "acierto": 0.594,
-    "precio_medio": 0.583,
-    "ev": 0.003,
+    "precio_medio": 0.582,
+    "ev": 0.005,
     "mitades": [
      -0.018,
-     0.024
+     0.027
     ],
     "ic90_dias": [
-     -0.006,
-     0.013
+     -0.005,
+     0.015
     ]
    },
    "candidata": false
   },
   "BNB#5m": {
    "al_ask": {
-    "n": 66388,
-    "dias": 66,
-    "acierto": 0.613,
+    "n": 67530,
+    "dias": 67,
+    "acierto": 0.612,
     "precio_medio": 0.649,
     "ev": -0.081,
     "mitades": [
-     -0.075,
-     -0.088
+     -0.076,
+     -0.087
     ],
     "ic90_dias": [
      -0.088,
-     -0.075
+     -0.076
     ]
    },
    "al_vwap": {
-    "n": 66388,
-    "dias": 66,
-    "acierto": 0.613,
+    "n": 67530,
+    "dias": 67,
+    "acierto": 0.612,
     "precio_medio": 0.649,
-    "ev": -0.081,
+    "ev": -0.082,
     "mitades": [
-     -0.075,
-     -0.088
+     -0.076,
+     -0.087
     ],
     "ic90_dias": [
      -0.088,
-     -0.075
+     -0.076
     ]
    },
    "candidata": false
   },
   "BTC#15m": {
    "al_ask": {
-    "n": 35840,
-    "dias": 66,
+    "n": 36350,
+    "dias": 67,
     "acierto": 0.566,
     "precio_medio": 0.561,
     "ev": -0.017,
     "mitades": [
-     -0.025,
-     -0.009
+     -0.026,
+     -0.008
     ],
     "ic90_dias": [
      -0.026,
-     -0.006
+     -0.007
     ]
    },
    "al_vwap": {
-    "n": 35840,
-    "dias": 66,
+    "n": 36350,
+    "dias": 67,
     "acierto": 0.566,
     "precio_medio": 0.561,
     "ev": -0.017,
     "mitades": [
-     -0.025,
-     -0.009
+     -0.026,
+     -0.008
     ],
     "ic90_dias": [
      -0.026,
-     -0.006
+     -0.007
     ]
    },
    "candidata": false
   },
   "ventaja >=0.10": {
    "al_ask": {
-    "n": 24165,
-    "dias": 66,
-    "acierto": 0.617,
+    "n": 24459,
+    "dias": 67,
+    "acierto": 0.618,
     "precio_medio": 0.591,
-    "ev": 0.03,
+    "ev": 0.034,
     "mitades": [
-     0.001,
-     0.059
+     0.0,
+     0.067
     ],
     "ic90_dias": [
-     0.012,
-     0.048
+     0.015,
+     0.053
     ]
    },
    "al_vwap": {
-    "n": 24165,
-    "dias": 66,
-    "acierto": 0.617,
+    "n": 24459,
+    "dias": 67,
+    "acierto": 0.618,
     "precio_medio": 0.591,
-    "ev": 0.03,
+    "ev": 0.034,
     "mitades": [
-     0.001,
-     0.059
+     0.0,
+     0.067
     ],
     "ic90_dias": [
-     0.012,
-     0.048
+     0.015,
+     0.053
     ]
    },
    "candidata": false
   },
   "ventaja 0.05-0.10": {
    "al_ask": {
-    "n": 57757,
-    "dias": 66,
+    "n": 58775,
+    "dias": 67,
     "acierto": 0.687,
-    "precio_medio": 0.681,
-    "ev": -0.003,
+    "precio_medio": 0.68,
+    "ev": -0.001,
     "mitades": [
-     -0.005,
-     -0.0
+     -0.006,
+     0.003
     ],
     "ic90_dias": [
-     -0.01,
-     0.005
+     -0.009,
+     0.006
     ]
    },
    "al_vwap": {
-    "n": 57757,
-    "dias": 66,
+    "n": 58775,
+    "dias": 67,
     "acierto": 0.687,
-    "precio_medio": 0.681,
-    "ev": -0.003,
+    "precio_medio": 0.68,
+    "ev": -0.002,
     "mitades": [
-     -0.005,
-     -0.0
+     -0.006,
+     0.002
     ],
     "ic90_dias": [
-     -0.01,
-     0.005
+     -0.009,
+     0.006
     ]
    },
    "candidata": false
   },
   "ETH#15m": {
    "al_ask": {
-    "n": 37446,
-    "dias": 66,
+    "n": 37964,
+    "dias": 67,
     "acierto": 0.561,
     "precio_medio": 0.568,
     "ev": -0.044,
     "mitades": [
-     -0.047,
-     -0.041
+     -0.046,
+     -0.042
     ],
     "ic90_dias": [
      -0.051,
@@ -423,14 +423,14 @@
     ]
    },
    "al_vwap": {
-    "n": 37446,
-    "dias": 66,
+    "n": 37964,
+    "dias": 67,
     "acierto": 0.561,
     "precio_medio": 0.568,
     "ev": -0.044,
     "mitades": [
-     -0.047,
-     -0.041
+     -0.046,
+     -0.042
     ],
     "ic90_dias": [
      -0.051,
@@ -441,8 +441,8 @@
   },
   "XRP#15m": {
    "al_ask": {
-    "n": 36536,
-    "dias": 66,
+    "n": 36999,
+    "dias": 67,
     "acierto": 0.569,
     "precio_medio": 0.58,
     "ev": -0.042,
@@ -456,8 +456,8 @@
     ]
    },
    "al_vwap": {
-    "n": 36536,
-    "dias": 66,
+    "n": 36999,
+    "dias": 67,
     "acierto": 0.569,
     "precio_medio": 0.58,
     "ev": -0.042,
@@ -474,99 +474,99 @@
   },
   "DOGE#15m": {
    "al_ask": {
-    "n": 34666,
-    "dias": 66,
+    "n": 35136,
+    "dias": 67,
     "acierto": 0.579,
-    "precio_medio": 0.603,
+    "precio_medio": 0.602,
     "ev": -0.064,
     "mitades": [
-     -0.055,
+     -0.056,
      -0.072
     ],
     "ic90_dias": [
      -0.071,
-     -0.055
+     -0.056
     ]
    },
    "al_vwap": {
-    "n": 34666,
-    "dias": 66,
+    "n": 35136,
+    "dias": 67,
     "acierto": 0.579,
-    "precio_medio": 0.603,
+    "precio_medio": 0.602,
     "ev": -0.064,
     "mitades": [
-     -0.055,
+     -0.056,
      -0.072
     ],
     "ic90_dias": [
      -0.071,
-     -0.055
+     -0.056
     ]
    },
    "candidata": false
   },
   "SOL#15m": {
    "al_ask": {
-    "n": 36389,
-    "dias": 66,
+    "n": 36868,
+    "dias": 67,
     "acierto": 0.562,
-    "precio_medio": 0.578,
+    "precio_medio": 0.577,
     "ev": -0.055,
     "mitades": [
      -0.064,
-     -0.047
+     -0.045
     ],
     "ic90_dias": [
-     -0.064,
-     -0.047
+     -0.063,
+     -0.046
     ]
    },
    "al_vwap": {
-    "n": 36389,
-    "dias": 66,
+    "n": 36868,
+    "dias": 67,
     "acierto": 0.562,
-    "precio_medio": 0.578,
+    "precio_medio": 0.577,
     "ev": -0.055,
     "mitades": [
      -0.064,
-     -0.047
+     -0.046
     ],
     "ic90_dias": [
-     -0.064,
-     -0.047
+     -0.063,
+     -0.046
     ]
    },
    "candidata": false
   },
   "BNB#15m": {
    "al_ask": {
-    "n": 32800,
-    "dias": 66,
-    "acierto": 0.585,
+    "n": 33292,
+    "dias": 67,
+    "acierto": 0.584,
     "precio_medio": 0.608,
     "ev": -0.066,
     "mitades": [
-     -0.053,
+     -0.054,
      -0.078
     ],
     "ic90_dias": [
      -0.075,
-     -0.056
+     -0.057
     ]
    },
    "al_vwap": {
-    "n": 32800,
-    "dias": 66,
-    "acierto": 0.585,
+    "n": 33292,
+    "dias": 67,
+    "acierto": 0.584,
     "precio_medio": 0.608,
     "ev": -0.066,
     "mitades": [
-     -0.053,
+     -0.054,
      -0.078
     ],
     "ic90_dias": [
      -0.075,
-     -0.056
+     -0.057
     ]
    },
    "candidata": false
