@@ -6,6 +6,7 @@ espacio para TODOS ellos: si el volumen baja de LIBRE_MIN_GB, borra el día MÁS
 de los crons.
 Uso: from archivo_volumen import VOL, RETENCION_DIAS, retencion, guarda   (o python3 archivo_volumen.py: solo la guarda)
 """
+import os
 import re
 import shutil
 from datetime import date, timedelta
@@ -35,6 +36,8 @@ def _ficheros():
 
 def retencion(carpeta, dias=RETENCION_DIAS):
     """Borra de UNA familia los días con fecha (del NOMBRE, no del mtime) anterior a hoy - dias."""
+    if os.environ.get("ARCHIVO_BORRA") != "1":   # 4-Dic Javi: no perder nada; estos archivos son la unica copia de filas del crudo ya borrado
+        return
     lim = (date.today() - timedelta(days=dias)).isoformat()
     patron = FAMILIAS[carpeta]
     for f in (VOL / carpeta).glob(patron):
@@ -45,6 +48,8 @@ def retencion(carpeta, dias=RETENCION_DIAS):
 
 
 def guarda():
+    if os.environ.get("ARCHIVO_BORRA") != "1":   # 4-Dic: ver retencion()
+        return []
     dias = sorted({d for d, _ in _ficheros()})
     borrados = []
     while shutil.disk_usage(VOL).free / 1e9 < LIBRE_MIN_GB and len(dias) > 2:

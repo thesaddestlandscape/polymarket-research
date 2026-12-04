@@ -35,6 +35,11 @@ if "--keep-raw" in sys.argv:
 # 4-Dic (Javi): el crudo maker_ms trae campos (h, q/t de tokens no 5m/15m, b) que NINGUN derivado conserva y que lee analisis_maker_cancelacion_binance.py:
 # F1 queda DESACTIVADO (solo con --borra-maker-ms, decision explicita). El 4-Dic 23:05Z se borraron 26-Oct..18-Nov antes de detectarlo.
 BORRA_MS = "--borra-maker-ms" in sys.argv
+# 4-Dic 23:50Z (Javi: no perder nada): F2 y F3 borran fuentes que pueden ser la UNICA copia (multivenue_ms sin derivado; archivos 5m/15m son el unico
+# resto del crudo ya borrado). Apagados salvo flag explicito que nadie pasa. F4 solo borra copias de la red cuyo ORIGINAL existe con el mismo tamano.
+BORRA_MV = "--borra-multivenue" in sys.argv
+BORRA_ARCH = "--borra-archivos" in sys.argv
+BORRA_RED = "--borra-red" in sys.argv   # F4: la red es la copia de seguridad ante la retencion del ORIGINAL; apagada
 KEEP_MV = 21
 KEEP_ARCH = 40
 KEEP_RED = 21
@@ -210,13 +215,13 @@ def main():
         for p in ps_real:
             planea("F1_maker_ms", p)
     # F2 multivenue
-    for n in os.listdir(V + "/multivenue_ms"):
+    for n in (os.listdir(V + "/multivenue_ms") if BORRA_MV else []):
         d = dia(n)
         p = os.path.join(V, "multivenue_ms", n)
         if d and d < lim_mv and n.startswith("multivenue_ms_") and os.path.isfile(p) and os.path.realpath(p) not in ab:
             planea("F2_multivenue", p)
     # F3 archivos 35 d (carpeta + red)
-    for a in ARCH:
+    for a in (ARCH if BORRA_ARCH else []):
         for n in os.listdir(V + "/" + a):
             d = dia(n)
             p = os.path.join(V, a, n)
@@ -233,7 +238,7 @@ def main():
     ahora = time.time()
     ROT = ("root/polymarket-research-datalogs/csv_rotados", "root/polymarket-research/data/shadow",
            "root/polymarket-research/data/prices", "root/polymarket-research/data/markets")
-    for dp, dn, fn in os.walk(RED):
+    for dp, dn, fn in (os.walk(RED) if BORRA_RED else []):
         for n in fn:
             p = os.path.join(dp, n)
             try:
@@ -247,7 +252,7 @@ def main():
             if any(x in rel for x in ("precinto", "keep_", "protegido_forward", "regimen_5m", "sonda1")):
                 continue
             ok_orig = os.path.isfile(orig) and os.stat(orig).st_size == st.st_size
-            if ok_orig or (not os.path.exists(orig) and rel.startswith(ROT)):
+            if ok_orig:
                 planea("F4_red", p)
 
     # resumen / ejecucion
