@@ -1,4 +1,4 @@
-# Estado del bot — 2026-12-04 08:08 UTC
+# Estado del bot — 2026-12-04 08:14 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -17,7 +17,7 @@
 | P&L sim compuesto | 🟢 +242991.68 $ (ficción Kelly: +955156% s/ operativo) |
 | P&L sim hoy (2026-12-04) | 🟢 +1045.87 $ |
 | Operaciones resueltas | 1705414 (978480 WIN / 726934 LOSS) — 57.4% |
-| Señales abiertas | 190029 |
+| Señales abiertas | 190516 |
 
 ## Estrategias (visión global)
 
@@ -32,7 +32,7 @@
 | UPDOWN_GBM_15M_TARDIO | 36216 | 50.2% | +0.002 | 📈 madura (+0.06) (últ. 1000) | +10160.52$ | 0.50$ | ✅ activa |
 | GBM_LATE_15M_PYCONFIRMADO | 16392 | 62.4% | +0.124 | 📈 madura (+0.03) (últ. 1000) | +8293.32$ | 1.26$ | ✅ activa |
 | MOMENTUM_IBS_15M_BALLENA | 79580 | 49.9% | -0.001 | 📈 madura (+0.05) (últ. 1000) | +4133.54$ | 0.50$ | ⚠️ IC negativo |
-| GBM_LATE_60M | 8110 | 60.6% | +0.106 | 📈 madura (+0.05) (últ. 1000) | +3482.42$ | 1.05$ | ✅ activa |
+| GBM_LATE_60M | 8110 | 60.6% | +0.106 | 📈 madura (+0.05) (últ. 1000) | +3482.42$ | 1.06$ | ✅ activa |
 | WEEKLY_PRICE | 5900 | 78.9% | +0.289 | ➡️ estable (últ. 1000) | +2438.24$ | 2.00$ | ✅ activa |
 | CANDIDATA10_CONFIRMACION_CRUZADA | 61694 | 48.9% | -0.011 | ➡️ estable (últ. 1000) | +2340.33$ | 0.50$ | ⚠️ IC negativo |
 | MOMENTUM_IBS_5M_BALLENA | 194453 | 42.2% | -0.078 | 📈 madura (+0.07) (últ. 1000) | +2073.06$ | 0.50$ | ⚠️ IC negativo |
@@ -49,7 +49,7 @@
 | LIQUIDACIONES_15M | 2643 | 52.6% | +0.026 | ➡️ estable (últ. 1000) | +148.24$ | 0.50$ | ✅ activa |
 | PRICE_TARGET_GBM | 1524 | 45.8% | -0.042 | 📈 madura (+0.10) (últ. 1000) | +135.67$ | 0.50$ | ⚠️ IC negativo |
 | STREAK_FADE_15M | 1460 | 54.6% | +0.046 | ➡️ estable (últ. 1000) | +126.30$ | 0.50$ | ✅ activa |
-| UPDOWN_GBM_ETH_15M_HORA7 | 456 | 56.1% | +0.061 | 📈 madura (+0.06) | +51.44$ | 0.65$ | ✅ activa |
+| UPDOWN_GBM_ETH_15M_HORA7 | 456 | 56.1% | +0.061 | 📈 madura (+0.06) | +51.44$ | 0.66$ | ✅ activa |
 | STREAK_MOM_5M | 12558 | 51.1% | +0.011 | ➡️ estable (últ. 1000) | +47.35$ | 0.50$ | ✅ activa |
 | BALLENAS_CONFIRMADAS_15M_BUYNO_DEPTH_FASE0 | 1542 | 47.1% | -0.028 | 📉 agota (-0.05) (últ. 1000) | +46.77$ | 0.50$ | ⚠️ IC negativo |
 | STRUCT_NO_15M | 15417 | 51.8% | +0.018 | ➡️ estable (últ. 1000) | +2.65$ | 0.50$ | ✅ activa |
@@ -91,13 +91,13 @@
 
 ## Calidad de datos
 
-⚠️ **DEGRADED** — última verificación 2026-12-04T08:08 UTC | rechazos 1h: 6 (rango=0, spike=0)
+⚠️ **DEGRADED** — última verificación 2026-12-04T08:12 UTC | rechazos 1h: 6 (rango=0, spike=0)
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
 | ✅ BTC | $50,505.96 | 0.1min |  |
 | ✅ ETH | $1,543.28 | 0.1min |  |
-| ✅ SOL | $66.76 | 0.1min |  |
+| ✅ SOL | $66.96 | 0.1min |  |
 | ✅ XRP | $0.83 | 0.1min |  |
 
 **Cross-source** (binance, coinbase, kraken):
