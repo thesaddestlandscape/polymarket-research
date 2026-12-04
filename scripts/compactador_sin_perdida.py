@@ -553,7 +553,10 @@ def fase_red():
 # 04-Dic (OK Javi): familias CRUDAS que salen de la red pasados SOLTAR_DIAS dias (fecha del NOMBRE). Solo inodos cuyos
 # enlaces viven TODOS en la red (lo que una retencion ya borro); nunca rutas protegidas/keep ni el archivo 60 d.
 #   maker_ms: su extracto vive 60 d en registro_5m_barato/m5_registro/m15_registro; multivenue_ms: grabacion Binance cruda.
-SOLTAR = [(re.compile(r"^maker_ms_(\d{4}-\d{2}-\d{2})_\d+"), 7), (re.compile(r"^multivenue_ms_(\d{4}-\d{2}-\d{2})_"), 7)]
+# 5-Dic (chief, OK Javi «no perder nada»): DESACTIVADO. Una copia que solo vive en la red ES la unica copia (perdida 4-Dic:
+# maker_ms h/b y multivenue 01-13 Nov). Antes: maker_ms y multivenue_ms a 7 d. Reactivar solo con mapa campo->derivado verificado.
+SOLTAR = []
+#SOLTAR_ANTES_5DIC = [(re.compile(r"^maker_ms_(\d{4}-\d{2}-\d{2})_\d+"), 7), (re.compile(r"^multivenue_ms_(\d{4}-\d{2}-\d{2})_"), 7)]
 SOLTAR_NUNCA = ("protegido", "keep", "registro_5m_barato", "m5_registro", "m15_registro", "maker_ms_crudo", "proteger")
 MANIFIESTO_SOLTADOS = RED + "/_soltados_familias.jsonl"
 
