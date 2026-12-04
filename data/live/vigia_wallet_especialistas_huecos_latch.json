@@ -1,1 +1,17 @@
-{}
+{
+ "0x59511c00a5567520366dce813a791dd9cababb27#BNB#5m": {
+  "wallet": "0x59511c00a5567520366dce813a791dd9cababb27",
+  "activo": "BNB",
+  "marco": "5m",
+  "n": 41,
+  "concentracion": 1.0,
+  "hit": 0.9268,
+  "edge_pp": 21.804,
+  "precio_medio": 0.7088,
+  "cobertura_propia_n": 0,
+  "cobertura_propia_ic_bayes": null,
+  "primera_vez_visto": "2026-12-04T06:33:01+00:00",
+  "ultima_vez_visto": "2026-12-04T06:33:01+00:00",
+  "g_kelly": 0.035297
+ }
+}
