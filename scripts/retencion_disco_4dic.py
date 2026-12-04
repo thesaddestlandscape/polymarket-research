@@ -44,6 +44,28 @@ NUNCA = re.compile(r"ledger|trades|latch|\.KILL|estado|HASHES|manifiesto|manifes
 ARCH = ["registro_5m_barato", "m15_registro", "m15_onchain", "l2_15m", "m5_registro", "m5_onchain"]
 
 
+RESTO = V + "/maker_ms_resto"
+
+
+def resto_ok(dia, nombres_bytes, resto_dir=None):
+    """4-Dic (Javi: «no puede volver a pasar»): un dia de maker_ms crudo solo se borra si maker_ms_resto_D.manifest.json es COMPLETE
+    (igualdad exacta por tipo), lista EXACTAMENTE los ficheros crudo actuales (nombre+bytes) y los .zst del resto existen con su sha256."""
+    resto_dir = resto_dir or RESTO
+    try:
+        m = json.load(open(f"{resto_dir}/maker_ms_resto_{dia}.manifest.json"))
+    except (OSError, ValueError):
+        return False
+    if m.get("estado") != "COMPLETE" or not m.get("tipos") or not all(v.get("igual") for v in m["tipos"].values()):
+        return False
+    if sorted((x["f"], x["bytes"]) for x in m.get("crudo", [])) != sorted(nombres_bytes):
+        return False
+    for t, v in m["tipos"].items():
+        z = f"{resto_dir}/maker_ms_resto_{dia}_{t}.csv.zst"
+        if not os.path.isfile(z) or os.stat(z).st_size != v.get("resto_bytes"):
+            return False
+    return True
+
+
 def log(m):
     s = f"{time.strftime('%FT%TZ', time.gmtime())} {m}"
     print(s, flush=True)
@@ -155,11 +177,18 @@ def main():
         for n in os.listdir(d):
             if n.startswith("maker_ms_2") and not n.endswith(".tmp") and "cola_tras" not in n:
                 cand.setdefault(re.sub(r"\.csv\.(gz|zst)$", "", n), []).append(os.path.join(d, n))
+    resto_cache = {}
     for base, ps in (sorted(cand.items()) if BORRA_MS else []):
         d = dia(base)
         if not d or d >= lim_raw:
             continue
         if d in prot:
+            continue
+        if d not in resto_cache:
+            dd = [(os.path.basename(f), os.stat(f).st_size) for f in glob.glob(f"{AUTO}/maker_ms_{d}_*.csv.gz") if os.path.isfile(f)]
+            resto_cache[d] = resto_ok(d, dd)
+        if not resto_cache[d]:
+            bloq.append((d, base, "sin resto COMPLETE (maker_ms_resto)"))
             continue
         gz = base + ".csv.gz"
         motivo = None
