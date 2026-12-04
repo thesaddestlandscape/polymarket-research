@@ -1,0 +1,3 @@
+timestamp_utc,slug,market_id,condition_id,activo,end_date,restante_s,py_yes,lado,direccion,best_bid,best_ask,spread,profundidad_usd,n_niveles,outcome_real,acierto
+2026-12-04T00:04:50+00:00,doge-updown-5m-1796342400,7548850,0x010701dca8d204890958f2ceae1c27ec1a000000000000000000000000000000,DOGE,2026-12-04T00:05:00+00:00,9.8,0.89,Up,BUY_YES,0.999,,,,0,,
+2026-12-04T00:04:50+00:00,bnb-updown-5m-1796342400,7548833,0x0176a02b11e024ab76f1ddf76c9511f6c4000000000000000000000000000000,BNB,2026-12-04T00:05:00+00:00,9.8,0.005,Down,BUY_NO,0.99,,,,0,,
