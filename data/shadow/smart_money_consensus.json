@@ -1,3 +1,45 @@
 {
-  "_actualizado": "2026-12-04T09:03:35+00:00"
+  "BNB": {
+    "smart_money_consensus": -0.4167,
+    "n_trades_smart": 24,
+    "n_wallets_smart": 1,
+    "smart_money_consensus_ponderado": -0.5649,
+    "n_wallets_smart_ponderado": 1
+  },
+  "DOGE": {
+    "smart_money_consensus": -0.4118,
+    "n_trades_smart": 34,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": -0.71,
+    "n_wallets_smart_ponderado": 2
+  },
+  "BTC": {
+    "smart_money_consensus": -0.2369,
+    "n_trades_smart": 325,
+    "n_wallets_smart": 5,
+    "smart_money_consensus_ponderado": 0.1517,
+    "n_wallets_smart_ponderado": 5
+  },
+  "XRP": {
+    "smart_money_consensus": -0.1429,
+    "n_trades_smart": 91,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": -0.1781,
+    "n_wallets_smart_ponderado": 2
+  },
+  "ETH": {
+    "smart_money_consensus": 0.0909,
+    "n_trades_smart": 132,
+    "n_wallets_smart": 3,
+    "smart_money_consensus_ponderado": -0.1618,
+    "n_wallets_smart_ponderado": 3
+  },
+  "SOL": {
+    "smart_money_consensus": -0.1636,
+    "n_trades_smart": 110,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": 0.0714,
+    "n_wallets_smart_ponderado": 2
+  },
+  "_actualizado": "2026-12-04T10:29:11+00:00"
 }
