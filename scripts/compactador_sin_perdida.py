@@ -66,6 +66,16 @@ def sha_contenido(p):
     return h.hexdigest(), n
 
 
+def sha_contenido_legible(p):
+    """04-Dic: .gz TRUNCADO (escritor muerto a media escritura): sha256 de lo que se puede descomprimir. Solo para B1: si
+    coincide con el gemelo .zst, el .gz no guarda ningun contenido legible que no este ya en el .zst."""
+    pr = subprocess.Popen(NICE + ["gzip", "-dc", "--", p], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    h = hashlib.sha256(); n = 0
+    for b in iter(lambda: pr.stdout.read(1 << 20), b""):
+        h.update(b); n += len(b)
+    return h.hexdigest(), n, pr.wait()
+
+
 def comprimir(src, dst_tmp, nivel):
     dec = ["zstd", "-dcq", "--", src] if es_zst(src) else ["gzip", "-dc", "--", src]
     p1 = subprocess.Popen(NICE + dec, stdout=subprocess.PIPE)
@@ -99,6 +109,17 @@ def enlaces(p, st):
 def fase_red():
     """B1 + B2 sobre ficheros que solo viven en la red."""
     liberado = 0
+    # 04-Dic (OK Javi): un .gz puede vivir en la red con VARIOS enlaces, todos dentro de la red (libro5_ms y libro5_ms_prot
+    # son el mismo inodo -> 2 rutas en la red, nlink 2). Antes solo se miraba nlink==1 y esos nunca se soltaban (2,8 GB/dia).
+    rutas_red = {}
+    for dp, _, fns in os.walk(RED):
+        for n in fns:
+            if n.endswith(".gz") and not n.startswith("_"):
+                q = os.path.join(dp, n)
+                try:
+                    rutas_red.setdefault(os.lstat(q).st_ino, []).append(q)
+                except OSError:
+                    pass
     for dp, _, fns in os.walk(RED):
         for n in fns:
             if time.time() > T_FIN:
@@ -110,24 +131,36 @@ def fase_red():
                 st = os.lstat(p)
             except OSError:
                 continue
-            if st.st_nlink != 1 or not mem_ok():
-                continue
-            if os.path.lexists(p[len(RED):]):
+            todas = rutas_red.get(st.st_ino, [p])
+            if len(todas) != st.st_nlink or not mem_ok():
+                continue          # algun enlace vive fuera de la red: no es «solo red»
+            if p != min(todas):
+                continue          # el inodo se procesa una vez, desde su primera ruta
+            if any(os.path.lexists(q[len(RED):]) for q in todas):
                 continue          # copia de un fichero de la raiz que sigue vivo: se compacta cuando su retencion lo borre
             base = n[:-3]
             gemelo = next((k + "/" + base + ".zst" for k in KEEP if os.path.exists(k + "/" + base + ".zst")), None)
             if DRY:
                 log(fase="B_dry", ruta=p, bytes=st.st_size, gemelo=gemelo); liberado += st.st_size; continue
             try:
-                h_old, n_old = sha_contenido(p)
+                if gemelo:
+                    h_old, n_old, rc = sha_contenido_legible(p)
+                else:
+                    h_old, n_old = sha_contenido(p)
                 if gemelo:
                     h_g, _ = sha_contenido(gemelo)
                     if h_g == h_old:
                         if not DRY:
-                            os.unlink(p)
+                            for q in todas:
+                                os.unlink(q)
                         liberado += st.st_size
-                        log(fase="B1_gemelo", ruta=p, gemelo=gemelo, bytes=st.st_size, sha256=h_old)
+                        log(fase="B1_gemelo", ruta=p, rutas=todas, gemelo=gemelo, bytes=st.st_size, sha256=h_old, gz_truncado=bool(rc))
                         continue
+                    if rc:
+                        continue      # truncado y distinto del gemelo: no se toca (B2 tampoco puede recomprimirlo entero)
+                    h_old, n_old = sha_contenido(p)
+                if len(todas) > 1:
+                    continue          # B2 solo con un enlace: con varios, sustituir uno dejaria el .gz vivo y duplicaria
                 dst = p[:-3] + ".zst"
                 if os.path.lexists(dst):
                     continue
