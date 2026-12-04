@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-04T03:02:22+00:00",
+ "generado_utc": "2026-12-04T03:08:03+00:00",
  "fuente": "bybit",
  "BNB": {
   "2min": {
@@ -29,28 +29,28 @@
  },
  "BTC": {
   "2min": {
-   "usd_long": 627.49,
+   "usd_long": 157.96,
    "usd_short": 0.0,
-   "n": 2,
+   "n": 1,
    "imbalance": -1.0
   },
   "5min": {
-   "usd_long": 627.49,
+   "usd_long": 11018.82,
    "usd_short": 0.0,
-   "n": 2,
+   "n": 6,
    "imbalance": -1.0
   },
   "15min": {
-   "usd_long": 9344.36,
-   "usd_short": 66826.36,
-   "n": 27,
-   "imbalance": 0.7546
+   "usd_long": 13054.06,
+   "usd_short": 66774.62,
+   "n": 28,
+   "imbalance": 0.6729
   },
   "60min": {
-   "usd_long": 9766.56,
-   "usd_short": 1369131.62,
-   "n": 146,
-   "imbalance": 0.9858
+   "usd_long": 20785.39,
+   "usd_short": 1367512.92,
+   "n": 150,
+   "imbalance": 0.9701
   }
  },
  "DOGE": {
@@ -87,22 +87,22 @@
    "imbalance": null
   },
   "5min": {
-   "usd_long": 0.0,
+   "usd_long": 1252.42,
    "usd_short": 0.0,
-   "n": 0,
-   "imbalance": null
+   "n": 2,
+   "imbalance": -1.0
   },
   "15min": {
-   "usd_long": 0.0,
-   "usd_short": 26032.36,
-   "n": 11,
-   "imbalance": 1.0
+   "usd_long": 1252.42,
+   "usd_short": 26523.4,
+   "n": 14,
+   "imbalance": 0.9098
   },
   "60min": {
-   "usd_long": 0.0,
-   "usd_short": 85671.35,
-   "n": 34,
-   "imbalance": 1.0
+   "usd_long": 1252.42,
+   "usd_short": 86162.39,
+   "n": 37,
+   "imbalance": 0.9713
   }
  },
  "SOL": {
@@ -113,22 +113,22 @@
    "imbalance": null
   },
   "5min": {
-   "usd_long": 0.0,
+   "usd_long": 116.85,
    "usd_short": 0.0,
-   "n": 0,
-   "imbalance": null
+   "n": 2,
+   "imbalance": -1.0
   },
   "15min": {
-   "usd_long": 0.0,
+   "usd_long": 116.85,
    "usd_short": 0.0,
-   "n": 0,
-   "imbalance": null
+   "n": 2,
+   "imbalance": -1.0
   },
   "60min": {
-   "usd_long": 0.0,
-   "usd_short": 32170.68,
+   "usd_long": 116.85,
+   "usd_short": 32068.29,
    "n": 21,
-   "imbalance": 1.0
+   "imbalance": 0.9927
   }
  },
  "XRP": {
@@ -159,10 +159,10 @@
  },
  "lag_bybit_ws": {
   "ventana_min": 5,
-  "n_muestras": 2,
-  "ultimo_lag_s": 0.35,
-  "max_lag_s": 0.35,
-  "media_lag_s": 0.25,
+  "n_muestras": 10,
+  "ultimo_lag_s": 0.62,
+  "max_lag_s": 0.62,
+  "media_lag_s": 0.46,
   "umbral_alerta_s": 5.0
  }
 }
