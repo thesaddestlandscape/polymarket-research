@@ -1,4 +1,4 @@
-# Estado del bot — 2026-12-05 10:59 UTC
+# Estado del bot — 2026-12-05 11:04 UTC
 
 ## Live — dinero real (on-chain)
 | | |
@@ -17,7 +17,7 @@
 | P&L sim compuesto | 🟢 +246332.74 $ (ficción Kelly: +968289% s/ operativo) |
 | P&L sim hoy (2026-12-05) | 🟢 +1448.08 $ |
 | Operaciones resueltas | 1717970 (986242 WIN / 731728 LOSS) — 57.4% |
-| Señales abiertas | 198310 |
+| Señales abiertas | 198743 |
 
 ## Estrategias (visión global)
 
@@ -26,7 +26,7 @@
 | GBM_LATE_15M_TARDIO | 83866 | 67.8% | +0.178 | ➡️ estable (últ. 1000) | +65550.34$ | 1.90$ | ✅ activa |
 | GBM_LATE_15M_ESPACIO_ATR | 88509 | 59.3% | +0.093 | ➡️ estable (últ. 1000) | +51239.24$ | 0.89$ | ✅ activa |
 | GBM_LATE_15M_MULTIHORIZONTE | 58293 | 68.0% | +0.180 | ➡️ estable (últ. 1000) | +48866.39$ | 1.80$ | ✅ activa |
-| GBM_LATE_15M | 86075 | 60.3% | +0.103 | ➡️ estable (últ. 1000) | +45776.49$ | 1.04$ | ✅ activa |
+| GBM_LATE_15M | 86075 | 60.3% | +0.103 | ➡️ estable (últ. 1000) | +45776.49$ | 1.03$ | ✅ activa |
 | GBM_LATE_5M | 20454 | 70.1% | +0.201 | ➡️ estable (últ. 1000) | +15835.96$ | 2.00$ | ✅ activa |
 | UPDOWN_GBM | 143078 | 56.0% | +0.060 | ➡️ estable (últ. 1000) | +13954.59$ | 0.60$ | ✅ activa |
 | UPDOWN_GBM_15M_TARDIO | 36552 | 50.2% | +0.002 | 📈 madura (+0.07) (últ. 1000) | +10251.02$ | 0.50$ | ✅ activa |
@@ -91,13 +91,13 @@
 
 ## Calidad de datos
 
-⚠️ **DEGRADED** — última verificación 2026-12-05T10:59 UTC | rechazos 1h: 31 (rango=0, spike=0)
+⚠️ **DEGRADED** — última verificación 2026-12-05T11:03 UTC | rechazos 1h: 31 (rango=0, spike=0)
 
 | Asset | Precio | Age | Alertas |
 |---|---|---|---|
 | ✅ BTC | $44,101.86 | 0.1min |  |
 | ✅ ETH | $1,396.85 | 0.1min |  |
-| ✅ SOL | $56.56 | 0.1min |  |
+| ✅ SOL | $56.55 | 0.1min |  |
 | ✅ XRP | $0.75 | 0.1min |  |
 
 **Cross-source** (binance, coinbase, kraken):
