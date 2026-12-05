@@ -1,173 +1,101 @@
 {
- "generado_utc": "2026-12-04T07:58:12+00:00",
+ "generado_utc": "2026-12-05T07:58:10+00:00",
  "umbral": 0.9,
  "avisos": [],
  "ficheros": [
   {
-   "fichero": "data/shadow/ballenas_15min_dry_run.csv",
-   "n": 82,
-   "resueltas": 82,
-   "cobertura": 1.0,
-   "por_activo": {
-    "ETH": [
-     82,
-     82
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/ballenas_5min_dry_run.csv",
-   "n": 325,
-   "resueltas": 325,
-   "cobertura": 1.0,
-   "por_activo": {
-    "ETH": [
-     325,
-     325
-    ]
-   }
-  },
-  {
    "fichero": "data/shadow/ballenas_timing_history.csv",
-   "n": 804157,
-   "resueltas": 804157,
+   "n": 821901,
+   "resueltas": 821901,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     23402,
-     23402
+     24187,
+     24187
     ],
     "BTC": [
-     504679,
-     504679
+     512521,
+     512521
     ],
     "DOGE": [
-     25408,
-     25408
+     26553,
+     26553
     ],
     "ETH": [
-     149955,
-     149955
+     156079,
+     156079
     ],
     "SOL": [
-     58449,
-     58449
+     59865,
+     59865
     ],
     "XRP": [
-     42264,
-     42264
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/bot_consenso_amplio_fase0.csv",
-   "n": 620,
-   "resueltas": 620,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BTC": [
-     526,
-     526
-    ],
-    "DOGE": [
-     3,
-     3
-    ],
-    "ETH": [
-     78,
-     78
-    ],
-    "SOL": [
-     1,
-     1
-    ],
-    "XRP": [
-     12,
-     12
+     42696,
+     42696
     ]
    }
   },
   {
    "fichero": "data/shadow/bot_wallets_gate_bucket_fase0.csv",
-   "n": 11214,
-   "resueltas": 11175,
-   "cobertura": 0.9965,
+   "n": 3455,
+   "resueltas": 3420,
+   "cobertura": 0.9899,
    "por_activo": {
     "BNB": [
-     39,
-     39
+     15,
+     15
     ],
     "BTC": [
-     7956,
-     7956
+     2426,
+     2426
     ],
     "DOGE": [
-     27,
-     27
+     9,
+     9
     ],
     "ETH": [
-     3025,
-     3025
+     918,
+     918
     ],
     "SOL": [
-     53,
-     53
+     18,
+     18
     ],
     "XRP": [
-     58,
-     58
+     21,
+     21
     ]
    }
   },
   {
    "fichero": "data/shadow/desfase_twap_apertura_fase0.csv",
-   "n": 7105,
-   "resueltas": 6991,
-   "cobertura": 0.984,
+   "n": 7218,
+   "resueltas": 7050,
+   "cobertura": 0.9767,
    "por_activo": {
     "BNB": [
-     1203,
-     1222
+     1208,
+     1236
     ],
     "BTC": [
-     1118,
-     1137
+     1137,
+     1165
     ],
     "DOGE": [
-     1197,
-     1216
+     1201,
+     1229
     ],
     "ETH": [
-     1150,
-     1169
+     1157,
+     1185
     ],
     "SOL": [
-     1148,
-     1167
+     1162,
+     1190
     ],
     "XRP": [
-     1175,
-     1194
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/favorito_ultimosegundo_2026-12-01.csv",
-   "n": 744,
-   "resueltas": 744,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BNB": [
-     261,
-     261
-    ],
-    "DOGE": [
-     250,
-     250
-    ],
-    "XRP": [
-     233,
-     233
+     1185,
+     1213
     ]
    }
   },
@@ -213,117 +141,73 @@
   },
   {
    "fichero": "data/shadow/favorito_ultimosegundo_2026-12-04.csv",
-   "n": 60,
-   "resueltas": 60,
+   "n": 714,
+   "resueltas": 714,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     21,
-     21
+     252,
+     252
     ],
     "DOGE": [
-     22,
-     22
+     236,
+     236
     ],
     "XRP": [
-     17,
-     17
+     226,
+     226
+    ]
+   }
+  },
+  {
+   "fichero": "data/shadow/favorito_ultimosegundo_2026-12-05.csv",
+   "n": 53,
+   "resueltas": 53,
+   "cobertura": 1.0,
+   "por_activo": {
+    "BNB": [
+     16,
+     16
+    ],
+    "DOGE": [
+     18,
+     18
+    ],
+    "XRP": [
+     19,
+     19
     ]
    }
   },
   {
    "fichero": "data/shadow/libro_multinivel_fase0.csv",
-   "n": 25673,
-   "resueltas": 25673,
+   "n": 25553,
+   "resueltas": 25553,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     4278,
-     4278
+     4258,
+     4258
     ],
     "BTC": [
-     4278,
-     4278
+     4257,
+     4257
     ],
     "DOGE": [
-     4279,
-     4279
+     4257,
+     4257
     ],
     "ETH": [
-     4279,
-     4279
+     4261,
+     4261
     ],
     "SOL": [
-     4279,
-     4279
+     4259,
+     4259
     ],
     "XRP": [
-     4280,
-     4280
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/mean_reversion_reactivo_fase0.csv",
-   "n": 1106,
-   "resueltas": 1106,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BTC": [
-     556,
-     556
-    ],
-    "ETH": [
-     550,
-     550
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/penny_clipper_fase0.csv",
-   "n": 1971,
-   "resueltas": 1971,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BTC": [
-     1054,
-     1054
-    ],
-    "ETH": [
-     917,
-     917
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/photo_finish_2026-12-01.csv",
-   "n": 1528,
-   "resueltas": 1528,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BNB": [
-     283,
-     283
-    ],
-    "BTC": [
-     263,
-     263
-    ],
-    "DOGE": [
-     233,
-     233
-    ],
-    "ETH": [
-     237,
-     237
-    ],
-    "SOL": [
-     248,
-     248
-    ],
-    "XRP": [
-     264,
-     264
+     4261,
+     4261
     ]
    }
   },
@@ -393,57 +277,33 @@
   },
   {
    "fichero": "data/shadow/photo_finish_2026-12-04.csv",
-   "n": 54,
-   "resueltas": 54,
+   "n": 657,
+   "resueltas": 657,
    "cobertura": 1.0,
    "por_activo": {
     "BNB": [
-     8,
-     8
+     109,
+     109
     ],
     "BTC": [
-     5,
-     5
+     93,
+     93
     ],
     "DOGE": [
-     13,
-     13
+     130,
+     130
     ],
     "ETH": [
-     8,
-     8
+     116,
+     116
     ],
     "SOL": [
-     9,
-     9
+     95,
+     95
     ],
     "XRP": [
-     11,
-     11
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/punto_confirmacion_2026-12-01.csv",
-   "n": 959,
-   "resueltas": 959,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BTC": [
-     96,
-     96
-    ],
-    "ETH": [
-     383,
-     383
-    ],
-    "SOL": [
-     384,
-     384
-    ],
-    "XRP": [
-     96,
-     96
+     114,
+     114
     ]
    }
   },
@@ -497,8 +357,32 @@
   },
   {
    "fichero": "data/shadow/punto_confirmacion_2026-12-04.csv",
-   "n": 79,
-   "resueltas": 79,
+   "n": 897,
+   "resueltas": 897,
+   "cobertura": 1.0,
+   "por_activo": {
+    "BTC": [
+     90,
+     90
+    ],
+    "ETH": [
+     359,
+     359
+    ],
+    "SOL": [
+     358,
+     358
+    ],
+    "XRP": [
+     90,
+     90
+    ]
+   }
+  },
+  {
+   "fichero": "data/shadow/punto_confirmacion_2026-12-05.csv",
+   "n": 78,
+   "resueltas": 78,
    "cobertura": 1.0,
    "por_activo": {
     "BTC": [
@@ -510,44 +394,12 @@
      32
     ],
     "SOL": [
-     32,
-     32
+     31,
+     31
     ],
     "XRP": [
      8,
      8
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/resolution_sniper_obs_2026-12-01.csv",
-   "n": 23970,
-   "resueltas": 23970,
-   "cobertura": 1.0,
-   "por_activo": {
-    "BNB": [
-     4010,
-     4010
-    ],
-    "BTC": [
-     4000,
-     4000
-    ],
-    "DOGE": [
-     3990,
-     3990
-    ],
-    "ETH": [
-     4000,
-     4000
-    ],
-    "SOL": [
-     3980,
-     3980
-    ],
-    "XRP": [
-     3990,
-     3990
     ]
    }
   },
@@ -617,6 +469,38 @@
   },
   {
    "fichero": "data/shadow/resolution_sniper_obs_2026-12-04.csv",
+   "n": 23380,
+   "resueltas": 23380,
+   "cobertura": 1.0,
+   "por_activo": {
+    "BNB": [
+     3880,
+     3880
+    ],
+    "BTC": [
+     3910,
+     3910
+    ],
+    "DOGE": [
+     3910,
+     3910
+    ],
+    "ETH": [
+     3900,
+     3900
+    ],
+    "SOL": [
+     3890,
+     3890
+    ],
+    "XRP": [
+     3890,
+     3890
+    ]
+   }
+  },
+  {
+   "fichero": "data/shadow/resolution_sniper_obs_2026-12-05.csv",
    "n": 1890,
    "resueltas": 1890,
    "cobertura": 1.0,
@@ -644,22 +528,6 @@
     "XRP": [
      310,
      310
-    ]
-   }
-  },
-  {
-   "fichero": "data/shadow/wallet_first_buy_longshot_executor_dryrun.csv",
-   "n": 1195,
-   "resueltas": 1179,
-   "cobertura": 0.9866,
-   "por_activo": {
-    "BTC": [
-     701,
-     709
-    ],
-    "ETH": [
-     478,
-     486
     ]
    }
   }
