@@ -1,0 +1,2 @@
+timestamp_utc,slug,market_id,condition_id,activo,ventana_min,end_date,restante_s,strike,strike_src,spot,spot_src,dist_pct,lado_rezagado,best_ask,ask_usd_le2c,ask_usd_le3c,ask_usd_le5c,best_bid,py_yes_evento,outcome_real,rezagado_gano
+2026-12-05T00:04:48+00:00,eth-updown-5m-1796428800,7568220,0x011da5d27917e71b41b17b62988765ef1f000000000000000000000000000000,ETH,5,2026-12-05T00:05:00+00:00,11.5,1414.43,kline_open,1412.75,binance_ticker,-0.11878,Up,,0,0,0,0.99,0.58,,
