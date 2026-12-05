@@ -1,0 +1,6 @@
+CONTAMINADO_V3 (5-Dic-2026): NO USAR las salidas v1 de este directorio para dias >= 2026-11-23.
+Motivo: cf_diario.py / cf_lib.py / build_set.py (pinned, HASHES_CODIGO.txt) leen SOLO el exchange V1 (0xe1111800...) y no normalizan el taker de V3 (0xe3333700...):
+desde el 23-Nov SOL/XRP (y ETH/BTC desde el 1-Dic) operan en V3, asi que el contrafactual v1 de esos dias sale vacio o sesgado, y su fee esta fijo a 0,07 (cambio real el 21-Nov hacia las 00:03Z).
+Version corregida (pendiente de firma de HASHES_CODIGO v2): scripts/cf_diario_v2.py + scripts/cf_lib_v2.py -> salidas_v2/ (CN.rutas/normaliza_taker, fee por mercado y fecha desde exp5bis_27nov/fee_mercado.py).
+fee_rate/taker_stats de v2 estan DORMIDOS hasta un prereg nuevo de build_set v2 (los sets I/V siguen congelados con v1).
+Los resultados v1 anteriores al 23-Nov (p.ej. 24-Oct) no estan afectados por V3.

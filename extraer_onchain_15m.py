@@ -10,27 +10,20 @@ del mismo m15_registro, que guarda las filas k de TODOS los marcos). Cron 04:10.
 """
 import argparse
 import gzip
+import zlib
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'experimentos/5m_barato/exp5bis_27nov'))   # helper UNICO V1+V3 (5-Dic): resolvedor de ficheros on-chain
+import cadena_norm as CN
 from archivo_volumen import VOL, guarda, retencion
 
 DL = Path("/root/polymarket-research-datalogs")
 REG = VOL / "m15_registro"
 OUT = VOL / "m15_onchain"       # datalogs/m15_onchain es un enlace simbólico aquí
 MARCO, PREF = "15min", "m15"
-V3_OBLIGATORIA_DESDE = "2026-11-23"   # SOL/XRP/... a ExchangeV3 el 23-Nov 13:20Z; BTC/ETH 5m el 1-Dic 19:00Z (cadena_v2v3.V3_DESDE)
-_DIRS = (Path("/root/polymarket-research-datalogs"), Path("/mnt/HC_Volume_106538179/datalogs_auto"),
-         Path("/mnt/HC_Volume_106538179/protegido_forward_11nov"), Path("/root/polymarket-research-datalogs/keep_onchain_v3"))
-
-
-def _buscar(nombre):
-    """Primera ruta existente de un onchain_fills* (los días viejos se mueven al volumen o a carpetas keep)."""
-    for d in _DIRS:
-        if (d / nombre).exists():
-            return d / nombre
-    return None
 
 
 def tokens_15m(dia):
@@ -52,54 +45,66 @@ def tokens_15m(dia):
     return toks
 
 
-def extraer(dia, forzar=False):
+class _FuenteIlegible(Exception):
+    pass
+
+
+def extraer(dia, forzar=False, srcs=None):
     OUT.mkdir(exist_ok=True)
     dst = OUT / f"{PREF}_onchain_{dia}.csv.gz"
     if dst.exists() and not forzar:
         print(f"{dia}: ya existe")
-        return
+        return True
     # 3-Dic: desde 1-Dic 19:00Z BTC/ETH 5m (y SOL/XRP/... desde 23-Nov) operan en Protocol V2 (ExchangeV3 0xe3333700...):
     # sus rellenos están en onchain_fills_v3_<dia> (fetch_polymarket_fills_onchain_v3.py, mismo esquema y token_id del CLOB).
     # Se leen AMBAS cadenas; desde V3_OBLIGATORIA_DESDE sin fichero V3 no se extrae (fail-closed: saldría vacío/parcial).
-    srcs = [f for f in (_buscar(f"onchain_fills_{dia}.csv.gz"), _buscar(f"onchain_fills_v3_{dia}.csv.gz")) if f]
-    if dia >= V3_OBLIGATORIA_DESDE and not _buscar(f"onchain_fills_v3_{dia}.csv.gz"):
-        print(f"{dia}: falta onchain_fills_v3_{dia}.csv.gz (Protocol V2): NO se extrae (fail-closed)")
-        return
+    # 5-Dic: resolvedor UNICO CN.rutas (srcs explicito: lo inyecta mapa_infra/extrae_onchain_ext, que resuelve en su ROOT). Copia cruda: el taker NO se normaliza aqui (los lectores usan CN.normaliza_taker).
+    if srcs is None:
+        try: srcs = [Path(p) for _, p in CN.rutas(dia)]      # estricto: falta V3 (desde 23-Nov) o V1 (siempre obligatoria; detecta fallos del indexador) o ninguna -> no se extrae (mismo criterio que fuentes_onchain)
+        except FileNotFoundError as e:
+            print(f"{dia}: NO se extrae (fail-closed): {e}")
+            return False
     if not srcs:
         print(f"{dia}: sin onchain_fills (¿rotado?)")
-        return
+        return False
     toks = tokens_15m(dia)
     if not toks:
         print(f"{dia}: sin mapa de tokens {MARCO} (falta m15_registro): NO se extrae (fail-closed)")
-        return
+        return False
     t0, n_in, n_out = time.time(), 0, 0
     tmp = dst.with_suffix(".tmp")
     cab0 = None
-    with gzip.open(tmp, "wt", compresslevel=6) as fo:
-        for src in srcs:
-            with gzip.open(src, "rt", errors="replace") as fi:
-                cab = fi.readline()
-                if cab0 is None:
-                    cab0 = cab
-                    fo.write(cab)
-                elif cab != cab0:
-                    raise SystemExit(f"{dia}: cabecera distinta en {src.name}: aborto (no mezclo esquemas)")
-                i_tok = cab.rstrip("\n").split(",").index("token_id")
-                try:
-                    for ln in fi:
-                        n_in += 1
-                        c = ln.split(",", i_tok + 2)
-                        if len(c) > i_tok and c[i_tok] in toks:
-                            fo.write(ln)
-                            n_out += 1
-                except (EOFError, OSError):
-                    pass
-    if n_out == 0:
-        tmp.unlink()
-        print(f"{dia}: {len(toks)} tokens {MARCO}, {n_in:,} filas -> 0: NO se escribe (fail loud; revisar cadena V2/V3)")
-        return
-    tmp.rename(dst)
+    try:      # ronda 6: el .tmp se borra SIEMPRE que no se publique (RuntimeError de cabecera, fuente ilegible, 0 filas)
+        with gzip.open(tmp, "wt", compresslevel=6) as fo:
+            for src in srcs:
+                with gzip.open(src, "rt", errors="replace") as fi:
+                    try:      # ronda 7: la lectura de la CABECERA va en el mismo try que el resto de la fuente (gz truncado desde el principio = _FuenteIlegible, no excepcion suelta)
+                        cab = fi.readline()
+                        if cab0 is not None and cab != cab0: raise RuntimeError(f"{dia}: cabecera distinta en {src.name}: aborto (no mezclo esquemas)")   # 5-Dic: RuntimeError (no SystemExit): lo captura el llamador (mapa_infra) y marca ese dia FAILED
+                        i_tok = cab.rstrip("\n").split(",").index("token_id")
+                        if cab0 is None:
+                            cab0 = cab
+                            fo.write(cab)
+                        for ln in fi:
+                            n_in += 1
+                            c = ln.split(",", i_tok + 2)
+                            if len(c) > i_tok and c[i_tok] in toks:
+                                fo.write(ln)
+                                n_out += 1
+                    except (EOFError, OSError, zlib.error, ValueError) as e:      # fuente truncada/corrupta o sin columna token_id = FALLO, no se traga (antes `pass`: extraccion parcial marcada COMPLETE)
+                        print(f"{dia}: fuente ilegible {src.name} tras {n_in:,} filas ({type(e).__name__}: {e}): NO se escribe (fail loud)")
+                        raise _FuenteIlegible(src.name)
+        if n_out == 0:
+            print(f"{dia}: {len(toks)} tokens {MARCO}, {n_in:,} filas -> 0: NO se escribe (fail loud; revisar cadena V2/V3)")
+            return False
+        CN.borra_evidencia(dst)      # SOLO borrar (nunca escribe): justo antes de reescribir el fichero, su evidencia V1+V3 caduca; la unica que escribe evidencia es mapa_infra/extrae_onchain_ext con el marco COMPLETE
+        tmp.rename(dst)
+    except _FuenteIlegible:
+        return False
+    finally:
+        tmp.unlink(missing_ok=True)
     print(f"{dia}: {len(toks)} tokens {MARCO}, {"+".join("v3" if "_v3_" in f.name else "v1" for f in srcs)}, {n_in:,} filas -> {n_out:,} ({dst.stat().st_size / 1e6:.0f} MB) en {time.time() - t0:.0f} s")
+    return True
 
 
 def main():
@@ -111,9 +116,10 @@ def main():
     global MARCO, PREF, OUT
     MARCO, PREF = a.marco, {"15min": "m15", "5min": "m5"}[a.marco]
     OUT = VOL / f"{PREF}_onchain"
-    extraer(a.dia or (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d"), a.forzar)
+    ok = extraer(a.dia or (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%d"), a.forzar)
     retencion(f"{PREF}_onchain")
     guarda()
+    if not ok: sys.exit(1)      # 5-Dic ronda 5: no escribir nada es un FALLO (rc!=0: la alerta del cron 5m ya cuelga de `||`)
 
 
 if __name__ == "__main__":

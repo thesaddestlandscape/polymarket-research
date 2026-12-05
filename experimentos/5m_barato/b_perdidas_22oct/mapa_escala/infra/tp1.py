@@ -8,6 +8,9 @@ cierres >0. Subcomandos: dia D | resolver | eval [--telegram]. Idempotente: celd
 import sys, json, argparse, os, datetime as dt, glob
 import numpy as np, pandas as pd
 from pathlib import Path
+sys.path.insert(0, '/root/polymarket-research/experimentos/5m_barato/exp5bis_27nov')   # helper UNICO V1+V3 (5-Dic)
+import cadena_norm as CN
+import fee_mercado as FM      # UNICO sitio del fee/rebate por (moneda, marco) y fecha (ronda 5)
 import infra_lib as L, tokmap as T
 NICHOS = {
  'N1': dict(marco='5min', coins=['BTC'], bandas=[3], tb=(1, 2), gate=0.02, nombre='5m BTC [0.20,0.30)'),
@@ -24,7 +27,8 @@ def calcula_marco(d, marco, tk):
     ids = set(tk); cols = ['tipo', 'ts_est', 'tx', 'log_index', 'maker', 'taker', 'side', 'token_id', 'maker_amt', 'taker_amt']
     parts = []; nrow = 0
     for x in pd.read_csv(onchain(marco, d), usecols=cols, dtype={'token_id': str, 'tx': str, 'maker': str, 'taker': str}, chunksize=300000):
-        x = x[(x.tipo == 'F') & (x.taker != L.EXCH) & x.token_id.isin(ids)]
+        x = CN.normaliza_taker(x[(x.tipo == 'F') & x.token_id.isin(ids)])      # 5-Dic: m5/m15_onchain traen V1+V3: el taker-exchange de V3 -> EX_V1 antes de excluirlo
+        x = x[x.taker != L.EXCH]
         if len(x) == 0: continue
         nrow += len(x); tkv = x.token_id.values
         coin = np.array([tk[t][0] for t in tkv]); mid = np.array([tk[t][2] for t in tkv]); fin = np.array([tk[t][3] for t in tkv], float); lado = np.array([tk[t][4] for t in tkv])
@@ -37,9 +41,17 @@ def calcula_marco(d, marco, tk):
     if not parts: return pd.DataFrame(), 0, 0
     X = pd.concat(parts, ignore_index=True); n0 = len(X); X = X.drop_duplicates(['tx', 'li']); ndup = n0 - len(X)
     return X, nrow, ndup
-def clasifica(X):
+def clasifica(X, d, marco):
+    """Clasifica fills por banda de precio y tramo de T; `reb` = rebate inferido del maker = fee_rate(coin, marco, d)*0,2*(1-pc)*coste (FM.rebate_maker; antes 0,014 fijo). Fee ambiguo (21-Nov) o moneda/marco sin fee medido (BNB, DOGE...): reb = NaN (missing != 0)."""
     X = X[(X.acc > 0) & (X.coste > 0) & (X.pc >= 0.01) & (X.pc < 0.99) & (X['T'] >= -5)].copy()
-    X['banda'] = np.digitize(X.pc.values, EDG) - 1; X['tb'] = np.digitize(X['T'].values, TEDG) - 1; X['reb'] = 0.014 * (1 - X.pc) * X.coste
+    X['banda'] = np.digitize(X.pc.values, EDG) - 1; X['tb'] = np.digitize(X['T'].values, TEDG) - 1
+
+    def _tasa(c):
+        try: f = FM.fee_rate(c, marco, d)
+        except (KeyError, ValueError): return np.nan      # moneda sin fee MEDIDO desde el corte del 21-Nov (BNB, DOGE...): rebate desconocido = NaN (se excluye de ev_reb y se lista), no 0 ni 0,014 supuesto
+        return np.nan if f is None else f
+    rate = np.array([_tasa(c) for c in X.coin.values], float)
+    X['reb'] = rate * FM.REBATE_RATE * (1 - X.pc.values) * X.coste.values
     return X
 def dia(d, forzar=False):
     import n4 as N4        # import tardio (n4 importa tp1)
@@ -62,19 +74,20 @@ def dia(d, forzar=False):
         elif not (st.startswith('COMPLETE') or st == 'sin_manifest_extraccion'): valido = False; motivos.append(f'extraccion {m}={st}')
         if st == 'sin_manifest_extraccion':       # extraido por el cron antiguo de las 04:10: comprobar plausibilidad por tamano
             import extrae_onchain_ext as E
-            if E.estado_previo(m, d) != 'ok': valido = False; motivos.append(f'{m} on-chain truncado por tamano')
+            ep = E.estado_previo(m, d)
+            if ep != 'ok': valido = False; motivos.append(f'{m} on-chain estado_previo={ep}')      # ronda 8: el motivo dice el estado REAL (truncado, sin_v3, None...), no siempre 'truncado'
         if len(tks[m]) < MIN_TOK[m]: valido = False; motivos.append(f'mapa tokens {m}={len(tks[m])} incompleto')
         if not tks[m]: continue
         X, nrow, ndup = calcula_marco(d, m, tks[m])
         man['fuentes'][m].update(fills_maker=int(nrow), duplicados=int(ndup))
         if len(X) == 0: valido = False; motivos.append(f'{m} sin fills'); continue
-        X = clasifica(X)
+        X = clasifica(X, d, m)
         if m == '5min': n4c = N4.celdas(X); n4tmp = dirs() / f'celdas_n4_{d}.csv.gz.tmp'; dirs().mkdir(parents=True, exist_ok=True); n4c.to_csv(n4tmp, index=False, compression='gzip'); os.replace(n4tmp, dirs() / f'celdas_n4_{d}.csv.gz')
         for k, n in NICHOS.items():
             if n['marco'] != m: continue
             S = X[X.banda.isin(n['bandas']) & X.tb.between(*n['tb'])]
             if n['coins']: S = S[S.coin.isin(n['coins'])]
-            g = S.groupby(['coin', 'mid', 'lc', 'maker'], sort=False).agg(coste=('coste', 'sum'), acc=('acc', 'sum'), reb=('reb', 'sum'), nf=('coste', 'size'), fin=('fin', 'first')).reset_index()
+            g = S.groupby(['coin', 'mid', 'lc', 'maker'], sort=False).agg(coste=('coste', 'sum'), acc=('acc', 'sum'), reb=('reb', lambda v: v.sum(min_count=1)), nf=('coste', 'size'), fin=('fin', 'first')).reset_index()
             g.insert(0, 'nicho', k); res.append(g)
             man['nichos'][k] = dict(coste=float(S.coste.sum()), fills=int(len(S)), unidades=int(g[['mid', 'lc']].drop_duplicates().shape[0]), makers=int(g.maker.nunique()))
     C = pd.concat(res, ignore_index=True) if res else pd.DataFrame()
@@ -130,7 +143,7 @@ def evalua(des, hoy=None):
             ok = mf['estado'] == 'COMPLETE' and (coste > 0) and cob >= COB_MIN
             fila = dict(dia=d, estado='VALIDO' if ok else f"INVALIDO({mf['estado']},cob={cob:.3f})" if coste > 0 else 'INVALIDO(sin_coste)', coste=coste, cobertura=cob)
             if g is not None and ok:
-                fila.update(pnl=float(g.pnl.sum()), reb=float(g.reb.sum()), unidades=int(g[['mid', 'lc']].drop_duplicates().shape[0]), makers=int(g.maker.nunique()))
+                rok = g.reb.notna().values; fila.update(pnl=float(g.pnl.sum()), reb=float(g.reb[rok].sum()), pnl_rb=float(g.pnl[rok].sum()), coste_rb=float(g.coste[rok].sum()), reb_excl=sorted({str(c_) for c_ in g.coin[~rok]}), unidades=int(g[['mid', 'lc']].drop_duplicates().shape[0]), makers=int(g.maker.nunique()))
                 for fin, v in g.groupby('fin')[['pnl', 'coste']].sum().iterrows(): a = fin_p.setdefault((d, fin), [0, 0]); a[0] += v.pnl; a[1] += v.coste
                 for m, v in g.groupby('maker').coste.sum().items(): mk[m] = mk.get(m, 0) + v
             filas.append(fila)
@@ -141,7 +154,7 @@ def evalua(des, hoy=None):
             fp = np.array([v[0] for v in fin_p.values()]); fc = np.array([v[1] for v in fin_p.values()]); o = np.argsort(-fp)[:5]; keep = np.ones(len(fp), bool); keep[o] = False
             ev5 = fp[keep].sum() / fc[keep].sum() if keep.sum() and fc[keep].sum() > 0 else np.nan
             flo, fhi = boot_fin(fp, fc); mt = sum(mk.values()); top1 = max(mk.values()) / mt if mt else np.nan
-            r.update(ev=float(ev), ev_con_rebate=float((p.sum() + sum(f['reb'] for f in V)) / c.sum()), ic90_dias=[lo, hi], ic90_cierre=[flo, fhi], dias_pos=int((p > 0).sum()), ev_sin5=float(ev5), cierres=len(fp),
+            r.update(ev=float(ev), ev_con_rebate=(float((sum(f['pnl_rb'] for f in V) + sum(f['reb'] for f in V)) / sum(f['coste_rb'] for f in V)) if sum(f['coste_rb'] for f in V) > 0 else float('nan')), reb_excluidos=[f"{f['dia']}({c_})" for f in V for c_ in f['reb_excl']], ev_subconjunto_reb_conocido=(float(sum(f['pnl_rb'] for f in V) / sum(f['coste_rb'] for f in V)) if sum(f['coste_rb'] for f in V) > 0 else float('nan')), pct_coste_excluido_reb=float(1 - sum(f['coste_rb'] for f in V) / c.sum()), ic90_dias=[lo, hi], ic90_cierre=[flo, fhi], dias_pos=int((p > 0).sum()), ev_sin5=float(ev5), cierres=len(fp),
                      coste_total=float(c.sum()), top1_maker=float(top1), unidades=int(sum(f['unidades'] for f in V)))
             r['cond'] = dict(ev=bool(ev >= n['gate']), ic_lo=bool(lo > 0), pos7=bool((p > 0).sum() >= 7), sin5=bool(ev5 > 0))
         pendientes = [f['dia'] for f in filas if f['estado'] in ('FUTURO',)]
@@ -157,6 +170,7 @@ def informe(ev, hoy):
         if 'ev' in r:
             c = r['cond']; L_.append(f"  EV {r['ev']:+.4f} (IC90 dias {r['ic90_dias'][0]:+.4f},{r['ic90_dias'][1]:+.4f}; cierre {r['ic90_cierre'][0]:+.4f},{r['ic90_cierre'][1]:+.4f}) con rebate inferido {r['ev_con_rebate']:+.4f}; "
                      f"dias+ {r['dias_pos']}/{r['n_validos']}; EV sin 5 mejores cierres {r['ev_sin5']:+.4f}; cierres {r['cierres']}; unidades {r['unidades']}; coste {r['coste_total']:,.0f}; top1 maker {r['top1_maker']:.1%}")
+            if r.get('reb_excluidos'): L_.append(f"  rebate inferido: filas EXCLUIDAS del numerador y del denominador por fee no medido/ambiguo (dia(moneda)): {', '.join(r['reb_excluidos'])}; EV sin rebate sobre el MISMO subconjunto con rebate conocido {r['ev_subconjunto_reb_conocido']:+.4f}; coste excluido {r['pct_coste_excluido_reb']:.1%}")
             L_.append(f"  condiciones (informativas hasta 10 dias): EV>=gate {c['ev']} | IC90 dias lo>0 {c['ic_lo']} | >=7 dias+ {c['pos7']} | sin5 >0 {c['sin5']}")
         for f in r['dias']:
             if f['estado'] == 'VALIDO': L_.append(f"  {f['dia']}  EV {f['pnl'] / f['coste']:+.4f}  pnl {f['pnl']:+,.0f}  coste {f['coste']:,.0f}  unid {f['unidades']}  cob {f['cobertura']:.4f}")

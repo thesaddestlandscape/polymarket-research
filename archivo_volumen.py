@@ -26,6 +26,12 @@ FAMILIAS = {                                    # carpeta del volumen -> patrón
 _FECHA = re.compile(r"(\d{4}-\d{2}-\d{2})")
 
 
+def _borra_con_evidencia(f):
+    """Borra el .csv.gz diario y, si existe, su sidecar de evidencia V1+V3 (*.fuentes.json, escrito por mapa_infra/extrae_onchain_ext) para no dejar huerfanos."""
+    f.unlink()
+    if f.name.endswith('.csv.gz'): f.with_name(f.name[:-len('.csv.gz')] + '.fuentes.json').unlink(missing_ok=True)
+
+
 def _ficheros():
     for carpeta, patron in FAMILIAS.items():
         for f in (VOL / carpeta).glob(patron):
@@ -43,8 +49,12 @@ def retencion(carpeta, dias=RETENCION_DIAS):
     for f in (VOL / carpeta).glob(patron):
         m = _FECHA.search(f.name)
         if m and m.group(1) < lim:
-            f.unlink()
+            _borra_con_evidencia(f)
             print(f"retención {dias} d: borrado {carpeta}/{f.name}")
+    for sc in (VOL / carpeta).glob("*.fuentes.json"):      # sidecars de evidencia huerfanos (sin su .csv.gz) o mas viejos que lim
+        m = _FECHA.search(sc.name)
+        if not sc.with_name(sc.name[:-len('.fuentes.json')] + '.csv.gz').exists() or (m and m.group(1) < lim):
+            sc.unlink(missing_ok=True)
 
 
 def guarda():
@@ -60,7 +70,7 @@ def guarda():
             # libera ni un byte y solo deja el archivo sin días (04-Dic: 32 días «borrados», 0 GB liberados). Solo se
             # borra lo que de verdad libera espacio (nlink == 1).
             if dd == d and f.stat().st_nlink == 1:
-                f.unlink(); libera = True
+                _borra_con_evidencia(f); libera = True
         if libera:
             borrados.append(d)
     if borrados:

@@ -1,8 +1,9 @@
 import os, sys, json, gzip, tempfile, shutil, time, unittest, datetime as dt
-TMP = tempfile.mkdtemp(prefix='mapa_infra_test_'); os.environ['MAPA_INFRA_ROOT'] = TMP + '/dl'; os.environ['MAPA_INFRA_VOL'] = TMP + '/vol'
+TMP = os.environ.get('MAPA_INFRA_TEST_TMP') or tempfile.mkdtemp(prefix='mapa_infra_test_'); os.environ['MAPA_INFRA_TEST_TMP'] = TMP; os.environ['MAPA_INFRA_ROOT'] = TMP + '/dl'; os.environ['MAPA_INFRA_VOL'] = TMP + '/vol'      # un solo TMP por proceso: test_fuentes_5dic y test_infra conviven en un pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, '/root/polymarket-research')
 import numpy as np, pandas as pd
 import infra_lib as L, tokmap as T, tp1 as P, extrae_onchain_ext as E, n4 as N4
+E.BASE_CHAIN = L.ROOT      # resolvedor de cadena: solo el ROOT del fixture (5-Dic)
 EXCH = L.EXCH; HDR = 'tipo,bloque,ts_est,tx,log_index,order_hash,maker,taker,side,token_id,maker_amt,taker_amt,fee\n'
 def wgz(path, text, utime_old=True):
     os.makedirs(os.path.dirname(path), exist_ok=True)

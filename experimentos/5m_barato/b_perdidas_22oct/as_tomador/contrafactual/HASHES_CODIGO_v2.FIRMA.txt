@@ -1,0 +1,1 @@
+HASHES_CODIGO_v2.txt firmado por Javi (OK en sesion 5-Dic-2026, chief): cf_diario_v2 + cf_lib_v2 (normalizacion taker V1+V3 via cadena_norm) sustituyen a v1 en el cron 10:25. build_set.py sin cambios (sets I/V congelados con v1; fee_rate/taker_stats v2 DORMIDOS hasta prereg build_set v2). Salidas v1 desde 23-Nov marcadas CONTAMINADO_V3.

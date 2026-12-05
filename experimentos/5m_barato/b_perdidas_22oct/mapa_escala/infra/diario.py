@@ -22,7 +22,10 @@ def main():
     if not a.solo_tp1:
         for k in (3, 2, 1):
             d = (dt.date.fromisoformat(hoy) - dt.timedelta(days=k)).isoformat()
-            if not (L.ROOT / f'onchain_fills_{d}.csv.gz').exists(): man['dias_extraccion'][d] = 'BLOCKED(sin onchain_fills)'; continue
+            if not E.fuentes_onchain(d):
+                man['dias_extraccion'][d] = 'BLOCKED(sin onchain_fills V1/V3)'
+                if k == 1: alertas.append(f'extraccion {d} BLOCKED: falta onchain_fills V1 o V3 (ambas SIEMPRE obligatorias desde el 23-Nov: detecta fallos del indexador)'); rc = 1      # ronda 5: no es un caso normal
+                continue
             try: m = E.extrae_dia(d, E.MARCOS)
             except Exception as e: m = dict(estado='FAILED', motivo=f'{type(e).__name__}: {e}', marcos={})
             man['dias_extraccion'][d] = m['estado']; L.log(f"extraccion {d}: {m['estado']} " + ' '.join(f"{x}={v['estado']}" for x, v in m.get('marcos', {}).items()))

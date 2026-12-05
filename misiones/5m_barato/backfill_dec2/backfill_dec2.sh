@@ -14,12 +14,13 @@ pgrep -f "forward_calma.sh|esc_dec2.py" >/dev/null && { log "NO: forward_calma/e
 est() { python3 -I -c "import json,sys;json.dump(dict(dia='$1',estado='$2',detalle='$3',hora='$(date -u +%FT%TZ)'),open('$B/estado/$1.json','w'))"; }
 for D in $DIAS; do
   [ -f $DC/out/dec2_$D.pkl ] && [ -f $DC/out/dec3s100_$D.pkl ] && continue
-  falta=""; [ -s $DL/sa_ms/ms_$D.npz ] || falta="$falta ms_$D.npz"
-  ls $DL/keep_onchain_re_as_b/onchain_fills_$D*.csv.gz /mnt/HC_Volume_106538179/m5_onchain/m5_onchain_$D.csv.gz >/dev/null 2>&1 || falta="$falta onchain"
-  [ -s $P2/clave_cancelacion/out/x_$D.csv.gz ] || [ -s $P2/A3_guarda/fwd/x_$D.csv.gz ] || falta="$falta x_$D"
+  falta=""; if [[ "$D" < "2026-11-23" ]]; then [ -s $DL/sa_ms/ms_$D.npz ] || falta="$falta ms_$D.npz"; else ok=0; for f in $DL/precinto_29nov/sa_ms2/ms2_$D.npz $DL/sa_ms2/ms2_$D.npz $DL/sa_ms/ms_$D.npz; do [ -s $f ] && ok=1; done; [ $ok = 1 ] || falta="$falta mapa_ms2"; fi   # mismo mapa que prep_day_bf (CV.ruta_mapa para >= 23-Nov)
+  # 5-Dic: mismo criterio que prep_day_bf.py: cadena_norm.rutas (nombre exacto, V3 obligatoria desde 23-Nov); sin crudo y dia previo a V3 => m5_onchain derivado
+  python3 -I /root/polymarket-research/experimentos/5m_barato/exp5bis_27nov/cadena_norm.py rutas $D >/dev/null 2>&1 || { [[ "$D" < "2026-11-23" ]] && [ -s /mnt/HC_Volume_106538179/m5_onchain/m5_onchain_$D.csv.gz ]; } || falta="$falta onchain_V1+V3"
+  python3 /root/polymarket-research/experimentos/5m_barato/exp5bis_27nov/cadena_norm.py xok $P2/clave_cancelacion/out/x_$D.csv.gz || python3 /root/polymarket-research/experimentos/5m_barato/exp5bis_27nov/cadena_norm.py xok $P2/A3_guarda/fwd/x_$D.csv.gz || falta="$falta x_$D"
   ls /mnt/HC_Volume_106538179/libro5_tx/libro5_tx_${D}_*.csv.gz >/dev/null 2>&1 || falta="$falta libro5_tx"
   [ -n "$falta" ] && { log "$D BLOCKED:$falta"; est $D BLOCKED "$falta"; continue; }
-  log "$D inicio"; ( ulimit -v 3000000; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+  log "$D inicio"; ( ulimit -v 3000000; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 ARROW_DEFAULT_MEMORY_POOL=system MALLOC_ARENA_MAX=2
     set -e; nice -n 19 ionice -c3 python3 -I $B/prep_day_bf.py $D
     cd $DC; nice -n 19 ionice -c3 python3 -I esc_dec2.py $D; EXTRA_SHIFT_MS=100 nice -n 19 ionice -c3 python3 -I esc_dec2.py $D ) >> $LOG 2>&1; rc=$?
   h=$(python3 -I -c "import json;print(24-len(json.load(open('$P2/precursores_barrido/out/bad_$D.json'))['bad']))" 2>/dev/null)

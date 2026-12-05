@@ -16,10 +16,10 @@ def celdas(X):
     """X = fills 5m ya clasificados (tp1.clasifica). -> agregado por (coin,b,tt,lc,mid,maker) con fin."""
     S = X[(X.pc >= 0.01) & (X.pc < 0.10) & (X['T'] >= 60) & (X['T'] < 300)].copy()
     S['b'] = np.minimum(np.floor((S.pc.values - 0.01) / 0.01 + 1e-9).astype(int), 8); S['tt'] = np.digitize(S['T'].values, [60, 120, 180, 240, 300]) - 1
-    return S.groupby(['coin', 'b', 'tt', 'lc', 'mid', 'maker'], sort=False).agg(coste=('coste', 'sum'), acc=('acc', 'sum'), reb=('reb', 'sum'), nf=('coste', 'size'), fin=('fin', 'first')).reset_index()
+    return S.groupby(['coin', 'b', 'tt', 'lc', 'mid', 'maker'], sort=False).agg(coste=('coste', 'sum'), acc=('acc', 'sum'), reb=('reb', lambda v: v.sum(min_count=1)), nf=('coste', 'size'), fin=('fin', 'first')).reset_index()
 def backfill_dia(d):
     tok = json.load(open(L.ROOT / 'mapa_escala/tokens.json')); tk = {t: v for t, v in tok.items() if v[1] == '5min'}
-    X, nrow, ndup = P.calcula_marco(d, '5min', tk); return celdas(P.clasifica(X)) if len(X) else pd.DataFrame(), nrow, ndup
+    X, nrow, ndup = P.calcula_marco(d, '5min', tk); return celdas(P.clasifica(X, d, '5min')) if len(X) else pd.DataFrame(), nrow, ndup
 def carga(d, des, backfill=False):
     f = (L.TP1 / 'n4_backfill' if backfill else P.dirs()) / f'celdas_n4_{d}.csv.gz'
     if not f.exists(): return None
@@ -32,9 +32,11 @@ def bh(p):
     p = np.asarray(p); n = len(p); o = np.argsort(p); q = np.empty(n); r = p[o] * n / (np.arange(n) + 1); q[o] = np.minimum(np.minimum.accumulate(r[::-1])[::-1], 1); return q
 def minera(C, dias_, mitad_corte, forward=True):
     """C: filas (dia,coin,b,tt,lc,mid,maker,fin,coste,acc,reb,pnl) de los dias validos. -> DataFrame de celdas."""
-    G = C.groupby(['dia', 'coin', 'b', 'tt', 'lc', 'fin'], observed=True)[['pnl', 'coste', 'reb']].sum().reset_index()
+    G = C.groupby(['dia', 'coin', 'b', 'tt', 'lc', 'fin'], observed=True)[['pnl', 'coste', 'reb']].sum(min_count=1).reset_index()
     di = {d: i for i, d in enumerate(dias_)}; G['di'] = G.dia.map(di).values; fu, fi = np.unique(G.fin.values, return_inverse=True); NF = len(fu); K = len(dias_) * NF
     key = G.di.values * NF + fi; pnl, cos, reb = G.pnl.values, G.coste.values, G.reb.values
+    # ronda 6: reb NaN = fee del tomador ambiguo ese dia/moneda (21-Nov, o desde el 21-Nov moneda sin fee medido: BNB/DOGE/HYPE): esas filas se EXCLUYEN de ev_reb (pnl, coste y rebate juntos), no cuentan como rebate 0
+    reb_ok = ~np.isnan(reb); reb0 = np.where(reb_ok, reb, 0.0); dias_reb_excl = sorted({f'{a}({b_})' for a, b_ in zip(G.dia[~reb_ok], G.coin[~reb_ok])})
     mc = {k: G.coin.isin(v).values for k, v in CSETS.items()}; mb = {k: G.b.isin(v).values for k, v in BSETS.items()}; mt = {k: G.tt.isin(v).values for k, v in TSETS.items()}; ml = {k: G.lc.isin(v).values for k, v in LSETS.items()}
     dmask = np.array([d <= mitad_corte for d in dias_]); rows = []
     for cs in CSETS:
@@ -45,7 +47,7 @@ def minera(C, dias_, mitad_corte, forward=True):
                 for ls in LSETS:
                     m = m2 & ml[ls]
                     if not m.any(): continue
-                    P_ = np.bincount(key[m], weights=pnl[m], minlength=K); C_ = np.bincount(key[m], weights=cos[m], minlength=K); R_ = np.bincount(key[m], weights=reb[m], minlength=K)
+                    P_ = np.bincount(key[m], weights=pnl[m], minlength=K); C_ = np.bincount(key[m], weights=cos[m], minlength=K); R_ = np.bincount(key[m], weights=reb0[m], minlength=K); Po_ = np.bincount(key[m], weights=np.where(reb_ok, pnl, 0.0)[m], minlength=K); Co_ = np.bincount(key[m], weights=np.where(reb_ok, cos, 0.0)[m], minlength=K)
                     pd_ = P_.reshape(len(dias_), NF).sum(1); cd_ = C_.reshape(len(dias_), NF).sum(1); fc = np.flatnonzero(C_ > 0)
                     if len(fc) == 0: continue
                     ev = P_.sum() / C_.sum(); se = math.sqrt(np.sum((P_[fc] - ev * C_[fc]) ** 2)) / C_.sum(); p = normal_sf(ev / se) if se > 0 else (0.0 if ev > 0 else 1.0)
@@ -54,9 +56,9 @@ def minera(C, dias_, mitad_corte, forward=True):
                     o2 = np.argsort(-pd_)[:2]; k2 = np.ones(len(dias_), bool); k2[o2] = False; ev2d = pd_[k2].sum() / cd_[k2].sum() if cd_[k2].sum() > 0 else np.nan
                     h1 = dmask; h2 = ~dmask
                     rows.append(dict(coin=cs, bucket=bs, T=ts, lado=ls, cierres=len(fc), dias_con_coste=int((cd_ > 0).sum()), coste=float(C_.sum()), vol_dia=float(C_.sum() / len(dias_)), pnl=float(P_.sum()), ev=float(ev),
-                                     ev_reb=float((P_.sum() + R_.sum()) / C_.sum()), se=se, p=p, dias_pos=int((pd_ > 0).sum()), ev_sin5=float(ev5), ev_sin2dias=float(ev2d),
+                                     ev_reb=float((Po_.sum() + R_.sum()) / Co_.sum()) if Co_.sum() > 0 else np.nan, se=se, p=p, dias_pos=int((pd_ > 0).sum()), ev_sin5=float(ev5), ev_sin2dias=float(ev2d),
                                      ev_h1=float(pd_[h1].sum() / cd_[h1].sum()) if cd_[h1].sum() > 0 else np.nan, ev_h2=float(pd_[h2].sum() / cd_[h2].sum()) if cd_[h2].sum() > 0 else np.nan))
-    R = pd.DataFrame(rows); T_ = R.cierres >= MIN_CIERRES; R['testeable'] = T_
+    R = pd.DataFrame(rows); R.attrs['dias_reb_excluidos'] = dias_reb_excl; T_ = R.cierres >= MIN_CIERRES; R['testeable'] = T_
     R['q_bh'] = np.nan; R['p_bonf'] = np.nan
     if T_.sum():
         R.loc[T_, 'q_bh'] = bh(R.loc[T_, 'p'].values); R.loc[T_, 'p_bonf'] = np.minimum(R.loc[T_, 'p'].values * T_.sum(), 1)
@@ -78,6 +80,7 @@ def texto(R, titulo, n_dias, extra=''):
     cols = ['coin', 'bucket', 'T', 'lado', 'cierres', 'vol_dia', 'ev', 'ev_reb', 'dias_pos', 'ev_sin5', 'ev_sin2dias', 'ev_h1', 'ev_h2', 'p', 'q_bh', 'ic_lo_cierre', 'top1_wallet']
     top = R[R.testeable].sort_values('ev', ascending=False).head(15)
     L_.append('TOP 15 testeables por EV (informativo):'); L_.append(top[cols].round(4).to_string(index=False))
+    L_.append('ev_reb: dia(moneda) EXCLUIDOS por fee del tomador ambiguo (fila a fila; 21-Nov todas las monedas medidas, y desde el corte BNB/DOGE/HYPE sin fee medido): ' + (', '.join(R.attrs.get('dias_reb_excluidos') or []) or 'ninguno'))
     ref = R[(R.coin == REF[0]) & (R.bucket == REF[1]) & (R['T'] == REF[2]) & (R.lado == REF[3])]
     L_.append('CELDA DE REFERENCIA ETHSOL 0.05-0.10 TODO AMBOS:'); L_.append(ref[cols].round(4).to_string(index=False) if len(ref) else 'sin datos')
     if 'ic_lo_cierre' in R: L_.append(f"celdas que CRUZAN el gate completo: {int(cruza(R).sum())}")
