@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-05T07:42:07+00:00",
+  "timestamp_utc": "2026-12-05T07:53:43+00:00",
   "estrategias": {
     "UPDOWN_GBM": {
       "activa": true,
@@ -162,7 +162,7 @@
         "n_oos_validado": 2221,
         "n_requerido": 1082.1,
         "mejora_media_oos": 0.0163,
-        "actualizado": "2026-12-05T07:42:15+00:00"
+        "actualizado": "2026-12-05T07:53:43+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -367,7 +367,7 @@
         "n_oos_validado": 5186,
         "n_requerido": 666.1,
         "mejora_media_oos": 0.0231,
-        "actualizado": "2026-12-05T07:42:15+00:00"
+        "actualizado": "2026-12-05T07:53:44+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -1572,7 +1572,7 @@
         "n_oos_validado": 7692,
         "n_requerido": 574.6,
         "mejora_media_oos": 0.0109,
-        "actualizado": "2026-12-05T07:42:15+00:00"
+        "actualizado": "2026-12-05T07:53:45+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -2263,7 +2263,7 @@
         "n_oos_validado": 203280,
         "n_requerido": 1777.9,
         "mejora_media_oos": 0.0131,
-        "actualizado": "2026-12-05T07:42:44+00:00"
+        "actualizado": "2026-12-05T07:53:49+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -3708,7 +3708,7 @@
         "n_oos_validado": 2868,
         "n_requerido": 23.8,
         "mejora_media_oos": 0.6309,
-        "actualizado": "2026-12-05T07:42:46+00:00"
+        "actualizado": "2026-12-05T07:53:49+00:00"
       },
       "filtros_causales": [
         {
@@ -4180,7 +4180,7 @@
         "n_oos_validado": 750,
         "n_requerido": 17.8,
         "mejora_media_oos": 0.3917,
-        "actualizado": "2026-12-05T07:42:46+00:00"
+        "actualizado": "2026-12-05T07:53:49+00:00"
       },
       "filtros_causales": [
         {
@@ -4633,7 +4633,7 @@
         "n_oos_validado": 1706,
         "n_requerido": 29.7,
         "mejora_media_oos": 0.2337,
-        "actualizado": "2026-12-05T07:42:46+00:00"
+        "actualizado": "2026-12-05T07:53:49+00:00"
       },
       "filtros_causales": [
         {
@@ -5199,7 +5199,7 @@
         "n_oos_validado": 33294,
         "n_requerido": 460.9,
         "mejora_media_oos": 0.0379,
-        "actualizado": "2026-12-05T07:42:50+00:00"
+        "actualizado": "2026-12-05T07:53:50+00:00"
       },
       "filtros_causales": [
         {
@@ -5594,7 +5594,7 @@
         "n_oos_validado": 13011,
         "n_requerido": 5510.9,
         "mejora_media_oos": 0.0042,
-        "actualizado": "2026-12-05T07:42:51+00:00"
+        "actualizado": "2026-12-05T07:53:50+00:00"
       },
       "filtros_causales": [
         {
@@ -6315,7 +6315,7 @@
         "n_oos_validado": 51277,
         "n_requerido": 581.7,
         "mejora_media_oos": 0.0106,
-        "actualizado": "2026-12-05T07:42:58+00:00"
+        "actualizado": "2026-12-05T07:53:52+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -8015,7 +8015,7 @@
         "n_oos_validado": 65971,
         "n_requerido": 485.7,
         "mejora_media_oos": 0.0148,
-        "actualizado": "2026-12-05T07:43:18+00:00"
+        "actualizado": "2026-12-05T07:53:53+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -8530,7 +8530,7 @@
         "n_oos_validado": 1217,
         "n_requerido": 731.3,
         "mejora_media_oos": 0.0229,
-        "actualizado": "2026-12-05T07:43:18+00:00"
+        "actualizado": "2026-12-05T07:53:53+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -15117,7 +15117,7 @@
         "n_oos_validado": 992,
         "n_requerido": 357.8,
         "mejora_media_oos": 0.054,
-        "actualizado": "2026-12-05T07:43:18+00:00"
+        "actualizado": "2026-12-05T07:53:53+00:00"
       },
       "filtros_causales": [
         {
@@ -15619,7 +15619,7 @@
         "n_oos_validado": 761,
         "n_requerido": 565.7,
         "mejora_media_oos": 0.0269,
-        "actualizado": "2026-12-05T07:43:18+00:00"
+        "actualizado": "2026-12-05T07:53:53+00:00"
       },
       "filtros_causales": [
         {
@@ -16780,7 +16780,7 @@
         "n_oos_validado": 43499,
         "n_requerido": 5598.7,
         "mejora_media_oos": 0.003,
-        "actualizado": "2026-12-05T07:43:20+00:00"
+        "actualizado": "2026-12-05T07:53:54+00:00"
       },
       "filtros_causales": [
         {
@@ -17042,7 +17042,7 @@
         "n_oos_validado": 14548,
         "n_requerido": 1545.7,
         "mejora_media_oos": 0.0039,
-        "actualizado": "2026-12-05T07:43:20+00:00"
+        "actualizado": "2026-12-05T07:53:54+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -17604,7 +17604,7 @@
         "n_oos_validado": 2540,
         "n_requerido": 12.5,
         "mejora_media_oos": 0.8547,
-        "actualizado": "2026-12-05T07:43:20+00:00"
+        "actualizado": "2026-12-05T07:53:54+00:00"
       },
       "filtros_causales": [
         {
@@ -17817,7 +17817,7 @@
         "n_oos_validado": 5062,
         "n_requerido": 567.4,
         "mejora_media_oos": 0.0069,
-        "actualizado": "2026-12-05T07:43:21+00:00"
+        "actualizado": "2026-12-05T07:53:54+00:00"
       }
     },
     "LEADLAG_BTC_XRP_15M#XRP#15min": {
@@ -20909,7 +20909,7 @@
         "n_oos_validado": 118589,
         "n_requerido": 616.7,
         "mejora_media_oos": 0.031,
-        "actualizado": "2026-12-05T07:44:02+00:00"
+        "actualizado": "2026-12-05T07:53:57+00:00"
       },
       "filtros_causales": [
         {
@@ -22225,7 +22225,7 @@
         "n_oos_validado": 704,
         "n_requerido": 171.8,
         "mejora_media_oos": 0.0231,
-        "actualizado": "2026-12-05T07:44:12+00:00"
+        "actualizado": "2026-12-05T07:53:57+00:00"
       },
       "filtros_causales": [
         {
@@ -22365,7 +22365,7 @@
         "n_oos_validado": 46433,
         "n_requerido": 5181.7,
         "mejora_media_oos": 0.0039,
-        "actualizado": "2026-12-05T07:44:17+00:00"
+        "actualizado": "2026-12-05T07:53:57+00:00"
       },
       "filtros_causales": [],
       "patrones_ganadores": [
@@ -22880,7 +22880,7 @@
         "n_oos_validado": 4456,
         "n_requerido": 8.3,
         "mejora_media_oos": 0.9701,
-        "actualizado": "2026-12-05T07:44:17+00:00"
+        "actualizado": "2026-12-05T07:53:58+00:00"
       },
       "filtros_causales": [
         {
@@ -23162,7 +23162,7 @@
         "n_oos_validado": 2932,
         "n_requerido": 648.6,
         "mejora_media_oos": 0.019,
-        "actualizado": "2026-12-05T07:44:17+00:00"
+        "actualizado": "2026-12-05T07:53:58+00:00"
       }
     },
     "STREAK_FADE_5M#SOL#5min": {
@@ -23428,7 +23428,7 @@
         "n_oos_validado": 9654,
         "n_requerido": 1054.7,
         "mejora_media_oos": 0.0103,
-        "actualizado": "2026-12-05T07:44:17+00:00"
+        "actualizado": "2026-12-05T07:53:58+00:00"
       }
     },
     "STREAK_MOM_5M#ETH#5min": {
@@ -25451,7 +25451,7 @@
         "n_oos_validado": 4156,
         "n_requerido": 970.2,
         "mejora_media_oos": 0.0175,
-        "actualizado": "2026-12-05T07:44:17+00:00"
+        "actualizado": "2026-12-05T07:53:58+00:00"
       }
     },
     "MOMENTUM_IBS_5M#SOL#5min": {
@@ -25797,7 +25797,7 @@
         "n_oos_validado": 7379,
         "n_requerido": 296.2,
         "mejora_media_oos": 0.032,
-        "actualizado": "2026-12-05T07:44:17+00:00"
+        "actualizado": "2026-12-05T07:53:58+00:00"
       }
     },
     "MOMENTUM_IBS_5M_FADE#SOL#5min": {
@@ -26115,7 +26115,7 @@
         "n_oos_validado": 9905,
         "n_requerido": 1347.8,
         "mejora_media_oos": 0.0146,
-        "actualizado": "2026-12-05T07:44:18+00:00"
+        "actualizado": "2026-12-05T07:53:58+00:00"
       },
       "filtros_causales": [
         {
@@ -26223,7 +26223,7 @@
         "n_oos_validado": 6160,
         "n_requerido": 174.4,
         "mejora_media_oos": 0.0427,
-        "actualizado": "2026-12-05T07:44:18+00:00"
+        "actualizado": "2026-12-05T07:53:58+00:00"
       },
       "filtros_causales": [
         {
@@ -27006,7 +27006,7 @@
         "n_oos_validado": 170887,
         "n_requerido": 2262.7,
         "mejora_media_oos": 0.0084,
-        "actualizado": "2026-12-05T07:44:21+00:00"
+        "actualizado": "2026-12-05T07:53:59+00:00"
       },
       "filtros_causales": [
         {
@@ -27312,7 +27312,7 @@
         "n_oos_validado": 70308,
         "n_requerido": 8877.3,
         "mejora_media_oos": 0.0027,
-        "actualizado": "2026-12-05T07:44:22+00:00"
+        "actualizado": "2026-12-05T07:54:00+00:00"
       }
     },
     "MOMENTUM_IBS_15M_BALLENA#BNB#15min": {
@@ -28891,7 +28891,7 @@
         "n_oos_validado": 96950,
         "n_requerido": 3097.1,
         "mejora_media_oos": 0.0072,
-        "actualizado": "2026-12-05T07:44:24+00:00"
+        "actualizado": "2026-12-05T07:54:01+00:00"
       }
     },
     "FAVORITO_CONFIRMADO_DEPTH_FASE0#SOL#5min": {
@@ -29028,7 +29028,7 @@
         "n_oos_validado": 1796,
         "n_requerido": 788.7,
         "mejora_media_oos": 0.0208,
-        "actualizado": "2026-12-05T07:44:24+00:00"
+        "actualizado": "2026-12-05T07:54:01+00:00"
       }
     },
     "FAVORITO_CONFIRMADO_60_240MIN_DEPTH_FASE0#ETH#60min": {
@@ -30054,7 +30054,7 @@
         "n_oos_validado": 26349,
         "n_requerido": 12073.8,
         "mejora_media_oos": 0.0023,
-        "actualizado": "2026-12-05T07:44:26+00:00"
+        "actualizado": "2026-12-05T07:54:02+00:00"
       },
       "filtros_causales": [
         {
