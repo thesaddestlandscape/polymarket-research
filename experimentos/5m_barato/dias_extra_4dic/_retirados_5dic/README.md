@@ -1,0 +1,3 @@
+Retirados el 5-Dic (ronda 12): los 5 lanzadores concurrentes de dias extra (lanza_dias_extra_v2, lanza_f7_118, lanza_units_camplio, lanza_carteras_dias_extra, lanza_regA_05_15n) se coordinaban por centinelas/PASS_ID/FIN_* y cada parche abria otra carrera. Los sustituye UN orquestador secuencial: ../cadena_dias_extra_5dic.sh (regla unica de «hecho» por manifest, ver ../cadena_manifest_5dic.py). No relanzar estos scripts (pasada_lib.sh ya no existe).
+
+- run_motor_estricto_5dic.sh (5-Dic, ronda 16): copia estricta de exp5bis_27nov/run_motor_29nov.sh que usaba el PREP del regimen A dentro del orquestador. regA sale de cadena_dias_extra_5dic.sh (toca el motor sellado de cierre_29nov): tarea propia con su diseno aparte. Sin uso.

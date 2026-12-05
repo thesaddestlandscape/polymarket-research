@@ -1,0 +1,1 @@
+Retirado el 5-Dic (ronda 12): encadena_zonas_dias_extra_4dic.sh lo sustituye el orquestador unico ../../dias_extra_4dic/cadena_dias_extra_5dic.sh (pasos TABLA_/ZONAS_ por etapa, con manifest y PARTIAL en la huella).
