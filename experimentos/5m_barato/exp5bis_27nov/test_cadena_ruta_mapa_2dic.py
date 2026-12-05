@@ -41,16 +41,17 @@ def main():
     print('OK test_cadena_ruta_mapa_2dic')
 
 
-def test_rutas_v1_opcional_y_v3_desde():
-    """2-Dic (AUDITORIA_V2 ambar 1): eth/btc exigen V3 desde 1-Dic; la V1 puede faltar solo desde V1_OPCIONAL_DESDE y siempre con V3; nunca lista vacia."""
+def test_rutas_v1_y_v3_siempre_obligatorias():
+    """2-Dic (AUDITORIA_V2 ambar 1): eth/btc exigen V3 desde 1-Dic; 5-Dic: V1 y V3 SIEMPRE obligatorias desde 23-Nov (V1 opcional eliminada, resolvedor unico = cadena_norm); nunca lista vacia."""
     assert CV.V3_DESDE['eth'] == CV.V3_DESDE['btc'] == '2026-12-01' and CV.V3_DESDE['sol'] == '2026-11-23' and min(CV.V3_DESDE.values()) == '2026-11-23'
-    base0, v2d, v3d = CV.BASE, CV.V2_DIRS, CV.V3_DIRS
+    import cadena_norm as CN
+    base0, v2d, v3d, keep0 = CV.BASE, CV.V2_DIRS, CV.V3_DIRS, CN.KEEP_V1
     try:
         with tempfile.TemporaryDirectory() as t:
-            CV.V2_DIRS = (t + '/', ); CV.V3_DIRS = (t + '/', )
+            CV.V2_DIRS = (t + '/', ); CV.V3_DIRS = (t + '/', ); CN.KEEP_V1 = ()      # aislamiento: sin las carpetas keep_ reales
             def f(n): open(t + '/' + n, 'w').close()
             for dia, v1, v3, esperado in (('2026-12-01', 1, 1, ['v2', 'v3']), ('2026-12-01', 0, 1, 'FNF'), ('2026-12-01', 1, 0, 'FNF'), ('2026-12-02', 0, 1, 'FNF'),
-                                          ('2026-12-03', 0, 1, ['v3']), ('2026-12-03', 1, 1, ['v2', 'v3']), ('2026-12-03', 0, 0, 'FNF'), ('2026-12-03', 1, 0, 'FNF'), ('2026-11-20', 1, 0, ['v2'])):
+                                          ('2026-12-03', 0, 1, 'FNF'), ('2026-12-03', 1, 1, ['v2', 'v3']), ('2026-12-03', 0, 0, 'FNF'), ('2026-12-03', 1, 0, 'FNF'), ('2026-11-20', 1, 0, ['v2'])):
                 for fn in os.listdir(t): os.remove(t + '/' + fn)
                 if v1: f(f'onchain_fills_{dia}.csv.gz')
                 if v3: f(f'onchain_fills_v3_{dia}.csv.gz')
@@ -61,9 +62,9 @@ def test_rutas_v1_opcional_y_v3_desde():
             try: CV.rutas_cadena('2026-12-04', exigir_v3=False); raise SystemExit('FALLO: lista vacia sin FileNotFoundError')
             except FileNotFoundError: pass
     finally:
-        CV.BASE, CV.V2_DIRS, CV.V3_DIRS = base0, v2d, v3d
-    print('OK test_rutas_v1_opcional_y_v3_desde')
+        CV.BASE, CV.V2_DIRS, CV.V3_DIRS, CN.KEEP_V1 = base0, v2d, v3d, keep0
+    print('OK test_rutas_v1_y_v3_siempre_obligatorias')
 
 
 if __name__ == '__main__':
-    main(); test_rutas_v1_opcional_y_v3_desde()
+    main(); test_rutas_v1_y_v3_siempre_obligatorias()
