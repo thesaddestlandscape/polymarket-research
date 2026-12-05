@@ -19,12 +19,12 @@
  "UPDOWN_GBM": {
   "ic_bayes_familia": 0.06,
   "n_tuplas_fuertes": 1,
-  "pnl_fiel_combinado_eur": 40.12,
+  "pnl_fiel_combinado_eur": 41.02,
   "tuplas": [
    {
     "k": "UPDOWN_GBM#BTC#60min#BUY_NO",
-    "pnl_fiel_eur_sin_suelo": 40.1172,
-    "n_ejecutado": 737
+    "pnl_fiel_eur_sin_suelo": 41.0208,
+    "n_ejecutado": 738
    }
   ]
  },
