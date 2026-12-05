@@ -1,5 +1,5 @@
 {
- "generado_utc": "2026-12-04T08:28:29+00:00",
+ "generado_utc": "2026-12-05T08:28:31+00:00",
  "corte": "2026-09-30T10:00:00",
  "offset_s": 0.6,
  "hipotesis": {
@@ -15,12 +15,12 @@
     "dias_positivos": 3
    },
    "forward": {
-    "n": 19499,
-    "dias": 66,
-    "ev": -0.0494,
+    "n": 22500,
+    "dias": 67,
+    "ev": -0.0568,
     "ic90": [
-     -0.098,
-     -0.0003
+     -0.0984,
+     -0.0097
     ],
     "dias_positivos": 21
    },
@@ -39,16 +39,16 @@
     "dias_positivos": 4
    },
    "forward": {
-    "n": 6459,
-    "dias": 66,
-    "ev": -0.0511,
+    "n": 7434,
+    "dias": 67,
+    "ev": -0.0738,
     "ic90": [
-     -0.1307,
-     0.0416
+     -0.1485,
+     0.0158
     ],
     "dias_positivos": 25
    },
-   "activo_top_pct": 35,
+   "activo_top_pct": 36,
    "confirmada": false
   },
   "H3 15m valor>=0,03": {
@@ -63,14 +63,14 @@
     "dias_positivos": 3
    },
    "forward": {
-    "n": 5201,
-    "dias": 66,
-    "ev": -0.0597,
+    "n": 5908,
+    "dias": 67,
+    "ev": -0.1152,
     "ic90": [
-     -0.1358,
-     0.0246
+     -0.2094,
+     -0.0163
     ],
-    "dias_positivos": 23
+    "dias_positivos": 22
    },
    "activo_top_pct": 32,
    "confirmada": false
@@ -87,12 +87,12 @@
     "dias_positivos": 5
    },
    "forward": {
-    "n": 15101,
-    "dias": 62,
-    "ev": -0.0726,
+    "n": 18102,
+    "dias": 63,
+    "ev": -0.0779,
     "ic90": [
-     -0.1321,
-     -0.0102
+     -0.1297,
+     -0.0216
     ],
     "dias_positivos": 20
    },
