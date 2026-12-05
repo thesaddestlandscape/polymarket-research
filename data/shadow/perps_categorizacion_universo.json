@@ -1,23 +1,23 @@
 {
- "generado_utc": "2026-12-04T00:25:08+00:00",
+ "generado_utc": "2026-12-05T00:25:07+00:00",
  "p95_notional_por_categoria": {
-  "crypto_major": 10002.6,
+  "crypto_major": 10002.14,
   "index": 12849.67,
-  "equity": 8489.54,
-  "commodity": 9908.8,
-  "crypto_memecoin": 3881.34,
-  "pre_ipo": 4537.4
+  "equity": 8803.16,
+  "commodity": 9933.19,
+  "crypto_memecoin": 3885.0,
+  "pre_ipo": 11690.97
  },
  "wallets": {
   "0x4c4f4d655B77c4d1cB4343AF6c54c2Ec8f4022b4": {
-   "n_total_fills": 33512,
-   "notional_total": 60790557.13,
+   "n_total_fills": 33876,
+   "notional_total": 61715696.06,
    "categoria_dominante": "index",
-   "pct_notional_dominante": 49.6,
+   "pct_notional_dominante": 49.4,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 97.8,
-   "n_grandes_jugadas": 1011,
+   "n_grandes_jugadas": 1019,
    "grandes_jugadas_top5": [
     {
      "notional": 149860.17,
@@ -57,14 +57,14 @@
    ]
   },
   "0x8448d8263B6131d1a8eBE93EAC553804f60300Ec": {
-   "n_total_fills": 17008,
-   "notional_total": 82205652.8,
+   "n_total_fills": 17143,
+   "notional_total": 82770833.61,
    "categoria_dominante": "crypto_major",
    "pct_notional_dominante": 55.0,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 25.3,
-   "n_grandes_jugadas": 2569,
+   "pct_taker": 25.2,
+   "n_grandes_jugadas": 2573,
    "grandes_jugadas_top5": [
     {
      "notional": 107596.47,
@@ -104,14 +104,14 @@
    ]
   },
   "0xa5dD645f2367C990e7d993E46F28870Bd5812E4f": {
-   "n_total_fills": 13252,
-   "notional_total": 37907787.53,
+   "n_total_fills": 13666,
+   "notional_total": 39958118.92,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 56.1,
+   "pct_notional_dominante": 57.3,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 89.2,
-   "n_grandes_jugadas": 1840,
+   "pct_taker": 88.4,
+   "n_grandes_jugadas": 1979,
    "grandes_jugadas_top5": [
     {
      "notional": 41672.59,
@@ -158,7 +158,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 9.2,
-   "n_grandes_jugadas": 4804,
+   "n_grandes_jugadas": 4798,
    "grandes_jugadas_top5": [
     {
      "notional": 107898.68,
@@ -205,7 +205,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 32.8,
-   "n_grandes_jugadas": 2792,
+   "n_grandes_jugadas": 2780,
    "grandes_jugadas_top5": [
     {
      "notional": 134818.13,
@@ -245,14 +245,14 @@
    ]
   },
   "0x9c6c85323Ae3E695bA36D17c86f3ec2242cF712A": {
-   "n_total_fills": 3642,
-   "notional_total": 4216217.96,
+   "n_total_fills": 3792,
+   "notional_total": 4533180.75,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 86.3,
+   "pct_notional_dominante": 86.1,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 6,
    "pct_taker": 100.0,
-   "n_grandes_jugadas": 26,
+   "n_grandes_jugadas": 27,
    "grandes_jugadas_top5": [
     {
      "notional": 41878.51,
@@ -292,13 +292,13 @@
    ]
   },
   "0xC914238Dde217bc37F768B9eE5F8FBF973aeD746": {
-   "n_total_fills": 38757,
-   "notional_total": 4086610.86,
+   "n_total_fills": 39012,
+   "notional_total": 4121110.66,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 46.7,
+   "pct_notional_dominante": 46.3,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 90.8,
+   "pct_taker": 90.7,
    "n_grandes_jugadas": 0,
    "grandes_jugadas_top5": []
   },
@@ -310,7 +310,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 22.2,
-   "n_grandes_jugadas": 453,
+   "n_grandes_jugadas": 449,
    "grandes_jugadas_top5": [
     {
      "notional": 130361.74,
@@ -350,14 +350,14 @@
    ]
   },
   "0xfc1B24B1749F71b797029C34F5fa30D528539107": {
-   "n_total_fills": 85186,
-   "notional_total": 168285913.36,
+   "n_total_fills": 85958,
+   "notional_total": 168798160.87,
    "categoria_dominante": "index",
-   "pct_notional_dominante": 41.8,
+   "pct_notional_dominante": 41.7,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 76.2,
-   "n_grandes_jugadas": 2204,
+   "pct_taker": 76.0,
+   "n_grandes_jugadas": 2211,
    "grandes_jugadas_top5": [
     {
      "notional": 130361.74,
@@ -470,7 +470,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 87.1,
-   "n_grandes_jugadas": 994,
+   "n_grandes_jugadas": 972,
    "grandes_jugadas_top5": [
     {
      "notional": 120020.14,
@@ -579,14 +579,14 @@
    "grandes_jugadas_top5": []
   },
   "0x7930Ee98013FA1aEaC08872A88E677dc925aD132": {
-   "n_total_fills": 42297,
-   "notional_total": 82954194.11,
+   "n_total_fills": 42387,
+   "notional_total": 83189690.22,
    "categoria_dominante": "commodity",
-   "pct_notional_dominante": 60.3,
+   "pct_notional_dominante": 60.1,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 33,
-   "pct_taker": 79.5,
-   "n_grandes_jugadas": 1476,
+   "pct_taker": 79.4,
+   "n_grandes_jugadas": 1471,
    "grandes_jugadas_top5": [
     {
      "notional": 170547.81,
@@ -626,14 +626,14 @@
    ]
   },
   "0xB6287efe7A7702402dd8342963DBEfE51e44F2EB": {
-   "n_total_fills": 51028,
-   "notional_total": 107547602.76,
+   "n_total_fills": 52685,
+   "notional_total": 113095068.97,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 50.2,
+   "pct_notional_dominante": 51.3,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 78.2,
-   "n_grandes_jugadas": 2601,
+   "pct_taker": 78.0,
+   "n_grandes_jugadas": 2738,
    "grandes_jugadas_top5": [
     {
      "notional": 103038.01,
@@ -673,15 +673,22 @@
    ]
   },
   "0xFAd25C3098FCb4F2Ad68039204A4011261824ce6": {
-   "n_total_fills": 33952,
-   "notional_total": 90627779.23,
+   "n_total_fills": 34959,
+   "notional_total": 94110359.06,
    "categoria_dominante": "index",
-   "pct_notional_dominante": 65.6,
+   "pct_notional_dominante": 65.2,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 65.9,
-   "n_grandes_jugadas": 1631,
+   "pct_taker": 65.2,
+   "n_grandes_jugadas": 1731,
    "grandes_jugadas_top5": [
+    {
+     "notional": 144147.88,
+     "categoria": "index",
+     "symbol": "NAS100-USD",
+     "ts": "2026-12-04T18:34:41+00:00",
+     "pnl": "0"
+    },
     {
      "notional": 130519.35,
      "categoria": "index",
@@ -708,13 +715,6 @@
      "categoria": "index",
      "symbol": "NAS100-USD",
      "ts": "2026-12-03T15:30:19+00:00",
-     "pnl": "0"
-    },
-    {
-     "notional": 86986.5,
-     "categoria": "commodity",
-     "symbol": "GOLD-USD",
-     "ts": "2026-11-25T06:40:35+00:00",
      "pnl": "0"
     }
    ]
@@ -760,7 +760,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 80.5,
-   "n_grandes_jugadas": 405,
+   "n_grandes_jugadas": 401,
    "grandes_jugadas_top5": [
     {
      "notional": 136991.95,
@@ -1232,7 +1232,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 100.0,
-   "n_grandes_jugadas": 20,
+   "n_grandes_jugadas": 19,
    "grandes_jugadas_top5": [
     {
      "notional": 19478.11,
@@ -1279,7 +1279,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 59.6,
-   "n_grandes_jugadas": 37,
+   "n_grandes_jugadas": 36,
    "grandes_jugadas_top5": [
     {
      "notional": 101421.99,
@@ -1373,7 +1373,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 43.2,
-   "n_grandes_jugadas": 429,
+   "n_grandes_jugadas": 427,
    "grandes_jugadas_top5": [
     {
      "notional": 102115.71,
@@ -1460,14 +1460,14 @@
    ]
   },
   "0xf544CAB9e73e868c2D65A898978E58A3f4DDc215": {
-   "n_total_fills": 31744,
-   "notional_total": 127233616.04,
+   "n_total_fills": 32651,
+   "notional_total": 130557035.09,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 70.8,
+   "pct_notional_dominante": 71.5,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 0.0,
-   "n_grandes_jugadas": 2834,
+   "n_grandes_jugadas": 2905,
    "grandes_jugadas_top5": [
     {
      "notional": 86703.95,
@@ -1507,14 +1507,14 @@
    ]
   },
   "0xfBC597F3d88702B66a5cA79068b93659dDE7Da0B": {
-   "n_total_fills": 50246,
-   "notional_total": 125521102.59,
+   "n_total_fills": 53660,
+   "notional_total": 131165499.92,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 72.1,
+   "pct_notional_dominante": 72.0,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 40.2,
-   "n_grandes_jugadas": 3533,
+   "pct_taker": 40.0,
+   "n_grandes_jugadas": 3593,
    "grandes_jugadas_top5": [
     {
      "notional": 128289.78,
@@ -1538,30 +1538,30 @@
      "pnl": "-198.75430399853156640564822399"
     },
     {
+     "notional": 86144.32,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-04T23:16:36+00:00",
+     "pnl": "13317.810282229925116076508287"
+    },
+    {
      "notional": 83313.37,
      "categoria": "equity",
      "symbol": "BABA-USD",
      "ts": "2026-11-24T22:44:41+00:00",
      "pnl": "25.507747640561582208151687257"
-    },
-    {
-     "notional": 80379.39,
-     "categoria": "crypto_major",
-     "symbol": "BTC-USD",
-     "ts": "2026-11-19T17:09:18+00:00",
-     "pnl": "0"
     }
    ]
   },
   "0xBf1715b4095bCC65fF07287BA037Bd9Ea425D4BF": {
-   "n_total_fills": 15912,
-   "notional_total": 29558095.67,
+   "n_total_fills": 16413,
+   "notional_total": 30566610.59,
    "categoria_dominante": "equity",
    "pct_notional_dominante": 100.0,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 0.0,
-   "n_grandes_jugadas": 763,
+   "n_grandes_jugadas": 773,
    "grandes_jugadas_top5": [
     {
      "notional": 50053.48,
@@ -1749,7 +1749,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 1.0,
-   "n_grandes_jugadas": 72,
+   "n_grandes_jugadas": 77,
    "grandes_jugadas_top5": [
     {
      "notional": 128289.78,
@@ -1901,7 +1901,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 0.0,
-   "n_grandes_jugadas": 1033,
+   "n_grandes_jugadas": 1016,
    "grandes_jugadas_top5": [
     {
      "notional": 100053.74,
@@ -1948,7 +1948,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 44.4,
-   "n_grandes_jugadas": 105,
+   "n_grandes_jugadas": 104,
    "grandes_jugadas_top5": [
     {
      "notional": 101720.91,
@@ -2042,7 +2042,7 @@
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 5,
    "pct_taker": 27.7,
-   "n_grandes_jugadas": 170,
+   "n_grandes_jugadas": 168,
    "grandes_jugadas_top5": [
     {
      "notional": 149860.17,
@@ -2136,7 +2136,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 1.3,
-   "n_grandes_jugadas": 69,
+   "n_grandes_jugadas": 64,
    "grandes_jugadas_top5": [
     {
      "notional": 132314.58,
@@ -2263,14 +2263,14 @@
    ]
   },
   "0x5Eee21F22ac3Bb72c979D801270d7f322D6B2d6f": {
-   "n_total_fills": 16333,
-   "notional_total": 34652459.4,
+   "n_total_fills": 16447,
+   "notional_total": 35085393.25,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 48.5,
+   "pct_notional_dominante": 48.9,
    "es_especialista_nicho": false,
    "n_liquidaciones_propias": 0,
    "pct_taker": 82.1,
-   "n_grandes_jugadas": 466,
+   "n_grandes_jugadas": 462,
    "grandes_jugadas_top5": [
     {
      "notional": 157488.3,
@@ -2301,11 +2301,11 @@
      "pnl": "-74.296570336593152796463650078"
     },
     {
-     "notional": 80051.03,
-     "categoria": "index",
-     "symbol": "DRAM-USD",
-     "ts": "2026-11-11T23:15:36+00:00",
-     "pnl": "0"
+     "notional": 80054.76,
+     "categoria": "equity",
+     "symbol": "SKHY-USD",
+     "ts": "2026-12-04T00:40:44+00:00",
+     "pnl": "-1368.9356190458299350050560481"
     }
    ]
   },
@@ -2462,20 +2462,27 @@
    "grandes_jugadas_top5": []
   },
   "0x79818CD96A941a7CAeabAa3dB3038585af723a77": {
-   "n_total_fills": 74124,
-   "notional_total": 117792886.87,
+   "n_total_fills": 79092,
+   "notional_total": 125379701.5,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 76.6,
+   "pct_notional_dominante": 75.3,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 27.7,
-   "n_grandes_jugadas": 1233,
+   "pct_taker": 28.2,
+   "n_grandes_jugadas": 1486,
    "grandes_jugadas_top5": [
     {
      "notional": 217452.87,
      "categoria": "crypto_major",
      "symbol": "BTC-USD",
      "ts": "2026-12-03T19:14:08+00:00",
+     "pnl": "0"
+    },
+    {
+     "notional": 190473.34,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-04T23:14:36+00:00",
      "pnl": "0"
     },
     {
@@ -2498,13 +2505,6 @@
      "symbol": "BTC-USD",
      "ts": "2026-11-19T17:09:16+00:00",
      "pnl": "1587.9632869106867738765299095"
-    },
-    {
-     "notional": 71981.59,
-     "categoria": "crypto_major",
-     "symbol": "BTC-USD",
-     "ts": "2026-11-16T02:42:25+00:00",
-     "pnl": "0"
     }
    ]
   },
@@ -2556,14 +2556,14 @@
    ]
   },
   "0xEeF9E889ca00a20Ee514f9e11A4CF93686D64977": {
-   "n_total_fills": 481,
-   "notional_total": 639819.16,
+   "n_total_fills": 485,
+   "notional_total": 650818.85,
    "categoria_dominante": "equity",
-   "pct_notional_dominante": 92.5,
+   "pct_notional_dominante": 90.9,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 2,
-   "pct_taker": 1.5,
-   "n_grandes_jugadas": 13,
+   "pct_taker": 1.4,
+   "n_grandes_jugadas": 14,
    "grandes_jugadas_top5": [
     {
      "notional": 19999.51,
@@ -2657,7 +2657,7 @@
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
    "pct_taker": 22.6,
-   "n_grandes_jugadas": 93,
+   "n_grandes_jugadas": 92,
    "grandes_jugadas_top5": [
     {
      "notional": 348613.3,
@@ -2697,15 +2697,36 @@
    ]
   },
   "0x9f07Dc88Dc450978e5DDF973f6a0236A7cFBF99a": {
-   "n_total_fills": 3015,
-   "notional_total": 8264098.49,
+   "n_total_fills": 4122,
+   "notional_total": 12253607.05,
    "categoria_dominante": "crypto_major",
-   "pct_notional_dominante": 76.4,
+   "pct_notional_dominante": 81.5,
    "es_especialista_nicho": true,
    "n_liquidaciones_propias": 0,
-   "pct_taker": 5.8,
-   "n_grandes_jugadas": 172,
+   "pct_taker": 4.9,
+   "n_grandes_jugadas": 257,
    "grandes_jugadas_top5": [
+    {
+     "notional": 96642.69,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-04T22:45:58+00:00",
+     "pnl": "0"
+    },
+    {
+     "notional": 96627.76,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-04T22:45:58+00:00",
+     "pnl": "9527.520911139470990696214181"
+    },
+    {
+     "notional": 94908.38,
+     "categoria": "crypto_major",
+     "symbol": "BTC-USD",
+     "ts": "2026-12-04T18:53:38+00:00",
+     "pnl": "3752.8417868750311111111111109"
+    },
     {
      "notional": 94656.39,
      "categoria": "crypto_major",
@@ -2714,31 +2735,10 @@
      "pnl": "0"
     },
     {
-     "notional": 82864.65,
-     "categoria": "crypto_major",
-     "symbol": "ETH-USD",
-     "ts": "2026-12-03T11:15:01+00:00",
-     "pnl": "7138.061524713960000000000"
-    },
-    {
-     "notional": 69536.74,
+     "notional": 94520.55,
      "categoria": "crypto_major",
      "symbol": "BTC-USD",
-     "ts": "2026-12-03T18:28:44+00:00",
-     "pnl": "2641.7892892764060947816224455"
-    },
-    {
-     "notional": 67915.0,
-     "categoria": "index",
-     "symbol": "NAS100-USD",
-     "ts": "2026-11-30T17:59:17+00:00",
-     "pnl": "0"
-    },
-    {
-     "notional": 67697.5,
-     "categoria": "index",
-     "symbol": "NAS100-USD",
-     "ts": "2026-11-30T06:58:27+00:00",
+     "ts": "2026-12-04T22:45:58+00:00",
      "pnl": "0"
     }
    ]
