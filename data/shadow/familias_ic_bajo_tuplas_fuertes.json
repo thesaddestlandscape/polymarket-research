@@ -17,7 +17,7 @@
   ]
  },
  "LIQUIDACIONES_5M": {
-  "ic_bayes_familia": 0.0211,
+  "ic_bayes_familia": 0.021,
   "n_tuplas_fuertes": 2,
   "pnl_fiel_combinado_eur": 39.64,
   "tuplas": [
@@ -36,12 +36,12 @@
  "UPDOWN_GBM": {
   "ic_bayes_familia": 0.0599,
   "n_tuplas_fuertes": 1,
-  "pnl_fiel_combinado_eur": 37.58,
+  "pnl_fiel_combinado_eur": 38.52,
   "tuplas": [
    {
     "k": "UPDOWN_GBM#BTC#60min#BUY_NO",
-    "pnl_fiel_eur_sin_suelo": 37.5794,
-    "n_ejecutado": 745
+    "pnl_fiel_eur_sin_suelo": 38.5199,
+    "n_ejecutado": 746
    }
   ]
  },
