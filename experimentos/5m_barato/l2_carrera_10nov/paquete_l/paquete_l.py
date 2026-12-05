@@ -57,6 +57,7 @@ class Paquete:
         self.cfg, self.s, self.m, self.dir, self.r, self.run_id, self.real = cfg, sender, mercados, dir_out, reloj, run_id, real
         self.libro = libro or (mercados.libro if hasattr(mercados, 'libro') else None); self.anclas_fn = anclas_fn; self.evid = evid_patron; self.params = params or {}; self.stdout = stdout
         os.makedirs(dir_out, exist_ok=True); self.P = lambda n: os.path.join(dir_out, n)
+        self._dudoso_alertado = set(); self._sha_codigo = C.sha_codigo(); self._sha_camino_envio = C.sha_camino_envio()                       # ronda 8: UNA vez (lee ~10 ficheros + JSON del SDK); cada _manifest/INICIO los reutiliza
         self.lim = Limitador(reloj, cfg.req_por_s); self._t_kill_ns = None; self.kill = None; self.kill_status = None; self.kill_sev = -1; self.exc = []; self.cnt = collections.Counter(); self.seguidos_429 = 0; self.seguidos_rech = 0; self.seguidos_ack_lentos = 0; self.acks_lentos_ms = []; self.saldo_ileg = 0
         self.t_inicio_ns = reloj.now_ns(); self.logf = None; self.vivas = {}                      # vivas: clave -> dict(oid, tok, deadline_ns, slot, modo, hold_s)
         self.slots = C.plan_slots(cfg, n=cfg.max_ordenes + 100); self.fase = 'A'; self.sin_mercado = 0
@@ -158,7 +159,7 @@ class Paquete:
             self.io_fallos += 1; self.log(f'NO SE PUDO ESCRIBIR {nombre}: {type(e).__name__}: {str(e)[:80]}', err=True); return False
 
     def _manifest(self, estado, extra=None):
-        m = dict(job=f'paquete_l:{self.run_id}', version=C.VERSION, run_id=self.run_id, codigo_sha=C.sha_codigo(), config=C.dataclasses.asdict(self.cfg), config_sha=self.cfg.sha(), parametros=self.params, real=self.real,
+        m = dict(job=f'paquete_l:{self.run_id}', version=C.VERSION, sha_camino_envio=self._sha_camino_envio, run_id=self.run_id, codigo_sha=self._sha_codigo, config=C.dataclasses.asdict(self.cfg), config_sha=self.cfg.sha(), parametros=self.params, real=self.real,
                  wallet=self.cfg.wallet, saldo_inicial=(self.pres.s0 if self.pres else None), suelo=(self.pres.suelo if self.pres else None), inicio_utc=self.t_ini_iso, estado=estado, fechas_previstas=[self.t_ini_iso[:10]], plan_sha=C.hashlib.sha256(json.dumps([C.dataclasses.asdict(x) for x in self.slots[:self.cfg.plan_ordenes]], sort_keys=True).encode()).hexdigest()[:16],
                  entradas_hash={'plan_slots': True, 'vendor': C.verificar_vendor()[0]}, reloj=dict(local='time.time_ns alineado a monotonic', chrony=getattr(self, 'chrony', None)), ultima_actualizacion_utc=dt.datetime.now(dt.timezone.utc).isoformat())
         if extra: m.update(extra)
@@ -425,21 +426,41 @@ class Paquete:
         C.exigir(k < len(self._tabla_firma), f'firma de tamano agotada (k={k} >= {len(self._tabla_firma)})')
         return k, self._tabla_firma[k]
 
+    def _firmador_bloquea(self, mot, msg):
+        """Firmador incoherente / importes incorrectos: en fase A bloquea el run (BLOCKED, `_matar`). En FASE B NO pisa el status de la fase A (igual que 'sin_token_barato'): alerta + fin benigno de la fase B (`fase_b_parar`), el run conserva el COMPLETE/PARTIAL de la fase A."""
+        self._alerta(msg)
+        if self.fase == 'B':
+            self.fase_b_parar = f'firmador_en_fase_b:{mot}'; self.log(f'FASE B: {mot}: se para la fase B sin tocar el status de la fase A', err=True)
+            if self.led is not None: self.led.add('alerta_firmador_fase_b', 'run', sum(1 for r in self.led.filas if r.get('k') == 'alerta_firmador_fase_b'), motivo=mot, t_ns=self.r.now_ns())          # ronda 10: fila NO benigna; `informe_final.firmador_roto_en_fase_b` sale de ella (la puerta/LISTO se niegan si el ultimo run la tiene)
+        else: self._matar(mot, 'BLOCKED')
+
     def post_slot(self, slot, sel):
+        """Un slot: firma local + revalidacion + POST. `C.ErrFirmador` (importes firmados != esperados, tokenId/position_id ajeno) = error DETERMINISTA del firmador => BLOCKED al PRIMERO, run entero (en fase B: fin benigno de la fase B + `firmador_roto_en_fase_b`, sin pisar el status de la A). `C.ErrFirmadorDudoso` (neg_risk gamma != selector/cliente, token no pertenece: posible cache vieja; `poner` NO hace red) SALTA el slot como en v24 (contador `firmador_dudoso`, ledger, alerta por token), nunca bloquea. El resto de `ErrVersion` (gamma/CLOB caido, 0 o varios mercados) es TRANSITORIO y salta solo el slot. Cualquier otra excepcion previa al POST salta solo el slot."""
         o_prev = self.ordenes.get(f'{self.run_id}|s{slot.i}')
         if o_prev is not None: self.cnt['slot_ya_en_ledger'] += 1; return None
         if self.kill: return None
+        if self.fase == 'B' and self.fase_b_parar: return None                              # ronda 9: la fase B ya esta parando (p. ej. firmador en fase B): no se firma ni se envia mas
         if self.r.now_ns() < self.post_no_antes_ns: return 'diferido'                    # backoff 429: SOLO se difiere el siguiente POST; el bucle sigue cancelando (hallazgo 7)
         if not self.pres.puede_enviar(len(self.vivas)): self.cnt['espera_presupuesto'] += 1; return 'espera'
         if self.lim.espera_s() > 0: self.cnt['post_diferido_por_limitador'] += 1; return 'diferido'                      # v7 (hallazgo 2a): un POST NUNCA espera el cupo dentro del bucle (bloquearia las cancelaciones vencidas): se difiere y el bucle sigue cancelando
         slug, fin, tok, neg, info = sel; clave = f'{self.run_id}|s{slot.i}'; cfg = self.cfg
         if not self._vida_ok(slot, fin): return self._saltar_vida(slot, clave, fin)                          # v7 (hallazgo 1): la vida minima se revalida AQUI (antes de firmar) y otra vez justo antes del POST: una preparacion/espera larga NO deja salir un slot con poca vida
-        try: k_firma, size = self._size_firma(clave)
+        try: k_firma, size = self._size_firma(clave); size = round(float(size), 2)                     # v26: UN solo redondeo a centimos: ledger, Orden y firma usan el mismo numero
         except C.Invariante as e:
             self.cnt['saltados_firma'] += 1; self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'firma_tamano:{str(e)[:80]}', t_ns=self.r.now_ns()); return 'saltado'
         try: t_dec = self.r.now_ns(); oid_local, handle = self.s.colocar(tok, cfg.precio, size, clave, neg_risk=neg, expira_s=cfg.gtd_expira_s)      # neg_risk de gamma (verificado) + expiracion dura GTD (hallazgos 10 y 3); v24: size por intencion (firma de tamano)
+        except C.ErrFirmador as e:                                                         # v25/v26 (review): error DETERMINISTA del firmador (importes != esperados, tokenId/position_id ajeno): NO se salta y sigue (agotaria la tabla sin enviar y sin alarma) => BLOCKED a la PRIMERA, sin envio; contador propio
+            self.cnt['bloqueos_firmador'] += 1; k_firma is not None and self.k_quemados.add(k_firma); imp = isinstance(e, C.ErrImportesFirma); mot = 'importes_firma_incorrectos' if imp else 'firmador_incoherente'
+            self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'{"importes_firma" if imp else "firmador"}:{str(e)[:120]}', t_ns=self.r.now_ns(), k_firma=k_firma, size=size)
+            self._firmador_bloquea(mot, f'{"IMPORTES FIRMADOS INCORRECTOS" if imp else "FIRMADOR INCOHERENTE"} (size {size}): error determinista del firmador, no se envia nada mas: {str(e)[:160]}'); return 'saltado'
+        except C.ErrFirmadorDudoso as e:                                                   # ronda 10: como v24, SALTA el slot (posible cache vieja; poner NO hace red) y NUNCA bloquea: contador, fila de ledger y una alerta por token
+            self.cnt['firmador_dudoso'] += 1                                                 # ronda 11: error ANTES de firmar: NO quema k (ni lo escribe como k_firma): el tamano vuelve a la tabla
+            self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'firmador_dudoso:{str(e)[:100]}', t_ns=self.r.now_ns(), size=size)
+            if tok not in self._dudoso_alertado: self._dudoso_alertado.add(tok); self._alerta(f'FIRMADOR DUDOSO (token {str(tok)[:12]}..., slot saltado; no bloquea): {str(e)[:140]}')
+            return 'saltado'
         except Exception as e:
-            self.cnt['saltados_firma'] += 1; k_firma is not None and self.k_quemados.add(k_firma); self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'prepost:{type(e).__name__}:{str(e)[:80]}', t_ns=self.r.now_ns(), k_firma=k_firma, size=size); return 'saltado'
+            pre = getattr(e, '_pre_firma', False)                                              # ronda 11: excepcion previa a create_order => no quema k (el tamano vuelve a la tabla)
+            self.cnt['saltados_firma'] += 1; k_firma is not None and not pre and self.k_quemados.add(k_firma); self.led.add('saltado', clave, 0, slot=slot.i, coin=slot.coin, motivo=f'prepost:{type(e).__name__}:{str(e)[:80]}', t_ns=self.r.now_ns(), k_firma=(None if pre else k_firma), size=size); return 'saltado'
         # hallazgo 2: el libro se REVALIDA justo antes del POST (el de la fase de preparacion tiene hasta ~40 s). Orden ya firmada pero sin ledger ni envio: descartarla no deja rastro.
         t_l0 = self.r.now_ns(); info2, why = self._libro_ok(slot, tok); dt_libro = (self.r.now_ns() - t_l0) / 1e9
         if info2 is None or dt_libro > cfg.libro_max_s:
@@ -778,7 +799,7 @@ class Paquete:
         if resume: self.t_ini_iso = man.get('inicio_utc', self.t_ini_iso)
         self.chrony = (self.s.chrony() if self.real and hasattr(self.s, 'chrony') else None)
         if not resume: self._manifest('EN_CURSO')                                                           # v7 (hallazgo 5): un RESUME no pisa el manifiesto del run original hasta que de verdad va a operar (si se rechaza, el manifiesto/informe/checkpoint originales quedan intactos)
-        self.log(f'INICIO run={self.run_id} real={self.real} resume={resume} saldo_inicial={self.pres.s0} suelo={self.pres.suelo} config_sha={self.cfg.sha()[:12]} codigo_sha={C.sha_codigo()[:12]}')
+        self.log(f'INICIO run={self.run_id} real={self.real} resume={resume} saldo_inicial={self.pres.s0} suelo={self.pres.suelo} config_sha={self.cfg.sha()[:12]} codigo_sha={self._sha_codigo[:12]}')
         ck = self._validar_checkpoint(); self.log(f'checkpoint: {ck}'); self.ordenes, res = C.replay_estado(self.led.filas)
         self._escribir_ledger_reparado()
         if self.led.corruptas or self.led.duplicadas: self.log(f'ledger: corruptas={self.led.corruptas} duplicadas={self.led.duplicadas} (reparado)', err=True)
@@ -954,7 +975,7 @@ class Paquete:
                    fills=res['n_fills'], indeterminadas=res['n_indeterminadas'], duplicados_ledger=self.led.duplicadas, filas_corruptas_ledger=corr, anclas_directas=ancl, anclas_por_moneda=por,
                    intenciones_por_moneda=dict(collections.Counter(o.coin for o in O.values())), por_dia={self.t_ini_iso[:10]: k('intencion')})
         fase_b = dict(activada=cfg_b(cfg), ordenes=sum(1 for o in O.values() if o.modo == 'top'), rellenos=self.fills_b, gasto_usd=self.gasto_b, fin=(self.fase_b_fin or (self.kill if self.fase == 'B' else None)))
-        inf = dict(status=status, motivo=motivo, run_id=self.run_id, cobertura=cob, fase_b=fase_b, presupuesto=dict(saldo_inicial=self.pres.s0, saldo_final=self.pres.saldo, suelo=self.pres.suelo, gasto=self.pres.gasto, perdida_dura=cfg.perdida_dura, toco_suelo=self.pres.toca_suelo()),
+        inf = dict(status=status, motivo=motivo, run_id=self.run_id, cobertura=cob, fase_b=fase_b, firmador_roto_en_fase_b=any(r.get('k') == 'alerta_firmador_fase_b' for r in self.led.filas), presupuesto=dict(saldo_inicial=self.pres.s0, saldo_final=self.pres.saldo, suelo=self.pres.suelo, gasto=self.pres.gasto, perdida_dura=cfg.perdida_dura, toco_suelo=self.pres.toca_suelo()),
                    latencias=C.d_proc_stats(self.led.filas), relojes=dict(local='time.time_ns alineado a time.monotonic_ns desde el arranque (inmune a steps)', chrony=getattr(self, 'chrony', None), vs_exchange=C.reloj_stats(ev)), anclas_detalle=self._anclas_detalle(),
                    residuales=dict(posiciones=C.residuales(self.led.filas), nota='una posicion no se elimina sin vender; acotada por cfg.fase_b_* y top_ask_max; valor final con `--liquidar-informe RUN_DIR` (desenlace oficial por gamma publico; la redencion de ganadoras es MANUAL, este codigo no firma redenciones)'), excepciones=self.exc, lecturas_ilegibles=self.ilegibles, alertas=self.alertas, kills_resueltos=self.kills_resueltos, evid_ilegibles=self.evid_ilegibles, signal=self.senal, senales_recibidas=self.n_senales, gtd_expira_s=cfg.gtd_expira_s, ultimo_rechazo=self.ultimo_rechazo, acks_lentos_ms=self.acks_lentos_ms, escrituras_fallidas=dict(ledger=self.led.fallos_escritura, otros=self.io_fallos), viva_al_final=len(self.vivas), fin_utc=dt.datetime.now(dt.timezone.utc).isoformat(), repro=self._repro())
         ruta = self.P('informe_final.json')

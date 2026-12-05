@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "nota": "Registro de huellas (sha_camino_envio) de caminos de envio VALIDADAS por A/B. Solo `ab_camino_envio.py --registrar --aprobado-por X` (o la primera entrada, a mano) escribe aqui. evalua_guardas acepta como central cualquier sha de este registro; si no esta => requiere_ab.",
+ "entradas": [
+  {
+   "sha_camino_envio": "480279a13736a615cbe6f25d7f065ba6405c8ca904107b353ad31efb22cc68ca",
+   "validado_utc": "2026-12-05T00:00:00Z",
+   "informe_ab": null,
+   "dp50_ms": {},
+   "aprobado_por": "chief (instruccion ronda 12, 5-Dic) sobre el review #10; sin A/B: referencia por construccion",
+   "nota": "ACEPTACION EXPLICITA (review #10, 5-Dic): la referencia de camino de envio v24 = sha de los ficheros del commit 13d9499d802 (`pl_core.sha_camino_envio` sobre ese commit: todos los .py de paquete_l + 4 vendor + hashes del SDK; ronda 11). Los runs v24 (30-Nov y 1-Dic) caen entre ese commit y el parche de vendor del 2-Dic; verificado por el review #10; suposicion aceptada: arbol limpio en esos runs (su codigo_sha 3f54e3a2... no coincide con ninguna combinacion de blobs de git de paquete_l). Los runs v24 sin campo `sha_camino_envio` heredan esta referencia y llevan el aviso `camino_envio_heredado`; NO pasan a PROVISIONAL."
+  }
+ ]
+}

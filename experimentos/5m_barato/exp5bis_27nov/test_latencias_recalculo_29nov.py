@@ -11,7 +11,7 @@ HOY = dt.datetime(2026, 11, 29, 12, 0, tzinfo=dt.timezone.utc)
 def _run(tmp_path, nombre, version='paquete_l_v24', inicio='2026-11-28T11:00:00+00:00', chrony=4.6e-06, firma=True, n_cancel=None):
     """Fixture: dir de run (run_manifest + ledger vacio) + JSON de ancla sintetico con 10 anclas lo (30..39 ms ex / +20 rx) por moneda y tipo y las censuradas pedidas."""
     pq = tmp_path / 'paq'; rd = pq / nombre; rd.mkdir(parents=True)
-    (rd / 'run_manifest.json').write_text(json.dumps(dict(run_id=nombre, version=version, inicio_utc=inicio, fin_utc=inicio, config_sha='c', codigo_sha='k', status_final='COMPLETE', reloj=dict(chrony=dict(last_offset_s=chrony, system_time_s=chrony, ref_id='X')))))
+    (rd / 'run_manifest.json').write_text(json.dumps(dict(run_id=nombre, version=version, inicio_utc=inicio, fin_utc=inicio, config_sha='c', codigo_sha=(LV.CODIGO_SHA_V24 if version == 'paquete_l_v24' else 'x' * 64), status_final='COMPLETE', reloj=dict(chrony=dict(last_offset_s=chrony, system_time_s=chrony, ref_id='X')))))
     (rd / 'ledger.jsonl').write_text('')
     an = []
     for coin in ('BTC', 'ETH', 'SOL', 'XRP'):
@@ -27,7 +27,7 @@ def _run(tmp_path, nombre, version='paquete_l_v24', inicio='2026-11-28T11:00:00+
 
 
 def _construye(j, pq, **kw):
-    return LV.construye([j], paquete_dir=pq, hoy=HOY, version_vigente='paquete_l_v24', seco='/no/existe', **kw)
+    return LV.construye([j], paquete_dir=pq, hoy=HOY, seco='/no/existe', **kw)
 
 
 def test_run_vigente_con_firma_es_central_usable_y_btc_central_con_firma(tmp_path):
@@ -38,7 +38,7 @@ def test_run_vigente_con_firma_es_central_usable_y_btc_central_con_firma(tmp_pat
     assert d['L_cancel_central']['ETH']['usable_central'] and d['L_cancel_central']['BTC']['rx_ms'] is not None and d['L_cancel_central']['BTC']['usable_central']   # review 5: BTC SI es central cuando sus anclas vienen de un run con firma de tamano (el ensayo BTC produce su central)
 
 
-@pytest.mark.parametrize('kw,motivo', [(dict(inicio='2026-11-10T00:00:00+00:00'), 'edad'), (dict(chrony=0.02), 'chrony'), (dict(version='paquete_l_v23'), 'envio_previo')])
+@pytest.mark.parametrize('kw,motivo', [(dict(inicio='2026-11-10T00:00:00+00:00'), 'edad'), (dict(chrony=0.02), 'chrony'), (dict(version='paquete_l_v23'), 'requiere_ab')])
 def test_guardas_rechazan_fail_closed(tmp_path, kw, motivo):
     j, pq = _run(tmp_path, 'r1', **kw); d = _construye(j, pq)
     r = d['runs'][0]; assert r['estado'] == 'RECHAZADO_POR_GUARDA' and any(motivo in m for m in r['motivos'])
@@ -52,7 +52,7 @@ def test_sin_run_manifest_se_rechaza(tmp_path):
 
 def test_permite_previo_entra_provisional_no_usable(tmp_path):
     j, pq = _run(tmp_path, 'r1', version='paquete_l_v23'); d = _construye(j, pq, permite_previo=True)
-    assert d['runs'][0]['estado'] == 'COMPLETE' and 'envio_previo' in d['runs'][0]['avisos'][0]
+    assert d['runs'][0]['estado'] == 'COMPLETE' and 'requiere_ab' in d['runs'][0]['avisos'][0]
     x = d['L_cancel_central']['ETH']; assert x['rx_ms'] is not None and x['provisional'] and not x['usable_central']
     assert LV.l_cancel_rx(d, 'ETH') == x['rx_ms'] and LV.l_cancel_rx(d, 'ETH', solo_usable=True) is None
 
@@ -81,7 +81,7 @@ def test_carga_rechaza_central_igual_a_brazo_heredado(tmp_path):
 def test_versionado_escribe_una_vez_archiva_anterior_y_puntero_atomico(tmp_path):
     j, pq = _run(tmp_path, 'r1'); d = _construye(j, pq); vd = str(tmp_path / 'v'); pu = str(tmp_path / 'puntero.json')
     ant = LV.escribe(d, pu)                                                    # vigente previo
-    d2 = dict(d); d2['version_envio_vigente'] = 'otro'
+    d2 = dict(d); d2['nota_test'] = 'otro'
     ruta, s2 = LV.escribe_version(d2, vd, pu)
     assert os.path.exists(ruta) and LV.carga(pu)['sha256_contenido'] == s2['sha256_contenido'] != ant['sha256_contenido']
     assert os.path.exists(os.path.join(vd, f"latencias_vigentes_{ant['sha256_contenido'][:16]}.json"))               # el anterior queda archivado e intacto
@@ -114,3 +114,42 @@ def test_btc_vs_eth_ack_veredictos():
     assert B.veredicto([2.5, 2.2, 3.0, 2.8]).startswith('BTC_LENTO') and B.veredicto([1.0, 0.9, 1.1, 1.05]).startswith('RITMO_COMUN')
     assert B.veredicto([3.0]).startswith('INSUFFICIENT') and B.ic90([2.0, 2.0]) == [2.0, 2.0]
     assert B.ratio([dict(BTC=dict(post_p50=200.0, post_n=30), ETH=dict(post_p50=100.0, post_n=30)), dict(BTC=dict(post_p50=None, post_n=0), ETH=dict(post_p50=100.0, post_n=30))], 'post_p50') == [2.0]
+
+
+def _ledger_con_post(pq, nombre):
+    L = [dict(k='intencion', oid_local='o1', coin='ETH', t_decision_ns=1_000_000_000), dict(k='post', oid_local='o1', t_send_ns=1_020_000_000, t_ack_ns=1_090_000_000, clase='ok')]
+    (pq / nombre / 'ledger.jsonl').write_text('\n'.join(json.dumps(x) for x in L) + '\n')
+
+
+def test_run_provisional_no_alimenta_d_post_ni_ack_http(tmp_path):
+    from pathlib import Path
+    j, pq = _run(tmp_path, 'r1'); _ledger_con_post(Path(pq), 'r1'); d = _construye(j, pq)                                               # run vigente: SI alimenta
+    assert d['por_moneda']['ETH']['ack_http'].get('post_http', {}).get('n') == 1 and d['D_post']['n'] == 1 and d['D_post']['ack_runs_provisionales_excluidos'] == []
+    tmp2 = tmp_path / 'b'; tmp2.mkdir(); j, pq = _run(tmp2, 'r2', version='paquete_l_v23'); _ledger_con_post(Path(pq), 'r2'); d = _construye(j, pq, permite_previo=True)     # run previo/PROVISIONAL: NO
+    assert d['runs'][0]['estado'] == 'COMPLETE' and not d['por_moneda']['ETH']['ack_http'] and not d['por_moneda']['ETH']['d_post_decision_a_envio'].get('n') and not d['D_post']['n'] and d['D_post']['ack_runs_provisionales_excluidos'] == ['r2'], d['D_post']
+    assert d['por_moneda']['ETH']['ack_http_km']['post']['n_validas'] == 0
+
+
+def test_firmador_roto_en_fase_b_deja_el_run_provisional_con_aviso(tmp_path):
+    from pathlib import Path
+    j, pq = _run(tmp_path, 'r1'); _ledger_con_post(Path(pq), 'r1'); (Path(pq) / 'r1' / 'informe_final.json').write_text(json.dumps(dict(status='COMPLETE', motivo='ok', firmador_roto_en_fase_b=True)))
+    m = LV.meta_run(os.path.join(pq, 'r1')); assert m['firmador_roto_en_fase_b'] is True
+    d = _construye(j, pq); assert 'firmador_roto_en_fase_b' in d['runs'][0]['avisos'] and d['L_cancel_central']['ETH']['provisional'] and not d['L_cancel_central']['ETH']['usable_central'] and not d['D_post']['n']
+
+
+def test_r13_4_recalculo_sin_run_no_provisional_o_sin_d_post_no_escribe_ni_mueve_puntero(tmp_path):
+    from pathlib import Path
+    def corre(tmp, nombre, ledger, **kw):
+        tmp.mkdir(); j, pq = _run(tmp, nombre, **kw)
+        if ledger: _ledger_con_post(Path(pq), nombre)
+        pu = tmp / 'p.json'; pu.write_text('{"intacto": 1}'); anc = tmp / 'ancla'; anc.mkdir(); os.replace(j, anc / f'ancla_{nombre}.json'); vd = tmp / 'v'
+        orig = LV.construye; LV.construye = lambda *a, **k: orig(*a, **dict(k, paquete_dir=pq, seco='/no/existe'))                    # paquete_dir se liga en la definicion: hay que inyectarlo
+        try: rc = RC.main(['--ancla-dir', str(anc), '--puntero', str(pu), '--versiones-dir', str(vd), '--hoy', '2026-11-29T12:00:00+00:00', '--permite-previo'])
+        finally: LV.construye = orig
+        return rc, pu.read_text(), vd
+    rc, pu, vd = corre(tmp_path / 'prov', 'r1', True, version='paquete_l_v23')                       # solo un run PROVISIONAL (requiere_ab, aceptado por --permite-previo)
+    assert rc == 3 and pu == '{"intacto": 1}' and not vd.exists()
+    rc, pu, vd = corre(tmp_path / 'sinpost', 'r2', False)                                              # run valido pero D_post n==0 (ledger sin posts)
+    assert rc == 3 and pu == '{"intacto": 1}' and not vd.exists()
+    rc, pu, vd = corre(tmp_path / 'ok', 'r3', True)                                                    # control: run valido con un post => escribe
+    assert rc == 0 and pu != '{"intacto": 1}' and vd.exists()

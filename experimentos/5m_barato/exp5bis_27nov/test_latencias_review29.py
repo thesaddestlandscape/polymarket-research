@@ -9,7 +9,7 @@ HOY = dt.datetime(2026, 11, 29, 12, 0, tzinfo=dt.timezone.utc)
 
 def mk_run(pq, nombre, coins, version='paquete_l_v24', status='COMPLETE', motivo=None, firma=True, n_cens=0, inicio='2026-11-28T11:00:00+00:00'):
     rd = pq / nombre; rd.mkdir(parents=True, exist_ok=True)
-    (rd / 'run_manifest.json').write_text(json.dumps(dict(run_id=nombre, version=version, inicio_utc=inicio, fin_utc=inicio, config_sha='c', codigo_sha='k', status_final=status, reloj=dict(chrony=dict(last_offset_s=4.6e-06, system_time_s=4.6e-06, ref_id='X')))))
+    (rd / 'run_manifest.json').write_text(json.dumps(dict(run_id=nombre, version=version, inicio_utc=inicio, fin_utc=inicio, config_sha='c', codigo_sha=(LV.CODIGO_SHA_V24 if version == 'paquete_l_v24' else 'x' * 64), status_final=status, reloj=dict(chrony=dict(last_offset_s=4.6e-06, system_time_s=4.6e-06, ref_id='X')))))
     if motivo is not None:
         (rd / 'informe_final.json').write_text(json.dumps(dict(status=status, motivo=motivo)))
     (rd / 'ledger.jsonl').write_text('')
@@ -25,7 +25,7 @@ def mk_run(pq, nombre, coins, version='paquete_l_v24', status='COMPLETE', motivo
 
 def construye(tmp_path, runs, **kw):
     j = tmp_path / 'ancla_x.json'; j.write_text(json.dumps(dict(codigo=dict(ancla_p1b_28nov_sha256='a'), sha256_resultado='b', runs=runs)))
-    return LV.construye([str(j)], paquete_dir=str(tmp_path / 'paq'), hoy=HOY, version_vigente='paquete_l_v24', seco='/no/existe', **kw)
+    return LV.construye([str(j)], paquete_dir=str(tmp_path / 'paq'), hoy=HOY, seco='/no/existe', **kw)
 
 
 def test_h2_blocked_por_ack_lento_entra_como_cola_con_aviso_y_sus_censuradas_cuentan(tmp_path):
@@ -45,7 +45,7 @@ def test_h2_otros_status_son_bloqueantes_fail_closed(tmp_path, status, motivo):
 
 def test_h2_partial_entra_con_aviso_y_complete_sin_aviso(tmp_path):
     pq = tmp_path / 'paq'; d = construye(tmp_path, [mk_run(pq, 'rP', ('ETH',), status='PARTIAL', motivo='objetivo de anclas no alcanzado'), mk_run(pq, 'rC', ('SOL',))])
-    assert d['runs'][0]['estado'] == 'COMPLETE' and 'run_parcial_objetivo_no_alcanzado' in d['runs'][0]['avisos'] and d['runs'][1]['avisos'] == []
+    assert d['runs'][0]['estado'] == 'COMPLETE' and 'run_parcial_objetivo_no_alcanzado' in d['runs'][0]['avisos'] and d['runs'][1]['avisos'] == ['camino_envio_heredado']      # ronda 9: run v24 sin campo hereda la referencia y lo avisa
 
 
 def test_h5_btc_con_firma_produce_su_central_y_sin_firma_no(tmp_path):
@@ -103,7 +103,7 @@ def test_btc_vs_eth_min_acks_t_extendida_y_run_sin_status(tmp_path):
 def _lv_real_con_anclas(tmp_path):
     pq = tmp_path / 'paq'; r = mk_run(pq, 'rF', ('ETH', 'SOL', 'XRP'), n_cens=1)
     j = tmp_path / 'ancla_f.json'; j.write_text(json.dumps(dict(codigo=dict(ancla_p1b_28nov_sha256='a'), sha256_resultado='b', runs=[r])))
-    d = LV.construye([str(j)], paquete_dir=str(pq), hoy=HOY, version_vigente='paquete_l_v24')                 # seco real: D_det real
+    d = LV.construye([str(j)], paquete_dir=str(pq), hoy=HOY)                 # seco real: D_det real
     lv = tmp_path / 'lv.json'; LV.escribe(d, str(lv)); return str(lv), j
 
 

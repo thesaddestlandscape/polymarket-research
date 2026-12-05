@@ -336,7 +336,7 @@ class FakeSel:
     """Selector de version simulado: devuelve una InfoMercado fija para cualquier token (los tests de firma con doble de cliente no hacen red)."""
     def __init__(self, version='v1', neg=False, toks=('T', 'U')):
         MV = C.cargar_vendor('mercado_version'); self.info = MV.InfoMercado(version, '0x' + 'ab' * 8, tuple(toks), neg, (MV.EXCHANGE_V3 if version == 'v2' else MV.NEG_RISK_EXCHANGE_V2 if neg else MV.EXCHANGE_V2), '3' if version == 'v2' else '2', version == 'v2')
-    def por_token(self, tok): return self.info
+    def por_token(self, tok, refrescar=False): return self.info
 
 
 def cm_de(url):
@@ -753,7 +753,7 @@ def test_h10_neg_risk_y_gamma_explicitos():
     ER = C.cargar_vendor('envio_real') if C.cargar_vendor('vendor_main') else None; sys.path.append(H); import pl_sender_real as R2
     E = R2.clase_envio(ER); e = object.__new__(E); llamadas = []
     class Cli:
-        def create_order(s, args, opts): llamadas.append(('create', args, opts)); return types.SimpleNamespace(expiration=str(args.expiration))
+        def create_order(s, args, opts): llamadas.append(('create', args, opts)); return types.SimpleNamespace(tokenId=str(args.token_id), expiration=str(args.expiration), makerAmount='50000', takerAmount='5000000')      # v25: la guarda de importes comprueba tambien 5,0
         def post_order(s, signed, tipo, post_only=False): llamadas.append(('post', tipo, post_only)); return {'success': True}
     e.cli = Cli(); e.M = types.SimpleNamespace(hash_orden=lambda signed, nr: '0xhash'); e._neg_risk = lambda tok: True; e._sel = FakeSel('v1', True)
     for malo in (None, False):
@@ -2283,7 +2283,7 @@ def test_v22_firma_v2_exchange_v3_posicion_y_v1_exchange_v2():
     assert MV.hash_orden(sg2, i2) != MV.hash_orden(sg2, FakeSel('v1', False, (TOK2, 'x')).info)
     # v2 con un cliente que NO pone el position_id (p. ej. un SDK viejo) no sale: la orden firmada debe llevar el id del mercado
     class Viejo:
-        def create_order(s, args, opts): return types.SimpleNamespace(tokenId='999', expiration='1')
+        def create_order(s, args, opts): return types.SimpleNamespace(tokenId='999', expiration='1', makerAmount='50000', takerAmount='5000000')      # v25: importes correctos para que lo probado siga siendo el position_id
     ev = _env_real(Viejo(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3')))
     try: ev.poner(TOK2, 0.01, 5.0, 'k', neg_risk=False, expira_s=200); assert False
     except RuntimeError as x: assert 'position_id' in str(x)
@@ -2601,6 +2601,26 @@ def test_v24_k_continua_tras_reanudar_y_se_quema_el_fallido_y_agota():
     print('T137 ok [v24]: k continua tras reanudar, quema el fallido, tabla agotada => no se envia; sin firma intacto')
 
 
+def _aislar_parche_sdk(f):
+    """v25 (ronda 2): `_parchear_redondeo_clob` modifica modulos GLOBALES del SDK (builder/helpers) y un flag del vendor; el test que lo aplica deja el estado EXACTO que tenia (el resto de tests ve el SDK sin parchear, como el que falla en 5,02)."""
+    import functools
+    @functools.wraps(f)
+    def w(*a, **k):
+        VM = C.cargar_vendor('vendor_main'); from py_clob_client_v2.order_builder import builder as _b, helpers as _h
+        nombres = ('round_down', 'round_up', 'round_normal', 'to_token_decimals'); falta = object()
+        guardado = [(m, n, getattr(m, n, falta)) for m in (_h, _b) for n in nombres] + [(_b.OrderBuilder, 'get_market_order_amounts', _b.OrderBuilder.__dict__['get_market_order_amounts'])]; flag = VM._clob_redondeo_parcheado
+        try: return f(*a, **k)
+        finally:
+            for m, n, v in guardado:
+                if v is falta:
+                    if hasattr(m, n): delattr(m, n)
+                else: setattr(m, n, v)
+            VM._clob_redondeo_parcheado = flag
+    return w
+
+
+
+@_aislar_parche_sdk
 def test_v24_todos_los_importes_de_las_249_firmas_son_exactos_con_el_parche_del_vendor_y_poner_rechaza_si_no():
     TOK2 = '760796952291461483474976008205874557820563377012439155484853465636659003392'; VM = C.cargar_vendor('vendor_main'); VM._parchear_redondeo_clob()                  # el MISMO parche que aplica cliente_dedicado en produccion
     e2 = _env_real(_cliente_offline(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3'))); malos = []
@@ -2619,6 +2639,345 @@ def test_v24_todos_los_importes_de_las_249_firmas_son_exactos_con_el_parche_del_
     try: ew.poner(TOK2, 0.01, 6.0, 'k', neg_risk=False, expira_s=200); assert False
     except RuntimeError as x: assert 'importes firmados' in str(x)                                                                          # sin importes legibles con size de firma => fail-closed
     print('T138 ok [v24]: las 249 firmas dan importes exactos con el parche; importes distintos o ilegibles => NO se firma/envia')
+
+
+# ====================================================================================================== v25 (4-Dic, /code-review medium sobre la guarda v24): ErrImportesFirma => BLOCKED, preflight ejerce la guarda, 5,0 tambien, Decimal exacto. 0 red, 0 ordenes
+def test_v25_importes_esperados_decimal_exacto_y_failclosed_y_una_sola_formula():
+    for z in C.sizes_firma(_cfg_firma()) + [5.0]:                                                                                         # Decimal == la formula entera en centimos (precio 0,01 x size en centimos), sin pasar por float*1e6
+        c = int(round(z * 100)); assert C.importes_esperados(0.01, z) == (str(c * 100), str(c * 10000)), z
+    assert C.importes_esperados(0.01, 5.02) == ('50200', '5020000') and C.importes_esperados(0.02, 5.0) == ('100000', '5000000')
+    for mal in ((0.01234567, 5.0), (0.01, 5.0000001)):                                                                                       # no entero en micro-unidades => Invariante (no se firma)
+        try: C.importes_esperados(*mal); assert False, mal
+        except C.Invariante: pass
+    try: C.Config(precio=0.01234567); assert False
+    except C.Invariante: pass                                                                                                             # la Config tampoco admite un precio cuyos importes no sean exactos
+    import pl_sender_real as R2; src = inspect.getsource(R2._esperado_orden); assert 'C.importes_esperados' in src and '1e6' not in src            # _esperado_orden ya no duplica la formula
+    assert R2._esperado_orden(0.01, 5.02, 'T', C.WALLET_DEDICADA, 200, 1000)['makerAmount'] == '50200'
+    assert issubclass(C.ErrImportesFirma, RuntimeError)
+    print('T140 ok [v25]: importes esperados en Decimal exacto (250 tamanos), no entero => Invariante, una sola formula (pl_core)')
+
+def _mal_cliente(TOK):
+    class Mal:                                                                                                                              # firmador roto determinista: importes que no corresponden a ningun size
+        def create_order(s, args, opts): return types.SimpleNamespace(tokenId=str(args.position_id), makerAmount='50100', takerAmount='5020000', expiration='1')
+    return Mal()
+
+
+@_aislar_parche_sdk
+def test_v25_poner_comprueba_tambien_size_5_0_y_lanza_errimportesfirma():
+    TOK2 = '760796952291461483474976008205874557820563377012439155484853465636659003392'
+    ev = _env_real(_mal_cliente(TOK2), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3')))
+    for z in (5.0, 5.02, 7.49):                                                                                                             # 5,0 YA NO esta exento
+        try: ev.poner(TOK2, 0.01, z, 'k', neg_risk=False, expira_s=200); assert False, z
+        except C.ErrImportesFirma as x: assert 'importes firmados' in str(x) and isinstance(x, RuntimeError)
+    VM = C.cargar_vendor('vendor_main'); VM._parchear_redondeo_clob(); eb = _env_real(_cliente_offline(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3')))
+    oid, sg = eb.poner(TOK2, 0.01, 5.0, 'k', neg_risk=False, expira_s=200); assert (str(sg.makerAmount), str(sg.takerAmount)) == ('50000', '5000000')      # con el parche, 5,0 sigue firmando bien
+    print('T141 ok [v25]: la guarda de importes comprueba TODOS los tamanos (5,0 incluido) y lanza ErrImportesFirma')
+
+
+def test_v25_sdk_sin_parche_bloquea_al_primer_slot_sin_enviar_ni_agotar_la_tabla():
+    reloj = RelojVirtual(); S = SenderSim(reloj); P, S, R, M, out = montar('v25blk', cfg=_cfg_firma(), run_id='v25blk', sender=S, reloj=reloj)
+    TOK2 = '760796952291461483474976008205874557820563377012439155484853465636659003392'
+    class SelTodo:                                                                                                                          # selector que acepta cualquier token del mercado simulado (el firmador roto es lo que se prueba)
+        def por_token(self, tok, refrescar=False): return FakeSel('v2', False, (str(tok),)).info
+    ev = _env_real(_mal_cliente(TOK2), SelTodo()); llam = {'n': 0}
+    def colocar(tok, precio, size, clave, neg_risk=None, expira_s=None): llam['n'] += 1; return ev.poner(tok, precio, size, clave, neg_risk=bool(neg_risk), expira_s=expira_s)
+    S.colocar = colocar; st = P.correr()
+    assert st == 'BLOCKED' and llam['n'] == 1 and S.posts_enviados == [] and rows(out, 'intencion') == [], (st, llam, rows(out, 'intencion'))     # PRIMER intento => BLOCKED; ni intencion ni post
+    ks = [r for r in rows(out, 'kill') if r['motivo'] == 'importes_firma_incorrectos']; assert ks and ks[0]['status'] == 'BLOCKED'
+    sal = rows(out, 'saltado'); assert len(sal) == 1 and sal[0]['motivo'].startswith('importes_firma:') and P.kill == 'importes_firma_incorrectos' and any('IMPORTES FIRMADOS' in a for a in P.alertas)
+    inf = json.load(open(os.path.join(out, 'informe_final.json'))); assert inf['status'] == 'BLOCKED' and 'importes_firma' in json.dumps(inf, default=str)
+    print('T142 ok [v25]: SDK sin parche => BLOCKED al primer slot (1 firma, 0 intenciones, 0 posts), con alerta y fila kill; no agota los 249 tamanos')
+
+
+def test_v25_preflight_ejerce_la_guarda_con_firma_de_tamano():
+    import pl_sender_real as R2
+    T0 = 1_790_000_100.0; cfg = _cfg_firma()
+    def mk_get(url, params):
+        if 'clob-markets' in url: return cm_de(url)
+        if 'events' in url:
+            slug = params['slug']; coin = slug.split('-')[0].upper(); ini = int(slug.rsplit('-', 1)[1]); v2 = coin in ('SOL', 'XRP'); ev = gamma_ev(coin, ini, version='v2' if v2 else 'v1'); ev['markets'][0]['negRisk'] = False
+            if v2: ev['markets'][0]['positionIds'] = json.loads(ev['markets'][0]['clobTokenIds'])
+            return [ev]
+        d = dict(bids=[dict(price='0.40', size='10')], asks=[dict(price='0.45', size='20')], min_order_size='5', tick_size='0.01', neg_risk=False)
+        if 'sol-updown' in params['token_id'] or 'xrp-updown' in params['token_id']: d['version'] = 'v2'
+        return d
+    class Cred: api_key, api_secret, api_passphrase = 'K', 'S', 'P'
+    class Firmada:
+        def __init__(s, tok, mk, tk): s.makerAmount, s.takerAmount, s.tokenId, s.maker, s.side, s.signatureType, s.signature, s.expiration = mk, tk, tok, cfg.wallet, 'BUY', 3, '0xf', str(int(T0) + cfg.gtd_expira_s)
+    def fake_env(modo):
+        env = types.SimpleNamespace(wallet=cfg.wallet, M=types.SimpleNamespace(hash_orden=lambda signed, nr: '0x' + 'ab' * 32), cli=types.SimpleNamespace(creds=Cred(), derive_api_key=lambda: Cred(), post_order=None, post_orders=None, create_and_post_order=None, create_and_post_market_order=None))
+        env.enviar = None; env.saldo = lambda: 0.612681; env.abiertas_todas = lambda: []; oid = '0x' + 'ab' * 32; n = []
+        def poner(tok, precio, size, clave, neg_risk=None, expira_s=None):
+            n.append((tok, size)); em, et = C.importes_esperados(precio, size); es_v2 = 'sol-updown' in tok or 'xrp-updown' in tok
+            if modo == 'sano' or (modo == 'roto_solo_v2' and not es_v2) or (modo == 'roto_solo_v1' and es_v2): return oid, Firmada(tok, em, et)
+            if modo.startswith('roto_solo'): return oid, Firmada(tok, '50000', '5000000')                                                    # el mercado roto ignora el size
+            if modo == 'roto_silencioso': return oid, Firmada(tok, '50000', '5000000')                                                   # ignora el size: valido para 5,0 e incorrecto para el resto
+            if modo == 'roto_dudoso': raise C.ErrFirmadorDudoso('neg_risk gamma != selector (cache)')
+            if modo == 'roto_tokenid': raise C.ErrFirmador('la orden firmada no lleva el token_id del mercado')                          # ErrFirmador NO de importes: determinista para todos los tamanos
+            raise C.ErrImportesFirma('importes firmados (x,y) != esperados')
+        env.poner = poner; env.sizes = n; return env
+    chr_ok = lambda: dict(system_time_s=0.05, last_offset_s=0.01, stratum=2, ref_id='65D8456C', leap='Normal', root_dispersion_s=0.001, root_delay_s=0.04)
+    MVx = C.cargar_vendor('mercado_version'); _td, _ho = MVx.typed_data, MVx.hash_orden                                                         # la orden v2 firmada en local (dominio/hash) se prueba en T131; aqui se aisla la tabla de tamanos: stub con restauracion
+    MVx.typed_data = lambda signed, vi: {'domain': {'verifyingContract': MVx.EXCHANGE_V3, 'version': '3'}}; MVx.hash_orden = lambda signed, vi: '0x' + 'ab' * 32
+    try: return _v25_preflight_cuerpo(R2, cfg, mk_get, fake_env, chr_ok, T0)
+    finally: MVx.typed_data, MVx.hash_orden = _td, _ho
+
+
+def _v25_preflight_cuerpo(R2, cfg, mk_get, fake_env, chr_ok, T0):
+    TAB249 = {f'{z:.2f}' for z in C.sizes_firma(cfg)}; TAB247 = {f'{z:.2f}' for z in C.sizes_firma(_cfg_firma(size_firma_min=5.03))}; assert len(TAB249) == 249 and len(TAB247) == 247
+    pf = lambda c, e: R2.preflight(c, True, canal_check=False, get=mk_get, env_factory=lambda _c: e, chrony=chr_ok, ahora=lambda: T0)
+    e_ok = fake_env('sano'); r = pf(cfg, e_ok)
+    assert r['ok'] is True, r['errores']; ft = r['autenticado']['firma_tamano_local']; assert set(ft) == {'v1', 'v2'} and all(set(d) == TAB249 and all(v is True for v in d.values()) for d in ft.values()) and 'error_firma_tamano' not in r['autenticado']
+    firmados = {(('v2' if ('sol-updown' in t or 'xrp-updown' in t) else 'v1'), z) for t, z in e_ok.sizes}; assert {('v1', 5.02), ('v1', 7.49), ('v2', 5.02), ('v2', 7.49)} <= firmados          # la tabla se firma en local sobre un mercado v1 Y uno v2
+    for modo in ('roto_silencioso', 'roto_lanza', 'roto_solo_v2', 'roto_solo_v1'):                                                         # firmador roto (en cualquiera de los 2 mercados) NO pasa el preflight
+        r = pf(cfg, fake_env(modo)); A = r['autenticado']
+        assert r['ok'] is False and A['ok'] is False and any(not all(v is True for v in d.values()) for d in A['firma_tamano_local'].values()) and any('firma_tamano_local' in x for x in r['errores']), (modo, r['errores'])
+    r = pf(cfg, fake_env('roto_lanza')); assert r['errores'] and all(len(x) < 700 for x in r['errores']) and any('primeros' in x for x in r['errores']), [len(x) for x in r['errores']]          # ronda 6: mensaje acotado (conteo + 5 primeros por par), no el dict de 249 x pares
+    r = pf(cfg, fake_env('roto_solo_v2')); assert all(v is True for v in r['autenticado']['firma_tamano_local']['v1'].values()) and not any(r['autenticado']['firma_tamano_local']['v2'].values()), r['autenticado']['firma_tamano_local']          # solo v2 roto: v1 True, v2 False
+    r = pf(cfg, fake_env('roto_lanza')); eft = r['autenticado']['error_firma_tamano']; assert isinstance(eft, dict) and set(eft) == {f'{v}:{z}' for v in ('v1', 'v2') for z in TAB249}     # ronda 9: ErrImportesFirma SIGUE recorriendo todos los tamanos: un error POR (mercado, tamano), sin sobrescribir
+    r = pf(cfg, fake_env('roto_tokenid')); eft = r['autenticado']['error_firma_tamano']; assert r['ok'] is False and set(eft) == {k for v in ('v1', 'v2') for k in (f'{v}:{min(TAB249)}', f'{v}:resto')} and all('omitidos 248' in eft[f'{v}:resto'] for v in ('v1', 'v2')), eft          # ronda 9: ErrFirmador (no de importes) CORTA el par en el primer tamano
+    r = pf(cfg, fake_env('roto_dudoso')); eft = r['autenticado']['error_firma_tamano']; assert r['ok'] is False and set(eft) == {k for v in ('v1', 'v2') for k in (f'{v}:{min(TAB249)}', f'{v}:resto')}, eft          # ronda 10: ErrFirmadorDudoso tambien corta el par
+    cfg2 = _cfg_firma(size_firma_min=5.03); r = pf(cfg2, fake_env('sano')); assert r['ok'] is True and all(set(d) == TAB247 for d in r['autenticado']['firma_tamano_local'].values()), r['autenticado']['firma_tamano_local']     # 5,01/5,02 fuera de la tabla configurada: no se firman
+    mk_malo = lambda url, params: (lambda d: dict(d, tick_size='0.05') if ('book' in url or 'token_id' in params) and ('sol-updown' in params.get('token_id', '') or 'xrp-updown' in params.get('token_id', '')) else d)(mk_get(url, params))        # ningun token v2 con libro/tick ok
+    r = R2.preflight(cfg, True, canal_check=False, get=mk_malo, env_factory=lambda _c: fake_env('sano'), chrony=chr_ok, ahora=lambda: T0); assert r['ok'] is False
+    assert any('sin muestra verificable' in x for x in r['errores']) and not any('1/1' in x or 'primeros' in x and 'sin_muestra' in x for x in r['errores']), r['errores']          # ronda 7: las claves marcadoras no cuentan como tamanos
+    def mk_neg(url, params):                                                                                                               # ETH v1 con neg_risk=True (gamma y libro coherentes): hay un 3.er par (version, neg_risk)
+        r = mk_get(url, params)
+        if 'events' in url and params['slug'].startswith('eth-'): r[0]['markets'][0]['negRisk'] = True
+        if isinstance(r, dict) and 'bids' in r and 'eth-updown' in params.get('token_id', ''): r['neg_risk'] = True
+        return r
+    r = R2.preflight(cfg, True, canal_check=False, get=mk_neg, env_factory=lambda _c: fake_env('sano'), chrony=chr_ok, ahora=lambda: T0); ft = r['autenticado']['firma_tamano_local']
+    assert set(ft) == {'v1', 'v1+neg_risk', 'v2'} and all(set(d) == TAB249 and all(v is True for v in d.values()) for d in ft.values()), (list(ft), r['errores'])          # una muestra por (version, neg_risk)
+    r0 = R2.preflight(C.Config(), True, canal_check=False, get=mk_get, env_factory=lambda c: fake_env('sano'), chrony=chr_ok, ahora=lambda: T0)                  # sin firma de tamano: nada cambia
+    assert 'firma_tamano_local' not in r0['autenticado'], r0['autenticado']
+    print('T143 ok [v25]: preflight con firma de tamano firma en local 5,02/5,06/5,10 y 7,49 en v1 Y v2 y falla con un firmador roto (silencioso, con excepcion, solo v1 o solo v2); errores por (mercado, tamano); sin firma, intacto')
+
+
+def test_v25_invariante_de_importes_esperados_en_poner_tambien_bloquea():
+    TOK2 = '760796952291461483474976008205874557820563377012439155484853465636659003392'
+    class Bien:                                                                                                                              # el cliente firma "bien"; lo que falla es la formula esperada (precio no entero en micro-unidades)
+        def create_order(s, args, opts): return types.SimpleNamespace(tokenId=str(args.position_id), makerAmount='1', takerAmount='1', expiration='1')
+    ev = _env_real(Bien(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3')))
+    try: ev.poner(TOK2, 0.01234567, 5.0, 'k', neg_risk=False, expira_s=200); assert False
+    except C.ErrImportesFirma as x: assert 'no calculables' in str(x)                                                                         # Invariante -> ErrImportesFirma
+    reloj = RelojVirtual(); S = SenderSim(reloj); P, S, R, M, out = montar('v25inv', cfg=_cfg_firma(), run_id='v25inv', sender=S, reloj=reloj)
+    class SelTodo:
+        def por_token(self, tok, refrescar=False): return FakeSel('v2', False, (str(tok),)).info
+    ev2 = _env_real(Bien(), SelTodo()); llam = {'n': 0}
+    def colocar(tok, precio, size, clave, neg_risk=None, expira_s=None): llam['n'] += 1; return ev2.poner(tok, 0.01234567, size, clave, neg_risk=bool(neg_risk), expira_s=expira_s)
+    S.colocar = colocar; st = P.correr()
+    assert st == 'BLOCKED' and llam['n'] == 1 and S.posts_enviados == [] and rows(out, 'intencion') == [], (st, llam)
+    assert P.kill == 'importes_firma_incorrectos' and any('IMPORTES FIRMADOS' in a for a in P.alertas) and rows(out, 'saltado')[0]['motivo'].startswith('importes_firma:')
+    print('T144 ok [v25]: un Invariante de importes_esperados dentro de poner => ErrImportesFirma => BLOCKED al primer slot con alerta (0 posts)')
+
+
+def test_v26_importes_ajustados_a_centimos_y_subcentimo_falla_cerrado():
+    for z in (5.0 + 0.01 * 56, 5.0 + 0.01 * 106, 5.0 + 0.01 * 114, 7.49):                                                                   # floats de aritmetica: 5.069999999999999 etc.
+        c = int(round(z * 100)); assert C.importes_esperados(0.01, z) == (str(c * 100), str(c * 10000)), z
+    assert 5.0 + 0.01 * 56 != 5.56 and C.importes_esperados(0.01, 5.0 + 0.01 * 56) == ('55600', '5560000')
+    assert C.importes_esperados(0.03 - 0.02, 5.0) == ('50000', '5000000')                                                                  # precio 0.009999999999999998 -> 0,01
+    for mal in ((0.01, 5.001), (0.01, 5.0000001), (0.0105, 5.0), (0.01, 5.015)):                                                           # de verdad sub-centimo => Invariante
+        try: C.importes_esperados(*mal); assert False, mal
+        except C.Invariante: pass
+    print('T145 ok [v26]: importes ajustados a centimos (5.0+0.01*56 = 5.5600000000000005, 0.03-0.02 validos); sub-centimo falla cerrado')
+
+
+def test_v26_firmador_incoherente_tokenid_y_neg_risk_bloquean_igual():
+    def correr(nombre, mk_env, neg):
+        reloj = RelojVirtual(); S = SenderSim(reloj); P, S, R, M, out = montar(nombre, cfg=_cfg_firma(), run_id=nombre, sender=S, reloj=reloj); ev = mk_env(); llam = {'n': 0}
+        def colocar(tok, precio, size, clave, neg_risk=None, expira_s=None): llam['n'] += 1; return ev.poner(tok, precio, size, clave, neg_risk=neg, expira_s=expira_s)
+        S.colocar = colocar; st = P.correr(); return st, llam, P, out, S
+    class SelTodo:
+        def por_token(self, tok, refrescar=False): return FakeSel('v2', False, (str(tok),)).info
+    class SDKbueno:                                                                                                                        # importes correctos pero tokenId ajeno
+        def create_order(s, args, opts): em, et = C.importes_esperados(args.price, args.size); return types.SimpleNamespace(tokenId='999', makerAmount=em, takerAmount=et, expiration='1')
+    st, llam, P, out, S = correr('v26tok', lambda: _env_real(SDKbueno(), SelTodo()), False)
+    assert st == 'BLOCKED' and llam['n'] == 1 and S.posts_enviados == [] and P.kill == 'firmador_incoherente' and P.cnt['bloqueos_firmador'] == 1 and P.cnt['saltados_firma'] == 0 and rows(out, 'saltado')[0]['motivo'].startswith('firmador:'), (st, llam, P.kill)
+    st, llam, P, out, S = correr('v26neg', lambda: _env_real(SDKbueno(), SelTodo()), True)                                                 # gamma dice neg_risk=True, el selector False
+    assert st != 'BLOCKED' and llam['n'] > 3 and P.kill in (None, 'slots_agotados') and S.posts_enviados == [] and P.cnt['firmador_dudoso'] == llam['n'] and P.cnt['bloqueos_firmador'] == 0 and 0 < sum('FIRMADOR DUDOSO' in x for x in P.alertas) < llam['n'] // 10, (st, llam, P.kill, len(P.alertas))          # ronda 10: neg_risk dudoso SALTA el slot (como v24) y NUNCA bloquea; alerta una vez por token
+    for cls in (C.ErrFirmador, C.ErrImportesFirma): assert issubclass(cls, RuntimeError)
+    assert issubclass(C.ErrImportesFirma, C.ErrFirmador)
+    print('T146 ok [v26 r10]: tokenId ajeno => ErrFirmador => BLOCKED al primer slot; neg_risk incoherente => ErrFirmadorDudoso: salta y cuenta, nunca bloquea')
+
+
+def test_v26_aislar_parche_restaura_y_borra_nombres_nuevos():
+    from py_clob_client_v2.order_builder import helpers as _h
+    orig = _h.round_normal; orig_rd = _h.round_down; nombre_antes = _h.round_down; delattr(_h, 'round_normal')                                                        # el nombre NO existia antes de la funcion decorada
+    try:
+        @_aislar_parche_sdk
+        def f(): _h.round_normal = lambda *a: 0; _h.round_down = lambda *a: 0                                                               # el 'parche' crea uno ausente y pisa uno existente
+        f(); assert not hasattr(_h, 'round_normal') and _h.round_down is nombre_antes                                                       # el ausente se BORRA, el existente se restaura
+    finally: _h.round_normal = orig; _h.round_down = orig_rd
+    print('T147 ok [v26]: _aislar_parche_sdk borra los nombres nuevos y restaura los existentes')
+
+
+def test_v26_poner_firma_el_valor_ajustado_a_centimos():
+    TOK2 = '760796952291461483474976008205874557820563377012439155484853465636659003392'; vistos = []; z = 5.0 + 0.01 * 56; assert z != 5.56
+    class Espia:
+        def create_order(s, args, opts): vistos.append((args.price, args.size)); em, et = C.importes_esperados(args.price, args.size); return types.SimpleNamespace(tokenId=str(args.position_id), makerAmount=em, takerAmount=et, expiration='1')
+    MVx = C.cargar_vendor('mercado_version'); ho = MVx.hash_orden; MVx.hash_orden = lambda signed, info: '0x' + 'ab' * 32                              # el espia no es un dataclass: el hash no es lo probado aqui
+    try:
+        ev = _env_real(Espia(), FakeSel('v2', False, (TOK2, TOK2[:-1] + '3'))); ev.poner(TOK2, 0.01, z, 'k', neg_risk=False, expira_s=200)
+        assert vistos == [(0.01, 5.56)] and repr(vistos[0][1]) == '5.56', vistos                                                              # el SDK recibe 5.56, no 5.5600000000000005
+        try: ev.poner(TOK2, 0.01, 5.001, 'k', neg_risk=False, expira_s=200); assert False
+        except C.ErrImportesFirma: pass
+        assert len(vistos) == 1                                                                                                              # sub-centimo: se rechaza ANTES de firmar
+    finally: MVx.hash_orden = ho
+    print('T148 ok [v26]: poner firma round(size, 2) (5.5600000000000005 -> 5.56) y rechaza el sub-centimo antes de firmar')
+
+
+def test_v26_manifiesto_sin_version_envio_manual_y_latencias_vigentes_no_la_usa():
+    import importlib.util
+    assert not hasattr(C, 'VERSION_ENVIO') and C.VERSION.startswith('paquete_l_v')                                                          # ronda 12: la etiqueta manual ya no existe (manda sha_camino_envio + registro)
+    P, S, R, M, out = montar('v26env'); P.correr(); m = json.load(open(os.path.join(out, 'run_manifest.json'))); assert m['version'] == C.VERSION and 'version_envio' not in m and m['sha_camino_envio'] == C.sha_camino_envio() and len(m['sha_camino_envio']) == 64 and C.sha_camino_envio() != C.sha_codigo()
+    spec = importlib.util.spec_from_file_location('latencias_vigentes_t', os.path.join(os.path.dirname(H.rstrip('/')), '..', 'exp5bis_27nov', 'latencias_vigentes.py')); LV = importlib.util.module_from_spec(spec); spec.loader.exec_module(LV)
+    assert not hasattr(LV, 'version_envio_vigente')
+    d = os.path.join(TMP, 'v26lat'); os.makedirs(d, exist_ok=True)
+    json.dump(dict(run_id='r', version='paquete_l_v26', sha_camino_envio='a' * 64), open(os.path.join(d, 'run_manifest.json'), 'w')); mm = LV.meta_run(d); assert mm['version'] == 'paquete_l_v26' and 'version_envio' not in mm and mm['sha_camino_envio'] == 'a' * 64
+    print('T149 ok [v26 r12]: sin VERSION_ENVIO/version_envio: el manifiesto lleva version y sha_camino_envio; latencias_vigentes ya no tiene version_envio_vigente')
+
+
+def test_v26_nan_inf_son_invariante():
+    for mal in ((0.01, float('nan')), (0.01, float('inf')), (float('nan'), 5.0), (float('-inf'), 5.0), (0.01, True), (0.01, '5')):
+        try: C.importes_esperados(*mal); assert False, mal
+        except C.Invariante: pass
+    for kw in (dict(precio=float('nan')), dict(size=float('nan')), dict(size=float('inf')), dict(firma_tamano=True, size_firma_max=float('nan'))):
+        try: C.Config(**kw); assert False, kw
+        except C.Invariante: pass
+    print('T150 ok [v26]: NaN/inf/bool/str => Invariante en importes_esperados y en Config')
+
+
+def _poner_con_sel(sel, neg=False, tok='760796952291461483474976008205874557820563377012439155484853465636659003392'):
+    MVx = C.cargar_vendor('mercado_version'); ho = MVx.hash_orden; MVx.hash_orden = lambda signed, info: '0x' + 'ab' * 32
+    class Esp:
+        def create_order(s, args, opts): em, et = C.importes_esperados(args.price, args.size); return types.SimpleNamespace(tokenId=str(args.position_id), makerAmount=em, takerAmount=et, expiration='1')
+    try: return _env_real(Esp(), sel).poner(tok, 0.01, 5.02, 'k', neg_risk=neg, expira_s=200)
+    finally: MVx.hash_orden = ho
+
+
+def test_v26_neg_risk_desajuste_es_dudoso_sin_red_y_errversion_transitoria_salta():
+    MV = C.cargar_vendor('mercado_version'); TOK2 = '760796952291461483474976008205874557820563377012439155484853465636659003392'; T = (TOK2, TOK2[:-1] + '3')
+    class SelRancio:                                                                                                                         # la cache dice neg_risk=True; gamma dice False
+        def __init__(s): s.llam = []
+        def por_token(s, tok, refrescar=False): s.llam.append(refrescar); return FakeSel('v2', True, T).info
+    s1 = SelRancio()
+    try: _poner_con_sel(s1, neg=False); assert False
+    except C.ErrFirmadorDudoso as x: assert not isinstance(x, C.ErrFirmador) and s1.llam == [False], s1.llam                                  # ronda 9: UNA lectura (cache), NUNCA refrescar=True dentro de poner
+    class SelTok:
+        def por_token(s, tok, refrescar=False): assert not refrescar; raise MV.ErrVersion('token_no_pertenece_al_mercado')
+    try: _poner_con_sel(SelTok()); assert False
+    except C.ErrFirmadorDudoso: pass
+    class SelRed:
+        def por_token(s, tok, refrescar=False): raise MV.ErrVersion('gamma_por_token_fallo:ConnectionError')
+    try: _poner_con_sel(SelRed()); assert False
+    except (C.ErrFirmador, C.ErrFirmadorDudoso): assert False, 'ErrVersion transitoria no debe bloquear ni contar como dudosa'
+    except MV.ErrVersion: pass                                                                                                               # transitoria: se propaga (salta solo el slot)
+    print('T151 ok [v26 r9]: neg_risk/token incoherente => ErrFirmadorDudoso (sin relectura de red dentro de poner); otras ErrVersion siguen siendo "saltar"')
+
+
+def test_v26_post_slot_redondea_size_una_vez_para_ledger_orden_y_firma():
+    z = 5.0 + 0.01 * 56; P, S, R, M, out = montar('v26sz', cfg=_cfg_firma(), run_id='v26sz'); P._size_firma = lambda clave: (0, z)
+    P.correr(); I = rows(out, 'intencion'); assert I and all(r['size'] == 5.56 and repr(r['size']) == '5.56' for r in I) and all(r['importes_esperados'] == ['55600', '5560000'] for r in I), [r['size'] for r in I][:3]
+    assert all(o.size == 5.56 for o in P.ordenes.values()) and all(repr(o['size']) == '5.56' for o in S.ordenes.values())
+    print('T152 ok [v26]: post_slot redondea size a centimos una vez (ledger, Orden y firma = 5.56)')
+
+
+def test_v26_v1_poner_sin_red_neg_risk_dudoso_y_tokenid_v1():
+    TOK1 = '58780799662024926590541468129714199482400624934641804631714062588511334565070'; T = (TOK1, TOK1[:-1] + '1'); MVx = C.cargar_vendor('mercado_version'); ho = MVx.hash_orden; MVx.hash_orden = lambda signed, info: '0x' + 'ab' * 32
+    class Cli:
+        host = 'http://h'
+        def __init__(s, tid=None, nr=True): s.llam = 0; s.tid = tid; s.nr = nr
+        def get_neg_risk(s, tok): return s.nr
+        def _get(s, *a, **k): s.llam += 1; raise AssertionError('poner no hace red')                                                       # ronda 9: ni GET /neg-risk
+        def create_order(s, args, opts): em, et = C.importes_esperados(args.price, args.size); return types.SimpleNamespace(tokenId=(s.tid or str(args.token_id)), makerAmount=em, takerAmount=et, expiration='1')
+    def env(cli, sel=None):
+        e = _env_real(cli, sel or FakeSel('v1', False, T)); e.M = types.SimpleNamespace(hash_orden=lambda signed, nr: '0x' + 'ab' * 32); return e
+    try:
+        c = Cli(nr=True)
+        try: env(c).poner(TOK1, 0.01, 5.02, 'k', neg_risk=False, expira_s=200); assert False                                               # cliente dice True, gamma False: dudoso, sin red
+        except C.ErrFirmadorDudoso as x: assert 'cache' in str(x) and c.llam == 0
+        c2 = Cli(nr=False); oid, sg = env(c2).poner(TOK1, 0.01, 5.02, 'k', neg_risk=False, expira_s=200); assert oid and c2.llam == 0          # coherente: firma
+        try: env(Cli(tid='999', nr=False)).poner(TOK1, 0.01, 5.02, 'k', neg_risk=False, expira_s=200); assert False                         # tokenId ajeno TAMBIEN en v1: determinista
+        except C.ErrFirmador as x: assert 'token_id' in str(x) and not isinstance(x, C.ErrFirmadorDudoso)
+    finally: MVx.hash_orden = ho
+    print('T153 ok [v26 r9]: v1: neg_risk gamma != cliente => ErrFirmadorDudoso SIN red; tokenId ajeno en v1 => ErrFirmador')
+
+
+def test_v26_sha_camino_envio_cubre_pl_sender_real_y_sdk():
+    import shutil
+    base = os.path.join(TMP, 'v26camino'); shutil.rmtree(base, ignore_errors=True); os.makedirs(base + '/vendor')
+    for f in C.ENVIO_FICHEROS + ('vendor/VENDOR_HASHES.json',): shutil.copy(H + f, base + '/' + f)
+    h0 = C.sha_camino_envio(base + '/'); assert h0 == C.sha_camino_envio(H) and 'pl_sender_real.py' in C.ENVIO_FICHEROS
+    for nm in ('pl_core.py', 'paquete_l.py', 'pl_sender.py'):                                                                                   # ronda 11: TODOS los .py de paquete_l entran
+        assert nm in C.ENVIO_FICHEROS; q = base + '/' + nm; t0 = open(q).read(); open(q, 'w').write(t0 + '\n# x\n'); assert C.sha_camino_envio(base + '/') != h0, nm; open(q, 'w').write(t0)
+    ps = base + '/pl_sender_real.py'; txt = open(ps).read(); open(ps, 'w').write(txt + '\n# x\n'); assert C.sha_camino_envio(base + '/') != h0; open(ps, 'w').write(txt)          # pl_sender_real entra
+    vm = base + '/vendor/mercado_version.py'; txt = open(vm).read(); open(vm, 'w').write(txt + '\n# x\n'); assert C.sha_camino_envio(base + '/') != h0; open(vm, 'w').write(txt)
+    vh = base + '/vendor/VENDOR_HASHES.json'; d = json.load(open(vh)); k = next(k for k in d['copias'] if k.startswith('sdk122/')); d['copias'][k]['sha256_copia'] = '0' * 64; json.dump(d, open(vh, 'w')); assert C.sha_camino_envio(base + '/') != h0          # el SDK vendorizado entra (via sus hashes)
+    d2 = json.load(open(H + 'vendor/VENDOR_HASHES.json')); d2['creado_utc'] = 'otra'; json.dump(d2, open(vh, 'w')); assert C.sha_camino_envio(base + '/') == h0                     # solo los hashes del SDK, no timestamps
+    print('T155 ok [v26 r7]: sha_camino_envio cubre todos los .py de paquete_l, los 4 vendor y los hashes del SDK sdk122 (no los timestamps)')
+
+
+def test_v26_r10_dudosos_saltan_cuentan_alertan_una_vez_por_token_y_no_bloquean():
+    class SelTodo:
+        def por_token(self, tok, refrescar=False): return FakeSel('v2', False, (str(tok),)).info
+    class SDKbueno:
+        def create_order(s, args, opts): em, et = C.importes_esperados(args.price, args.size); return types.SimpleNamespace(tokenId=str(args.position_id), makerAmount=em, takerAmount=et, expiration='1')
+    reloj = RelojVirtual(); S = SenderSim(reloj); P, S, R, M, out = montar('r10d', cfg=_cfg_firma(), run_id='r10d', sender=S, reloj=reloj); ev = _env_real(SDKbueno(), SelTodo()); orig = S.colocar; n = {'i': 0}
+    def colocar(tok, precio, size, clave, neg_risk=None, expira_s=None):
+        n['i'] += 1
+        if n['i'] <= 8: return ev.poner(tok, precio, size, clave, neg_risk=True, expira_s=expira_s)                                         # gamma True frente a selector False => dudoso (8 seguidos)
+        return orig(tok, precio, size, clave, neg_risk=neg_risk, expira_s=expira_s)
+    S.colocar = colocar; st = P.correr()
+    assert P.cnt['firmador_dudoso'] == 8 and not any(k == 'firmador_incoherente' for k in P.kills) and P.cnt['intenciones'] > 0 and st != 'BLOCKED', (st, dict(P.cnt), P.kill)          # 8 seguidos NO bloquean (v24: saltar)
+    dud = [r for r in rows(out, 'saltado') if str(r.get('motivo', '')).startswith('firmador_dudoso')]; assert len(dud) == 8
+    assert 0 < sum('FIRMADOR DUDOSO' in a for a in P.alertas) <= len(set(r['clave'] for r in dud)) and sum('FIRMADOR DUDOSO' in a for a in P.alertas) < 8, P.alertas          # una alerta por token, no por slot
+    print('T156 ok [v26 r10]: firmador dudoso salta, cuenta, deja fila de ledger y alerta una vez por token; 8 seguidos no bloquean')
+
+
+def test_v26_r9_firmador_en_fase_b_no_pisa_el_complete_de_la_fase_a():
+    cfg = C.Config(fase_b_max_rellenos=2, fase_b_ordenes=8); reloj = RelojVirtual(); M = MercadosSim(reloj, down_barato=True, barato_vida_max_s=100.0); P, S, R, M, out = montar('r9fb', cfg=cfg, reloj=reloj, mercados=M); orig = S.colocar
+    def colocar(tok, precio, size, clave, neg_risk=None, expira_s=None):
+        if int(clave.rsplit('|s', 1)[1]) >= 1000: raise C.ErrImportesFirma('importes firmados (x,y) != esperados (a,b)')                      # solo la fase B (slots 1000+)
+        return orig(tok, precio, size, clave, neg_risk=neg_risk, expira_s=expira_s)
+    S.colocar = colocar; st = P.correr(); inf = json.load(open(out + '/informe_final.json'))
+    assert st == 'COMPLETE' and str(inf['fase_b']['fin']).startswith('firmador_en_fase_b') and not [r for r in rows(out, 'kill') if r['status'] == 'BLOCKED'] and P.cnt['bloqueos_firmador'] >= 1 and any('IMPORTES' in a for a in P.alertas), (st, inf['motivo'], inf['fase_b'], rows(out, 'kill'))
+    assert inf['firmador_roto_en_fase_b'] is True and rows(out, 'alerta_firmador_fase_b')[0]['motivo'] == 'importes_firma_incorrectos'          # ronda 10: fila de ledger no benigna + campo en informe_final
+    print('T157 ok [v26 r10]: un ErrFirmador en fase B termina la fase B (fin firmador_en_fase_b), alerta, escribe alerta_firmador_fase_b + firmador_roto_en_fase_b=true y el run conserva el COMPLETE de la A')
+
+
+def test_v26_r8_paquete_calcula_los_sha_una_vez():
+    src = open(H + 'paquete_l.py').read(); assert src.count('C.sha_codigo()') == 2 and src.count('C.sha_camino_envio()') == 1 and 'self._sha_codigo' in src          # 1 en __init__ + 1 en main (exigir_confirmacion); camino: solo __init__
+    print('T158 ok [v26 r8]: sha_codigo/sha_camino_envio se calculan en __init__ y se reutilizan')
+
+
+def test_v26_r10_sha_camino_envio_ilegible_no_revienta_y_cambia_el_sha():
+    import shutil
+    base = os.path.join(TMP, 'v26ileg'); shutil.rmtree(base, ignore_errors=True); os.makedirs(base + '/vendor')
+    for f in C.ENVIO_FICHEROS + ('vendor/VENDOR_HASHES.json',): shutil.copy(H + f, base + '/' + f)
+    h0 = C.sha_camino_envio(base + '/'); os.remove(base + '/vendor/envio_real.py'); os.mkdir(base + '/vendor/envio_real.py')                    # un directorio donde se espera el fichero: open() => IsADirectoryError (OSError)
+    h1 = C.sha_camino_envio(base + '/'); assert h1 != h0 and len(h1) == 64
+    print('T159 ok [v26 r10]: un fichero ilegible del camino de envio da un sha distinto (marcador <ilegible:...>) sin reventar')
+
+
+def test_v26_r11_error_previo_a_firmar_no_quema_k_y_300_slots_dudosos_no_agotan_la_tabla():
+    class SelTodo:
+        def por_token(self, tok, refrescar=False): return FakeSel('v2', False, (str(tok),)).info
+    class SDKbueno:
+        def create_order(s, args, opts): em, et = C.importes_esperados(args.price, args.size); return types.SimpleNamespace(tokenId=str(args.position_id), makerAmount=em, takerAmount=et, expiration='1')
+    cfg = _cfg_firma(max_ordenes=220); reloj = RelojVirtual(); S = SenderSim(reloj); P, S, R, M, out = montar('r11k', cfg=cfg, run_id='r11k', sender=S, reloj=reloj); ev = _env_real(SDKbueno(), SelTodo()); n = {'i': 0}
+    def colocar(tok, precio, size, clave, neg_risk=None, expira_s=None): n['i'] += 1; return ev.poner(tok, precio, size, clave, neg_risk=True, expira_s=expira_s)          # TODOS dudosos (token viejo)
+    S.colocar = colocar; st = P.correr()
+    assert n['i'] >= 300 and P.cnt['firmador_dudoso'] == n['i'] and not P.k_quemados and st in ('PARTIAL', 'COMPLETE', 'BLOCKED') and P.kill in (None, 'slots_agotados'), (st, n['i'], P.kill, len(P.k_quemados))
+    assert all(r.get('k_firma') is None for r in rows(out, 'saltado')) and P._size_firma('x')[0] == 0                                          # el k vuelve a la tabla: sigue siendo el 0
+    # excepcion previa a firmar (RuntimeError de poner: neg_risk ausente) tambien marcada y sin quemar; una posterior a create_order SI quema
+    e1 = _env_real(SDKbueno(), SelTodo())
+    try: e1.poner('t', 0.01, 5.02, 'k', neg_risk=None, expira_s=200); assert False
+    except RuntimeError as x: assert getattr(x, '_pre_firma', False) is True
+    R2 = __import__('pl_sender_real'); sr = R2.SenderReal(types.SimpleNamespace(poner=lambda *a, **k: (_ for _ in ()).throw(AssertionError('no debia firmar'))), None, None, None, os.path.join(TMP, 'evid_r12'))          # ronda 12: las comprobaciones previas de `colocar` (neg_risk None, expira_s) tambien llevan _pre_firma
+    for kw in (dict(neg_risk=None, expira_s=200), dict(neg_risk=False, expira_s=10)):
+        try: sr.colocar('T', 0.01, 5.02, 'k', **kw); assert False
+        except RuntimeError as x: assert getattr(x, '_pre_firma', False) is True, kw
+    print('T160 ok [v26 r11]: errores previos a create_order (dudoso, neg_risk ausente...) llevan _pre_firma, no queman k ni escriben k_firma; 300+ slots dudosos no agotan la tabla')
 
 
 if __name__ == '__main__':

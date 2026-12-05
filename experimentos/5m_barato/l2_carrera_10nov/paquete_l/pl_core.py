@@ -17,7 +17,20 @@ def exigir(cond, msg):
     if not cond: raise Invariante(msg)
 
 
-VERSION = 'paquete_l_v24'                                 # v24 (28-Nov, REDTEAM A): firma de tamano por intencion; v16 (13-Nov): 14o /code-review (3 hallazgos + pasada corta); invalida cualquier confirmacion escrita para v2..v15
+class ErrFirmador(RuntimeError):
+    """Error DETERMINISTA del firmador/parametros de firma (importes, tokenId/position_id, neg_risk incoherentes): reintentar el siguiente slot daria lo mismo. El orquestador NO salta y sigue: BLOCKED al primero. Subclase de RuntimeError."""
+
+
+class ErrFirmadorDudoso(RuntimeError):
+    """Desajuste de neg_risk / mercado que PUEDE venir de una cache vieja (selector de version o cliente): NO es ErrFirmador. `poner` no hace red para aclararlo; `post_slot` SALTA el slot (como v24), lo cuenta (`firmador_dudoso`), lo anota en el ledger y alerta una vez por token. NUNCA bloquea el run."""
+
+
+class ErrImportesFirma(ErrFirmador):
+    """Los importes (makerAmount/takerAmount) de una orden FIRMADA no son los esperados para su size (p. ej. SDK sin el parche de redondeo exacto). Firmador roto DETERMINISTA: el orquestador no puede
+    'saltar y seguir' (agotaria la tabla de tamanos sin enviar y sin alarma): bloquea el run (BLOCKED) al primer caso. Subclase de RuntimeError (compatibilidad con quien capture RuntimeError)."""
+
+
+VERSION = 'paquete_l_v26'                                 # v26 (4-Dic): review #3 (importes ajustados a centimos, ErrFirmador para tokenId/neg_risk incoherentes, preflight por mercado verificado); v25 (4-Dic): /code-review de la guarda de importes v24 (ErrImportesFirma => BLOCKED, preflight firma en local la tabla COMPLETA (249 tamanos) sobre un mercado de muestra por version, Decimal exacto, 5,0 tambien comprobado); invalida cualquier confirmacion escrita para v24; v24 (28-Nov, REDTEAM A): firma de tamano por intencion; v16 (13-Nov): 14o /code-review (3 hallazgos + pasada corta); invalida cualquier confirmacion escrita para v2..v15
 WALLET_DEDICADA = '0x659a40FF9920fEBc5a66836213040924343d297F'
 COINS = ('BTC', 'ETH', 'SOL', 'XRP')
 FALLBACK_DIR = '/tmp'                                       # v4 (hallazgo 10): si el informe final no se puede escribir en el out, se deja aqui (y en stderr)
@@ -91,6 +104,7 @@ class Config:
         if self.firma_tamano:
             exigir(self.size < self.size_firma_min <= self.size_firma_max and abs(self.size_firma_min * 100 - round(self.size_firma_min * 100)) < 1e-6 and abs(self.size_firma_max * 100 - round(self.size_firma_max * 100)) < 1e-6, 'firma de tamano: limites fuera de rango o no multiplos de 0,01')
             exigir(self.max_ordenes <= len(sizes_firma(self)), 'firma de tamano: menos tamanos distintos que max_ordenes (k no seria unico por run)')
+        for _z in sizes_firma(self): importes_esperados(self.precio, _z)                       # v25: precio y TODOS los tamanos dan importes enteros exactos (si no, Invariante al construir la config)
         exigir(self.fase_b_tope_usd <= self.perdida_dura, 'tope fase B > perdida dura')
         exigir(0 < self.tol_saldo_usd < self.precio, 'tolerancia de saldo >= 1 share: no veria un relleno minimo')
         exigir(self.fase_b_min_vida_s > 0 and self.fase_b_espera_s > 0, 'fase B: vida minima/espera > 0')
@@ -120,8 +134,19 @@ def tabla_firma(cfg, run_id):
 
 
 def importes_esperados(precio, size):
-    """(makerAmount, takerAmount) esperados de un BUY limit a `precio` de `size` acciones, en micro-unidades (6 decimales), como STRINGS exactos (misma formula que pl_sender_real._esperado_orden)."""
-    return str(int(round(precio * size * 1e6))), str(int(round(size * 1e6)))
+    """(makerAmount, takerAmount) esperados de un BUY limit a `precio` de `size` acciones, en micro-unidades (6 decimales), como STRINGS exactos. v25 (review): aritmetica DECIMAL exacta sobre la
+    representacion corta del float (str), sin round(float*1e6). Fail-closed: si el producto no es un entero de micro-unidades (precio/size con >2 decimales que no cuadran) => Invariante (no se firma ni se envia);
+    con precio y size en centimos (tick 0,01, firma de tamano) el producto es SIEMPRE entero, asi que no cambia ningun caso valido. v26: el float puede venir de aritmetica (5.0+0.01*56 = 5.5600000000000005): se ajusta a CENTIMOS
+    (|x*100 - round(x*100)| < 1e-6, si no Invariante) y ESE valor `round(x, 2)` es el que `EnvioPaquete.poner` firma, de modo que firmado y esperado salen del mismo numero. Unica fuente: `pl_sender_real._esperado_orden` y la guarda de `poner` la llaman."""
+    import math
+    from decimal import Decimal
+    def cent(x):                                                                                      # v26: el float puede venir de aritmetica (5.0+0.01*7 = 5.069999999999999): se ajusta a CENTIMOS si esta a < 1e-6 de uno; lo que de verdad es sub-centimo falla cerrado
+        exigir(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x), f'importes: valor no finito o no numerico (precio={precio} size={size})')         # v26: NaN/inf => Invariante (nunca llega a round/Decimal)
+        exigir(abs(x * 100 - round(x * 100)) < 1e-6, f'importes: valor sub-centimo (precio={precio} size={size})')
+        return Decimal(str(round(x, 2)))
+    p, z = cent(precio), cent(size); m = p * z * 1000000; t = z * 1000000
+    exigir(m == m.to_integral_value() and t == t.to_integral_value(), f'importes no enteros en micro-unidades para precio={precio} size={size}')
+    return str(int(m)), str(int(t))
 
 
 FICHEROS_CODIGO = ('pl_core.py', 'pl_sender.py', 'pl_sender_real.py', 'paquete_l.py')
@@ -199,6 +224,23 @@ def liberar_locks(fds):
     for fd in (fds or []):
         try: os.close(fd)
         except OSError: pass
+
+
+ENVIO_FICHEROS = FICHEROS_CODIGO + ('vendor/vendor_main.py', 'vendor/cancel_evidencia.py', 'vendor/envio_real.py', 'vendor/mercado_version.py')     # CAMINO DE ENVIO (ronda 11, CONSERVADOR): TODO el codigo de paquete_l (pl_core, pl_sender, pl_sender_real, paquete_l) + lo vendorizado que firma/transporta (vendor_main, cancel_evidencia, envio_real, mercado_version) y, aparte, los hashes del SDK vendorizado sdk122 (`hashes_sdk`, que `mercado_version.cargar_sdk` verifica byte a byte). Cualquier cambio de codigo cambia este sha y exige A/B (`requiere_ab` en latencias_vigentes); los runs v26 son `requiere_ab` POR DISENO. No incluye tests ni los scripts de la puerta (p1b_v26/, que cubre el diff del gate).
+
+
+def sha_camino_envio(base=HERE):
+    """sha256 del camino de envio: `ENVIO_FICHEROS` (esquema nombre\\0bytes\\0 como `sha_codigo`) + los hashes del SDK vendorizado (`hashes_sdk`: {ruta: sha256}, ordenados). Va en el run_manifest (`sha_camino_envio`); `exp5bis_27nov/latencias_vigentes.evalua_guardas` lo busca en `latencias_versiones/caminos_validados.json` (1.a entrada = referencia v24, commit 13d9499d802) y marca 'requiere_ab' si no esta."""
+    h = hashlib.sha256()
+    for n in ENVIO_FICHEROS:
+        p = base + n
+        try: b = open(p, 'rb').read() if os.path.exists(p) else b'<falta>'
+        except OSError as e: b = b'<ilegible:' + type(e).__name__.encode() + b'>'                      # ronda 10: un fichero ilegible NO revienta el constructor; el sha sale distinto de los validados => `requiere_ab` (fail-closed en la guarda)
+        h.update(n.encode() + b'\0' + b + b'\0')
+    try: sdk = json.dumps(sorted(hashes_sdk(base).items())).encode()
+    except Exception: sdk = b'<falta>'
+    h.update(b'sdk122\0' + sdk + b'\0')
+    return h.hexdigest()
 
 
 def sha_codigo(base=HERE):

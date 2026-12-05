@@ -20,12 +20,11 @@ INFORMES_13NOV = ('ensayo_real_B2', 'ensayo_real_B3', 'ensayo_real_B5')
 ANEXOS = ('CONTRATO_5BIS_EXP5B_27nov.ANEXO3_28nov.md', 'CONTRATO_5BIS_EXP5B_27nov.ANEXO4_28nov.md')
 DOCS = '/root/polymarket-research/misiones/5m_barato/docs/'
 MONEDAS = ('BTC', 'ETH', 'SOL', 'XRP')
-VERSION = 'latencias_vigentes_29nov_v4'
-VERSIONES_ACEPTADAS = ('latencias_vigentes_28nov_v1', 'latencias_vigentes_29nov_v2', 'latencias_vigentes_29nov_v3', VERSION)      # v1-v3 solo se LEEN (archivadas e intocables); la VIGENTE/escrita es VERSION = v4
+VERSION = 'latencias_vigentes_5dic_v5'
+VERSIONES_ACEPTADAS = ('latencias_vigentes_28nov_v1', 'latencias_vigentes_29nov_v2', 'latencias_vigentes_29nov_v3', 'latencias_vigentes_29nov_v4', VERSION)      # v1-v4 solo se LEEN (archivadas e intocables); la VIGENTE/escrita es VERSION = v5 (5-Dic: camino_envio_ref + sha_camino_envio por run + guardas de firmador)
 SELLO_MOTOR = 'passT_v4'                                              # motor/sello vigente (CLAUDE.md 17-Nov): se registra en la salida; fuentes sin run_manifest/version de envio vigente se rechazan
 EDAD_MAX_DIAS = 14                                                    # ANEXO6 §4: run > 14 d => rechazado (latencia solo de datos reales vigentes, Javi 16-Nov)
 CHRONY_MAX_MS = 5.0
-PL_CORE = '/root/polymarket-research/experimentos/5m_barato/l2_carrera_10nov/paquete_l/pl_core.py'
 VERSIONES_DIR = os.path.join(HERE, 'latencias_versiones')
 SECO_BK = '/root/polymarket-research-datalogs/experimento_h47_seco_BK_ledger.jsonl'
 BRAZOS_NUNCA_CENTRAL = (74.0, 111.0, 119.0, 147.0, 202.0, 1320.0)   # ANEXO6 §4: jamas el central
@@ -161,18 +160,43 @@ def informe_13nov(base=PAQUETE_L_DIR):
 
 
 
-def version_envio_vigente(path=PL_CORE):
-    """VERSION del codigo de ENVIO vigente (pl_core.py::VERSION), leida del texto (no se importa el ejecutor)."""
-    m = re.search(r"^VERSION\s*=\s*'([^']+)'", open(path).read(), re.M)
-    if not m:
-        raise LatenciasInvalidas('no se pudo leer VERSION de pl_core.py')
-    return m.group(1)
-
-
 def censura_de(f, reloj):
     """Cota inferior censurada de una fila no anclada en el reloj 'ex' o 'rx'. Anclas viejas (solo `censura_ms`, en ex) => se usa esa (cota valida y laxa en rx)."""
     v = f.get(f'censura_{reloj}_ms')
     return f['censura_ms'] if v is None else v
+
+
+# 5-Dic (rondas 6-12, red-team M3): el CAMINO DE ENVIO se firma por contenido (`pl_core.sha_camino_envio`: todos los .py de paquete_l, vendor_main, cancel_evidencia, envio_real, mercado_version y los hashes del SDK sdk122); va en el manifiesto de cada run (`sha_camino_envio`).
+# Un run solo es central si su sha esta en el REGISTRO `latencias_versiones/caminos_validados.json` (primera entrada = REFERENCIA v24: los 4 runs v24 comparten codigo_sha CODIGO_SHA_V24 y no llevan el campo; sha de los ficheros del commit 13d9499d802). Si no esta (o no se puede determinar) => 'requiere_ab':
+# bloqueante salvo permite_previo (entonces aviso y PROVISIONAL). Alta de entradas: `ab_camino_envio.py --registrar --aprobado-por NOMBRE`.
+CAMINO_ENVIO_REF_V24 = '480279a13736a615cbe6f25d7f065ba6405c8ca904107b353ad31efb22cc68ca'   # RECALCULADO (ronda 11) con `pl_core.sha_camino_envio` (TODOS los .py de paquete_l: pl_core, pl_sender, pl_sender_real, paquete_l + 4 vendor + hashes del SDK sdk122) sobre los ficheros del commit 13d9499d802 (v24). Nota: el codigo_sha de los 4 runs v24 (CODIGO_SHA_V24) no coincide con ninguna combinacion de blobs de git de paquete_l: la referencia es la del commit, no una prueba byte a byte de lo que corrio.
+NOTA_REF_V24 = ('ACEPTACION EXPLICITA (review #10, 5-Dic): la referencia de camino de envio v24 = sha de los ficheros del commit 13d9499d802 (`pl_core.sha_camino_envio` sobre ese commit: todos los .py de paquete_l + 4 vendor + hashes del SDK; ronda 11). Los runs v24 (30-Nov y 1-Dic) caen entre ese commit y el parche de vendor del 2-Dic; '
+                'verificado por el review #10; suposicion aceptada: arbol limpio en esos runs (su codigo_sha 3f54e3a2... no coincide con ninguna combinacion de blobs de git de paquete_l). Los runs v24 sin campo `sha_camino_envio` heredan esta referencia y llevan el aviso `camino_envio_heredado`; NO pasan a PROVISIONAL.')
+CODIGO_SHA_V24 = '3f54e3a248731f506b63592c562370080f18052eab6ea68b64da10be8a5ae729'
+
+
+CAMINOS_VALIDADOS = os.path.join(VERSIONES_DIR, 'caminos_validados.json')
+_HEX64 = re.compile(r'^[0-9a-f]{64}$')
+
+
+def carga_caminos_validados(path=None):
+    """Entradas VALIDAS del registro de caminos de envio con A/B aprobado ({sha_camino_envio, validado_utc, informe_ab, dp50_ms, aprobado_por, ...}). Fail-closed: fichero ausente/corrupto => []; una entrada sin sha hex64 o sin `aprobado_por` no vacio se ignora."""
+    try:
+        d = json.load(open(path or CAMINOS_VALIDADOS))
+        return [e for e in d.get('entradas', []) if isinstance(e, dict) and _HEX64.match(str(e.get('sha_camino_envio', ''))) and str(e.get('aprobado_por') or '').strip()]
+    except (OSError, ValueError, AttributeError, TypeError):
+        return []
+
+
+def sha_camino_efectivo(meta):
+    """sha del camino de envio de un run: el del manifiesto; sin campo, solo los runs con codigo_sha v24 (conocido) heredan la referencia v24; cualquier otro (v23, v25 sin campo...) => None (indeterminado, fail-closed)."""
+    return meta.get('sha_camino_envio') or (CAMINO_ENVIO_REF_V24 if meta.get('codigo_sha') == CODIGO_SHA_V24 else None)
+
+
+def _ledger_tiene_alerta_firmador(run_dir):
+    """True si el ledger.jsonl del run tiene alguna fila `alerta_firmador_fase_b`. OSError si no se puede leer (el llamante falla cerrado)."""
+    with open(os.path.join(run_dir, 'ledger.jsonl'), 'rb') as f:
+        return any(b'"alerta_firmador_fase_b"' in ln for ln in f)
 
 
 def meta_run(run_dir):
@@ -181,18 +205,23 @@ def meta_run(run_dir):
         m = json.load(open(os.path.join(run_dir, 'run_manifest.json')))
         ch = ((m.get('reloj') or {}).get('chrony') or {})
         try:
-            motivo = (json.load(open(os.path.join(run_dir, 'informe_final.json'))) or {}).get('motivo')            # motivo de parada del run (p. ej. ack_lento_seguidos_1261ms): solo vive en informe_final.json
+            inf_ = json.load(open(os.path.join(run_dir, 'informe_final.json'))) or {}
+            motivo = inf_.get('motivo')                                                                  # motivo de parada del run (p. ej. ack_lento_seguidos_1261ms): solo vive en informe_final.json
+            roto_inf = inf_.get('firmador_roto_en_fase_b') is True                                      # ronda 11: el firmador fallo en fase B (no pisa el COMPLETE de la A): el run queda PROVISIONAL
         except (OSError, ValueError, AttributeError):
-            motivo = None
-        return dict(motivo_final=motivo, run_id=m.get('run_id'), version=m.get('version'), inicio_utc=m.get('inicio_utc'), fin_utc=m.get('fin_utc'), config_sha=m.get('config_sha'), codigo_sha=m.get('codigo_sha'),
+            motivo = None; roto_inf = False
+        try: roto_led = _ledger_tiene_alerta_firmador(run_dir)                                           # ronda 13: SIEMPRE se mira tambien el ledger; roto = informe O ledger
+        except OSError: roto_led = True                                                                  # ledger ilegible: FALLA CERRADO (se asume roto)
+        roto_b = roto_inf or roto_led
+        return dict(motivo_final=motivo, firmador_roto_en_fase_b=roto_b, run_id=m.get('run_id'), version=m.get('version'), inicio_utc=m.get('inicio_utc'), fin_utc=m.get('fin_utc'), config_sha=m.get('config_sha'), codigo_sha=m.get('codigo_sha'), sha_camino_envio=m.get('sha_camino_envio'),
                     chrony_offset_s=ch.get('last_offset_s'), chrony_system_time_s=ch.get('system_time_s'), chrony_ref=ch.get('ref_id'), status_final=m.get('status_final'))
     except (OSError, ValueError, AttributeError):
         return None
 
 
-def evalua_guardas(meta, firma_tamano, hoy, version_vigente, permite_previo=False):
-    """-> (bloqueantes, avisos). BLOQUEANTES (run fuera, fail-closed): sin run_manifest, run COMPLETE no confirmado, > EDAD_MAX_DIAS, chrony fuera de +-5 ms/sin dato, version de envio distinta de la vigente SALVO permite_previo
-    (entonces aviso 'envio_previo': el run entra como PROVISIONAL, nunca como central usable). status_final (29-Nov review 2): COMPLETE/FINALIZADO entran; PARTIAL entra (aviso); BLOCKED con motivo `ack_lento*` ENTRA con aviso (es la cola lenta: excluirlo sesga a la baja);
+def evalua_guardas(meta, firma_tamano, hoy, permite_previo=False, validados=None):
+    """-> (bloqueantes, avisos). BLOQUEANTES (run fuera, fail-closed): sin run_manifest, run COMPLETE no confirmado, > EDAD_MAX_DIAS, chrony fuera de +-5 ms/sin dato, sha del camino de envio que NO esta en `caminos_validados.json` SALVO permite_previo
+    (entonces aviso 'requiere_ab': el run entra como PROVISIONAL, nunca como central usable; ronda 12: la VERSION_ENVIO manual ya no se usa). status_final (29-Nov review 2): COMPLETE/FINALIZADO entran; PARTIAL entra (aviso); BLOCKED con motivo `ack_lento*` ENTRA con aviso (es la cola lenta: excluirlo sesga a la baja); BLOCKED por `firmador_incoherente`/`importes_firma_incorrectos` ENTRA con aviso `bloqueado_por_firmador` y queda PROVISIONAL (nunca central);
     cualquier otro status (BLOCKED por rechazos/firma/reloj, FAILED, ausente) es BLOQUEANTE. AVISO: sin firma de tamano (BTC se excluye aparte)."""
     b, a = [], []
     if meta is None:
@@ -211,6 +240,8 @@ def evalua_guardas(meta, firma_tamano, hoy, version_vigente, permite_previo=Fals
         a.append('run_parcial_objetivo_no_alcanzado')                                        # menos anclas, no sesgo: entra
     elif st == 'BLOCKED' and mot.startswith('ack_lento'):
         a.append(f'bloqueado_por_cola_lenta({mot})')                                          # el run paro PORQUE los acks eran lentos: es cola, no ruido; excluirlo sesga a la baja (ANEXO6 H3: los p50 observados ya son rapidos). Sus anclas ENTRAN y las pendientes cuentan como censuradas
+    elif st == 'BLOCKED' and mot.startswith(('firmador_incoherente', 'importes_firma_incorrectos')):
+        a.append(f'bloqueado_por_firmador({mot[:60]})')                                        # ronda 10: el firmador paro el run: entra con aviso pero PROVISIONAL (run_previo en `construye`: usable_central=False), NUNCA como central
     else:
         b.append(f'status_final_{st}({mot[:60]})')                                           # BLOCKED por rechazos/firma/reloj/saldo, FAILED, None-desconocido...: el run no mide latencia de mercado fiable => fuera (fail-closed)
     off = meta.get('chrony_system_time_s')                                                 # review conf 4: `System time` con signo (como pl_core.reloj_sincronizado y chrony_ms_de_informe); abs solo para la guarda. `last_offset_s` es otra cosa (ultimo ajuste)
@@ -220,8 +251,12 @@ def evalua_guardas(meta, firma_tamano, hoy, version_vigente, permite_previo=Fals
         off_ok = False
     if not off_ok:
         b.append('chrony_fuera_o_sin_dato')
-    if meta.get('version') != version_vigente:
-        (a if permite_previo else b).append(f"envio_previo({meta.get('version')} != {version_vigente})")
+    if meta.get('firmador_roto_en_fase_b'): a.append('firmador_roto_en_fase_b')                  # ronda 11: PROVISIONAL (run_previo en `construye`), nunca central
+    sc = sha_camino_efectivo(meta)
+    if not meta.get('sha_camino_envio') and sc == CAMINO_ENVIO_REF_V24: a.append('camino_envio_heredado')   # ronda 9: run v24 SIN campo en el manifiesto: hereda la referencia (por su codigo_sha), no la midio
+    validados = {e['sha_camino_envio'] for e in carga_caminos_validados()} if validados is None else set(validados)          # ronda 12: registro de huellas validadas (A/B aprobado); la referencia v24 es la 1.a entrada
+    if sc not in validados:
+        (a if permite_previo else b).append(f"requiere_ab(camino_envio {str(sc)[:12]} no esta en caminos_validados.json: A/B con ab_camino_envio.py y --registrar)")       # camino de envio NO validado: A/B antes de mezclar (red-team M3)
     if not firma_tamano:
         a.append('sin_firma_de_tamano')
     return b, a
@@ -244,16 +279,16 @@ def d_det_real(seco=SECO_BK, hold=None):
                 reloj='local monotono del propio proceso (rx del WS -> decision); sin red', limite='run en seco 25-Nov 13:00-13:40Z, sin ordenes reales; no cubre carga de envio real')
 
 
-def construye(ancla_jsons, paquete_dir=PAQUETE_L_DIR, hoy=None, permite_previo=False, version_vigente=None, seco=SECO_BK):
+def construye(ancla_jsons, paquete_dir=PAQUETE_L_DIR, hoy=None, permite_previo=False, seco=SECO_BK, validados=None):
     """ancla_jsons: lista de rutas de salida de ancla_p1b_28nov. -> dict latencias_vigentes (sin sha propio). v2 (29-Nov): guardas fail-closed por run (evalua_guardas), BTC solo con firma de tamano, censuradas contadas (no excluidas),
     `usable_central` = ACEPTADA (censura<=10 %) y sin envio previo; D_det REAL; run_id/fechas/config_sha/chrony por run."""
     hoy = hoy or dt.datetime.now(dt.timezone.utc)
-    version_vigente = version_vigente or version_envio_vigente()
-    anclas_por = collections.defaultdict(lambda: collections.defaultdict(list))        # (tipo,coin)->filas
+    validados = {e['sha_camino_envio'] for e in carga_caminos_validados()} if validados is None else set(validados)
+    anclas_por = collections.defaultdict(lambda: collections.defaultdict(list))        # (provisional, tipo, coin)->filas. Ronda 12: las anclas de runs PROVISIONALES van a su pool aparte (provisional=True), nunca al de runs validados
     fuentes, runs, esp = [], [], collections.defaultdict(int)
     ack = collections.defaultdict(lambda: collections.defaultdict(list))
     clases = collections.defaultdict(lambda: collections.Counter())
-    hold_proc = None; previo_k = collections.defaultdict(bool); btc_firma = False
+    hold_proc = None; previo_motivo = {}; btc_firma = False; ack_excluidos = []
     for j in ancla_jsons:
         A = json.load(open(j))
         fuentes.append(dict(tipo='ancla_p1b_28nov', fichero=j, sha256=sha256_fichero(j), codigo_sha256=A['codigo']['ancla_p1b_28nov_sha256'], sha256_resultado=A['sha256_resultado']))
@@ -262,24 +297,26 @@ def construye(ancla_jsons, paquete_dir=PAQUETE_L_DIR, hoy=None, permite_previo=F
                 runs.append(dict(run=r.get('run'), estado=r.get('estado'), motivo=r.get('motivo')))
                 continue
             rd = os.path.join(paquete_dir, r['run']); meta = meta_run(rd); firma = bool(r['cobertura'].get('firma_tamano'))
-            bloq, avisos = evalua_guardas(meta, firma, hoy, version_vigente, permite_previo)
-            info = dict(run=r['run'], run_id=(meta or {}).get('run_id'), version_envio=(meta or {}).get('version'), inicio_utc=(meta or {}).get('inicio_utc'), fin_utc=(meta or {}).get('fin_utc'), config_sha=(meta or {}).get('config_sha'),
-                        codigo_sha=(meta or {}).get('codigo_sha'), chrony_offset_s=(meta or {}).get('chrony_offset_s'), chrony_system_time_s=(meta or {}).get('chrony_system_time_s'), chrony_ref=(meta or {}).get('chrony_ref'), firma_tamano=firma, sello_motor=SELLO_MOTOR,
+            bloq, avisos = evalua_guardas(meta, firma, hoy, permite_previo, validados)
+            info = dict(run=r['run'], run_id=(meta or {}).get('run_id'), version=(meta or {}).get('version'), inicio_utc=(meta or {}).get('inicio_utc'), fin_utc=(meta or {}).get('fin_utc'), config_sha=(meta or {}).get('config_sha'),
+                        codigo_sha=(meta or {}).get('codigo_sha'), sha_camino_envio=(meta or {}).get('sha_camino_envio'), chrony_offset_s=(meta or {}).get('chrony_offset_s'), chrony_system_time_s=(meta or {}).get('chrony_system_time_s'), chrony_ref=(meta or {}).get('chrony_ref'), firma_tamano=firma, sello_motor=SELLO_MOTOR,
                         intenciones=r['cobertura']['intenciones'], avisos=avisos)
             if bloq:
                 runs.append(dict(info, estado='RECHAZADO_POR_GUARDA', motivos=bloq)); continue
-            run_previo = any(x.startswith('envio_previo') for x in avisos)
+            motivo_prov = next((x.split('(')[0] for x in avisos if x.startswith(('requiere_ab', 'bloqueado_por_firmador', 'firmador_roto_en_fase_b'))), None)
+            run_previo = motivo_prov is not None
             fuentes.append(dict(tipo='ledger_p1b', fichero=os.path.join(rd, 'ledger.jsonl'), sha256=r['entradas']['ledger_sha256']))
             nuse = 0
             for f in r['anclas']:
                 if f['coin'] == 'BTC' and not firma:                  # BTC por Delta 0,01 sin firma de tamano: nunca (ANEXO6 §4)
                     esp[('excl_btc_sin_firma', f['tipo'])] += 1; continue
                 nuse += 1; esp[(f['tipo'], f['coin'])] += 1
-                previo_k[(f['tipo'], f['coin'])] = previo_k[(f['tipo'], f['coin'])] or run_previo        # review 7: 'previo' por (tipo, moneda), no global
+                if run_previo: previo_motivo.setdefault((f['tipo'], f['coin']), motivo_prov)
                 btc_firma = btc_firma or (f['coin'] == 'BTC' and firma)
-                anclas_por[(f['tipo'], f['coin'])]['filas'].append(f)
-                clases[(f['tipo'], f['coin'])][f.get('clase') if f['estado'] == 'ancla' else 'censurada'] += 1
+                anclas_por[(run_previo, f['tipo'], f['coin'])]['filas'].append(f)
+                clases[(run_previo, f['tipo'], f['coin'])][f.get('clase') if f['estado'] == 'ancla' else 'censurada'] += 1
             runs.append(dict(info, estado='COMPLETE', anclas_filas_usadas=nuse, libro=[dict(fichero=x['fichero'], sha256_prefijo_leido=x['sha256_prefijo_leido'], bytes_leidos=x['bytes_leidos']) for x in r['entradas']['libro']['ficheros']]))
+            if run_previo: ack_excluidos.append(r['run']); continue                  # ronda 11: un run PROVISIONAL (requiere_ab / envio previo / bloqueado o roto por firmador) NO alimenta D_post, ack_http, ack_http_km ni d_post_decision_a_envio
             for c, d in _ledger_ack(rd).items():
                 for k, v in d.items():
                     ack[c][k] += v
@@ -287,7 +324,8 @@ def construye(ancla_jsons, paquete_dir=PAQUETE_L_DIR, hoy=None, permite_previo=F
     for coin in MONEDAS:
         m = {}
         for tipo in ('alta', 'cancel'):
-            F = anclas_por.get((tipo, coin), {}).get('filas', [])
+            pv = not anclas_por.get((False, tipo, coin))                                      # ronda 12: si hay anclas de runs validados se usan SOLO esas; si no, las provisionales (aparte, marcadas)
+            F = anclas_por.get((pv, tipo, coin), {}).get('filas', [])
             if not F:
                 m[tipo] = None
                 continue
@@ -297,15 +335,15 @@ def construye(ancla_jsons, paquete_dir=PAQUETE_L_DIR, hoy=None, permite_previo=F
             obs = [(f['lat_ex_ms'], True) for f in A_] + [(censura_de(f, 'ex'), False) for f in F if f['estado'] != 'ancla']
             obs_rx = [(f['lat_rx_ms'], True) for f in A_] + [(censura_de(f, 'rx'), False) for f in F if f['estado'] != 'ancla']       # review conf 8: cada KM con la censura de SU reloj
             cens = (len(F) - len(A_)) / len(F)
-            previo = previo_k[(tipo, coin)]
+            previo = pv
             prov = cens > 0.10 or previo
-            m[tipo] = dict(esperado=len(F), n_enviadas=len(F), anclas=len(A_), n_ancladas=len(A_), n_censuradas=len(F) - len(A_), tasa_censura=round(cens, 4), clases=dict(sorted(clases[(tipo, coin)].items())),
+            m[tipo] = dict(esperado=len(F), n_enviadas=len(F), anclas=len(A_), n_ancladas=len(A_), n_censuradas=len(F) - len(A_), tasa_censura=round(cens, 4), clases=dict(sorted(clases[(pv, tipo, coin)].items())),
                            lo=dict(ex=resumen([f['lat_ex_ms'] for f in lo]), rx=resumen([f['lat_rx_ms'] for f in lo])),
                            hi=(dict(ex=resumen([f['lat_ex_ms'] for f in hi]), rx=resumen([f['lat_rx_ms'] for f in hi])) if hi else None),
                            todas_las_anclas=dict(ex=resumen([f['lat_ex_ms'] for f in A_]), rx=resumen([f['lat_rx_ms'] for f in A_])),
                            km_ex=dict(p50=_km(obs, .5), p90=_km(obs, .9)), km_rx=dict(p50=_km(obs_rx, .5), p90=_km(obs_rx, .9)),
                            provisional=bool(prov), usable_central=bool(not prov),
-                           calidad=('ACEPTADA' if not prov else (f'PROVISIONAL (censura {cens:.0%} > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)' if cens > 0.10 else 'PROVISIONAL (run con codigo de envio previo al vigente)')))
+                           calidad=('ACEPTADA' if not prov else (f'PROVISIONAL (censura {cens:.0%} > 10 %: ancla no unica; el p50 observado esta sesgado hacia casos rapidos, usar KM/brazos)' if cens > 0.10 else f'PROVISIONAL (run provisional: {previo_motivo.get((tipo, coin), "?")})')))
         m['ack_http'] = {k: resumen(v) for k, v in sorted(ack.get(coin, {}).items()) if k in ('post_http', 'delete_http', 'post_cens', 'delete_cens')}
         akm = {}
         for nom, kv, kc in (('post', 'post_http', 'post_cens'), ('delete', 'delete_http', 'delete_cens')):
@@ -334,12 +372,12 @@ def construye(ancla_jsons, paquete_dir=PAQUETE_L_DIR, hoy=None, permite_previo=F
     dp = todas.get('d_post') or {}
     hold = todas.get('d_det_delete') or {}
     dd = d_det_real(seco, hold)
-    out = dict(version=VERSION, sello_motor=SELLO_MOTOR, generado_utc=hoy.strftime('%Y-%m-%dT%H:%M:%SZ'), version_envio_vigente=version_vigente, permite_previo=bool(permite_previo),
+    out = dict(version=VERSION, sello_motor=SELLO_MOTOR, generado_utc=hoy.strftime('%Y-%m-%dT%H:%M:%SZ'), caminos_validados=sorted(validados), permite_previo=bool(permite_previo),
                reloj='t_envio/t_ack=local (chrony); ex=sello mercado libro5_ms; rx=recepcion local; formula C: t_arr_rx = t_dec_rx + D_post + L_alta_rx ; t_end_rx = t_trig_rx + D_det + L_cancel_rx',
-               guardas=dict(edad_max_dias=EDAD_MAX_DIAS, chrony_max_ms=CHRONY_MAX_MS, btc_sin_firma_excluido=True, censura_max=0.10, nunca_central=list(BRAZOS_NUNCA_CENTRAL)),
+               guardas=dict(camino_envio_ref=CAMINO_ENVIO_REF_V24, camino_envio_ref_nota=NOTA_REF_V24, caminos_validados=sorted(validados), edad_max_dias=EDAD_MAX_DIAS, chrony_max_ms=CHRONY_MAX_MS, btc_sin_firma_excluido=True, censura_max=0.10, nunca_central=list(BRAZOS_NUNCA_CENTRAL)),
                excluidos_btc_sin_firma=dict((k[1], v) for k, v in esp.items() if k[0] == 'excl_btc_sin_firma'),
                runs=runs, fuentes=sorted(fuentes, key=lambda z: (z['tipo'], z['fichero'])), por_moneda=por_moneda, todas_monedas_ledger=todas,
-               D_post=dict(p50=dp.get('p50'), p90=dp.get('p90'), n=dp.get('n'), origen='ledger P1b: t_send - t_decision (decision -> envio del POST), todas las monedas, runs aceptados'),
+               D_post=dict(p50=dp.get('p50'), p90=dp.get('p90'), n=dp.get('n'), origen='ledger P1b: t_send - t_decision (decision -> envio del POST), todas las monedas, SOLO runs no provisionales', ack_runs_provisionales_excluidos=ack_excluidos),
                D_det_a_DELETE=dd,
                D_hold_programado_CONTAMINADO=dict(p50=hold.get('p50'), p90=hold.get('p90'), n=hold.get('n'), estado='NO_USAR_COMO_D: es el disparo programado del hold (t_send - t_trig_rx), no deteccion (ANEXO6 H2)'),
                L_alta_central=alta_central, L_cancel_central=central, brazos_L_cancel=BRAZOS_HEREDADOS,

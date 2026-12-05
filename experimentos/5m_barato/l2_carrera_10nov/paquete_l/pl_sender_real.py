@@ -112,8 +112,8 @@ class SenderReal:
 
     def colocar(self, tok, precio, size, clave, neg_risk=None, expira_s=None):
         """Firma local (NO envia). v3: el neg_risk de gamma es OBLIGATORIO (el cliente lo contrasta y se niega a firmar si difiere) y `expira_s` fija la expiracion dura GTD."""
-        if neg_risk is None: raise RuntimeError('neg_risk de gamma ausente: no firmo')
-        if not isinstance(expira_s, (int, float)) or expira_s < 185: raise RuntimeError('orden sin GTD (expira_s >= 185 s obligatorio): no firmo (v6: no existe modo GTC)')
+        if neg_risk is None: raise _pre_firma(RuntimeError('neg_risk de gamma ausente: no firmo'))                                            # ronda 12: toda excepcion previa a firmar lleva `_pre_firma` (no quema k)
+        if not isinstance(expira_s, (int, float)) or expira_s < 185: raise _pre_firma(RuntimeError('orden sin GTD (expira_s >= 185 s obligatorio): no firmo (v6: no existe modo GTC)'))
         oid, signed = self.env.poner(tok, precio, size, clave, neg_risk=neg_risk, expira_s=expira_s)
         return oid, dict(oid=oid, signed=signed, tok=tok, precio=precio, gtd=bool(expira_s))
 
@@ -157,6 +157,13 @@ class SenderReal:
         except Exception: pass
 
 
+def _pre_firma(e):
+    """Marca la excepcion `e` como lanzada ANTES de firmar (`post_slot` no quema el k de la tabla de tamanos por ella)."""
+    try: e._pre_firma = True
+    except Exception: pass
+    return e
+
+
 def clase_envio(ER):
     """Subclase REVISABLE de vendor/envio_real.EnvioReal (el extracto verbatim no se edita). v3: (a) `poner` exige el neg_risk de gamma y lo contrasta con el del cliente (hallazgo 10); (b) `expira_s` -> expiracion GTD (hallazgo 3: cota dura de vida
     en el exchange; en el struct EIP-712 V2 la expiracion NO entra, asi que el orderID local no cambia); (c) `enviar` manda SIEMPRE GTD post-only: v6, sin modo GTC (sin expiracion `poner` y `enviar` lanzan). NO verificado contra el CLOB real: si rechazara GTD+post-only
@@ -167,20 +174,41 @@ def clase_envio(ER):
             return self.__dict__.get('_sel') or C.cargar_vendor('mercado_version', HERE).selector_global()
 
         def poner(self, tok, precio, size, clave, neg_risk=None, expira_s=None):
+            """Envoltorio (ronda 11): marca con `e._pre_firma = True` toda excepcion lanzada ANTES de `create_order` (neg_risk dudoso, ErrVersion, parametros): `post_slot` NO quema el k de la tabla de tamanos por ellas (un error previo a firmar no dice nada del tamano). Ver `_poner`."""
+            est = {'firmando': False}
+            try: return self._poner(tok, precio, size, clave, neg_risk, expira_s, est)
+            except Exception as e:
+                if not est['firmando']: _pre_firma(e)
+                raise
+
+        def _poner(self, tok, precio, size, clave, neg_risk, expira_s, est):
+            """Firma LOCAL (no envia), SIN llamadas de red nuevas (ronda 9: nada de relecturas dentro de la ventana t_dec..t_send; solo lo que ya hacia v24: caches del selector y del cliente).
+            Errores: (a) `C.ErrImportesFirma` (importes firmados != esperados) y `C.ErrFirmador` (tokenId/position_id firmado ajeno) = firmador roto DETERMINISTA: `post_slot` bloquea el run (BLOCKED al primero). (b) `C.ErrFirmadorDudoso` (neg_risk gamma != selector o != cliente en v1; 'token_no_pertenece_al_mercado'): posible cache vieja; `post_slot` SALTA el slot (como v24), cuenta y alerta, nunca bloquea. (c) el resto de ErrVersion/RuntimeError: transitorios, saltan el slot.
+            v26: precio y size se ajustan a centimos (`round(x, 2)`) y ESE numero es el que se firma y el que da los importes esperados (`C.importes_esperados`); un valor de verdad sub-centimo se rechaza antes de firmar. SOLO admite tick 0,01 (precio en centimos enteros): otro tick => Invariante/ErrImportesFirma."""
             from py_clob_client_v2 import OrderArgsV2, PartialCreateOrderOptions
             MV = C.cargar_vendor('mercado_version', HERE)
             if neg_risk is None: raise RuntimeError('neg_risk de gamma ausente: no firmo')
             if not expira_s: raise RuntimeError('sin expiracion GTD: no firmo (v6: no existe modo GTC)')
-            info = self._selector().por_token(tok)                                                        # 26-Nov: version del MERCADO (ErrVersion = falta/error/discrepancia => no firmo)
-            if bool(neg_risk) != info.neg_risk: raise RuntimeError(f'neg_risk de gamma ({bool(neg_risk)}) != selector de version ({info.neg_risk}): no firmo')
+            def _det(e):                                                                                  # ErrVersion 'token_no_pertenece_al_mercado' puede venir de una cache vieja de gamma => DUDOSO (sin red aqui); el resto de ErrVersion se propaga (transitorio: salta el slot)
+                return C.ErrFirmadorDudoso(f'token_no_pertenece_al_mercado: {tok}') if str(e) == 'token_no_pertenece_al_mercado' else e
+            try: info = self._selector().por_token(tok)                                                   # 26-Nov: version del MERCADO (como v24: cache del selector; ErrVersion = falta/error/discrepancia => no firmo). Ronda 9: SIN relecturas de red dentro de poner (ventana t_dec..t_send)
+            except MV.ErrVersion as e: raise _det(e)
+            if bool(neg_risk) != info.neg_risk: raise C.ErrFirmadorDudoso(f'neg_risk de gamma ({bool(neg_risk)}) != selector de version ({info.neg_risk}): cache posiblemente vieja, salto el slot')
             if info.version == 'v1':
-                nr = self._neg_risk(tok)                                                                  # v1: comportamiento anterior (neg_risk del cliente contrastado con gamma)
-                if bool(neg_risk) != bool(nr): raise RuntimeError(f'neg_risk del mercado (gamma {bool(neg_risk)}) != cliente ({bool(nr)}): no firmo')
+                nr = self._neg_risk(tok)                                                                  # v1: como v24 (neg_risk del cliente, cache del SDK) contrastado con gamma
+                if bool(neg_risk) != bool(nr): raise C.ErrFirmadorDudoso(f'neg_risk del mercado (gamma {bool(neg_risk)}) != cliente ({bool(nr)}): cache posiblemente vieja, salto el slot')
             else: nr = False                                                                              # v2: ExchangeV3, sin variante neg-risk (el selector ya rechazo v2+negRisk)
             exp = int(time.time()) + int(expira_s)                                                        # el orquestador exige chrony legible y |offset| <= 1 s ANTES de cada lote (v4, hallazgo 4)
-            signed = self.cli.create_order(MV.args_orden(info, OrderArgsV2, tok, precio, size, 'BUY', expiration=exp), PartialCreateOrderOptions(neg_risk=bool(nr)))
+            try: em, et = C.importes_esperados(precio, size)                                           # v26: los importes esperados se calculan ANTES de firmar sobre el valor ajustado a centimos; un Invariante (sub-centimo / no entero) = parametros rotos => ErrImportesFirma (BLOCKED al primero)
+            except C.Invariante as e: raise C.ErrImportesFirma(f'importes esperados no calculables para precio={precio} size={size}: {e}')
+            try: args = MV.args_orden(info, OrderArgsV2, tok, round(float(precio), 2), round(float(size), 2), 'BUY', expiration=exp)
+            except MV.ErrVersion as e: raise _det(e)
+            est['firmando'] = True
+            signed = self.cli.create_order(args, PartialCreateOrderOptions(neg_risk=bool(nr)))      # v26: se FIRMA el mismo numero (en centimos) del que salen los esperados (5.069999999999999 -> 5.07)
+            gm, gt = getattr(signed, 'makerAmount', None), getattr(signed, 'takerAmount', None)       # v24/v25: los importes FIRMADOS deben ser exactamente los esperados para ESE size (TODOS, tambien 5,0); el SDK sin parche de redondeo falla en 5,02/5,06/5,10; si no, NO se envia
+            if gm is None or gt is None or str(gm) != em or str(gt) != et: raise C.ErrImportesFirma(f'importes firmados ({gm},{gt}) != esperados ({em},{et}) para size {size}: no envio')
+            if str(getattr(signed, 'tokenId', '')) != str(tok): raise C.ErrFirmador(f'la orden firmada no lleva el {"token_id" if info.version == "v1" else "position_id"} del mercado ({info.version}): no envio')       # v26 (ronda 6): tambien en v1 (args_orden usa token_id)
             if info.version == 'v1': return self.M.hash_orden(signed, bool(nr)), signed
-            if str(getattr(signed, 'tokenId', '')) != str(tok): raise RuntimeError('la orden firmada no lleva el position_id del mercado v2: no envio')
             return MV.hash_orden(signed, info), signed                                                    # v2: hash contra ExchangeV3 / dominio "3"
 
         def enviar(self, signed, gtd=False):
@@ -249,7 +277,8 @@ def _prohibido(*a, **k): raise AssertionError('PREFLIGHT: envio PROHIBIDO (modo 
 
 def _esperado_orden(precio, size, tok, wallet, exp_aprox, ahora):
     """Forma esperada de una orden V2 BUY a `precio` de `size` acciones, firmada por la wallet dedicada (POLY_1271 = 3): importes en micro-unidades (6 decimales)."""
-    return dict(makerAmount=str(int(round(precio * size * 1e6))), takerAmount=str(int(round(size * 1e6))), tokenId=str(tok), maker=wallet.lower(), signatureType=3, exp_min=int(ahora) + exp_aprox - 5, exp_max=int(ahora) + exp_aprox + 5)
+    em, et = C.importes_esperados(precio, size)                                                   # v25: UNA sola formula (pl_core), Decimal exacto
+    return dict(makerAmount=em, takerAmount=et, tokenId=str(tok), maker=wallet.lower(), signatureType=3, exp_min=int(ahora) + exp_aprox - 5, exp_max=int(ahora) + exp_aprox + 5)
 
 
 def comprobar_orden_firmada(signed, oid, esperado):
@@ -356,7 +385,7 @@ def preflight(cfg, autenticado=True, get=None, env_factory=None, chrony=None, ah
        NOTA (v5, hallazgo 8): el hash EIP-712 local NO se valida aqui contra nada independiente (recalcularlo con la misma funcion seria tautologico): solo se comprueba su FORMATO (32 bytes). Se valida de verdad en el 1.er POST real: el orderID que devuelve el servidor debe ser el hash local (si no, alarma + BLOCKED, hallazgo 7 v4).
     Devuelve dict `ok` + secciones; solo booleanos/cifras/ids publicos (ninguna clave, secreto ni firma)."""
     R = dict(ok=False, version=C.VERSION, ts_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(ahora())), monedas={}, autenticado=None, errores=[])
-    mk = MercadosReal(get=get, reloj=ahora); fallos = R['errores']; tokens = []; neg_de = {}; vinfo_de = {}
+    mk = MercadosReal(get=get, reloj=ahora); fallos = R['errores']; tokens = []; neg_de = {}; vinfo_de = {}; ok_de = {}
     for c in C.COINS:
         info = dict(mercado=None, tokens=[], ok=False)
         try: ms = mk.mercados(c)
@@ -378,7 +407,7 @@ def preflight(cfg, autenticado=True, get=None, env_factory=None, chrony=None, ah
                 t['operable_ahora'] = bool(asks) and min(asks) >= cfg.ask_min - 1e-9 and bool(bids) and max(bids) >= cfg.bid_min_lejos - 1e-9
             except Exception as e: t['ok'] = False; t['error'] = f'{type(e).__name__}: {str(e)[:80]}'
             if not t['ok']: fallos.append(f'{c} {lado}: libro/tick/minsize/neg_risk no valido {t}'); ok_c = False
-            info['tokens'].append(t); tokens.append((c, lado, tok)); neg_de[tok] = neg; vinfo_de[tok] = vinfo
+            info['tokens'].append(t); tokens.append((c, lado, tok)); neg_de[tok] = neg; vinfo_de[tok] = vinfo; ok_de[tok] = bool(t['ok'])
         info['ok'] = ok_c; R['monedas'][c] = info
     pub_ok = all(v.get('ok') for v in R['monedas'].values()) and len(R['monedas']) == len(C.COINS)
     if not autenticado: R['ok'] = bool(pub_ok); return R
@@ -416,11 +445,39 @@ def preflight(cfg, autenticado=True, get=None, env_factory=None, chrony=None, ah
             comp2['dominio_exchange_v3_version_3'] = bool(td['verifyingContract'].lower() == MV.EXCHANGE_V3.lower() and td['version'] == '3'); comp2['hash_local_coincide_con_dominio_v3'] = bool(oid2 == MV.hash_orden(signed2, vi2))
             A['orden_firmada_local_v2'] = comp2
         except Exception as e: A['orden_firmada_local_v2'] = dict(error=f'{type(e).__name__}: {str(e)[:120]}')
+    if cfg.firma_tamano and tokens:                                                               # v25/v26 (review): con firma de tamano el preflight EJERCE la guarda de importes: firma en LOCAL (sin enviar) por MERCADO (un token de muestra por (VERSION, neg_risk) presente, con version verificada y libro/tick ok) TODOS los tamanos de la tabla configurada (incluidos los malos conocidos del SDK sin parche 5,02/5,06/5,10)
+        tabla_c = {int(round(z * 100)) for z in C.sizes_firma(cfg)}; tams = [c / 100 for c in sorted(tabla_c)]                                                      # v26: la tabla COMPLETA (249 tamanos) sobre la muestra de cada version: solo firma local, sin red ni POST
+        pares = sorted({(vinfo_de[t_[2]].version, bool(neg_de[t_[2]])) for t_ in tokens if vinfo_de.get(t_[2]) is not None}); A['firma_tamano_local'] = {}; A['error_firma_tamano'] = {}                  # una muestra por (version, neg_risk) presentes
+        if not pares: A['firma_tamano_local']['sin_muestra'] = {'sin_muestra_verificada': False}
+        for ver0, nr0 in pares:
+            ver = ver0 if not nr0 else f'{ver0}+neg_risk'
+            mu = next((t_[2] for t_ in tokens if vinfo_de.get(t_[2]) is not None and vinfo_de[t_[2]].version == ver0 and bool(neg_de[t_[2]]) == nr0 and ok_de.get(t_[2])), None)
+            if mu is None: A['firma_tamano_local'][ver] = {'sin_muestra_valida': False}; fallos.append(f'firma_tamano: {ver} no tiene ningun token de muestra con version y libro verificados'); continue
+            nr = neg_de[mu]; ft = A['firma_tamano_local'][ver] = {}
+            for z in tams:
+                try:
+                    oid_z, signed_z = env.poner(mu, cfg.precio, z, 'preflight_firma', neg_risk=nr, expira_s=cfg.gtd_expira_s); em, et = C.importes_esperados(cfg.precio, z)
+                    ft[f'{z:.2f}'] = bool(str(getattr(signed_z, 'makerAmount', None)) == em and str(getattr(signed_z, 'takerAmount', None)) == et)       # `poner` real ya lanza ErrImportesFirma si no cuadran; esta comprobacion es defensa en profundidad para un `env_factory` distinto
+                    if not ft[f'{z:.2f}']: A['error_firma_tamano'][f'{ver}:{z:.2f}'] = 'importes firmados != esperados (comprobacion del preflight)'
+                except Exception as e:
+                    ft[f'{z:.2f}'] = False; A['error_firma_tamano'][f'{ver}:{z:.2f}'] = f'{type(e).__name__}: {str(e)[:120]}'      # un error por (mercado, tamano): no se sobrescriben
+                    if isinstance(e, C.ErrFirmadorDudoso) or (isinstance(e, C.ErrFirmador) and not isinstance(e, C.ErrImportesFirma)):    # ronda 9-10: ErrFirmadorDudoso o un ErrFirmador que NO sea de importes (p. ej. tokenId ajeno) corta el par; ErrImportesFirma SIGUE recorriendo los tamanos. Ronda 8: firmador/mercado incoherente = DETERMINISTA: el resto de tamanos de ESTE par fallaria igual; se corta (y no se repite la red por cada tamano)
+                        A['error_firma_tamano'][f'{ver}:resto'] = f'omitidos {len(tams) - len(ft)} tamanos tras el primer ErrFirmador/ErrFirmadorDudoso'; break
+    elif cfg.firma_tamano: A['firma_tamano_local'] = {'sin_tokens': {'sin_tokens': False}}
+    ftl = A.get('firma_tamano_local'); ftl_ok = (not cfg.firma_tamano) or (isinstance(ftl, dict) and bool(ftl) and all(isinstance(d, dict) and bool(d) and all(v is True for v in d.values()) for d in ftl.values()))
+    if not A.get('error_firma_tamano'): A.pop('error_firma_tamano', None)
     f = A.get('orden_firmada_local') or {}; f2 = A.get('orden_firmada_local_v2', True)
     if canal_check:                                                                               # v18 (C): canal de usuario REAL suscrito, directorio de evidencia escribible y escritor que vuelca (SOLO LECTURA, sin POST)
         A['canal'] = _verificar_canal(cfg, env, ce or (ce_box[0] if ce_box else None), [t for t in tokens if t[1] == 'Up'], evid_dir or os.path.join(C.OUT_BASE, 'preflight', 'cancel_evid_' + time.strftime('%Y%m%dT%H%M%SZ', time.gmtime(ahora())) + f'_{time.time_ns()}'), canal_timeout_s)
     if canal_check and (A.get('canal') or {}).get('cierre_error'): fallos.extend(f'canal.cierre: {x}' for x in A['canal']['cierre_error'])
-    A['ok'] = bool(A['wallet_es_la_dedicada'] and A.get('api_creds_derivadas_coinciden') and A.get('saldo_dentro_de_lo_autorizado') and A['open_orders_legibles_y_vacias'] and A['reloj_ok'] and f and all(v is True for v in f.values()) and (f2 is True or (isinstance(f2, dict) and all(v is True for v in f2.values()))) and (not canal_check or (A.get('canal') or {}).get('ok') is True))
+    A['ok'] = bool(A['wallet_es_la_dedicada'] and A.get('api_creds_derivadas_coinciden') and A.get('saldo_dentro_de_lo_autorizado') and A['open_orders_legibles_y_vacias'] and A['reloj_ok'] and f and all(v is True for v in f.values()) and (f2 is True or (isinstance(f2, dict) and all(v is True for v in f2.values()))) and ftl_ok and (not canal_check or (A.get('canal') or {}).get('ok') is True))
     for k, v in list(A.items()):
         if v is False: fallos.append(f'autenticado.{k} = False')
+    if not ftl_ok:                                                                                 # v26 (ronda 6): resumen acotado (conteo + 5 primeros tamanos que fallan por par), no el dict de 249 x pares
+        MARC_ = ('sin_muestra_valida', 'sin_muestra', 'sin_tokens', 'sin_muestra_verificada')                # claves marcadoras: no son tamanos
+        for k_, d_ in (A.get('firma_tamano_local') or {}).items():
+            tam_ = {z_: v_ for z_, v_ in d_.items() if z_ not in MARC_}; mal_ = [z_ for z_, v_ in tam_.items() if v_ is not True]; marc_ = [z_ for z_ in d_ if z_ in MARC_]
+            if marc_: fallos.append(f'autenticado.firma_tamano_local[{k_}]: sin muestra verificable ({marc_[0]}); tamanos firmados: {len(tam_)}')
+            if mal_: fallos.append(f'autenticado.firma_tamano_local[{k_}]: {len(mal_)}/{len(tam_)} tamanos con importes firmados != esperados; primeros: {mal_[:5]}')
+        if A.get('error_firma_tamano'): fallos.append(f'autenticado.error_firma_tamano: {len(A["error_firma_tamano"])} errores; primero: {next(iter(A["error_firma_tamano"].items()))}')
     R['ok'] = bool(pub_ok and A['ok']); return R

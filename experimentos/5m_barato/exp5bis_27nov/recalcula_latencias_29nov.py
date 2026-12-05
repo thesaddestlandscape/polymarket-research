@@ -57,6 +57,11 @@ def main(argv=None):
     ok = [r for r in d['runs'] if r.get('estado') == 'COMPLETE']
     if not ok:
         print('BLOCKED: ningun run pasa las guardas (puntero intacto):', json.dumps([(r.get('run'), r.get('motivos')) for r in d['runs']])[:800]); return 3
+    prov = set((d.get('D_post') or {}).get('ack_runs_provisionales_excluidos') or [])
+    no_prov = [r for r in ok if r['run'] not in prov]
+    n_dpost = (d.get('D_post') or {}).get('n') or 0
+    if not no_prov or n_dpost == 0:                                            # ronda 13: sin run NO provisional o sin D_post (n==0) no se escribe version ni se mueve el puntero (un D_post vacio degradaria el vigente)
+        print(f'BLOCKED: sin run no provisional ({len(no_prov)}; provisionales {sorted(prov)}) o D_post n={n_dpost}==0: no se escribe version ni se mueve el puntero'); return 3
     if ns.sin_escribir:
         print('sin escribir; runs aceptados', [r['run'] for r in ok]); return 0
     ruta, d2 = LV.escribe_version(d, ns.versiones_dir, ns.puntero)
