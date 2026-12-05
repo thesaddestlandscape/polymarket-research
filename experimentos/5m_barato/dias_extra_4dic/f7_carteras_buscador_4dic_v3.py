@@ -25,6 +25,7 @@ MODELO (generico, entradas declarativas):
 «DEV in-sample, solo suelo lo, pegado por ventana: ordenar, no EUR». Nada se declara rentable: la cola es para sim EXACTA CONJUNTA de las 3 monedas (comparten cupo e hilo).
 """
 import argparse
+import re
 import glob
 import hashlib
 import itertools
@@ -40,7 +41,14 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI); sys.path.insert(1, AQUI.rsplit('/', 1)[0] + '/f7_combinacion_2dic')   # v3 vive en dias_extra_4dic; los modulos hermanos siguen en f7_combinacion_2dic
 import combos_exhaustivos_4dic as CE  # noqa: E402
-CE.PARTIAL |= {tuple(x.split(':')) for x in os.environ.get('BUSC_PARTIAL', '').split(',') if x}   # v3: moneda:dia PARTIAL de dias extra (de cobertura_DIA.json); 'xrp:2026-11-24'
+# PARTIAL: ASIGNADO (no unido al fijo {xrp:16,26,27} de combos_exhaustivos_4dic) y de UNA sola fuente, partial_de_cobertura_4dic.py. BUSC_PARTIAL (lo pasan los lanzadores, que ya la llamaron) o, si la variable no existe, se calcula aqui sobre los DEV; rc!=0 -> aborta (fail-closed). Los dias EVAL no entran en DEV.
+_bp = os.environ.get('BUSC_PARTIAL')
+if _bp is None:
+    import subprocess
+    _r = subprocess.run([sys.executable, '-I', AQUI + '/partial_de_cobertura_4dic.py'] + [x for x in os.environ.get('BUSC_DEV', '2026-11-16,2026-11-17,2026-11-25').split(',') if x], capture_output=True, text=True)
+    if _r.returncode: raise SystemExit(f'BUSC_PARTIAL ausente y partial_de_cobertura_4dic.py rc={_r.returncode} (fail-closed): {_r.stderr.strip()[:300]}')
+    _bp = _r.stdout.strip()
+CE.PARTIAL = {tuple(x.split(':')) for x in _bp.split(',') if x}
 
 Z, P = CE.Z, CE.P
 F4M = Z.rsplit('/f7', 1)[0] + '/motor'
@@ -49,6 +57,9 @@ EST = P + '/estado'
 # 21-N es dia MIXTO (cambio a las 06:42Z): no tiene regimen unico y se rechaza (hay que partirlo por mercado). Los regimenes A y B NUNCA se suman.
 FECHA_CAMBIO_FEE = '2026-11-21'
 DEV = tuple(x for x in os.environ.get('BUSC_DEV', '2026-11-16,2026-11-17,2026-11-25').split(',') if x)
+_dev_mal = [d for d in DEV if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) or d >= '2026-11-26' or d == '2026-11-21']   # ronda 8: EVAL/ciegos (26-28-N y >=29-N) y el dia MIXTO 21-N NUNCA entran en DEV (falla al importar)
+if _dev_mal or len(set(DEV)) != len(DEV):
+    raise SystemExit(f'BUSC_DEV invalido (EVAL/>=26-N/21-N/formato/duplicados): {_dev_mal or DEV}')
 
 
 class _Reg(dict):
@@ -1066,10 +1077,10 @@ def analiza_moneda2(c, spec_p, spec_c, salida, args, ext):
 def md_moneda(salida, r, meta):
     c = r['moneda']
     L = [f"# CARTERAS_{c.upper()} — {meta['modo']} ({meta['creado']})", '', f'**{ETIQUETA}**', '',
-         f"Días {', '.join(d[5:] for d in r['dias'])} (A = fee 0,07: {','.join(d[5:] for d in r['dias'] if REG[d]=='A')}; B = fee 0,01: {','.join(d[5:] for d in r['dias'] if REG[d]=='B')}; PnL «3 d» se da con su desglose A | B, nunca como cifra única comparable). "
+         f"Días {', '.join(d[5:] for d in r['dias'])} (A = fee 0,07: {','.join(d[5:] for d in r['dias'] if REG[d]=='A')}; B = fee 0,01: {','.join(d[5:] for d in r['dias'] if REG[d]=='B')}; PnL «{len(r['dias'])} d» se da con su desglose A | B, nunca como cifra única comparable). "
          f"U* {[int(x) for x in r['ustar_por_dia']]}; piezas {r['n_piezas']}; fases {r['fases']}. Cumple = EV>0 en CADA régimen y AS absoluta del total ≥ 0. Objetivo: PnL total (solo para ordenar).", '',
          'Orden de la tabla: p max-T (selección corregida sobre TODO su universo) y luego exceso de la mejora sobre el p95 del máximo nulo de SU universo; dentro de cada universo, las k mejores por PnL.', '',
-         '| # | Combinación (reparto) | PnL € (3 d) [A · B] | EV €/€ [A · B] | AS abs [A · B] | LOO (PnL del día · ¿cumple sin él?) | Encaje | Cómo mitigan la AS | Por qué maximizan el EV | mejora vs P0C8 − p95 nulo (€) | p max-T (q BH) |',
+         f'| # | Combinación (reparto) | PnL € ({len(r["dias"])} d)' ' [A · B] | EV €/€ [A · B] | AS abs [A · B] | LOO (PnL del día · ¿cumple sin él?) | Encaje | Cómo mitigan la AS | Por qué maximizan el EV | mejora vs P0C8 − p95 nulo (€) | p max-T (q BH) |',
          '|---|---|---|---|---|---|---|---|---|---|---|']
     for f in r['top']:
         enc, mit, por = texto_motivos(f['motivos'])
@@ -1122,7 +1133,7 @@ def resumen_md2(salida, todo, meta, cola):
     L = [f"# CARTERAS_RESUMEN — {meta['modo']} ({meta['creado']})", '', f'**{ETIQUETA}**', '',
          f"Script `{meta['script']}` sha256 {meta['script_sha256'][:16]}; piezas nuevas {meta['n_piezas_nuevas']} ({', '.join(meta['bloques_nuevos']) or 'ninguna'}); censura {len(meta['censura'])}; "
          f"identidad ingesta: {(meta['identidad'] or {}).get('resultado', 'no aplica')}; prueba terreno: {meta['prueba_terreno']['resultado']}.", '',
-         '| moneda | combos (rejilla×universo) | carteras que cumplen (únicas, top) | mejor PnL (3 d) [A · B] | su AS | mejor desplegable hoy (HOY) | LOO procedimiento OK (días) en HOY |', '|---|---|---|---|---|---|---|']
+         '| moneda | combos (rejilla×universo) | carteras que cumplen (únicas, top) | mejor PnL (' + str(max((len(r['dias']) for r in todo.values()), default=0)) + ' d) [A · B] | su AS | mejor desplegable hoy (HOY) | LOO procedimiento OK (días) en HOY |', '|---|---|---|---|---|---|---|']
     for c, r in todo.items():
         b = r['top'][0] if r['top'] else None
         hoy = [f for f in r['top'] if f['universo'] == 'HOY']

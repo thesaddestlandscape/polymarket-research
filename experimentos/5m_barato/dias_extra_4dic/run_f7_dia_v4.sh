@@ -6,15 +6,15 @@
 set -u
 C=$1; D=$2; W=$3; shift 3
 # 4-Dic: las celdas P2 de la plantilla (17-N) llevan F7_PW_LABELS=labels_franja_2026-11-17.json; en otro dia hay que usar las etiquetas de ESE dia (misma formula que f7_camplio_p2.labels_dia; identicas a las selladas de 16/17/25-N: probado)
-NA=(); for a in "$@"; do case $a in F7_PW_LABELS=*) a="F7_PW_LABELS=$(python3 -I -B $(dirname "$0")/labels_franja_dia_4dic.py $D /root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/l2v3/p2_labels)" || exit 4;; esac; NA+=("$a"); done; set -- "${NA[@]}"
+NA=(); for a in "$@"; do case $a in F7_PW_LABELS=*) a="F7_PW_LABELS=$(python3 -I -B $(dirname "$0")/labels_franja_dia_4dic.py $D ${F7_P2_LABELS:-/root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/l2v3/p2_labels})" || exit 4;; esac; NA+=("$a"); done; set -- "${NA[@]}"
 F7C=/root/polymarket-research/experimentos/5m_barato/f7_combinacion_2dic; AQ8=$(cd "$(dirname "$0")" && pwd)   # v4: guardas/ventana del original, runner+frec v8 de esta carpeta
-F4=${F7_F4_ROOT:-/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4_dias_extra}   # v4: raiz APARTE (version aparte; no pisa motor/ sellado)
+F4=${F7_F4_ROOT:-/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/f4_dias_extra}; F4=${F4%/}   # v4: raiz APARTE (version aparte; no pisa motor/ sellado)
 CP=${F7_CP:-/root/polymarket-research/scripts/cron_pesado.sh}
 RUNNER=${F7_RUNNER:-$AQ8/f7_runner_v8.py}; FREC=${F7_FREC:-$AQ8/f7_frec_k6r_v8_dias.py}      # G-1 v3: por defecto v7 (modulos del ejecutor SOLO de dev-bk-f4)
 EST=${F7_EST_MIN:-6}; ULIM=${ULIM:-8000000}
 DEV_ENM="2026-11-16 2026-11-17 2026-11-18 2026-11-24 2026-11-25"   # DEV de la ENMIENDA 4-Dic (EVAL 26-28 y >=29-N precintados: NO admitidos en v4)
 case " $DEV_ENM " in *" $D "*) ;; *) echo "dia $D fuera del DEV de la enmienda: rechazado"; exit 4;; esac
-L2V3=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/l2v3; ALT=$L2V3/ms2ref_alt
+L2V3=/root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/l2v3; ALT=${F7_ALT:-$L2V3/ms2ref_alt}; ALT=${ALT%/}; P2L=${F7_P2_LABELS:-$L2V3/p2_labels}   # ronda 17: F7_ALT / F7_P2_LABELS = directorio propio de la corrida
 XENV="F7_MS2REF_ALT=$ALT/"; [ "${F7_SIN_EXCLUIR:-0}" = 1 ] || XENV="$XENV F7_EXCLUIR_JSON=$L2V3/cobertura_$D.json"
 # ronda 7 (code-review): el modo de exclusion entra en el criterio de hecho (marcador excl_modo_DIA.txt junto a frec_DIA.json): una salida hecha SIN exclusion no se reutiliza con exclusion (ni al reves)
 if [ "${F7_SIN_EXCLUIR:-0}" = 1 ]; then EXMODE=sin_excluir; else EXMODE="excluir:$(sha256sum $L2V3/cobertura_$D.json 2>/dev/null | cut -c1-16)"; fi

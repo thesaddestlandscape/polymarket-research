@@ -7,6 +7,7 @@ Se combina con la identidad top de r1 (sa_ms2): L2 unico; o top unico y compatib
 (c) tabla L2 por (k, precio) con prev para la cola (r6). Solo lee fuentes; escribe ms2ref/r5_*_DIA.pkl/json."""
 import sys, json, glob, numpy as np, pandas as pd
 import os, shutil; d = sys.argv[1]; SFX = sys.argv[2] if len(sys.argv) > 2 else ''; NB = int(os.environ.get('R5_NB', '8')); H = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/sesgo_motor_29nov/ms2ref/'; CI = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/cierre_29nov/cinta/'
+HO = os.environ.get('R5_OUT', H).rstrip('/') + '/'; os.makedirs(HO, exist_ok=True)   # ronda 17: salidas en R5_OUT (directorio propio de la corrida); sin variable = ms2ref como antes
 L2D = os.environ.get('R5_L2D', H + 'l2v3/'); DL = '/root/polymarket-research-datalogs/'; TOLP = 0.0049; TOLS = 0.015; PMAX = 0.60; G_LO, G_HI = -50, 300
 OWN = {'0x659a40ff9920febc5a66836213040924343d297f', '0xb6ede3a699f73cbe7f8a221c2cdacebfdf02028b'}; EXCH = {'0xe111180000d2663c0091e4f400237545b87b996b', '0xe3333700ca9d93003f00f0f71f8515005f6c00aa'}
 E = pd.read_pickle(H + f'r1_ev_{d}.pkl')
@@ -16,7 +17,7 @@ lev = T.groupby(['token_id', 'tx', 'p3']).sh.sum()
 from array import array
 T0 = int(pd.Timestamp(d, tz='UTC').timestamp() * 1000) - 3600000
 LSET = set(np.round(pd.read_pickle(H + f'r1_ord_{d}.pkl').L.values * 1000).astype(int).tolist())
-TMP = H + f'tmp_r5v2_{d}{SFX}/'; shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
+TMP = HO + f'tmp_r5v2_{d}{SFX}/'; shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
 REC = np.dtype([('f', 'i1'), ('k', 'i2'), ('t', 'i4'), ('seq', 'i4'), ('pk', 'i2'), ('s', 'f4')])
 fh = [open(TMP + f'd_{b}.bin', 'wb') for b in range(NB)]
 for ch in pd.read_csv(L2D + f'd_{d}.csv', header=None, names=['f', 'k', 't', 'seq', 'p', 's'], dtype={'f': np.int8, 'k': np.int16, 't': np.int64, 'seq': np.int64, 'p': np.float32, 's': np.float32}, chunksize=4000000):
@@ -72,9 +73,9 @@ for cb in range(NB):
     o = np.lexsort((T_, K_)); BK[cb] = (K_[o], T_[o], D_[o], S_[o]); NKEY += len(K_); del K_, T_, D_, S_, o
 shutil.rmtree(TMP, ignore_errors=True)
 OUTc = pd.concat(OUTR, ignore_index=True); del OUTR
-OUTc = OUTc.iloc[np.lexsort((OUTc.seq.values, OUTc.pk.values, OUTc.k.values, OUTc.f.values))].reset_index(drop=True); OUTc.to_pickle(H + f'r5_l2_{d}{SFX}.pkl'); del OUTc
+OUTc = OUTc.iloc[np.lexsort((OUTc.seq.values, OUTc.pk.values, OUTc.k.values, OUTc.f.values))].reset_index(drop=True); OUTc.to_pickle(HO + f'r5_l2_{d}{SFX}.pkl'); del OUTc
 SMc = pd.concat(SMOUT, ignore_index=True); del SMOUT
-SMc = SMc.iloc[np.lexsort((SMc.seq.values, SMc.k.values, SMc.f.values))].reset_index(drop=True); SMc.to_pickle(H + f'r5_snap_{d}{SFX}.pkl')
+SMc = SMc.iloc[np.lexsort((SMc.seq.values, SMc.k.values, SMc.f.values))].reset_index(drop=True); SMc.to_pickle(HO + f'r5_snap_{d}{SFX}.pkl')
 cov = {}                                                     # cobertura: por token, intervalos [primer, ultimo] t (rel) de cada fichero, a partir de snapshots
 for (f_, k_), g_ in SMc.groupby(['f', 'k']): cov.setdefault(int(k_), []).append((int(g_.t.min()) - T0, int(g_.t.max()) - T0 + 600000))
 # ---- on-chain por hash
@@ -156,10 +157,10 @@ for i, r in enumerate(E.itertuples()):
 E['idn2'] = fin; E['tl2'] = tlf; E['V2'] = vf; isid = E.idn2.str.startswith('id')
 wl, wh = W2; lo = np.where(isid, E.tl2, np.where(E.t_ev >= 0, E.t_ev - wh, E.lo)); hi = np.where(isid, E.tl2, np.where(E.t_ev >= 0, E.t_ev - wl, E.hi))
 E['lo2'] = lo; E['hi2'] = hi
-E.to_pickle(H + f'r5_ev_{d}{SFX}.pkl')
+E.to_pickle(HO + f'r5_ev_{d}{SFX}.pkl')
 res = dict(dia=d, W2=list(W2), n_dex=len(dex), L2_filas=int(NKEY), por_moneda={})
 for c, g_ in E.groupby('coin'):
     res['por_moneda'][c] = dict(n_tx=int(len(g_)), oc_cobertura=round(float(g_.oc.mean()), 4), propias=int(g_.propia.sum()), id_antes=round(float((g_.idn == 'id').mean()), 4), id_despues=round(float(g_.idn2.str.startswith('id').mean()), 4),
                                 idn2={k_: int(v) for k_, v in g_.idn2.value_counts().items()})
-json.dump(res, open(H + f'r5_dia_{d}{SFX}.json', 'w'), indent=1)
+json.dump(res, open(HO + f'r5_dia_{d}{SFX}.json', 'w'), indent=1)
 print(d, 'W2', W2, {c: (v['n_tx'], v['oc_cobertura'], v['id_antes'], v['id_despues']) for c, v in res['por_moneda'].items()}, flush=True)

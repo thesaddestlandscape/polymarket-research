@@ -6,7 +6,11 @@ fs = sorted(glob.glob(D + '/regA_contrafactual_fee001_*.csv'))
 if not fs: sys.exit('sin dias hechos')
 df = pd.concat([pd.read_csv(f) for f in fs]); dias = sorted(df.dia.unique())
 g = df.groupby(['celda', 'coin']).agg(n_unidades=('n_unidades', 'sum'), coste=('coste', 'sum'), pnl_real_A=('pnl_real_A', 'sum'), pnl_cf_fee001=('pnl_cf_fee001', 'sum'), n_dias=('dia', 'nunique')).reset_index()
-g['ev_eur_A'] = g.pnl_real_A / g.coste; g['ev_eur_cf_fee001'] = g.pnl_cf_fee001 / g.coste
+g['ev_eur_A'] = g.pnl_real_A.where(g.coste > 0) / g.coste.where(g.coste > 0); g['ev_eur_cf_fee001'] = g.pnl_cf_fee001.where(g.coste > 0) / g.coste.where(g.coste > 0)   # coste == 0 -> NaN (missing != 0)
 g.to_csv(D + '/regA_parcial_resumen.csv.tmp', index=False); os.replace(D + '/regA_parcial_resumen.csv.tmp', D + '/regA_parcial_resumen.csv')
+L = ['# Regimen A 05-15-N: resumen PARCIAL (DEV in-sample: ordenar, no EUR; A real y CONTRAFACTUAL fee 0,01 en columnas separadas)', '', f'Dias hechos ({len(dias)}): {", ".join(dias)}', '', '| celda | moneda | n unid | coste | pnl A | pnl cf 0,01 | EV A | EV cf | dias |', '|---|---|---|---|---|---|---|---|---|']
+f_ = lambda x: 'NA' if x != x else f'{x:+.4f}'
+for r in g.itertuples(): L.append(f'| {r.celda} | {r.coin} | {r.n_unidades} | {r.coste:.1f} | {r.pnl_real_A:+.2f} | {r.pnl_cf_fee001:+.2f} | {f_(r.ev_eur_A)} | {f_(r.ev_eur_cf_fee001)} | {r.n_dias} |')
+open(D + '/regA_parcial_resumen.md.tmp', 'w').write('\n'.join(L) + '\n'); os.replace(D + '/regA_parcial_resumen.md.tmp', D + '/regA_parcial_resumen.md')
 t = g.groupby('coin').agg(celdas=('celda', 'nunique'), n_unidades=('n_unidades', 'sum')).to_dict('index')
 print(f'dias hechos {len(dias)}: {dias}; celdas-moneda {len(g)}; por moneda {t}')

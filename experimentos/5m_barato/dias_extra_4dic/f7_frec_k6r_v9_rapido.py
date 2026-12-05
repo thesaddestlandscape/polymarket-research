@@ -95,10 +95,11 @@ K5 = P.K5 if hasattr(P, 'K5') else None
 sys.path.insert(0, str(SL.D_RF5)); import rf5_core as K5
 # v9 (4-Dic, engineer, "rapido"): carga_binance(d) = 28 s de zcat|awk|read_csv POR CELDA y es una constante del dia. Con F7_CB_CACHE=<dir> se memoiza su resultado EXACTO (dict coin -> (recv_ordenado, px), arrays numpy) en un pickle por dia, con clave = sha del codigo de la funcion + (ruta, tamano, mtime_ns) de los m5_registro del dia y el previo. Mismos arrays => mismas ordenes (regresion byte a byte en ejecucion fria y caliente). Sin la variable = identico a v8.
 if os.environ.get('F7_CB_CACHE'):
-    import rf5_run as _RR9, inspect as _insp9, calendar as _cal9, time as _t9
-    _fb9 = _RR9.FB.carga_binance; _src9 = _h.sha256(_insp9.getsource(_fb9).encode()).hexdigest()[:16] if False else __import__('hashlib').sha256(_insp9.getsource(_fb9).encode()).hexdigest()[:16]
+    import rf5_run as _RR9, inspect as _insp9, calendar as _cal9, time as _t9, hashlib as _hl9
+    _fb9 = _RR9.FB.carga_binance
+    _src9 = _hl9.sha256(b''.join(open(_f_, 'rb').read() for _f_ in (_RR9.__file__, _RR9.FB.__file__)) + _insp9.getsource(_fb9).encode()).hexdigest()[:16]   # ronda 8: clave = sha256 de los FICHEROS ENTEROS de rf5_run y fase_b_run (+ la funcion), no solo su codigo fuente
     def _cb_cache(d):
-        _hh = __import__('hashlib').sha256(); _hh.update(_src9.encode())
+        _hh = _hl9.sha256(); _hh.update(_src9.encode())
         _prev = _t9.strftime('%Y-%m-%d', _t9.gmtime(_cal9.timegm(_t9.strptime(d, '%Y-%m-%d')) - 86400))
         for _dd in (_prev, d):
             _p = _RR9.FB.M5 % _dd

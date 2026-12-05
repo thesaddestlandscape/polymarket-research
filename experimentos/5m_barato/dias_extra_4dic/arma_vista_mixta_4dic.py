@@ -2,8 +2,9 @@
 """arma_vista_mixta_4dic.py OUT --dias d@sellado|extra,... -- vista de SOLO SYMLINKS (no copia ni toca nada sellado) para f7_carteras_buscador_4dic_v4: OUT/{motor,estado,units}. Para cada dia, los ficheros del motor/units salen de la raiz sellada (f4/) o de f4_dias_extra/.
  units: 118 celdas F7 + 35 S1 (unit del dia). motor/<celda>/<subdir_inf>/: ficheros sin dia -> sellada; ficheros del dia d -> raiz elegida. estado/: cola_S1/P2 y S1|P2/hechas.txt regenerados para los dias pedidos (plantilla = lineas de 17-N; 'hechas' = frec_DIA.json existe en la raiz del dia); resto de estado/ = symlink a lo sellado.
  Fail-closed: lista y devuelve rc 3 si falta alguna unit F7/S1 o motor de un dia pedido. EVAL >=26-N rechazado. Uso del buscador: BUSC_F4M=OUT/motor BUSC_EST=OUT/estado BUSC_UNITS=OUT/units BUSC_DEV=d1,d2,.. [BUSC_CE_OUT=dir de tablas] python3 f7_carteras_buscador_4dic_v4.py ..."""
-import os, sys, glob, json, argparse
-B = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/'; RAIZ = {'sellado': B + 'f4/', 'extra': B + 'f4_dias_extra/'}
+import os, sys, glob, json, argparse, re
+B = os.environ.get('VISTA_BASE', '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/').rstrip('/') + '/'   # VISTA_BASE: solo para tests (fixture)
+RAIZ = {'sellado': B + 'f4/', 'extra': os.environ.get('F4X_RUN', B + 'f4_dias_extra').rstrip('/') + '/'}   # ronda 17: F4X_RUN = f4 de la corrida
 EST0 = B + 'f4/f7/c_amplio_3dic/estado/'; MAN = B + 'f4/f7/c_amplio_3dic/combos_exhaustivos_4dic/manifest_tabla.json'
 ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--dias', required=True); a = ap.parse_args()
 fu = {}
@@ -29,7 +30,7 @@ for c in f7 + s1 + p2:
     if not nom: falta.append(f'motor {c}'); continue
     O = f'{a.out}/motor/{c}/{nom}/'
     for f in (glob.glob(sd[0] + '/*') if sd else []):
-        if not any(f'_{d}.' in os.path.basename(f) for d in ('2026-11-16', '2026-11-17', '2026-11-18', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28')): ln(f, O + os.path.basename(f))
+        if not re.search(r'_\d{4}-\d{2}-\d{2}\.', os.path.basename(f)): ln(f, O + os.path.basename(f))   # ficheros SIN fecha desde lo sellado; todo fichero con fecha (los dias pedidos y cualquier EVAL/otro) se enlaza solo para los dias de --dias
     for d, r in fu.items():
         root = sd if r == 'sellado' else xd
         fs = glob.glob(root[0] + f'/*_{d}.*') if root else []

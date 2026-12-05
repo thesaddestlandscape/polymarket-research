@@ -44,7 +44,7 @@ NODOS_MAX, ARISTAS_MAX = 3_000_000, 12_000_000
 AVISOS = []
 ETIQ = 'DEV in-sample, solo suelo lo, PEGADO por ventana: ordenar, no EUR; nada validado'
 B7 = '/root/polymarket-research-datalogs/exp5bis_27nov/paso3/frecuencia_30nov/'
-RAIZ_UNITS = {'sellado': B7 + 'f4/f7/units', 'extra': B7 + 'f4_dias_extra/f7/units'}
+RAIZ_UNITS = {'sellado': B7 + 'f4/f7/units', 'extra': os.environ.get('F4X_RUN', B7 + 'f4_dias_extra').rstrip('/') + '/f7/units'}   # ronda 17: F4X_RUN = f4 de la corrida
 
 
 def regimen(d):
@@ -65,6 +65,30 @@ def franja_prohibida():
     h = time.gmtime()
     m = h.tm_hour * 60 + h.tm_min
     return 360 <= m < 570
+
+
+def partial_norm(partial):
+    return ','.join(sorted(x for x in partial.split(',') if x))
+
+
+def cache_reinicia(out, partial):
+    """5-Dic ronda 12: la cache por celda-dia (out/cache/*.npz) DEPENDE de PARTIAL (por_ventana salta las monedas-dia PARTIAL). Clave = (pkl: tamano+mtime, que mira CE._cache_ok) + PARTIAL: el marcador
+    cache/partial_usado.txt se escribe SOLO tras una extraccion completa. Hay cache y el marcador falta o difiere -> True (se rehace TODA, sin reutilizar nada de otro PARTIAL). Sin cache -> False."""
+    cd = out + '/cache'
+    if not (os.path.isdir(cd) and any(f.endswith('.npz') for f in os.listdir(cd))):
+        return False
+    try:
+        return open(cd + '/partial_usado.txt').read().strip() != partial_norm(partial)
+    except OSError:
+        return True
+
+
+def escribe_marca_partial(out, partial):
+    cd = out + '/cache'
+    os.makedirs(cd, exist_ok=True)
+    tmp = cd + f'/partial_usado.txt.tmp{os.getpid()}'
+    open(tmp, 'w').write(partial_norm(partial) + '\n')
+    os.replace(tmp, cd + '/partial_usado.txt')
 
 
 # ------------------------------------------------------------------ tabla de dias nuevos (raiz propia; nada sellado se toca)
@@ -101,9 +125,10 @@ def cmd_tabla(a):
     disp = CE.celdas_disponibles()
     if sorted(disp) != sorted(celdas):
         print('celdas disponibles != manifest 118:', len(disp)); return 3
-    rc = CE.extrae(SimpleNamespace(sin_puerta=True, max_celdas=None, reinicia=False))
+    rc = CE.extrae(SimpleNamespace(sin_puerta=True, max_celdas=None, reinicia=cache_reinicia(a.out, a.partial)))   # ronda 12: cache de otro PARTIAL -> se rehace entera
     if rc:
         return rc
+    escribe_marca_partial(a.out, a.partial)   # solo tras extraer todo
     rc = CE.etiquetas(SimpleNamespace())
     if rc:                                                          # ronda 7 (code-review): etiquetas con rc != 0 => NO se escribe el manifest (el encadenador lo toma como tabla sin construir)
         print('ETIQUETAS FALLA rc', rc, '- sin manifest'); return rc
@@ -508,7 +533,7 @@ def main(argv):
     t = sp.add_parser('tabla')
     t.add_argument('--dias', required=True, help='d@sellado|d@extra,...')
     t.add_argument('--out', required=True)
-    t.add_argument('--partial', default='xrp:2026-11-16,xrp:2026-11-18,xrp:2026-11-24')
+    t.add_argument('--partial', required=True, help="'moneda:dia,...' (vacio permitido): lo calcula dias_extra_4dic/partial_de_cobertura_4dic.py; sin default")
     t.add_argument('--sin-puerta', action='store_true')
     z = sp.add_parser('zonas')
     z.add_argument('--tabla-dir', default='')
