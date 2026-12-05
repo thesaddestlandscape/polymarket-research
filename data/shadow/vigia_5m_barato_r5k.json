@@ -1,23 +1,23 @@
 {
- "actualizado_utc": "2026-12-03T09:34:05+00:00",
+ "actualizado_utc": "2026-12-05T09:35:48+00:00",
  "regla": "H43 R5K congelada 17-Oct",
- "n_unidades": 3590,
- "dias": 32,
- "coste_usd": 32677.23,
- "pnl_usd": 2117.34,
- "ev_eur_ponderado": 0.0648,
- "ev_por_unidad": 0.0757,
+ "n_unidades": 2865,
+ "dias": 26,
+ "coste_usd": 26022.21,
+ "pnl_usd": 2515.51,
+ "ev_eur_ponderado": 0.0967,
+ "ev_por_unidad": 0.1016,
  "ic90_cierre": [
-  0.007,
-  0.126
+  0.034,
+  0.163
  ],
  "ic90_dias": [
-  0.003,
-  0.129
+  0.02,
+  0.171
  ],
- "ev_sin_2_mejores_dias": 0.0348,
- "ev_sin_top20_unidades": 0.0377,
- "precio_medio": 0.184,
+ "ev_sin_2_mejores_dias": 0.0611,
+ "ev_sin_top20_unidades": 0.0627,
+ "precio_medio": 0.183,
  "por_dia": {
   "2026-11-01": {
    "coste": 584.79,
@@ -47,26 +47,6 @@
    "coste": 498.25,
    "ev": 0.4049
   },
-  "2026-11-08": {
-   "coste": 612.31,
-   "ev": -0.0201
-  },
-  "2026-11-09": {
-   "coste": 1225.66,
-   "ev": -0.1715
-  },
-  "2026-11-10": {
-   "coste": 1119.13,
-   "ev": -0.2405
-  },
-  "2026-11-11": {
-   "coste": 1400.13,
-   "ev": -0.0168
-  },
-  "2026-11-12": {
-   "coste": 995.49,
-   "ev": 0.1552
-  },
   "2026-11-13": {
    "coste": 1034.2,
    "ev": -0.1512
@@ -79,10 +59,6 @@
    "coste": 896.78,
    "ev": 0.1151
   },
-  "2026-11-16": {
-   "coste": 1214.56,
-   "ev": 0.1938
-  },
   "2026-11-17": {
    "coste": 1147.04,
    "ev": 0.0026
@@ -94,10 +70,6 @@
   "2026-11-19": {
    "coste": 1101.64,
    "ev": 0.0893
-  },
-  "2026-11-20": {
-   "coste": 1314.62,
-   "ev": -0.0492
   },
   "2026-11-21": {
    "coste": 938.6,
@@ -114,10 +86,6 @@
   "2026-11-24": {
    "coste": 1264.44,
    "ev": 0.0677
-  },
-  "2026-11-25": {
-   "coste": 1227.75,
-   "ev": -0.0043
   },
   "2026-11-26": {
    "coste": 1212.15,
@@ -146,6 +114,14 @@
   "2026-12-02": {
    "coste": 1133.13,
    "ev": 0.0719
+  },
+  "2026-12-03": {
+   "coste": 1286.81,
+   "ev": 0.2882
+  },
+  "2026-12-04": {
+   "coste": 1167.81,
+   "ev": -0.1437
   }
  },
  "cobertura": {
@@ -191,36 +167,6 @@
    "unidades": 58,
    "unidades_sin_desenlace": 0
   },
-  "2026-11-08": {
-   "mercados": 284,
-   "con_desenlace": 284,
-   "unidades": 66,
-   "unidades_sin_desenlace": 0
-  },
-  "2026-11-09": {
-   "mercados": 287,
-   "con_desenlace": 287,
-   "unidades": 139,
-   "unidades_sin_desenlace": 0
-  },
-  "2026-11-10": {
-   "mercados": 287,
-   "con_desenlace": 287,
-   "unidades": 122,
-   "unidades_sin_desenlace": 0
-  },
-  "2026-11-11": {
-   "mercados": 286,
-   "con_desenlace": 286,
-   "unidades": 145,
-   "unidades_sin_desenlace": 0
-  },
-  "2026-11-12": {
-   "mercados": 287,
-   "con_desenlace": 287,
-   "unidades": 108,
-   "unidades_sin_desenlace": 0
-  },
   "2026-11-13": {
    "mercados": 287,
    "con_desenlace": 287,
@@ -239,12 +185,6 @@
    "unidades": 96,
    "unidades_sin_desenlace": 0
   },
-  "2026-11-16": {
-   "mercados": 287,
-   "con_desenlace": 287,
-   "unidades": 127,
-   "unidades_sin_desenlace": 0
-  },
   "2026-11-17": {
    "mercados": 288,
    "con_desenlace": 288,
@@ -261,12 +201,6 @@
    "mercados": 288,
    "con_desenlace": 288,
    "unidades": 123,
-   "unidades_sin_desenlace": 0
-  },
-  "2026-11-20": {
-   "mercados": 288,
-   "con_desenlace": 288,
-   "unidades": 151,
    "unidades_sin_desenlace": 0
   },
   "2026-11-21": {
@@ -291,12 +225,6 @@
    "mercados": 285,
    "con_desenlace": 285,
    "unidades": 137,
-   "unidades_sin_desenlace": 0
-  },
-  "2026-11-25": {
-   "mercados": 288,
-   "con_desenlace": 288,
-   "unidades": 133,
    "unidades_sin_desenlace": 0
   },
   "2026-11-26": {
@@ -339,6 +267,18 @@
    "mercados": 288,
    "con_desenlace": 288,
    "unidades": 127,
+   "unidades_sin_desenlace": 0
+  },
+  "2026-12-03": {
+   "mercados": 288,
+   "con_desenlace": 288,
+   "unidades": 141,
+   "unidades_sin_desenlace": 0
+  },
+  "2026-12-04": {
+   "mercados": 288,
+   "con_desenlace": 288,
+   "unidades": 125,
    "unidades_sin_desenlace": 0
   }
  },
