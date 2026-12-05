@@ -1,45 +1,38 @@
 {
-  "BNB": {
-    "smart_money_consensus": -0.027,
-    "n_trades_smart": 37,
-    "n_wallets_smart": 3,
-    "smart_money_consensus_ponderado": -0.2629,
-    "n_wallets_smart_ponderado": 3
+  "SOL": {
+    "smart_money_consensus": 0.1,
+    "n_trades_smart": 20,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": -0.1043,
+    "n_wallets_smart_ponderado": 2
   },
   "ETH": {
-    "smart_money_consensus": -0.064,
-    "n_trades_smart": 203,
-    "n_wallets_smart": 5,
-    "smart_money_consensus_ponderado": -0.1807,
-    "n_wallets_smart_ponderado": 5
-  },
-  "SOL": {
-    "smart_money_consensus": 0.2222,
-    "n_trades_smart": 90,
-    "n_wallets_smart": 5,
-    "smart_money_consensus_ponderado": 0.0668,
-    "n_wallets_smart_ponderado": 5
+    "smart_money_consensus": 0.1589,
+    "n_trades_smart": 107,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": -0.1174,
+    "n_wallets_smart_ponderado": 2
   },
   "BTC": {
-    "smart_money_consensus": 0.133,
-    "n_trades_smart": 466,
-    "n_wallets_smart": 7,
-    "smart_money_consensus_ponderado": -0.0077,
-    "n_wallets_smart_ponderado": 7
-  },
-  "XRP": {
-    "smart_money_consensus": 0.1515,
-    "n_trades_smart": 33,
+    "smart_money_consensus": -0.1034,
+    "n_trades_smart": 29,
     "n_wallets_smart": 3,
-    "smart_money_consensus_ponderado": 0.3335,
+    "smart_money_consensus_ponderado": -0.3817,
     "n_wallets_smart_ponderado": 3
   },
-  "DOGE": {
-    "smart_money_consensus": 0.0,
-    "n_trades_smart": 52,
+  "XRP": {
+    "smart_money_consensus": 1.0,
+    "n_trades_smart": 2,
     "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": 0.0475,
+    "smart_money_consensus_ponderado": 1.0,
     "n_wallets_smart_ponderado": 1
   },
-  "_actualizado": "2026-12-05T12:40:10+00:00"
+  "BNB": {
+    "smart_money_consensus": 1.0,
+    "n_trades_smart": 1,
+    "n_wallets_smart": 1,
+    "smart_money_consensus_ponderado": 1.0,
+    "n_wallets_smart_ponderado": 1
+  },
+  "_actualizado": "2026-12-05T13:07:32+00:00"
 }
