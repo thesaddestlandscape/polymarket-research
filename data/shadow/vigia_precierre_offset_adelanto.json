@@ -1,5 +1,5 @@
 {
- "actualizado_utc": "2026-12-04T09:40:26+00:00",
+ "actualizado_utc": "2026-12-05T09:40:16+00:00",
  "fok_reales": {
   "enviadas": 70,
   "muertas": 14,
@@ -51,27 +51,27 @@
    "dif_ev_T47_menos_T45": 0.065
   },
   "15m#-47": {
-   "n": 45,
+   "n": 46,
    "pendientes": 0,
-   "dias": 30,
-   "acierto": 0.778,
-   "ask_medio": 0.767,
-   "ev_eur": 0.032,
+   "dias": 31,
+   "acierto": 0.761,
+   "ask_medio": 0.768,
+   "ev_eur": 0.01,
    "ic90_cierre": [
-    -0.12,
-    0.181
+    -0.152,
+    0.164
    ]
   },
   "15m#-46": {
-   "n": 49,
+   "n": 51,
    "pendientes": 0,
-   "dias": 26,
-   "acierto": 0.857,
-   "ask_medio": 0.732,
-   "ev_eur": 0.182,
+   "dias": 28,
+   "acierto": 0.843,
+   "ask_medio": 0.735,
+   "ev_eur": 0.159,
    "ic90_cierre": [
-    0.017,
-    0.34
+    -0.007,
+    0.321
    ]
   },
   "15m#-45": {
@@ -89,7 +89,7 @@
   "15m#emparejado": {
    "senales_T45": 45,
    "tambien_a_T47": 12,
-   "solo_a_T47": 33,
+   "solo_a_T47": 34,
    "comunes_resueltos": 12,
    "dif_ev_T47_menos_T45": 0.026
   }
