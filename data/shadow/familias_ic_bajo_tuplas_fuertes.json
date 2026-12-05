@@ -16,8 +16,20 @@
    }
   ]
  },
+ "UPDOWN_GBM": {
+  "ic_bayes_familia": 0.06,
+  "n_tuplas_fuertes": 1,
+  "pnl_fiel_combinado_eur": 41.17,
+  "tuplas": [
+   {
+    "k": "UPDOWN_GBM#BTC#60min#BUY_NO",
+    "pnl_fiel_eur_sin_suelo": 41.1672,
+    "n_ejecutado": 736
+   }
+  ]
+ },
  "LIQUIDACIONES_5M": {
-  "ic_bayes_familia": 0.0215,
+  "ic_bayes_familia": 0.0216,
   "n_tuplas_fuertes": 2,
   "pnl_fiel_combinado_eur": 39.64,
   "tuplas": [
@@ -30,18 +42,6 @@
     "k": "LIQUIDACIONES_5M#ETH#5min#BUY_NO",
     "pnl_fiel_eur_sin_suelo": 18.1671,
     "n_ejecutado": 27
-   }
-  ]
- },
- "UPDOWN_GBM": {
-  "ic_bayes_familia": 0.06,
-  "n_tuplas_fuertes": 1,
-  "pnl_fiel_combinado_eur": 38.38,
-  "tuplas": [
-   {
-    "k": "UPDOWN_GBM#BTC#60min#BUY_NO",
-    "pnl_fiel_eur_sin_suelo": 38.3776,
-    "n_ejecutado": 735
    }
   ]
  },
@@ -58,7 +58,7 @@
   ]
  },
  "LIQUIDACIONES_60M": {
-  "ic_bayes_familia": -0.0346,
+  "ic_bayes_familia": -0.0345,
   "n_tuplas_fuertes": 1,
   "pnl_fiel_combinado_eur": 21.44,
   "tuplas": [
