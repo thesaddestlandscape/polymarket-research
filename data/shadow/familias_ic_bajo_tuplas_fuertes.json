@@ -1,6 +1,6 @@
 {
  "PRICE_TARGET_GBM": {
-  "ic_bayes_familia": -0.0386,
+  "ic_bayes_familia": -0.035,
   "n_tuplas_fuertes": 2,
   "pnl_fiel_combinado_eur": 52.58,
   "tuplas": [
@@ -58,7 +58,7 @@
   ]
  },
  "LIQUIDACIONES_60M": {
-  "ic_bayes_familia": -0.0343,
+  "ic_bayes_familia": -0.0342,
   "n_tuplas_fuertes": 1,
   "pnl_fiel_combinado_eur": 21.44,
   "tuplas": [
