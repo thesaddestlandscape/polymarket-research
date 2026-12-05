@@ -1,45 +1,38 @@
 {
   "BTC": {
-    "smart_money_consensus": -0.1971,
-    "n_trades_smart": 274,
-    "n_wallets_smart": 7,
-    "smart_money_consensus_ponderado": -0.2357,
-    "n_wallets_smart_ponderado": 7
-  },
-  "ETH": {
-    "smart_money_consensus": 0.2469,
-    "n_trades_smart": 239,
+    "smart_money_consensus": -0.5144,
+    "n_trades_smart": 243,
     "n_wallets_smart": 5,
-    "smart_money_consensus_ponderado": 0.075,
+    "smart_money_consensus_ponderado": -0.5697,
     "n_wallets_smart_ponderado": 5
   },
   "SOL": {
-    "smart_money_consensus": -0.0476,
-    "n_trades_smart": 126,
-    "n_wallets_smart": 4,
-    "smart_money_consensus_ponderado": -0.2428,
-    "n_wallets_smart_ponderado": 4
+    "smart_money_consensus": 1.0,
+    "n_trades_smart": 2,
+    "n_wallets_smart": 1,
+    "smart_money_consensus_ponderado": 1.0,
+    "n_wallets_smart_ponderado": 1
   },
   "XRP": {
-    "smart_money_consensus": -0.1714,
-    "n_trades_smart": 70,
-    "n_wallets_smart": 3,
-    "smart_money_consensus_ponderado": -0.2407,
-    "n_wallets_smart_ponderado": 3
+    "smart_money_consensus": -1.0,
+    "n_trades_smart": 1,
+    "n_wallets_smart": 1,
+    "smart_money_consensus_ponderado": -1.0,
+    "n_wallets_smart_ponderado": 1
+  },
+  "ETH": {
+    "smart_money_consensus": 0.4545,
+    "n_trades_smart": 11,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": 0.5651,
+    "n_wallets_smart_ponderado": 2
   },
   "DOGE": {
-    "smart_money_consensus": 0.1111,
-    "n_trades_smart": 45,
-    "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": 0.0456,
-    "n_wallets_smart_ponderado": 1
+    "smart_money_consensus": -1.0,
+    "n_trades_smart": 2,
+    "n_wallets_smart": 2,
+    "smart_money_consensus_ponderado": -1.0,
+    "n_wallets_smart_ponderado": 2
   },
-  "BNB": {
-    "smart_money_consensus": 0.1795,
-    "n_trades_smart": 39,
-    "n_wallets_smart": 1,
-    "smart_money_consensus_ponderado": 0.2878,
-    "n_wallets_smart_ponderado": 1
-  },
-  "_actualizado": "2026-12-05T20:16:28+00:00"
+  "_actualizado": "2026-12-05T20:53:54+00:00"
 }
