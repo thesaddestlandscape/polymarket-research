@@ -17,7 +17,7 @@
   ]
  },
  "LIQUIDACIONES_5M": {
-  "ic_bayes_familia": 0.0212,
+  "ic_bayes_familia": 0.0211,
   "n_tuplas_fuertes": 2,
   "pnl_fiel_combinado_eur": 39.64,
   "tuplas": [
@@ -34,7 +34,7 @@
   ]
  },
  "UPDOWN_GBM": {
-  "ic_bayes_familia": 0.0597,
+  "ic_bayes_familia": 0.0596,
   "n_tuplas_fuertes": 1,
   "pnl_fiel_combinado_eur": 38.41,
   "tuplas": [
@@ -46,7 +46,7 @@
   ]
  },
  "STREAK_FADE_15M": {
-  "ic_bayes_familia": 0.0367,
+  "ic_bayes_familia": 0.0371,
   "n_tuplas_fuertes": 1,
   "pnl_fiel_combinado_eur": 27.09,
   "tuplas": [
