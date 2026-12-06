@@ -41,22 +41,22 @@
  },
  "https://1rpc.io/matic": {
   "cabeza": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796484256.770824,
-   "ultimo_aviso": 1796484256.770824
+   "ok": false,
+   "detalle": "ReadTimeout: HTTPSConnectionPool(host='1rpc.io', port=443): Read timed out. (read timeout=15)",
+   "desde": 1796516615.5332592,
+   "ultimo_aviso": 1796516615.5332592
   },
   "archivo": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796495006.899863,
-   "ultimo_aviso": 1796495006.899863
+   "ok": false,
+   "detalle": "RuntimeError: sin cabeza",
+   "desde": 1796516615.5332592,
+   "ultimo_aviso": 1796516615.5332592
   },
   "latest": {
-   "ok": true,
-   "detalle": "",
-   "desde": 1796487790.74826,
-   "ultimo_aviso": 1796487790.74826
+   "ok": false,
+   "detalle": "HTTPError: 502 Server Error: Bad Gateway for url: https://1rpc.io/matic",
+   "desde": 1796516615.5332592,
+   "ultimo_aviso": 1796516615.5332592
   }
  },
  "https://gateway.tenderly.co/public/polygon": {
@@ -101,5 +101,5 @@
  },
  "_criticos_ts": 0,
  "_criticos": "",
- "_actualizado_utc": "2026-12-05T23:23:27+00:00"
+ "_actualizado_utc": "2026-12-06T00:23:35+00:00"
 }
